@@ -20,7 +20,7 @@
 .slot img{width:100%;height:100%;object-fit:contain}.chest .slot.ic{border:0}.lootgrid{grid-template-columns:repeat(2,84px)!important;justify-content:center}.lootitem.ic{width:84px;height:72px;background:#172441;border:1px solid #6B4E1C;border-radius:8px;gap:2px;align-content:center}.lootitem img{width:32px;height:32px;object-fit:contain;display:block;margin:0 auto}.lootitem small{display:block;font-size:12px;color:var(--text)}
 .kilit{position:absolute;z-index:6;left:0;right:0;top:48px;bottom:0;background:#0B1224;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px}.kilit.on{display:flex}.kilit .daire{width:86px;height:86px;border-radius:50%;border:1px solid #C9A04E;background:#0B1224;display:grid;place-items:center}.kilit .sv{font:900 24px Cinzel,Georgia,serif;color:#F6D88E;letter-spacing:.08em;text-transform:uppercase}.kilit .cubuk{width:300px;height:10px;border-radius:999px;background:#070B18;box-shadow:0 0 0 1px #B8862B;overflow:hidden}.kilit .cubuk i{display:block;height:100%;background:linear-gradient(90deg,#B8862B,#FFB547)}.kilit .et{width:300px;font-size:13px;color:#C9D1E6;display:flex;justify-content:space-between}
 </style>
-</head>
+<style id="ws-dondur">#dondur{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F6D88E;font:800 18px/1.3 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;background:#060A16}@media (orientation:portrait){#dondur{display:flex}}</style></head>
 <body>
 <main id="stage">
 <a id="liste" href="../">← Liste</a>
@@ -75,7 +75,7 @@ document.querySelectorAll('[data-hint]').forEach(function(b){b.addEventListener(
 document.getElementById('fight').addEventListener('pointerup',function(){var n=document.getElementById('rights'),v=Number(n.textContent.split('/')[0].trim());if(v>0){v--;n.textContent=v+' / 3';document.getElementById('fight').textContent='Savaş · '+v+' hak';}});
 })();
 </script>
-</body>
+<div id="dondur">Telefonu yatay çevir</div></body>
 </html>
 
 

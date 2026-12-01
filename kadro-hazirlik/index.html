@@ -1,28 +1,234 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060A16">
+<link rel="icon" href="data:,">
 <title>Warsigil · Kadro hazırlık</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0B1224;color:#F4ECD8}body{font-family:"Barlow Semi Condensed",Arial,sans-serif;touch-action:manipulation}#frame{position:absolute;width:844px;height:390px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;background:#0B1224;overflow:hidden}#liste{position:absolute;z-index:4;left:10px;top:7px;height:34px;display:flex;align-items:center;color:#F4ECD8;font-size:13px;text-decoration:none}.top{height:48px;border-bottom:1px solid #C9A04E;background:#10192F;display:flex;align-items:center;padding:0 12px 0 92px;gap:14px}.stage{flex:1;font-weight:700;font-size:16px;color:#F6D88E}.resources{display:flex;gap:10px;font-size:13px}.res{min-width:66px;text-align:center;padding:6px 8px;border:1px solid #715A2F;border-radius:7px;background:#121B33}.x{width:44px;height:44px;border:0;background:transparent;color:#F4ECD8;font:400 25px Arial;cursor:pointer}.main{position:absolute;inset:49px 0 86px;display:grid;grid-template-columns:330px 184px 330px;padding:8px 0}.side{position:relative;padding:0 8px}.ally{border-right:1px solid #624E2B;background:#111B32}.enemy{border-left:1px solid #74313B;background:#241A2B}.auras{height:28px;text-align:center;border:1px solid #806A3C;border-radius:7px;color:#F6D88E;font-size:12px;padding:5px}.enemy .auras{color:#FFB3B3;border-color:#883B43}.tools{position:absolute;left:8px;top:42px;display:flex;flex-direction:column;gap:5px;width:56px}.tool{height:44px;border:1px solid #756039;border-radius:999px;background:#192541;color:#F4ECD8;font-size:12px;line-height:13px;padding:3px}.formation{position:absolute;left:72px;right:8px;top:42px;height:189px;border:1px solid #66532F;border-radius:7px;background:#121B33;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:7px;padding:8px}.slot{position:relative;border:1px dashed #C9A04E;border-radius:7px;background:#0D162B;display:flex;align-items:center;justify-content:center;text-align:center;color:#A9B4D0;font-size:12px;line-height:14px}.slot small{font-size:11px;color:#D4BD83}.leader{position:absolute;top:-6px;left:50%;transform:translateX(-50%);padding:2px 8px;border-radius:999px;background:#1C2B45;border:1px solid #C9A04E;color:#F6D88E;font-size:11px;white-space:nowrap}.power{position:absolute;left:72px;right:8px;bottom:1px;height:26px;border:1px solid #6B552F;border-radius:7px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;color:#F6D88E;font-size:13px}.enemy .formation,.enemy .power{left:8px}.mid{display:flex;align-items:center;flex-direction:column;padding-top:4px;gap:4px}.triangle{width:126px;height:83px;border:1px solid #C9A04E;border-radius:7px;background:#121B33;display:flex;align-items:center;justify-content:center;position:relative}.triangle:before,.triangle:after{content:"";position:absolute;left:19px;right:19px;top:40px;height:1px;background:#A9B4D0;transform:rotate(29deg)}.triangle:after{transform:rotate(-29deg)}.cls{position:absolute;z-index:1;border-radius:999px;background:#0B1224;padding:4px 7px;border:1px solid #786137;font-size:12px}.cls:nth-child(1){top:4px;left:40px}.cls:nth-child(2){bottom:5px;left:2px}.cls:nth-child(3){bottom:5px;right:2px}.vs{font:900 29px Cinzel,serif;color:#F6D88E;text-shadow:1px 1px #000}.details{height:30px;border:1px solid #C9A04E;border-radius:999px;background:#172541;color:#F4ECD8;padding:0 14px;font-size:12px}.conditions{width:166px;border:1px solid #69552F;border-radius:7px;background:#121B33;padding:5px 7px;font-size:11px;line-height:15px;color:#A9B4D0}.conditions b{color:#F6D88E}.roster{position:absolute;left:0;right:0;bottom:0;height:86px;border-top:1px solid #C9A04E;background:#10192F;display:flex;align-items:center;padding:7px 10px;gap:7px}.rosterTitle{width:84px;color:#F6D88E;font:800 12px Cinzel,serif}.portrait{flex:1;height:68px;max-width:76px;border:1px dashed #C9A04E;border-radius:7px;display:flex;align-items:center;justify-content:center;text-align:center;color:#A9B4D0;font-size:11px;background:#121B33}.portrait.selected{border:2px solid #1DB377}.start{margin-left:auto;width:108px;height:48px;border:1px solid #C9A04E;border-radius:999px;background:#1B6B50;color:#F4ECD8;font:800 15px Cinzel,serif}.modal{position:absolute;inset:0;background:#030710C7;display:none;align-items:center;justify-content:center;z-index:5}.modal.open{display:flex}.dialog{width:310px;min-height:170px;padding:18px;border:1px solid #C9A04E;border-radius:7px;background:#121B33;position:relative;text-align:center}.dialog h2{margin:8px 0 14px;color:#F6D88E;font:900 17px Cinzel,serif}.dialog .x{position:absolute;right:3px;top:3px}.dialogContent{font-size:14px;color:#A9B4D0}
-/* ws-x */
-button[aria-label="Kapat"]{font-size:0!important;line-height:0!important;color:transparent!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2L16 16M16 2L2 16' stroke='%23F4ECD8' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/18px 18px no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;-webkit-tap-highlight-color:transparent}
-button[aria-label="Kapat"]::before,button[aria-label="Kapat"]::after{content:none!important}
-/* ws-fix */
-.formation{height:177px!important}
-/* /ws-fix */
-</style></head>
-<body><div id="frame"><a id="liste" href="../">← Liste</a><header class="top"><div class="stage">2-2 · AŞAMA NORMAL</div><div class="resources"><div class="res">Enerji ·</div><div class="res">Gümüş</div><div class="res">Zümrüt</div></div><button class="x" aria-label="Kapat" id="close">×</button></header>
-<main class="main"><section class="side ally"><div class="auras">MEDENİYET BONUSU · BAŞKOMUTAN</div><nav class="tools"><button class="tool" data-modal="kadro">Kayıtlı<br>Kadro</button><button class="tool" data-modal="filtre">Filtre</button><button class="tool" data-modal="sirala">Sırala</button></nav><div class="formation" id="friendly"></div><div class="power"><span>KADRO GÜCÜ</span><b>—</b></div></section>
-<section class="mid"><div class="triangle"><span class="cls">Piyade</span><span class="cls">Okçu</span><span class="cls">Süvari</span></div><div class="vs">VS</div><button class="details" data-modal="detay">Detaylar (i)</button><div class="conditions"><b>YILDIZ KOŞULLARI</b><br>★ 1 kazan<br>★★ Kimse düşmeden<br>★★★ Süre hedefinin altında</div></section>
-<section class="side enemy"><div class="auras">DÜŞMAN MEDENİYET BONUSU</div><div class="formation" id="foe"></div><div class="power"><span>ÖNERİLEN GÜÇ</span><b>—</b></div></section></main>
-<footer class="roster"><div class="rosterTitle">KOMUTANLAR</div><div class="portrait selected">Görsel gerekli<br>komutan portresi</div><div class="portrait">Görsel gerekli<br>komutan portresi</div><div class="portrait">Görsel gerekli<br>komutan portresi</div><div class="portrait">Görsel gerekli<br>komutan portresi</div><div class="portrait">Görsel gerekli<br>komutan portresi</div><button class="start" data-modal="basla">BAŞLA</button></footer><div class="modal" id="modal"><div class="dialog"><button class="x" id="modalClose" aria-label="Kapat">×</button><h2 id="modalTitle"></h2><div class="dialogContent" id="modalBody"></div></div></div></div>
+.bg{position:absolute;inset:0;background:#070B18 url(../assets/tuval/img/1132c0174a39fb9bfbf16397ff26ff83.webp) center/cover no-repeat}
+.bgd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,18,.55),rgba(5,8,18,.35) 40%,rgba(5,8,18,.7))}
+.top{position:absolute;left:0;right:0;top:0;height:44px;background:linear-gradient(180deg,rgba(6,10,22,.95),rgba(6,10,22,.75));box-shadow:inset 0 -1px 0 #8A6420}
+.ttl{position:absolute;left:16px;top:10px;font-size:17px;font-weight:900;color:#F6D88E;letter-spacing:.06em;white-space:nowrap}
+.pn{position:absolute;top:52px;height:250px;border:1px solid #C9A04E;border-radius:8px;overflow:hidden}
+.pn.al{left:8px;width:318px;background:linear-gradient(180deg,rgba(26,44,86,.9),rgba(10,18,40,.92))}
+.pn.en{left:518px;width:318px;background:linear-gradient(180deg,rgba(70,24,34,.9),rgba(26,10,18,.93));border-color:#B5576A}
+.aura{position:absolute;left:6px;right:6px;top:5px;height:22px;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;color:#F6D88E;background:rgba(6,10,22,.55);box-shadow:inset 0 0 0 1px rgba(201,160,78,.55);white-space:nowrap}
+.en .aura{color:#FFB3BD;box-shadow:inset 0 0 0 1px rgba(214,98,118,.7)}
+.aura img{width:16px;height:16px;object-fit:contain}
+.row{position:absolute;display:flex;gap:10px;justify-content:center}
+.rl{position:absolute;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#A9B4D0;text-transform:uppercase}
+.sl{position:relative;width:50px;height:75px;border:1px solid #C9A04E;border-radius:6px;background:#0A1226;overflow:visible;cursor:pointer;padding:0}
+.sl.dash{border-style:dashed;border-color:rgba(201,160,78,.7)}
+.sl img.pt{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:5px}
+.sl .lv{position:absolute;left:0;right:0;bottom:0;height:14px;border-radius:0 0 5px 5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#F4ECD8;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,0))}
+.sl .ci{position:absolute;left:2px;top:2px;width:16px;height:16px;object-fit:contain;filter:drop-shadow(0 1px 1px #000)}
+.sl .plus{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#C9A04E;font-size:9.5px;font-weight:600;text-align:center;line-height:1.1}
+.sl .plus b{font-size:22px;font-weight:400;line-height:1}
+.sl.en{cursor:default}
+.ldr{position:absolute;left:50%;top:-8px;transform:translateX(-50%);padding:0 6px;height:15px;display:flex;align-items:center;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#B98222);color:#2A1D06;font-size:8.5px;font-weight:800;letter-spacing:.06em;white-space:nowrap;z-index:2}
+.pw{position:absolute;left:8px;right:8px;bottom:6px;height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-radius:999px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.5);font-size:11px;font-weight:700;color:#A9B4D0;letter-spacing:.06em}
+.pw b{font-size:14px;color:#F6D88E;letter-spacing:.02em}
+.en .pw b{color:#FFB3BD}
+.tool{position:absolute;left:10px;width:48px;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;color:#F4ECD8;cursor:pointer;padding:0}
+.tool i{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#2A3B68,#141D36);box-shadow:inset 0 0 0 1px #EAD29A}
+.tool i img{width:22px;height:22px;object-fit:contain}
+.tool i.tx{font-size:10.5px;font-weight:800;color:#F6D88E}
+.tool span{font-size:10px;font-weight:700;line-height:1.1;text-align:center}
+.tool:active{transform:scale(.95)}
+.mid{position:absolute;left:334px;width:176px;top:52px;height:250px}
+.tri{position:absolute;left:12px;top:0;width:152px;height:104px;border:1px solid #C9A04E;border-radius:8px;background:linear-gradient(180deg,rgba(24,36,66,.92),rgba(10,16,32,.92))}
+.tri svg{position:absolute;inset:0}
+.tri .cn{position:absolute;display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:700;color:#F4ECD8;line-height:1}
+.tri .cn img{width:26px;height:26px;object-fit:contain;margin-bottom:1px}
+.vs{position:absolute;left:0;right:0;top:106px;text-align:center;font-size:32px;font-weight:900;color:#F6D88E;line-height:1;text-shadow:0 2px 0 #6E4C14,0 0 10px rgba(0,0,0,.8)}
+.dt{position:absolute;left:28px;top:146px;width:120px;height:28px;font-size:12px;font-weight:700}
+.cond{position:absolute;left:4px;right:4px;top:180px;height:70px;border:1px solid #C9A04E;border-radius:8px;background:linear-gradient(180deg,rgba(24,36,66,.92),rgba(10,16,32,.92));padding:5px 8px;font-size:11px;font-weight:600;color:#C9D1E6;line-height:1.35}
+.cond b{display:block;font-size:10.5px;letter-spacing:.08em;color:#F6D88E;margin-bottom:1px}
+.cond em{font-style:normal;color:#F6D88E;margin-right:3px}
+.ro{position:absolute;left:0;right:0;bottom:0;height:84px;background:linear-gradient(180deg,rgba(6,10,22,.8),rgba(6,10,22,.95));box-shadow:inset 0 1px 0 #8A6420}
+.rot{position:absolute;left:12px;top:6px;font-size:11px;font-weight:800;color:#F6D88E;letter-spacing:.08em;line-height:1.1}
+.rot small{display:block;margin-top:2px;font-size:10.5px;font-weight:600;color:#A9B4D0;letter-spacing:0;font-family:'Barlow Semi Condensed',sans-serif;text-transform:none}
+.rs{position:absolute;left:112px;right:140px;top:4px;height:78px;overflow:hidden;touch-action:none;cursor:grab}
+.rs .in{position:absolute;left:0;top:0;height:78px;display:flex;gap:7px;padding:2px 2px}
+.rc{position:relative;flex:none;width:50px;height:75px;border:1px solid #C9A04E;border-radius:6px;overflow:hidden;background:#0A1226;padding:0}
+.rc img.pt{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rc.on{border:2px solid #1DB377;box-shadow:0 0 6px rgba(29,179,119,.7)}
+.rc .ck{position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#1DB377;display:none;align-items:center;justify-content:center}
+.rc.on .ck{display:flex}
+.rc .ck:after{content:"";width:6px;height:3px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.rc .lv{position:absolute;left:0;right:0;bottom:0;height:14px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#F4ECD8;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,0))}
+.rc .ci{position:absolute;left:2px;top:2px;width:15px;height:15px;object-fit:contain;filter:drop-shadow(0 1px 1px #000)}
+.bas{position:absolute;right:14px;top:26px;width:112px;height:44px}
+.bas span{font-size:16px;font-weight:900;letter-spacing:.1em}
+.kc{position:absolute;right:14px;top:8px;width:112px;text-align:center;font-size:11px;font-weight:600;color:#A9B4D0}
+.mo{position:absolute;inset:0;background:rgba(3,7,16,.78);display:none;align-items:center;justify-content:center;z-index:8}
+.mo.a{display:flex}
+.dlg{position:relative;width:330px;border:1px solid #C9A04E;border-radius:8px;background:linear-gradient(180deg,rgba(24,36,66,.98),rgba(10,16,32,.98));padding:14px 16px 16px;animation:popIn .18s ease-out}
+.dlg h2{margin:0 0 10px;font-size:15px;font-weight:900;color:#F6D88E;letter-spacing:.08em}
+.dlg .xbtn{right:-4px;top:-4px}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt .btn{height:32px;padding:0 16px;font-size:12.5px;font-weight:700}
+.kr{display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 8px;border-radius:7px;background:rgba(6,10,22,.55);box-shadow:inset 0 0 0 1px rgba(201,160,78,.4);font-size:12.5px;font-weight:600}
+.kr span{flex:1}
+.kr .btn{height:28px;padding:0 14px;font-size:12px;font-weight:700}
+.dtx{font-size:12.5px;font-weight:600;color:#C9D1E6;line-height:1.45}
+.dtx b{color:#F6D88E}
+.toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(4,7,16,.92);box-shadow:inset 0 0 0 1px #C9A04E;font-size:12px;font-weight:700;color:#F4ECD8;white-space:nowrap;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none}
+.toast.a{opacity:1}
+</style>
+</head>
+<body>
+<div id="alan">
+  <div id="sahne">
+    <div id="oyun" class="ws">
+      <div class="bg"></div><div class="bgd"></div>
+      <div class="top"></div>
+      <div class="cz ttl">Roma 2 · Normal</div>
+      <a id="liste" href="../">← Liste</a>
+      <div class="pill" style="left:560px;top:10px;width:124px"><div class="pf"></div><button class="btn pbtn" aria-label="Altın al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:0px 0px"></span></div><div class="pv" style="margin-left:5px">4,95M</div></div>
+      <div class="pill" style="left:692px;top:10px;width:100px"><div class="pf"></div><button class="btn pbtn" aria-label="Zümrüt al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:-17px 0px"></span></div><div class="pv" style="margin-left:5px">1.260</div></div>
+      <button class="btn xbtn" id="kapat" aria-label="Kapat" style="right:8px;top:7px"><span class="xmark" aria-hidden="true"></span></button>
+
+      <!-- Sol: Warsigil dizilimi (2 ön, 3 arka) -->
+      <section class="pn al">
+        <div class="aura"><img src="../assets/ikon/Icon_G_Civ_Mongol.png" alt="">MOĞOL · MEDENİYET BONUSU · BAŞKOMUTAN</div>
+        <button class="tool" data-mo="kadro" style="top:36px" aria-label="Kayıtlı Kadro"><i class="tx" id="tK">0/3</i><span>Kayıtlı<br>Kadro</span></button>
+        <button class="tool" data-mo="filtre" style="top:106px" aria-label="Filtre"><i><img src="../assets/ikon/Icon_G_Filtre.png" alt=""></i><span>Filtre</span></button>
+        <button class="tool" data-mo="sirala" style="top:164px" aria-label="Sırala"><i class="tx" id="tS">Güç</i><span>Sırala</span></button>
+        <div class="rl" style="left:76px;top:33px">Ön hat</div>
+        <div class="row" id="onA" style="left:76px;top:44px;width:236px"></div>
+        <div class="rl" style="left:76px;top:123px">Arka hat</div>
+        <div class="row" id="arkaA" style="left:76px;top:134px;width:236px"></div>
+        <div class="pw"><span>KADRO GÜCÜ</span><b id="guc">0</b></div>
+      </section>
+
+      <!-- Orta -->
+      <section class="mid">
+        <div class="tri">
+          <svg viewBox="0 0 152 104" aria-hidden="true">
+            <defs><marker id="ok" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#F6D88E"/></marker></defs>
+            <path d="M88 40 L116 62" stroke="#F6D88E" stroke-width="1.6" fill="none" marker-end="url(#ok)"/>
+            <path d="M108 80 L46 80" stroke="#F6D88E" stroke-width="1.6" fill="none" marker-end="url(#ok)"/>
+            <path d="M36 62 L64 40" stroke="#F6D88E" stroke-width="1.6" fill="none" marker-end="url(#ok)"/>
+          </svg>
+          <div class="cn" style="left:60px;top:3px"><img src="../assets/ikon/Cls_Piyade.png" alt="">Piyade</div>
+          <div class="cn" style="left:4px;top:64px"><img src="../assets/ikon/Cls_Okcu.png" alt="">Okçu</div>
+          <div class="cn" style="left:112px;top:64px"><img src="../assets/ikon/Cls_Suvari.png" alt="">Süvari</div>
+        </div>
+        <div class="cz vs">VS</div>
+        <button class="btn b-ghost dt" data-mo="detay"><span>Detaylar (i)</span></button>
+        <div class="cond"><b>YILDIZ KOŞULLARI</b><em>★</em>1 kazan<br><em>★★</em>Kimse düşmeden<br><em>★★★</em>Süre hedefinin altında</div>
+      </section>
+
+      <!-- Sağ: düşman -->
+      <section class="pn en">
+        <div class="aura"><img src="../assets/ikon/Icon_G_Civ_Roman.png" alt="">ROMA · DÜŞMAN MEDENİYET BONUSU</div>
+        <div class="rl" style="left:10px;top:33px">Ön hat</div>
+        <div class="row" id="onE" style="left:10px;top:44px;width:236px"></div>
+        <div class="rl" style="left:10px;top:123px">Arka hat</div>
+        <div class="row" id="arkaE" style="left:10px;top:134px;width:236px"></div>
+        <div id="enLdr" style="position:absolute;right:8px;top:44px;width:62px;text-align:center"></div>
+        <div class="pw"><span>ÖNERİLEN GÜÇ</span><b id="onGuc">0</b></div>
+      </section>
+
+      <!-- Alt bant -->
+      <footer class="ro">
+        <div class="cz rot">Komutanlar<small id="sayac">5 / 5</small></div>
+        <div class="rs" id="rs"><div class="in" id="rin"></div></div>
+        <div class="kc" id="kc">Kadro 5/5</div>
+        <button class="btn b-crim bas" id="basla" aria-label="Başla"><span class="cz">Başla</span></button>
+      </footer>
+
+      <div class="mo" id="mo"><div class="dlg"><button class="btn xbtn" id="moX" aria-label="Kapat"><span class="xmark" aria-hidden="true"></span></button><h2 class="cz" id="moT"></h2><div id="moB"></div></div></div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+  <div id="dondur">Telefonu yatay çevir</div>
+</div>
+<script src="../assets/tuval/kabuk.js"></script>
 <script>
-(function(){
- const frame=document.getElementById('frame');function fit(){frame.style.setProperty('--scale',Math.min(innerWidth/844,innerHeight/390))}addEventListener('resize',fit);addEventListener('orientationchange',fit);fit();
- function slots(root,enemy){for(let i=0;i<5;i++){const e=document.createElement('div');e.className='slot';e.innerHTML=enemy?'Görsel gerekli<br><small>düşman komutan · 83×94</small>':'Görsel gerekli<br><small>komutan · 78×82</small>';if(!enemy&&i===0){const b=document.createElement('span');b.className='leader';b.textContent='BAŞKOMUTAN';e.appendChild(b)}root.appendChild(e)}}slots(document.getElementById('friendly'),false);slots(document.getElementById('foe'),true);
- const modal=document.getElementById('modal'),title=document.getElementById('modalTitle'),body=document.getElementById('modalBody'),data={kadro:['KAYITLI KADROLAR','Kayıtlı kadro bulunmuyor'],filtre:['FİLTRE','Tümü · Piyade · Okçu · Süvari'],sirala:['SIRALA','Güç · Seviye · Ad'],detay:['SAVAŞ DETAYLARI','Sınıf üstünlüğü: Piyade → Süvari → Okçu → Piyade'],basla:['SAVAŞA BAŞLA','Kadro hazır']};function open(k){title.textContent=data[k][0];body.textContent=data[k][1];modal.classList.add('open')}
- document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('pointerup',()=>{if(b.dataset.modal==='basla'){location.href='../savas-hud/';return}open(b.dataset.modal)}));document.getElementById('modalClose').addEventListener('pointerup',()=>modal.classList.remove('open'));modal.addEventListener('pointerup',e=>{if(e.target===modal)modal.classList.remove('open')});document.getElementById('close').addEventListener('pointerup',()=>location.href='../ana-ekran/');
+(function () {
+  var C = [{"s": "KalkanNobetcisi", "n": "Kalkan Nöbetçisi", "c": "Piyade", "lv": 24, "p": 3834, "av": "../assets/tuval/img/527ca851546d14875f1ae7815002a20e.webp"}, {"s": "SunBin", "n": "Sun Bin", "c": "Okçu", "lv": 50, "p": 8869, "av": "../assets/tuval/img/2a8d463e69b8894c06468a8ef2ca63aa.webp"}, {"s": "Berlichingen", "n": "Berlichingen", "c": "Süvari", "lv": 28, "p": 4872, "av": "../assets/tuval/img/2efe02b209a6a7cb9d01093c8ed1fa2f.webp"}, {"s": "WilliamMarshal", "n": "William Marshal", "c": "Piyade", "lv": 33, "p": 6328, "av": "../assets/tuval/img/ded5b530362884d0547e616e8b9c20c2.webp"}, {"s": "MiyamotoMusashi", "n": "Musashi", "c": "Süvari", "lv": 46, "p": 7397, "av": "../assets/tuval/img/a1922b55460cb9291d3d5cf025971e31.webp"}, {"s": "Leonidas", "n": "Leonidas", "c": "Piyade", "lv": 55, "p": 16012, "av": "../assets/tuval/img/d10dbf40c0e53e2d1283ef630fdc8115.webp"}, {"s": "Surena", "n": "Surena", "c": "Okçu", "lv": 45, "p": 9325, "av": "../assets/tuval/img/d162887dd073aacb311b9c9bf587bd4d.webp"}, {"s": "BjornIronside", "n": "Björn Ironside", "c": "Süvari", "lv": 38, "p": 7713, "av": "../assets/tuval/img/b8eb5b278691fa23e94d0e6706e23199.webp"}, {"s": "JoanOfArc", "n": "Joan of Arc", "c": "Süvari", "lv": 42, "p": 7987, "av": "../assets/tuval/img/8cda246c356292a7bec1749df43d5c3c.webp"}, {"s": "Barbaros", "n": "Barbaros", "c": "Okçu", "lv": 40, "p": 7640, "av": "../assets/tuval/img/775b79858123b176fbdab7fe6130d81b.webp"}, {"s": "Augustus", "n": "Augustus", "c": "Piyade", "lv": 35, "p": 8554, "av": "../assets/tuval/img/bee0342b76d8015f42e2f1aa924086ce.webp"}, {"s": "CengizHan", "n": "Cengiz Han", "c": "Okçu", "lv": 60, "p": 21222, "av": "../assets/tuval/img/e8af4c9e4d55c9a6fa62510106cd0096.webp"}, {"s": "TarikBinZiyad", "n": "Tarık bin Ziyad", "c": "Süvari", "lv": 30, "p": 6864, "av": "../assets/tuval/img/807558f8fe4ce7327d606362bac98810.webp"}], E = [{"s": "Augustus", "n": "Augustus", "c": "Piyade", "lv": 35, "p": 8554, "av": "../assets/tuval/img/bee0342b76d8015f42e2f1aa924086ce.webp"}, {"s": "Sulla", "n": "Sulla", "c": "Piyade", "lv": 33, "p": 3716, "av": "../assets/tuval/img/76d9da9e689e63f42a6300a108448bb0.webp"}, {"s": "Aurelianus", "n": "Aurelianus", "c": "Süvari", "lv": 34, "p": 3496, "av": "../assets/tuval/img/7cb494c50d72cccf869b8ecc957a1645.webp"}, {"s": "MarcusAntonius", "n": "Marcus Antonius", "c": "Süvari", "lv": 31, "p": 2848, "av": "../assets/tuval/img/21be60c7e8782f9eb0820eb331f00282.webp"}, {"s": "Germanicus", "n": "Germanicus", "c": "Piyade", "lv": 32, "p": 2992, "av": "../assets/tuval/img/f577442bb1d91c318f2d1effdf8c93dd.webp"}];
+  var byS = {}; C.forEach(function (c) { byS[c.s] = c; });
+  var CLS = { 'Piyade': 'Cls_Piyade', 'Okçu': 'Cls_Okcu', 'Süvari': 'Cls_Suvari' };
+  var sq = ['Leonidas', 'WilliamMarshal', 'CengizHan', 'Surena', 'SunBin'];   // sıra: ön 2, arka 3; ilk = Başkomutan
+  var saved = [null, null, null];
+  var flt = 'Tümü', srt = 'Güç';
+  function $(id) { return document.getElementById(id); }
+  function grp(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('a'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('a'); }, 2000); }
+  function slotHtml(c, i, enemy) {
+    if (!c) return '<button class="sl dash" data-i="' + i + '" aria-label="Boş yuva"><div class="plus"><b>+</b>Komutan<br>seç</div></button>';
+    return '<button class="sl' + (enemy ? ' en' : '') + '" data-i="' + i + '" aria-label="' + c.n + '"><img class="pt" src="' + c.av + '" alt=""><img class="ci" src="../assets/ikon/' + CLS[c.c] + '.png" alt=""><div class="lv">Sv ' + c.lv + '</div>' + (i === 0 && !enemy ? '<span class="ldr cz">Başkomutan</span>' : '') + '</button>';
+  }
+  function drawSquad() {
+    var h1 = '', h2 = '', g = 0;
+    for (var i = 0; i < 5; i++) { var c = sq[i] ? byS[sq[i]] : null; if (c) g += c.p; (i < 2 ? (h1 += slotHtml(c, i)) : (h2 += slotHtml(c, i))); }
+    $('onA').innerHTML = h1; $('arkaA').innerHTML = h2; $('guc').textContent = grp(g);
+    var n = sq.filter(Boolean).length; $('sayac').textContent = n + ' / 5'; $('kc').textContent = 'Kadro ' + n + '/5';
+  }
+  function drawEnemy() {
+    var h1 = '', h2 = '', g = 0;
+    E.forEach(function (c, i) { g += c.p; (i < 2 ? (h1 += slotHtml(c, i, true)) : (h2 += slotHtml(c, i, true))); });
+    $('onE').innerHTML = h1; $('arkaE').innerHTML = h2; $('onGuc').textContent = grp(g * 1.15);
+    var L = E[0];
+    $('enLdr').innerHTML = '<div class="rl" style="position:static;margin-bottom:3px">Başkomutan</div><img src="../assets/ikon/' + CLS[L.c] + '.png" alt="" style="width:34px;height:34px;object-fit:contain"><div class="cz" style="font-size:11px;font-weight:800;color:#F4ECD8;margin-top:3px;line-height:1.15">' + L.n + '</div><div style="font-size:10.5px;font-weight:600;color:#FFB3BD;margin-top:2px">' + L.c + ' · Sv ' + L.lv + '</div>';
+  }
+  function list() {
+    var a = C.filter(function (c) { return flt === 'Tümü' || c.c === flt; });
+    a.sort(function (x, y) { return srt === 'Güç' ? y.p - x.p : srt === 'Seviye' ? y.lv - x.lv : x.n.localeCompare(y.n, 'tr'); });
+    return a;
+  }
+  function tools() { $('tK').textContent = saved.filter(Boolean).length + '/3'; $('tS').textContent = srt; }
+  function drawRoster() {
+    tools();
+    $('rin').innerHTML = list().map(function (c) {
+      return '<button class="rc' + (sq.indexOf(c.s) >= 0 ? ' on' : '') + '" data-s="' + c.s + '" aria-label="' + c.n + '"><img class="pt" src="' + c.av + '" alt=""><img class="ci" src="../assets/ikon/' + CLS[c.c] + '.png" alt=""><span class="ck"></span><div class="lv">Sv ' + c.lv + '</div></button>';
+    }).join('');
+    rs.scrollLeft = Math.min(rs.scrollLeft, rs.scrollWidth - rs.clientWidth);
+  }
+  var rs = $('rs'), drag = null, moved = false;
+  rs.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, l: rs.scrollLeft }; moved = false; });
+  rs.addEventListener('pointermove', function (e) { if (!drag) return; var d = (e.clientX - drag.x) / (window.WS_OLCEK || 1); if (Math.abs(d) > 6) moved = true; if (moved) rs.scrollLeft = drag.l - d; });
+  function endDrag() { drag = null; setTimeout(function () { moved = false; }, 30); }
+  rs.addEventListener('pointerup', endDrag); rs.addEventListener('pointercancel', endDrag); rs.addEventListener('pointerleave', endDrag);
+  rs.addEventListener('wheel', function (e) { rs.scrollLeft += e.deltaY; });
+  $('rin').addEventListener('click', function (e) {
+    if (moved) return; var b = e.target.closest('.rc'); if (!b) return; var s = b.getAttribute('data-s'), i = sq.indexOf(s);
+    if (i >= 0) { sq[i] = null; } else { var f = sq.indexOf(null); if (f < 0) { for (f = 0; f < 5 && sq[f]; f++); } if (f >= 5 || sq[f]) { toast('Kadro dolu: önce bir komutanı çıkar'); return; } sq[f] = s; }
+    drawSquad(); drawRoster();
+  });
+  document.getElementById('onA').addEventListener('click', slotTap); document.getElementById('arkaA').addEventListener('click', slotTap);
+  function slotTap(e) { var b = e.target.closest('.sl'); if (!b) return; var i = +b.getAttribute('data-i'); if (sq[i]) { sq[i] = null; drawSquad(); drawRoster(); } else toast('Alttaki komutanlardan birine dokun'); }
+
+  function openMo(k) {
+    var T = { kadro: 'Kayıtlı kadrolar', filtre: 'Filtre', sirala: 'Sırala', detay: 'Savaş detayları' }[k], h = '';
+    if (k === 'filtre') h = '<div class="opt">' + ['Tümü', 'Piyade', 'Okçu', 'Süvari'].map(function (x) { return '<button class="btn ' + (x === flt ? 'b-gold' : 'b-ghost') + '" data-f="' + x + '">' + x + '</button>'; }).join('') + '</div>';
+    else if (k === 'sirala') h = '<div class="opt">' + ['Güç', 'Seviye', 'Ad'].map(function (x) { return '<button class="btn ' + (x === srt ? 'b-gold' : 'b-ghost') + '" data-r="' + x + '">' + x + '</button>'; }).join('') + '</div>';
+    else if (k === 'kadro') h = [0, 1, 2].map(function (i) { var s = saved[i]; return '<div class="kr"><span>Kadro ' + (i + 1) + ' · ' + (s ? s.filter(Boolean).length + ' komutan' : 'Boş') + '</span>' + (s ? '<button class="btn b-ghost" data-y="' + i + '">Yükle</button>' : '') + '<button class="btn b-gold" data-k="' + i + '">Kaydet</button></div>'; }).join('');
+    else h = '<div class="dtx"><b>Sınıf üstünlüğü:</b> Piyade → Süvari → Okçu → Piyade.<br><b>Savaş koşulu:</b> yok.<br><b>Dizilim:</b> 2 ön hat · 3 arka hat.</div>';
+    $('moT').textContent = T; $('moB').innerHTML = h; $('mo').classList.add('a');
+  }
+  document.querySelectorAll('[data-mo]').forEach(function (b) { b.addEventListener('click', function () { openMo(b.getAttribute('data-mo')); }); });
+  $('moB').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.f) { flt = b.dataset.f; drawRoster(); openMo('filtre'); }
+    else if (b.dataset.r) { srt = b.dataset.r; drawRoster(); openMo('sirala'); }
+    else if (b.dataset.k) { saved[+b.dataset.k] = sq.slice(); tools(); openMo('kadro'); toast('Kadro ' + (+b.dataset.k + 1) + ' kaydedildi'); }
+    else if (b.dataset.y) { sq = saved[+b.dataset.y].slice(); drawSquad(); drawRoster(); $('mo').classList.remove('a'); toast('Kadro ' + (+b.dataset.y + 1) + ' yüklendi'); }
+  });
+  $('moX').addEventListener('click', function () { $('mo').classList.remove('a'); });
+  $('mo').addEventListener('click', function (e) { if (e.target === $('mo')) $('mo').classList.remove('a'); });
+  $('basla').addEventListener('click', function () { if (!sq.filter(Boolean).length) { toast('Kadroya en az bir komutan koy'); return; } location.href = '../savas-hud/'; });
+  $('kapat').addEventListener('click', function () { location.href = '../ana-ekran/'; });
+  drawSquad(); drawEnemy(); drawRoster();
 })();
-</script></body></html>
+</script>
+</body>
+</html>

@@ -20,7 +20,7 @@ button[aria-label="Kapat"]::before,button[aria-label="Kapat"]::after{content:non
 .tab{border-radius:999px!important}
 /* /ws-sekil */
 </style>
-</head>
+<style id="ws-dondur">#dondur{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F6D88E;font:800 18px/1.3 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;background:#060A16}@media (orientation:portrait){#dondur{display:flex}}</style><style id="ws-fit">#wrap{display:block}#scene{position:absolute;left:0;top:0;transform-origin:0 0}</style></head>
 <body>
 <div id="wrap"><main id="scene" aria-label="Çağrı Otağı">
 <a id="liste" href="../">← Liste</a>
@@ -46,7 +46,7 @@ countButtons.forEach(b=>b.addEventListener('pointerup',()=>{if(!b.disabled){coun
 openButton.addEventListener('pointerup',()=>{document.querySelector('#modal-title').textContent=count===10?'10 Komutan Özeti':'Çağrı Sonucu';document.querySelector('#modal-text').textContent='Komutan görseli ve sonucu için içerik gerekli.';document.querySelector('#results').innerHTML=Array.from({length:count},(_,i)=>'<span class="ws-i"><img src="../assets/avatar/'+RS[i%RS.length]+'.webp" alt=""></span>').join('');modal.classList.add('open')});
 document.querySelector('#info').addEventListener('pointerup',()=>{document.querySelector('#modal-title').textContent=packages[selected].name;document.querySelector('#modal-text').textContent=packages[selected].counter?'50 çekilişte İmparator garantisi. Sayaç sezon geçişinde sıfırlanmaz.':'Paket oranları ve havuz içeriği oyun verisinden gösterilir.';document.querySelector('#results').innerHTML='';modal.classList.add('open')});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('pointerup',()=>modal.classList.remove('open')));modal.addEventListener('pointerup',e=>{if(e.target===modal)modal.classList.remove('open')});document.querySelector('#exit').addEventListener('pointerup',()=>location.href='../');
-function fit(){const s=Math.min(innerWidth/844,innerHeight/390);document.querySelector('#scene').style.transform=`scale(${s})`}addEventListener('resize',fit);fit();render();
+function fit(){const s=Math.min(innerWidth/844,innerHeight/390);document.querySelector('#scene').style.transform=`translate(${(innerWidth-844*s)/2}px,${(innerHeight-390*s)/2}px) scale(${s})`}addEventListener('resize',fit);fit();render();
 </script>
-</body>
+<div id="dondur">Telefonu yatay çevir</div></body>
 </html>

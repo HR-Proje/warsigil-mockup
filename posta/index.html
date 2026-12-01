@@ -19,7 +19,7 @@ button[aria-label="Kapat"]::before,button[aria-label="Kapat"]::after{content:non
 select{border-radius:999px!important}
 /* /ws-sekil */
 </style>
-</head>
+<style id="ws-dondur">#dondur{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F6D88E;font:800 18px/1.3 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;background:#060A16}@media (orientation:portrait){#dondur{display:flex}}</style></head>
 <body><div id="area"><main id="scene"><a id="liste" href="../">← Liste</a><h1 class="title">POSTA</h1>
 <div class="top"><select class="select" id="filter" aria-label="Posta türü"><option value="Tümü">Tümü</option><option value="Ödüllü">Ödüllü</option><option value="Duyuru">Duyuru</option></select><select class="select" id="order" aria-label="Sıralama"><option value="date">Tarihe Göre</option><option value="time">Süreye Göre</option></select><button class="sort" id="direction" aria-label="Sıralama yönü">↓</button><span class="capacity">Kapasite: — / —</span></div>
 <section class="list" id="messages" aria-label="Posta listesi"></section><div class="bottom"><button class="pill green" id="collectAll">Hepsini Topla</button></div>
@@ -38,4 +38,4 @@ function open(m){document.getElementById('modalTitle').textContent=m.title;docum
 function collect(i){mail.splice(i,1);render()}
 document.getElementById('filter').addEventListener('change',render);document.getElementById('order').addEventListener('change',()=>{descending=document.getElementById('order').value==='date';render()});document.getElementById('direction').addEventListener('pointerup',e=>{descending=!descending;e.currentTarget.textContent=descending?'↓':'↑';render()});document.getElementById('collectAll').addEventListener('pointerup',()=>{for(let i=mail.length-1;i>=0;i--)if(mail[i].hasReward)mail.splice(i,1);render()});const shade=document.getElementById('shade');document.getElementById('close').addEventListener('pointerup',()=>shade.classList.add('hidden'));shade.addEventListener('pointerup',e=>{if(e.target===shade)shade.classList.add('hidden')});
 function fit(){const s=Math.min(innerWidth/844,innerHeight/390);document.getElementById('scene').style.transform='translate('+((innerWidth-844*s)/2)+'px,'+((innerHeight-390*s)/2)+'px) scale('+s+')'}addEventListener('resize',fit);fit();render();
-</script></body></html>
+</script><div id="dondur">Telefonu yatay çevir</div></body></html>

@@ -4,49 +4,241 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B1224">
+<meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <title>Warsigil · Hikâye</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0B1224;color:#F4ECD8}body{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;font-family:"Barlow Semi Condensed",system-ui,sans-serif;-webkit-text-size-adjust:100%}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}#alan{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}#sahne{position:absolute;width:844px;height:390px;left:0;top:0;transform-origin:0 0;overflow:hidden;background:radial-gradient(80% 110% at 50% 44%,#1b2b48,#0B1224 75%)}#liste{position:absolute;z-index:8;left:8px;top:3px;min-width:68px;height:44px;padding:13px 7px 4px;color:#F4ECD8;opacity:.72;font-size:12px;text-decoration:none;text-shadow:0 1px #000}.top{position:absolute;left:0;right:0;top:0;height:48px;display:flex;align-items:center;padding:0 13px 0 84px;gap:9px;border-bottom:1px solid #C9A04E;background:#121B33ee}.title{flex:1;color:#F6D88E;font:900 17px/1 "Cinzel",Georgia,serif;letter-spacing:.06em;text-shadow:0 1px #000}.resource{height:34px;min-width:92px;border:1px solid #92783f;border-radius:999px;background:#0B1224;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;text-shadow:0 1px #000}.resource b{color:#F6D88E}.resource.gem b{color:#43D69B}.close{width:44px;height:44px;border:0;border-radius:0;background:transparent;color:#F4ECD8;font-size:22px;line-height:1}.content{position:absolute;inset:48px 0 56px}.map{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#253657 0,#172641 48%,#101a30 100%)}.map:before{content:"";position:absolute;inset:13px 16px;border:1px dashed #8c7548;border-radius:8px;opacity:.68}.map-label{position:absolute;left:30px;top:12px;color:#A9B4D0;font-size:12px;letter-spacing:.08em}.map-slot{position:absolute;left:50%;top:50%;width:740px;height:254px;transform:translate(-50%,-50%);border:1px dashed #A9B4D0;border-radius:8px;background:linear-gradient(140deg,#1d2c46aa,#10192caa);display:flex;align-items:flex-start;justify-content:center;padding-top:8px;color:#A9B4D0;font-size:12px}.map-slot span{padding:2px 7px;background:#0B1224cc;border-radius:4px}.route{position:absolute;left:90px;right:90px;top:53%;height:0;border-top:2px dashed #C9A04E88}.chapters{position:absolute;inset:42px 26px 13px;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr);align-items:center;justify-items:center;gap:4px 0}.chapter{position:relative;width:95px;height:90px;border:1px solid #C9A04E;border-radius:8px;background:#121B33ee;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 4px 10px #0008}.chapter:nth-child(2n){transform:translateY(12px)}.chapter:nth-child(2n+1){transform:translateY(-8px)}.chapter:hover{background:#121B33}.portrait{width:48px;height:48px;border:1px dashed #A9B4D0;border-radius:7px;display:grid;place-items:center;text-align:center;color:#A9B4D0;font-size:10px;line-height:1.1;background:#0B1224;overflow-wrap:anywhere;word-break:break-word}.chapter-name{font-size:13px;font-weight:700;white-space:nowrap;text-shadow:0 1px #000}.stars{font-size:12px;letter-spacing:2px;color:#C9A04E;text-shadow:0 1px #000}.bottom{position:absolute;left:0;right:0;bottom:0;height:56px;border-top:1px solid #8b713e;background:#121B33f2;display:flex;align-items:center;padding:0 14px;gap:10px}.pill{height:42px;border:1px solid #C9A04E;border-radius:999px;background:#172441;padding:0 14px;color:#F6D88E;font-weight:700;font-size:14px;white-space:nowrap}.count{min-width:122px;color:#F4ECD8;font-size:14px;text-align:center}.count b{color:#F6D88E}.bar{position:relative;flex:1;height:12px;border:1px solid #8b713e;border-radius:999px;background:#0B1224}.bar i{display:block;width:0;height:100%;border-radius:999px;background:#C9A04E}.chests{display:flex;gap:7px}.chest{width:34px;height:34px;border:1px solid #8b713e;border-radius:7px;background:#0B1224;display:grid;place-items:center;color:#C9A04E;font-size:13px}.chest span{font-size:10px;color:#F4ECD8}.overlay{position:absolute;z-index:5;inset:0;background:#050916b8;display:none;align-items:center;justify-content:center}.window{position:relative;width:790px;height:326px;border:1px solid #C9A04E;border-radius:8px;background:#121B33;box-shadow:0 12px 35px #000b;overflow:hidden}.window-head{height:43px;border-bottom:1px solid #8b713e;display:flex;align-items:center;padding:0 10px 0 15px;gap:10px}.window-title{flex:1;color:#F6D88E;font:900 15px/1 "Cinzel",Georgia,serif;letter-spacing:.04em}.x{width:44px;height:44px;border:0;background:transparent;color:#F4ECD8;font-size:21px}.chapter-layout{height:calc(100% - 43px);display:grid;grid-template-columns:185px 1fr}.side-panel{padding:10px;border-right:1px solid #8b713e;display:flex;flex-direction:column;gap:7px}.side-panel h3{margin:0;color:#F6D88E;font:800 12px "Cinzel",serif;letter-spacing:.04em}.reward-slot{height:74px;border:1px dashed #A9B4D0;border-radius:6px;display:grid;place-items:center;text-align:center;color:#A9B4D0;font-size:12px;padding:5px}.reward-label{font-size:12px;color:#A9B4D0}.difficulty{margin-top:auto;display:flex;gap:4px}.diff{flex:1;min-width:0;height:38px;border:1px solid #76643e;border-radius:999px;background:#0B1224;color:#A9B4D0;font-size:12px;padding:0 5px}.diff.active{color:#F6D88E;border-color:#C9A04E;background:#24324c}.scene-list{padding:8px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);gap:5px;overflow:auto}.scene-row{min-height:43px;border:1px solid #6e603f;border-radius:7px;background:#17233b;display:grid;grid-template-columns:37px 1fr auto;align-items:center;gap:6px;padding:3px 6px;text-align:left}.scene-row.selected{border-color:#C9A04E;background:#22314b}.scene-no{width:31px;height:31px;border:1px dashed #A9B4D0;border-radius:6px;display:grid;place-items:center;color:#F6D88E;font-weight:700}.scene-label{font-size:13px;font-weight:700}.scene-stars{color:#C9A04E;font-size:12px;letter-spacing:1px;white-space:nowrap}.scene-row.final{border-color:#9e493f}.scene-row.final .scene-no{border-color:#d27668;color:#FFB547}.action{height:32px;border:1px solid #C9A04E;border-radius:999px;background:#365d47;color:#E4F5E8;padding:0 12px;font-size:13px;font-weight:700;white-space:nowrap}.scene-row.final .action{background:#7b3038;border-color:#bd6558}.difficulty-pop{position:absolute;z-index:7;left:198px;bottom:45px;width:150px;padding:5px;border:1px solid #C9A04E;border-radius:7px;background:#121B33;display:none;box-shadow:0 6px 18px #0009}.difficulty-pop button{width:100%;height:40px;border:0;border-radius:5px;background:transparent;text-align:left;padding:0 10px;font-size:14px}.difficulty-pop button.active{color:#F6D88E;background:#24324c}.toast{position:absolute;z-index:12;left:50%;bottom:63px;transform:translateX(-50%);min-height:40px;padding:9px 17px;border:1px solid #C9A04E;border-radius:999px;background:#121B33;color:#F6D88E;font-size:14px;display:none}.turn{display:none;position:absolute;inset:0;z-index:20;align-items:center;justify-content:center;background:#0B1224;color:#F6D88E;font:800 18px Cinzel,serif}@media(orientation:portrait){#sahne{visibility:hidden}.turn{display:flex}}
- .portrait{width:62px;height:52px;font-size:12px;line-height:1}.scene-row{grid-template-columns:37px 1fr auto auto}.action{height:32px;border:1px solid #C9A04E;border-radius:999px;background:#365d47;color:#E4F5E8;padding:0 11px;font-size:13px;font-weight:700;white-space:nowrap}.scene-row.final .action{background:#7b3038;border-color:#bd6558}
-/* ws-x */
-button[aria-label="Kapat"]{font-size:0!important;line-height:0!important;color:transparent!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2L16 16M16 2L2 16' stroke='%23F4ECD8' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/18px 18px no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;-webkit-tap-highlight-color:transparent}
-button[aria-label="Kapat"]::before,button[aria-label="Kapat"]::after{content:none!important}
-/* ws-img */
-.reward-slot.ws-row{display:flex;align-items:center;justify-content:center;gap:10px;border:0!important;background:none!important}.reward-slot.ws-row img{width:46px;height:46px;object-fit:contain}
-/* /ws-img */
-/* ws-fix */
-.diff{font-size:12px!important;padding:0 2px!important}
-/* /ws-fix */
+.bg{position:absolute;inset:0;background:#070B18 center/cover no-repeat}
+.bgd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,18,.6),rgba(5,8,18,.4) 40%,rgba(5,8,18,.75))}
+.top{position:absolute;left:0;right:0;top:0;height:44px;background:linear-gradient(180deg,rgba(6,10,22,.95),rgba(6,10,22,.75));box-shadow:inset 0 -1px 0 #8A6420;z-index:2}
+.ttl{position:absolute;left:16px;top:9px;font-size:20px;font-weight:900;color:#F6D88E;letter-spacing:.08em;white-space:nowrap;z-index:3}
+.scr{position:absolute;inset:0}
+.scr.off{display:none}
+/* harita */
+.route{position:absolute;inset:0;pointer-events:none}
+.nd{position:absolute;width:112px;margin-left:-56px;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;color:#F4ECD8;cursor:pointer}
+.nd:active{transform:scale(.96)}
+.ring{position:relative;width:66px;height:66px;border-radius:50%;padding:3px;background:linear-gradient(180deg,#FFE9AE,#B98222);box-shadow:0 3px 8px rgba(0,0,0,.6)}
+.ring i{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(120% 120% at 50% 18%,#33467A 0%,#18223F 55%,#0A1022 100%)}
+.ring img{width:46px;height:46px;object-fit:contain}
+.ring.cur{box-shadow:0 0 0 3px rgba(125,184,255,.75),0 0 14px rgba(125,184,255,.7)}
+.ring b{position:absolute;left:-3px;top:-3px;min-width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E;font-size:11px;font-weight:700;color:#F6D88E}
+.nm{margin-top:3px;padding:1px 10px;height:19px;display:flex;align-items:center;border-radius:999px;background:rgba(6,10,22,.82);box-shadow:inset 0 0 0 1px rgba(201,160,78,.6);font-size:11.5px;font-weight:900;letter-spacing:.05em;color:#F4ECD8}
+.st{margin-top:2px;font-size:11px;font-weight:700;color:#FFB547;text-shadow:0 1px 0 #000,0 0 3px #000}
+.bt{position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(180deg,rgba(6,10,22,.8),rgba(6,10,22,.95));box-shadow:inset 0 1px 0 #8A6420;z-index:2}
+.dfb{position:absolute;left:14px;top:23px;width:112px;height:34px;font-size:13px;font-weight:700;z-index:3}
+.pop{position:absolute;display:none;flex-direction:column;gap:5px;padding:6px;border-radius:10px;background:rgba(6,10,22,.96);box-shadow:inset 0 0 0 1px #C9A04E;z-index:7}
+.pop.a{display:flex}
+.pop .btn{height:30px;width:112px;font-size:12.5px;font-weight:700}
+.lb{position:absolute;left:150px;top:8px;font-size:12px;font-weight:700;color:#F4ECD8}
+.lb b{color:#F6D88E;margin-left:4px;font-size:13px}
+.bar{position:absolute;left:150px;top:62px;width:480px;height:10px;border-radius:999px;background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px #6B4E1C}
+.bar i{position:absolute;left:1px;top:1px;bottom:1px;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#B98222)}
+.ch{position:absolute;display:flex;flex-direction:column;align-items:center;width:44px;margin-left:-22px;background:none;border:0;padding:0;color:#A9B4D0;font-size:10.5px;font-weight:700;cursor:pointer}
+.ch img{width:32px;height:32px;object-fit:contain;filter:grayscale(.7) brightness(.7)}
+.ch.rdy img{filter:none;animation:bob 1.6s ease-in-out infinite}
+.ch.rdy{color:#F6D88E}
+.ch.got img{filter:none;opacity:.55}
+.ch .dt{position:absolute;right:2px;top:-1px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff;display:none}
+.ch.rdy .dt{display:block}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* bölüm */
+.lp{position:absolute;left:8px;top:52px;width:188px;height:330px;border:1px solid #C9A04E;border-radius:8px;background:linear-gradient(180deg,rgba(24,36,66,.94),rgba(10,16,32,.94))}
+.lp h3{margin:0;position:absolute;left:12px;top:10px;font-size:13px;font-weight:900;letter-spacing:.08em;color:#F6D88E}
+.rw{position:absolute;left:12px;right:12px;display:flex;gap:6px}
+.rw img{width:30px;height:30px;object-fit:contain}
+.rt{position:absolute;left:12px;right:12px;font-size:11px;font-weight:600;line-height:1.3;color:#C9D1E6}
+.rt b{color:#F6D88E}
+.lst{position:absolute;left:204px;right:8px;top:52px;height:330px;overflow:hidden;touch-action:none}
+.in{position:relative}
+.mb{position:relative;height:8px;margin:4px 0 3px;border-radius:999px;background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px #6B4E1C}
+.mb i{position:absolute;left:1px;top:1px;bottom:1px;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#B98222)}
+.sr{position:absolute;left:0;width:624px;height:70px;border:1px solid #C9A04E;border-radius:8px;background:linear-gradient(180deg,rgba(24,36,66,.92),rgba(10,16,32,.92))}
+.sr.cur{border-color:#7DB8FF;box-shadow:0 0 8px rgba(125,184,255,.45)}
+.sr.fin{border-color:#E3333F;height:82px;background:linear-gradient(180deg,rgba(70,24,34,.92),rgba(26,10,18,.93))}
+.sr.lk{opacity:.55}
+.sn{position:absolute;left:12px;top:9px;font-size:13px;font-weight:900;color:#F4ECD8;letter-spacing:.04em}
+.fin .sn{color:#FFB3BD}
+.ss{position:absolute;left:12px;top:29px;font-size:15px;letter-spacing:2px;color:#FFB547}
+.ss s{text-decoration:none;color:#4A5370}
+.bs{position:absolute;left:12px;font-size:11px;font-weight:600;color:#A9B4D0}
+.te{position:absolute;left:136px;top:2px;display:flex;gap:6px}
+.sr.fin .te{top:5px}
+.em{position:relative;width:44px;height:66px;border:1px solid #C9A04E;border-radius:5px;overflow:visible;flex:none}
+.em img.pt{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:4px}
+.em.big{width:48px;height:72px;margin-right:4px}
+.ri{position:absolute;left:424px;top:14px;display:flex;flex-direction:column;gap:3px}
+.ri small{font-size:10.5px;font-weight:700;color:#A9B4D0;letter-spacing:.06em;text-transform:uppercase}
+.ri div{display:flex;gap:4px}
+.ri img{width:28px;height:28px;object-fit:contain}
+.em .ci{position:absolute;left:1px;top:1px;width:15px;height:15px;object-fit:contain;filter:drop-shadow(0 1px 1px #000)}
+.em .lv{position:absolute;left:0;right:0;bottom:0;height:13px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:#F4ECD8;background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,0));border-radius:0 0 4px 4px}
+.sv{position:absolute;right:12px;top:20px;width:92px;height:32px;font-size:13px;font-weight:800}
+.sr.fin .sv{top:25px}
+.lk2{position:absolute;right:30px;top:20px;width:30px;height:30px;border:1px solid #C9A04E;border-radius:50%;background:#121B33;box-shadow:inset 0 0 0 1px rgba(201,160,78,.25)}
+.sr.fin .lk2{top:26px}
+.lk2:before{content:"";position:absolute;left:9px;top:6px;width:10px;height:10px;border:2px solid #F6D88E;border-bottom:0;border-radius:6px 6px 0 0}
+.lk2:after{content:"";position:absolute;left:7px;top:14px;width:14px;height:10px;border-radius:2px;background:#F6D88E}
+.toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(4,7,16,.92);box-shadow:inset 0 0 0 1px #C9A04E;font-size:12px;font-weight:700;color:#F4ECD8;white-space:nowrap;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none}
+.toast.a{opacity:1}
 </style>
 </head>
 <body>
-<div id="alan"><div id="sahne">
-<a id="liste" href="../">← Liste</a>
-<header class="top"><div class="title">HİKÂYE · BÖLÜM HARİTASI</div><div class="resource"><b>Altın</b><span>—</span></div><div class="resource gem"><b>Zümrüt</b><span>—</span></div><button class="close" id="close" aria-label="Kapat">×</button></header>
-<main class="content"><section class="map" aria-label="Bölüm haritası"><div class="map-label">BÖLÜMLER</div><div class="map-slot"><span>Hikaye_Dunya_Haritasi.png · 740×254 px · Görsel gerekli</span></div><div class="route"></div><div class="chapters" id="chapters"></div></section></main>
-<footer class="bottom"><button class="pill" id="openDifficulty">Normal ▴</button><div class="count">Bölüm yıldızları <b>— / 30</b></div><div class="bar"><i></i></div><div class="chests"><div class="chest">◇<span>10</span></div><div class="chest">◇<span>20</span></div><div class="chest">◇<span>30</span></div><div class="chest">◇<span>360</span></div></div></footer>
-<div class="difficulty-pop" id="difficultyPop"><button class="active" data-diff="Normal">Normal</button><button data-diff="Zor">Zor</button><button data-diff="Kahraman">Kahraman</button></div>
-<div class="overlay" id="overlay"><section class="window" role="dialog" aria-modal="true" aria-labelledby="windowTitle"><header class="window-head"><div class="window-title" id="windowTitle">TÜRK · SAHNELER</div><button class="x" id="windowClose" aria-label="Kapat">×</button></header><div class="chapter-layout"><aside class="side-panel"><h3>ÖDÜLLER</h3><div class="reward-slot ws-row"><img src="../assets/ikon/Cur_Altin.png" alt=""><img src="../assets/ikon/Item_OrtaKitap.png" alt=""><img src="../assets/ikon/Cur_Zumrut.png" alt=""></div><div class="reward-label">İlk tamamlama · Altın, tecrübe</div><div class="reward-label">Tekrar oynama · Altın, tecrübe, Zümrüt</div><div class="difficulty"><button class="diff active" data-diff="Normal">Normal</button><button class="diff" data-diff="Zor">Zor</button><button class="diff" data-diff="Kahraman">Kahraman</button></div></aside><div class="scene-list" id="sceneList"></div></div></section></div>
-<div class="toast" id="toast" role="status"></div>
-</div><div class="turn">Telefonu yatay çevir</div></div>
+<div id="alan">
+  <div id="sahne">
+    <div id="oyun" class="ws">
+      <div class="bg" id="bg"></div><div class="bgd"></div>
+      <div class="top"></div>
+      <div class="cz ttl" id="ttl">Hikâye</div>
+      <a id="liste" href="../" style="z-index:5">← Liste</a>
+      <div class="pill" style="left:560px;top:10px;width:124px;z-index:3"><div class="pf"></div><button class="btn pbtn" aria-label="Altın al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:0px 0px"></span></div><div class="pv" style="margin-left:5px">4,95M</div></div>
+      <div class="pill" style="left:692px;top:10px;width:100px;z-index:3"><div class="pf"></div><button class="btn pbtn" aria-label="Zümrüt al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:-17px 0px"></span></div><div class="pv" style="margin-left:5px">1.260</div></div>
+      <button class="btn xbtn" id="kapat" aria-label="Kapat" style="right:8px;top:7px;z-index:5"><span class="xmark" aria-hidden="true"></span></button>
+
+      <!-- Bölüm haritası -->
+      <div class="scr" id="harita">
+        <svg class="route" viewBox="0 0 844 390" aria-hidden="true" id="yol"></svg>
+        <div id="dugumler"></div>
+        <div class="bt">
+          <div class="lb">Bölüm yıldızları<b id="byl"></b></div>
+          <div class="bar"><i id="bdol"></i></div>
+          <div id="sandiklar"></div>
+          <button class="btn b-ghost dfb" id="dfb" aria-label="Zorluk"><span id="dfT">Normal ▴</span></button>
+          <div class="pop" id="pop1" style="left:14px;bottom:62px"></div>
+        </div>
+      </div>
+
+      <!-- Bölüm: sahne listesi -->
+      <div class="scr off" id="bolum">
+        <aside class="lp">
+          <h3 class="cz">Ödüller</h3>
+          <div class="rw" id="rwi" style="top:34px"></div>
+          <div class="rt" id="rt1" style="top:72px"></div>
+          <div class="rt" id="rt2" style="top:108px"></div>
+          <div class="rt" id="rt3" style="top:166px"></div>
+          <div class="rt" id="rt4" style="top:224px"></div>
+          <button class="btn b-ghost" id="dfb2" aria-label="Zorluk" style="position:absolute;left:38px;bottom:12px;width:112px;height:34px;font-size:13px;font-weight:700"><span id="dfT2">Normal ▴</span></button>
+          <div class="pop" id="pop2" style="left:38px;bottom:50px"></div>
+        </aside>
+        <div class="lst" id="lst"><div class="in" id="lin"></div></div>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+  <div id="dondur">Telefonu yatay çevir</div>
+</div>
+<script src="../assets/tuval/kabuk.js"></script>
 <script>
-(function(){
-var area=document.getElementById('alan'),scene=document.getElementById('sahne'),chaptersEl=document.getElementById('chapters'),overlay=document.getElementById('overlay'),sceneList=document.getElementById('sceneList'),title=document.getElementById('windowTitle'),diffPop=document.getElementById('difficultyPop'),toast=document.getElementById('toast'),timer;
-var civilizations=['Türk','Roma','Yunan','Pers','Çin','Moğol','Arap','Alman','Viking','Fransız','İngiliz','Japon'],difficulty='Normal',selectedScene=1;
-function fit(){var w=area.clientWidth,h=area.clientHeight,s=Math.min(w/844,h/390);scene.style.transform='translate('+((w-844*s)/2)+'px,'+((h-390*s)/2)+'px) scale('+s+')'}fit();window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit);
-function message(t){toast.textContent=t;toast.style.display='block';clearTimeout(timer);timer=setTimeout(function(){toast.style.display='none'},1700)}
-civilizations.forEach(function(name,i){var b=document.createElement('button');b.className='chapter';b.type='button';b.innerHTML='<span class="portrait">'+name+'_Boss.png<br>62×52<br>Görsel gerekli</span><span class="chapter-name">'+(i+1)+'. '+name+'</span><span class="stars">☆☆☆</span>';b.addEventListener('click',function(){openChapter(name)});chaptersEl.appendChild(b)});
-function renderScenes(){sceneList.innerHTML='';for(var i=1;i<=10;i++){var row=document.createElement('div');row.className='scene-row'+(i===selectedScene?' selected':'')+(i===10?' final':'');row.innerHTML='<span class="scene-no">'+i+'</span><span class="scene-label">'+(i===10?'Bölüm Finali':i+'. Sahne')+'</span><span class="scene-stars">☆☆☆</span><button class="action" type="button">Savaş</button>';row.addEventListener('click',(function(n){return function(){selectedScene=n;renderScenes()}})(i));row.querySelector('.action').addEventListener('click',(function(n){return function(e){e.stopPropagation();message(difficulty+' · '+(n===10?'Bölüm Finali':n+'. Sahne'))}})(i));sceneList.appendChild(row)}}
-function openChapter(name){selectedScene=1;title.textContent=name.toLocaleUpperCase('tr-TR')+' · SAHNELER';renderScenes();overlay.style.display='flex';diffPop.style.display='none'}
-document.getElementById('windowClose').addEventListener('click',function(){overlay.style.display='none'});overlay.addEventListener('pointerdown',function(e){if(e.target===overlay)overlay.style.display='none'});
-document.getElementById('openDifficulty').addEventListener('click',function(){diffPop.style.display=diffPop.style.display==='block'?'none':'block'});diffPop.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){setDifficulty(b.dataset.diff);diffPop.style.display='none'})});
-function setDifficulty(d){difficulty=d;document.getElementById('openDifficulty').textContent=d+' ▴';document.querySelectorAll('[data-diff]').forEach(function(b){b.classList.toggle('active',b.dataset.diff===d)})}document.querySelectorAll('.diff').forEach(function(b){b.addEventListener('click',function(){setDifficulty(b.dataset.diff)})});
-document.getElementById('close').addEventListener('click',function(){window.location.href='../mod-haritasi/'});
+(function () {
+  var CIV = [{"n": "Türk", "ik": "Icon_G_Civ_Turkish", "bg": "1a2cb329e029c3fbf515c061ed0dbb19.webp", "t5": [{"s": "Fatih", "n": "Fatih Sultan Mehmet", "c": "Okçu", "t": "İmparator", "av": "../assets/tuval/img/5aeb9f5ec3a6ec90cd50bfb806bf05b5.webp"}, {"s": "BilgeKagan", "n": "Bilge Kağan", "c": "Süvari", "t": "Altın", "av": "../assets/tuval/img/469d5985231bf58931bffbf4c50e9644.webp"}, {"s": "GazneliMahmud", "n": "Gazneli Mahmud", "c": "Piyade", "t": "Altın", "av": "../assets/tuval/img/97b17e295b2d4d1f450bcd750db55477.webp"}, {"s": "Barbaros", "n": "Barbaros", "c": "Okçu", "t": "Altın", "av": "../assets/tuval/img/775b79858123b176fbdab7fe6130d81b.webp"}, {"s": "AfsinBey", "n": "Afşin Bey", "c": "Süvari", "t": "Gümüş", "av": "../assets/tuval/img/a2b27eba610eb76213a112be801d357a.webp"}]}, {"n": "Roma", "ik": "Icon_G_Civ_Roman", "bg": "dfbcaa527a31db54f93c83ed117c07aa.webp", "t5": [{"s": "Augustus", "n": "Augustus", "c": "Piyade", "t": "İmparator", "av": "../assets/tuval/img/bee0342b76d8015f42e2f1aa924086ce.webp"}, {"s": "Aurelianus", "n": "Aurelianus", "c": "Süvari", "t": "Altın", "av": "../assets/tuval/img/7cb494c50d72cccf869b8ecc957a1645.webp"}, {"s": "Sulla", "n": "Sulla", "c": "Piyade", "t": "Altın", "av": "../assets/tuval/img/76d9da9e689e63f42a6300a108448bb0.webp"}, {"s": "MarcusAntonius", "n": "Marcus Antonius", "c": "Süvari", "t": "Gümüş", "av": "../assets/tuval/img/21be60c7e8782f9eb0820eb331f00282.webp"}, {"s": "Germanicus", "n": "Germanicus", "c": "Piyade", "t": "Gümüş", "av": "../assets/tuval/img/f577442bb1d91c318f2d1effdf8c93dd.webp"}]}, {"n": "Yunan", "ik": "Icon_G_Civ_Greek", "bg": "8d6b154c6abda5f3511e6945ebfd3a49.webp", "t5": [{"s": "Iskender", "n": "Büyük İskender", "c": "Süvari", "t": "İmparator", "av": "../assets/tuval/img/e5c2d26b85e442c6d17d55d61131bef0.webp"}, {"s": "Leonidas", "n": "Leonidas", "c": "Piyade", "t": "Altın", "av": "../assets/tuval/img/d10dbf40c0e53e2d1283ef630fdc8115.webp"}, {"s": "Epaminondas", "n": "Epaminondas", "c": "Piyade", "t": "Altın", "av": "../assets/tuval/img/7c9c39e57915a0813a857bbe7b860491.webp"}, {"s": "Miltiades", "n": "Miltiades", "c": "Piyade", "t": "Gümüş", "av": "../assets/tuval/img/477d429e8d05117da346e723d444ffbd.webp"}, {"s": "Belisarius", "n": "Belisarius", "c": "Piyade", "t": "Gümüş", "av": "../assets/tuval/img/9a71608a809b0bd47082bc5b162e3d88.webp"}]}, {"n": "Pers", "ik": "Icon_G_Civ_Persian", "bg": "bea0a6c224bca85d63291af51d191f9c.webp", "t5": [{"s": "Kiros", "n": "I. Kiros", "c": "Süvari", "t": "İmparator", "av": "../assets/tuval/img/e823446d0741696d4e4466ad5a8813d3.webp"}, {"s": "BahramChobin", "n": "Bahram Chobin", "c": "Süvari", "t": "Altın", "av": "../assets/tuval/img/d6cc4a6ea45fd851ec1a38dd00e82a91.webp"}, {"s": "Surena", "n": "Surena", "c": "Okçu", "t": "Altın", "av": "../assets/tuval/img/d162887dd073aacb311b9c9bf587bd4d.webp"}, {"s": "ErdesirII", "n": "II. Erdeşir", "c": "Süvari", "t": "Gümüş", "av": "../assets/tuval/img/4d44472afff5599e2ed9df15226539eb.webp"}, {"s": "Ariobarzanes", "n": "Ariobarzanes", "c": "Piyade", "t": "Gümüş", "av": "../assets/tuval/img/731b8718f23276b3fbe0e93369f9ef3b.webp"}]}, {"n": "Çin", "ik": "Icon_G_Civ_Chinese", "bg": "fb681930fdfc12a22496ad3b2ecd1b38.webp", "t5": [{"s": "QinShiHuang", "n": "Qin Shi Huang", "c": "Piyade", "t": "İmparator", "av": "../assets/tuval/img/9bf279a7545e1a2d0cf1fd6d2f6ed846.webp"}, {"s": "ZhugeLiang", "n": "Zhuge Liang", "c": "Okçu", "t": "Altın", "av": "../assets/tuval/img/f4f5884399da1edc0e1abd5630abdcb2.webp"}, {"s": "CaoCao", "n": "Cao Cao", "c": "Piyade", "t": "Altın", "av": "../assets/tuval/img/20df009de741e981f9dec8ede1258c5c.webp"}, {"s": "SunBin", "n": "Sun Bin", "c": "Okçu", "t": "Gümüş", "av": "../assets/tuval/img/2a8d463e69b8894c06468a8ef2ca63aa.webp"}, {"s": "BanChao", "n": "Ban Chao", "c": "Süvari", "t": "Gümüş", "av": "../assets/tuval/img/e79bfc2d8f0fe01897ff73ad44cf91c1.webp"}]}, {"n": "Moğol", "ik": "Icon_G_Civ_Mongol", "bg": "bfa6898fee234d1af9a50831f1ebb73a.webp", "t5": [{"s": "CengizHan", "n": "Cengiz Han", "c": "Okçu", "t": "İmparator", "av": "../assets/tuval/img/e8af4c9e4d55c9a6fa62510106cd0096.webp"}, {"s": "BayjuNoyan", "n": "Bayju Noyan", "c": "Süvari", "t": "Altın", "av": "../assets/tuval/img/ccb732c5a845e269a57d2ba83fe8ed68.webp"}, {"s": "Muqali", "n": "Muqali", "c": "Piyade", "t": "Altın", "av": "../assets/tuval/img/15ac5ef4b518c09cbd4cdb1792242715.webp"}, {"s": "Jebe", "n": "Jebe", "c": "Süvari", "t": "Gümüş", "av": "../assets/tuval/img/2de4f5530dd8ef8425831b1965209827.webp"}, {"s": "Kadan", "n": "Kadan", "c": "Süvari", "t": "Gümüş", "av": "../assets/tuval/img/cc3124bcf118d512a874239525b3776a.webp"}]}, {"n": "Arap", "ik": "Icon_G_Civ_Arab", "bg": "f2d6d1fe96b67db8bf9d2d175095a1e6.webp", "t5": [{"s": "TarikBinZiyad", "n": "Tarık bin Ziyad", "c": "Süvari", "t": "İmparator", "av": "../assets/tuval/img/807558f8fe4ce7327d606362bac98810.webp"}, {"s": "MusaBinNusayr", "n": "Musa bin Nusayr", "c": "Piyade", "t": "Altın", "av": "../assets/tuval/img/2d821a67bc9ab46e8411a05d218321eb.webp"}, {"s": "UkbeBinNafi", "n": "Ukbe bin Nafi", "c": "Süvari", "t": "Altın", "av": "../assets/tuval/img/00f2143aa480cd65701549525d930b39.webp"}, {"s": "EbuMuslimHorasani", "n": "Ebu Müslim Horasani", "c": "Piyade", "t": "Gümüş", "av": "../assets/tuval/img/33b2640a9a9fb01e488e6608279a545c.webp"}, {"s": "MuhallebBinAbiSufra", "n": "Muhalleb bin Abi Sufra", "c": "Süvari", "t": "Gümüş", "av": "../assets/tuval/img/b28fff34f44ef9c4cef5114ef4b65639.webp"}]}, {"n": "Alman", "ik": "Icon_G_Civ_German", "bg": "20d3887359fc6e240095c982a9315448.webp", "t5": [{"s": "BuyukFriedrich", "n": "Büyük Friedrich", "c": "Piyade", "t": "İmparator", "av": "../assets/tuval/img/cb9ff8ab9a49c64b6c429c45b8ee38d9.webp"}, {"s": "Wallenstein", "n": "Albrecht von Wallenstein", "c": "Piyade", "t": "Altın", "av": "../assets/tuval/img/bdf814b23c1c78ea097d033ad98ee5c5.webp"}, {"s": "Blucher", "n": "Blücher", "c": "Süvari", "t": "Altın", "av": "../assets/tuval/img/20454ab20c7bcded3085cb776ccb2339.webp"}, {"s": "Widukind", "n": "Widukind", "c": "Piyade", "t": "Gümüş", "av": "../assets/tuval/img/87aeb7c0d8cd186aa265338df2211d17.webp"}, {"s": "Berlichingen", "n": "Berlichingen", "c": "Süvari", "t": "Gümüş", "av": "../assets/tuval/img/2efe02b209a6a7cb9d01093c8ed1fa2f.webp"}]}, {"n": "Viking", "ik": "Icon_G_Civ_Viking", "bg": "96a5f20697c5be6e72fe937c5b6f801a.webp", "t5": [{"s": "Ivar", "n": "Ivar the Boneless", "c": "Süvari", "t": "İmparator", "av": "../assets/tuval/img/44fe5859deb317088a5ac47e53f56682.webp"}, {"s": "BjornIronside", "n": "Björn Ironside", "c": "Süvari", "t": "Altın", "av": "../assets/tuval/img/b8eb5b278691fa23e94d0e6706e23199.webp"}, {"s": "Rollo", "n": "Rollo", "c": "Süvari", "t": "Altın", "av": "../assets/tuval/img/fbbc4f3f14af0a9a6fb4ad76511725e7.webp"}, {"s": "Egill", "n": "Egill Skallagrímsson", "c": "Süvari", "t": "Gümüş", "av": "../assets/tuval/img/eab949a0680e856faef07cb28e7057ef.webp"}, {"s": "HaraldFairhair", "n": "Harald Fairhair", "c": "Süvari", "t": "Gümüş", "av": "../assets/tuval/img/b103bdf9339e58f51cddd5ba3bc9886f.webp"}]}, {"n": "Fransız", "ik": "Icon_G_Civ_French", "bg": "ce4a545dd75b3e603c5809b3ca2d6531.webp", "t5": [{"s": "Napoleon", "n": "Napoléon Bonaparte", "c": "Okçu", "t": "İmparator", "av": "../assets/tuval/img/36c86c279d124241e287b503ce58fc7c.webp"}, {"s": "JoanOfArc", "n": "Joan of Arc", "c": "Süvari", "t": "Altın", "av": "../assets/tuval/img/8cda246c356292a7bec1749df43d5c3c.webp"}, {"s": "BertrandDuGuesclin", "n": "Bertrand du Guesclin", "c": "Piyade", "t": "Altın", "av": "../assets/tuval/img/dc8c7901ac372921189750e670698b68.webp"}, {"s": "LaHire", "n": "La Hire", "c": "Süvari", "t": "Gümüş", "av": "../assets/tuval/img/a9aca4b5f5f76b176a55ec45a91b30ce.webp"}, {"s": "Berthier", "n": "Louis-Alexandre Berthier", "c": "Okçu", "t": "Gümüş", "av": "../assets/tuval/img/1bb446215dbed321e7a4b1904baddd72.webp"}]}, {"n": "İngiliz", "ik": "Icon_G_Civ_English", "bg": "c081c694dc1b080e8f00f08ee26f5b40.webp", "t5": [{"s": "RichardI", "n": "I. Richard", "c": "Süvari", "t": "İmparator", "av": "../assets/tuval/img/6daf773a679a161fb9d3e5120314e454.webp"}, {"s": "OliverCromwell", "n": "Oliver Cromwell", "c": "Süvari", "t": "Altın", "av": "../assets/tuval/img/3716df04787a2270a1e3c49e88b3ee0c.webp"}, {"s": "KaraPrensEdward", "n": "Kara Prens Edward", "c": "Okçu", "t": "Altın", "av": "../assets/tuval/img/39cb10ab09ecc460e0318d85f0f01d29.webp"}, {"s": "Hotspur", "n": "Hotspur", "c": "Süvari", "t": "Gümüş", "av": "../assets/tuval/img/0ceb00e0935bad1678c2c88a87394485.webp"}, {"s": "WilliamMarshal", "n": "William Marshal", "c": "Piyade", "t": "Gümüş", "av": "../assets/tuval/img/ded5b530362884d0547e616e8b9c20c2.webp"}]}, {"n": "Japon", "ik": "Icon_G_Civ_Japanese", "bg": "22e4f2fa04ccb459a3b4c07426d57d56.webp", "t5": [{"s": "TokugawaIeyasu", "n": "Tokugawa Ieyasu", "c": "Süvari", "t": "İmparator", "av": "../assets/tuval/img/fbfeadf207dc61fc4343aa95a9c04c23.webp"}, {"s": "SanadaYukimura", "n": "Sanada Yukimura", "c": "Süvari", "t": "Altın", "av": "../assets/tuval/img/e815ea04309d22411f622dd211851cdf.webp"}, {"s": "UesugiKenshin", "n": "Uesugi Kenshin", "c": "Süvari", "t": "Altın", "av": "../assets/tuval/img/d14925edda57c1d234fddc1b49948dee.webp"}, {"s": "HondaTadakatsu", "n": "Honda Tadakatsu", "c": "Süvari", "t": "Gümüş", "av": "../assets/tuval/img/80e0e45047693456eb31ffa3b5aebf7d.webp"}, {"s": "MiyamotoMusashi", "n": "Musashi", "c": "Süvari", "t": "Gümüş", "av": "../assets/tuval/img/a1922b55460cb9291d3d5cf025971e31.webp"}]}];
+  var CLS = { 'Piyade': 'Cls_Piyade', 'Okçu': 'Cls_Okcu', 'Süvari': 'Cls_Suvari' };
+  var FR = { 'Gümüş': '#C9D4E2', 'Altın': '#E2B04A', 'İmparator': '#B98BFF' };
+  var DIFS = ['Normal', 'Zor', 'Kahraman'], dif = 'Normal', cur = 0, sel = 0;   // cur: son oynanan bölüm
+  // örnek ilerleme (Normal): bölüm → sahne başına yıldız; boş dizi = hiç oynanmadı
+  var PRG = { Normal: { 0: [3, 3, 2, 3], 1: [2] }, Zor: {}, Kahraman: {} };
+  var BEST = [46, 52, 61, 58];
+  var got = { 10: false, 20: false, 30: false };
+  function $(id) { return document.getElementById(id); }
+  function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('a'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('a'); }, 2000); }
+  function stars(i, d) { return (PRG[d || dif][i] || []).reduce(function (a, b) { return a + b; }, 0); }
+  function total() { var t = 0; for (var i = 0; i < 12; i++) t += stars(i); return t; }
+  function done(i, d) { return (PRG[d || dif][i] || []).length; }
+  function tm(s) { return (s < 600 ? '0' : '') + Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
+
+  // ---- harita ----
+  var XS = [70, 210, 350, 490, 630, 770], YS = [[112, 100, 114, 100, 114, 100], [236, 224, 238, 224, 238, 224]];
+  function drawMap() {
+    var h = '', p = '';
+    CIV.forEach(function (c, i) {
+      var r = i < 6 ? 0 : 1, k = i % 6, x = XS[k], y = YS[r][k];
+      h += '<button class="nd" data-i="' + i + '" style="left:' + x + 'px;top:' + (y - 33) + 'px" aria-label="' + c.n + '"><span class="ring' + (i === cur ? ' cur' : '') + '"><i><img src="../assets/ikon/' + c.ik + '.png" alt=""></i><b>' + (i + 1) + '</b></span><span class="nm cz">' + c.n + '</span><span class="st">★ ' + stars(i) + ' / 30</span></button>';
+    });
+    for (var r = 0; r < 2; r++) {
+      var d = 'M' + XS[0] + ' ' + YS[r][0];
+      for (var k = 1; k < 6; k++) { var mx = (XS[k - 1] + XS[k]) / 2; d += ' Q' + mx + ' ' + ((YS[r][k - 1] + YS[r][k]) / 2 + (k % 2 ? 22 : -22)) + ' ' + XS[k] + ' ' + YS[r][k]; }
+      p += '<path d="' + d + '" fill="none" stroke="#F6D88E" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity=".75"/>';
+    }
+    $('dugumler').innerHTML = h; $('yol').innerHTML = p;
+    // alt çubuk: son oynanan bölümün yıldızları ve 4 sandık
+    var s = stars(cur), t = total(), pos = { 10: 150 + 480 * 10 / 30, 20: 150 + 480 * 20 / 30, 30: 150 + 480 }, sh = '';
+    $('byl').textContent = CIV[cur].n + ' · ' + s + ' / 30'; $('bdol').style.width = (478 * Math.min(1, s / 30)) + 'px';
+    [10, 20, 30].forEach(function (n) {
+      var cl = got[n] ? 'got' : (s >= n ? 'rdy' : '');
+      sh += '<button class="ch ' + cl + '" data-n="' + n + '" style="left:' + pos[n] + 'px;top:4px" aria-label="' + n + ' yıldız sandığı"><img src="../assets/ikon/Icon_Sandik.png" alt=""><i class="dt"></i>' + n + '</button>';
+    });
+    var c360 = t >= 360 ? 'rdy' : '';
+    sh += '<button class="ch ' + c360 + '" data-n="360" style="left:748px;top:4px" aria-label="360 yıldız sandığı"><img src="../assets/ikon/Icon_Sandik.png" alt="">360<span style="position:absolute;top:52px;white-space:nowrap;font-size:10.5px;color:#A9B4D0">' + t + ' / 360</span></button>';
+    $('sandiklar').innerHTML = sh;
+  }
+  $('dugumler').addEventListener('click', function (e) { var b = e.target.closest('.nd'); if (b) openBolum(+b.dataset.i); });
+  $('sandiklar').addEventListener('click', function (e) {
+    var b = e.target.closest('.ch'); if (!b) return; var n = +b.dataset.n, s = stars(cur);
+    if (b.classList.contains('got')) { toast(n + ' yıldız sandığı alındı'); return; }
+    if (n === 360 ? total() >= 360 : s >= n) { got[n] = true; drawMap(); toast(n + ' yıldız sandığı alındı · Altın, tecrübe kitabı'); }
+    else toast((n === 360 ? '12 bölümde 360' : n) + ' yıldız gerekir');
+  });
+
+  // ---- zorluk menüsü ----
+  function popFill(el) { el.innerHTML = DIFS.map(function (d) { return '<button class="btn ' + (d === dif ? 'b-gold' : 'b-ghost') + '" data-d="' + d + '">' + d + '</button>'; }).join(''); }
+  function setDif(d) { dif = d; $('dfT').textContent = d + ' ▴'; $('dfT2').textContent = d + ' ▴'; $('pop1').classList.remove('a'); $('pop2').classList.remove('a'); drawMap(); if (!$('bolum').classList.contains('off')) drawList(); }
+  [['dfb', 'pop1'], ['dfb2', 'pop2']].forEach(function (a) {
+    $(a[0]).addEventListener('click', function (e) { e.stopPropagation(); var p = $(a[1]); popFill(p); p.classList.toggle('a'); });
+    $(a[1]).addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setDif(b.dataset.d); });
+  });
+  $('oyun').addEventListener('click', function (e) { if (!e.target.closest('.pop,#dfb,#dfb2')) { $('pop1').classList.remove('a'); $('pop2').classList.remove('a'); } });
+
+  // ---- bölüm (sahne listesi) ----
+  function openBolum(i) {
+    sel = i; var c = CIV[i];
+    $('harita').classList.add('off'); $('bolum').classList.remove('off');
+    $('bg').style.backgroundImage = 'url(../assets/tuval/img/' + c.bg + ')'; $('ttl').textContent = c.n;
+    $('rwi').innerHTML = '<img src="../assets/ikon/Cur_Altin.png" alt=""><img src="../assets/ikon/Item_OrtaKitap.png" alt=""><img src="../assets/ikon/Cur_Zumrut.png" alt="">';
+    $('rt1').innerHTML = '<b>İlk tamamlama</b><br>Altın, tecrübe';
+    $('rt2').innerHTML = '<b>Tekrar oynama</b><br>Altın, tecrübe, Zümrüt';
+    $('rt3').innerHTML = '<b>Bölüm Finali</b><br>Altın, Zümrüt, 100 Madalya, kilometre taşı';
+    var s = stars(i); $('rt4').innerHTML = '<b>Bölüm yıldızları</b><div class="mb"><i style="width:' + Math.round(164 * s / 30) + 'px"></i></div>★ ' + s + ' / 30';
+    drawList(); lst.scrollTop = Math.max(0, (done(i) - 2) * 76);
+  }
+  function backMap() { $('bolum').classList.add('off'); $('harita').classList.remove('off'); $('bg').style.backgroundImage = 'url(../assets/tuval/img/' + CIV[0].bg + ')'; $('ttl').textContent = 'Hikâye'; drawMap(); }
+  function team(c, boss, n) {
+    var lb = 8 + n * 4 + (dif === 'Zor' ? 10 : dif === 'Kahraman' ? 20 : 0);
+    return c.t5.map(function (m, k) {
+      var big = boss && k === 0;
+      return '<div class="em' + (big ? ' big' : '') + '" style="border-color:' + FR[m.t] + '"><img class="pt" src="' + m.av + '" alt=""><img class="ci" src="../assets/ikon/' + CLS[m.c] + '.png" alt=""><div class="lv">Sv ' + (lb + (k === 0 ? 2 : 0)) + '</div></div>';
+    }).join('');
+  }
+  function drawList() {
+    var c = CIV[sel], d = done(sel), nd = done(sel, 'Normal'), h = '', y = 0;
+    for (var n = 1; n <= 10; n++) {
+      var fin = n === 10, ok = n <= d, open = n === d + 1 && (dif === 'Normal' || nd >= n), cl = 'sr' + (fin ? ' fin' : '') + (open ? ' cur' : '') + (!ok && !open ? ' lk' : '');
+      var st = (PRG[dif][sel] || [])[n - 1] || 0, hh = fin ? 82 : 70;
+      h += '<div class="' + cl + '" style="top:' + y + 'px">';
+      h += '<div class="sn cz">' + (fin ? 'Bölüm Finali' : n + '. Sahne') + '</div><div class="ss">' + [1, 2, 3].map(function (k) { return k <= st ? '★' : '<s>★</s>'; }).join('') + '</div>';
+      if (ok) h += '<div class="bs" style="top:' + (fin ? 52 : 48) + 'px">En iyi süre ' + tm(BEST[n - 1] || 70) + '</div>';
+      h += '<div class="te">' + team(c, fin, n) + '</div>';
+      h += '<div class="ri"' + (fin ? ' style="top:20px"' : '') + '><small>' + (ok ? 'Tekrar' : 'İlk tamamlama') + '</small><div>' + (fin ? '<img src="../assets/ikon/Cur_Altin.png" alt=""><img src="../assets/ikon/Cur_Zumrut.png" alt=""><img src="../assets/ikon/Cur_Madalya_Kucuk.png" alt="">' : '<img src="../assets/ikon/Cur_Altin.png" alt=""><img src="../assets/ikon/Item_KucukKitap.png" alt="">' + (ok ? '<img src="../assets/ikon/Cur_Zumrut.png" alt="">' : '')) + '</div></div>';
+      h += (ok || open) ? '<button class="btn b-gold sv" data-n="' + n + '" aria-label="Savaş"><span class="cz" style="font-size:12px">Savaş</span></button>' : '<span class="lk2"></span>';
+      h += '</div>'; y += hh + 6;
+    }
+    $('lin').style.height = y + 'px'; $('lin').innerHTML = h;
+  }
+  var lst = $('lst'), drag = null, moved = false;
+  lst.addEventListener('pointerdown', function (e) { drag = { y: e.clientY, t: lst.scrollTop }; moved = false; });
+  lst.addEventListener('pointermove', function (e) { if (!drag) return; var d = (e.clientY - drag.y) / (window.WS_OLCEK || 1); if (Math.abs(d) > 6) moved = true; if (moved) lst.scrollTop = drag.t - d; });
+  function end() { drag = null; setTimeout(function () { moved = false; }, 30); }
+  lst.addEventListener('pointerup', end); lst.addEventListener('pointercancel', end); lst.addEventListener('pointerleave', end);
+  lst.addEventListener('wheel', function (e) { lst.scrollTop += e.deltaY; });
+  $('lin').addEventListener('click', function (e) {
+    if (moved) return; var b = e.target.closest('.sv'); if (!b) return;
+    var n = +b.dataset.n; cur = sel; location.href = '../kadro-hazirlik/';
+  });
+  $('kapat').addEventListener('click', function () { if (!$('bolum').classList.contains('off')) backMap(); else location.href = '../mod-haritasi/'; });
+  $('bg').style.backgroundImage = 'url(../assets/tuval/img/' + CIV[0].bg + ')';
+  drawMap();
 })();
 </script>
 </body>

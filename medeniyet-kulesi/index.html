@@ -17,7 +17,7 @@ button[aria-label="Kapat"]::before,button[aria-label="Kapat"]::after{content:non
 /* ws-sekil */
 .floor{border-radius:999px!important}
 </style>
-</head>
+<style id="ws-dondur">#dondur{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F6D88E;font:800 18px/1.3 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;background:#060A16}@media (orientation:portrait){#dondur{display:flex}}</style></head>
 <body><div id="area"><main id="scene">
 <a id="liste" href="../">← Liste</a>
 <header class="top"><div class="title">MEDENİYET KULESİ</div><div class="season">SEZON · 30 GÜN</div><div class="rights">Günlük hak <b id="rightCount">10 / 10</b></div><button class="x" aria-label="Kapat" id="close">×</button></header>
@@ -34,4 +34,4 @@ function close(){modal.classList.remove('show')}document.getElementById('modalCl
 document.getElementById('rewardOpen').addEventListener('click',function(){boss.style.display='none';reward.classList.add('show')});document.getElementById('rewardDone').addEventListener('click',close);
 document.getElementById('fight').addEventListener('click',function(){showToast('Kadro hazırlığı açılıyor')});document.getElementById('medals').addEventListener('click',function(){showToast('İlk geçiş: kat başına 2 Madalya · boss ek 20')});document.getElementById('rules').addEventListener('click',function(){showToast('51–100: 1 · 101–200: 3 medeniyet komutanı')});function showToast(t){toast.textContent=t;toast.style.display='block';clearTimeout(timer);timer=setTimeout(function(){toast.style.display='none'},2200)}
 })();
-</script></body></html>
+</script><div id="dondur">Telefonu yatay çevir</div></body></html>

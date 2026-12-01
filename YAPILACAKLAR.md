@@ -10,14 +10,14 @@ Adres: https://hr-proje.github.io/warsigil-mockup/<slug>/
 | 3 | komutan-dizini | Komutan Dizini | Raid 28 | yapıldı | |
 | 4 | sancak-salonu | Sancak Salonu | Raid 29–30 | yapıldı | |
 | 5 | cagri-otagi | Çağrı Otağı | Raid 31–32 | yapıldı | |
-| 6 | kadro-hazirlik | Kadro hazırlık | Raid 5 | yapıldı | |
+| 6 | kadro-hazirlik | Kadro hazırlık | Raid 5 | düzeltildi | |
 | 7 | etkinlikler | Etkinlikler ve Fetih Yarışı | Raid 35–37 | yapıldı | |
 | 8 | gorevler | Görevler | Raid 38–39 | yapıldı | |
 | 9 | posta | Posta | Raid 40 | yapıldı | |
 | 10 | profil | Profil | Raid 41 | yapıldı | |
 | 11 | ayarlar | Ayarlar | Raid 42 | yapıldı | |
 | 12 | kostum | Kostüm | Raid 43 | yapıldı | |
-| 13 | hikaye | Hikâye | Raid 3–4 | yapıldı |  |
+| 13 | hikaye | Hikâye | Raid 3–4 | düzeltildi |  |
 | 14 | medeniyet-kulesi | Medeniyet Kulesi | Raid 6–8 (gevşek) | yapıldı |  |
 | 15 | kusatma | Kuşatma | Raid 9–11 | yapıldı |  |
 | 16 | arena | Arena | Raid 44–45 | yapıldı |  |
@@ -27,7 +27,7 @@ Adres: https://hr-proje.github.io/warsigil-mockup/<slug>/
 | 20 | savas-hud | Savaş HUD'u | Warsigil'e özgü | yapıldı |  |
 | 21 | dukkan | Dükkân | Raid 34 | yapıldı |  |
 | 22 | paket-acma | Paket açma ve kopya birleşme | Warsigil'e özgü | yapıldı |  |
-| 23 | pazar-raflari | Pazar rafları | Raid Bilet Tüccarı, Klan Dükkânı | yapıldı |  |
+| 23 | pazar-raflari | (kalktı: Cephanelik, Arena Mağazası, Sezon Dükkânı `pazar` ekranının sekmelerinde) | Raid Bilet Tüccarı, Klan Dükkânı | düzeltildi | 2026-12-01 |
 | 24 | sezon-bileti | Sezon Bileti | Warsigil'e özgü | yapıldı |  |
 | 25 | vazifeler-basarimlar | İlerleme Vazifeleri, Başarımlar | Raid 38 (gevşek) | yapıldı |  |
 | 26 | gunluk-giris-oduller | Günlük Giriş, Seviye Ödülleri, Oynayış Ödülleri | Warsigil'e özgü | yapıldı |  |
