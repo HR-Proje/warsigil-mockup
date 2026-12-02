@@ -35,7 +35,8 @@
 .alt{position:absolute;left:10px;right:10px;bottom:8px;height:58px;display:flex;gap:10px;align-items:center;border-top:1px solid rgba(201,160,78,.35);padding-top:6px;font-size:12px;font-weight:700}
 .alt .btn.kb{height:24px;min-width:0;padding:0 10px;font-size:11px}
 .rz{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px}
-.rz .eksik{height:46px;font-size:9px;border-radius:50%}
+.rz img{width:46px;height:46px;justify-self:center}
+.ap{width:120px;height:70px;padding:0;border:1.5px solid #C9A04E;border-radius:8px;overflow:hidden;background:#0A1022;cursor:pointer}.ap img{display:block;width:100%;height:100%;object-fit:cover}.ap.s{box-shadow:0 0 0 2px #FFD37A}
 .ni{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
 .ni div{display:flex;flex-direction:column;align-items:center;justify-content:center;height:62px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:11px;font-weight:600;color:#A9B4D0}
 .ni b{font-size:12.5px;color:#F4ECD8}
@@ -63,12 +64,13 @@
 (function () {
 var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
 $('kapat').addEventListener('click', function () { location.href = wsDon(); });
-var K = [{ s: 'Fatih', n: 'Fatih Sultan Mehmet', t: 'İmparator', c: 'Okçu', v: 'Türk', av: '../assets/avatar/Imp_Fatih.webp', lv: 60, F: 10, skn: 'Yetenek', skd: 'Ayrıntı komutan detayında.' }].concat(window.WS_KOMUTAN), komutan = 0, favori = [0, 1, 2, 3], ad = 'Oyuncu';
+var K = [{ s: 'Fatih', n: 'Fatih Sultan Mehmet', t: 'İmparator', c: 'Okçu', v: 'Türk', av: '../assets/avatar/Imp_Fatih.webp', lv: 60, F: 10, skn: 'Yetenek', skd: 'Ayrıntı komutan detayında.' }].concat(window.WS_KOMUTAN), komutan = 0, favori = [0, 1, 2, 3], ad = 'Oyuncu', arka = '', ARKA = ['ordugah', 'saray', 'liman', 'bozkir', 'dag'], ROZET = [['kule', 'Kule'], ['arena', 'Arena'], ['kusatma', 'Kuşatma'], ['hikaye', 'Hikâye'], ['fetihyarisi', 'Fetih Yarışı'], ['meydan', 'Meydan']];
+function arkaPencere() { WS.pencere('Arka Plan', '<div class="sec">' + ARKA.map(function (a) { return '<button class="ap' + (arka === a ? ' s' : '') + '" data-bg="' + a + '" aria-label="' + a + '"><img src="' + O + 'bg_profil_' + a + '.webp" alt=""></button>'; }).join('') + '</div><button class="btn b-gold ana" data-tamam="1">Onayla</button>', 440); }
 function eksik(a) { return '<span class="eksik"><b>Görsel gerekli</b>' + a + '</span>'; }
 function ciz() {
   var k = K[komutan];
   $('sol').innerHTML = '<h3 class="cz">Kart Komutanı<button class="btn b-ghost" data-ac="kom">Düzenle</button></h3><div class="tb">' + (k.s === 'Fatih' || k.fb ? '<img src="' + (k.fb || O + 'tamboy_fatih.webp') + '" alt="">' : eksik('tam boy 164×222').replace('class="eksik"', 'class="eksik" style="height:100%"')) + '</div><div class="hb"><b>' + k.n + '</b><span class="soluk" style="color:' + WS.TIER[k.t] + '">' + k.t + ' · ' + k.c + '</span><button class="btn b-ghost" data-ac="arka">Arka Plan</button></div><div class="alt"><button class="btn av" data-ac="av" aria-label="Avatarı düzenle"><img src="' + k.av + '" alt=""></button><div style="flex:1;line-height:1.5">' + ad + '<br><span class="soluk">Komutan Seviyesi ' + WS.sv + ' · Güç 48.200</span></div><button class="btn b-ghost kb" data-ac="ad">Düzenle</button></div>';
-  $('sag').innerHTML = '<h3 class="cz">Favori Rozetler<a class="btn b-ghost" href="../avatar-rozetleri/" style="text-decoration:none">Düzenle</a></h3><div class="rz">' + [1, 2, 3, 4, 5, 6].map(function () { return eksik('').replace('<b>Görsel gerekli</b>', '<b style="font-size:8px">Görsel<br>gerekli</b>'); }).join('') + '</div><h3 class="cz">Nişanlar</h3><div class="ni">' + [['Arena', 'Gümüş III'], ['Kule', 'Kat 42'], ['Kuşatma', 'Sv 6'], ['Hikâye', 'Bölüm 4']].map(function (x) { return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('') + '</div><h3 class="cz">Favori Komutanlar<button class="btn b-ghost" data-ac="fav">Düzenle</button></h3><div class="fv">' + favori.map(function (i) { return WS.kart(K[i]); }).join('') + '</div>';
+  $('sag').innerHTML = '<h3 class="cz">Favori Rozetler<a class="btn b-ghost" href="../avatar-rozetleri/" style="text-decoration:none">Düzenle</a></h3><div class="rz">' + ROZET.map(function (r) { return '<img src="' + O + 'rozet_' + r[0] + '.webp" alt="' + r[1] + '">'; }).join('') + '</div><h3 class="cz">Nişanlar</h3><div class="ni">' + [['Arena', 'Gümüş III'], ['Kule', 'Kat 42'], ['Kuşatma', 'Sv 6'], ['Hikâye', 'Bölüm 4']].map(function (x) { return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('') + '</div><h3 class="cz">Favori Komutanlar<button class="btn b-ghost" data-ac="fav">Düzenle</button></h3><div class="fv">' + favori.map(function (i) { return WS.kart(K[i]); }).join('') + '</div>';
 }
 function secim(t, mod) { WS.pencere(t, '<div class="sec">' + K.map(function (c, i) { return WS.kart(c, { sec: mod === 'fav' ? favori.indexOf(i) > -1 : i === komutan }).replace('<button ', '<button data-' + mod + '="' + i + '" '); }).join('') + '</div><button class="btn b-gold ana" data-tamam="1">Onayla</button>', 520); }
 oyun.addEventListener('click', function (e) {
@@ -77,7 +79,8 @@ oyun.addEventListener('click', function (e) {
   if (d.ac === 'kom') secim('Kart Komutanı', 'kom');
   else if (d.ac === 'av') secim('Avatar', 'kom');
   else if (d.ac === 'fav') secim('Favori Komutanlar', 'fav');
-  else if (d.ac === 'arka') WS.pencere('Arka Plan', '<div class="sec">' + [1, 2, 3, 4, 5].map(function () { return eksik('arka plan').replace('class="eksik"', 'class="eksik" style="width:120px;height:70px"'); }).join('') + '</div><button class="btn b-gold ana" data-tamam="1">Onayla</button>', 440);
+  else if (d.ac === 'arka') arkaPencere();
+  else if (d.bg) { arka = d.bg; $('sol').style.background = 'linear-gradient(rgba(6,10,22,.45),rgba(6,10,22,.7)),url(' + O + 'bg_profil_' + arka + '.webp) center/cover'; arkaPencere(); }
   else if (d.ac === 'ad') WS.pencere('Oyuncu Kimliği', '<input id="adi" value="' + ad + '" maxlength="16" style="width:240px;height:38px;border:1px solid #C9A04E;border-radius:999px;background:#0A1022;color:#F4ECD8;text-align:center;font-size:15px;user-select:text;-webkit-user-select:text"><br><button class="btn b-gold ana" data-tamam="1">Onayla</button>');
   else if (d.kom) { komutan = +d.kom; ciz(); secim('Kart Komutanı', 'kom'); }
   else if (d.fav) { var i = +d.fav, p = favori.indexOf(i); if (p > -1) favori.splice(p, 1); else if (favori.length < 4) favori.push(i); else return WS.toast('En çok 4 favori'); ciz(); secim('Favori Komutanlar', 'fav'); }

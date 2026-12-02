@@ -24,7 +24,7 @@
 .pn{position:absolute;left:8px;right:8px;top:52px;height:330px}
 .iki{display:flex;gap:16px;justify-content:center;padding-top:14px}
 .tk{position:relative;width:280px;height:292px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:1px solid #C9A04E;border-radius:10px;background:linear-gradient(180deg,rgba(24,36,66,.94),rgba(10,16,32,.94))}
-.tk .eksik{width:240px;height:142px;flex:none}
+.tk img.kr{display:block;width:240px;height:142px;object-fit:cover;border-radius:8px;flex:none}
 .tk h3{margin:0;font-size:14px;font-weight:900;color:#F6D88E;white-space:nowrap}
 .cb{position:relative;width:220px;height:18px;border-radius:9px;background:#0A1022;box-shadow:inset 0 0 0 1px #8A6420;overflow:hidden;font-size:11px;font-weight:800;line-height:18px;text-align:center}
 .cb u{position:absolute;left:0;top:0;bottom:0;background:#14925F}
@@ -38,7 +38,7 @@
 .gun{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:98px;gap:6px;margin-top:6px}
 .g{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:11.5px;font-weight:800}
 .g img{width:36px;height:36px;object-fit:contain}
-.g .eksik{width:44px;height:38px;font-size:8px}.g .eksik b{font-size:8px}
+.g img.od{width:38px;height:38px}.g img.od.yv{border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px #E2B04A}
 .g .btn{height:24px;padding:0 10px;font-size:11px;font-weight:800}
 .g.al{opacity:.55}
 .g.bg2{box-shadow:inset 0 0 0 2px #FFD37A}
@@ -46,7 +46,7 @@
 .gs span{flex:1}
 .gs .btn{height:26px;width:74px;font-size:11.5px;font-weight:800}
 .es{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:56px;gap:4px;margin-top:6px}
-.es .g{font-size:11px;gap:1px}.es .g img{width:26px;height:26px}.es .eksik{height:30px}
+.es .g{font-size:11px;gap:1px}.es .g img{width:26px;height:26px}.es .g img.od{width:30px;height:30px}
 </style>
 </head>
 <body>
@@ -67,20 +67,20 @@
 var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
 $('kapat').addEventListener('click', function () { location.href = wsDon(); });
 var iz = null, asama = 1, gun = { b: 3, y: 2 }, bugun = {}, puan = {}, alindi = {};
-var T = { b: ['Barbaros Sezon Takibi', 14, 'Barbaros_Takip.png'], y: ['7 Günlük Yeni Oyuncu Takibi', 7, 'Yeni_Oyuncu_Takip.png'] };
+var T = { b: ['Barbaros Sezon Takibi', 14, 'barbaros_takip'], y: ['7 Günlük Yeni Oyuncu Takibi', 7, 'yeni_oyuncu_takip'] };
 var Y = [['Icon_W_Etki_SavunmaArtisi', 'Müttefik savunmasını artırır'], ['Icon_W_Etki_SaldiriArtisi', 'Saldırı gücünü artırır'], ['Icon_W_Etki_Yavaslatma', 'Düşmanları yavaşlatır'], ['Icon_W_Etki_Kalkan', 'Müttefiklere kalkan verir']];
 var G = [['Oyuna gir', 1, 15], ['Arena’da 5 savaş', 5, 20], ['1 sefer topla', 1, 20], ['Kule’de 3 kat ya da Kuşatma’da 3 hak', 3, 20]];
 function eksik(a) { return '<span class="eksik"><b>Görsel gerekli</b>' + (a || '') + '</span>'; }
 function toplam() { return G.reduce(function (s, g, i) { return s + Math.floor(g[2] * (puan[i] || 0) / g[1]); }, 0); }
 function ciz() {
   var h;
-  if (!iz) h = '<div class="iki">' + ['b', 'y'].map(function (k) { return '<button class="btn tk" data-iz="' + k + '">' + eksik(T[k][2] + '<br>240×142') + '<h3 class="cz">' + T[k][0] + '</h3><span class="soluk">' + T[k][1] + ' günlük giriş ödülleri</span><span class="cb"><u style="width:' + gun[k] / T[k][1] * 100 + '%"></u><b>' + gun[k] + ' / ' + T[k][1] + '</b></span></button>'; }).join('') + '</div>';
+  if (!iz) h = '<div class="iki">' + ['b', 'y'].map(function (k) { return '<button class="btn tk" data-iz="' + k + '"><img class="kr" src="../assets/oyun/' + T[k][2] + '.webp" alt=""><h3 class="cz">' + T[k][0] + '</h3><span class="soluk">' + T[k][1] + ' günlük giriş ödülleri</span><span class="cb"><u style="width:' + gun[k] / T[k][1] * 100 + '%"></u><b>' + gun[k] + ' / ' + T[k][1] + '</b></span></button>'; }).join('') + '</div>';
   else {
     h = '<div class="bsl"><button class="btn b-ghost" data-geri="1" aria-label="Geri">‹</button>' + (iz === 'b' ? [1, 2].map(function (a) { return '<button class="btn ' + (asama === a ? 'b-gold' : 'b-ghost') + '" data-as="' + a + '">' + a + '. Aşama</button>'; }).join('') : '') + '<span class="soluk">' + T[iz][0] + '</span><button class="btn b-ghost" data-bilgi="1" aria-label="Bilgi" style="width:30px;padding:0">i</button></div>';
-    if (asama === 1) h += (iz === 'b' ? '<div class="yet">' + Y.map(function (y) { return '<div><img src="' + I + y[0] + '.png" alt="">' + y[1] + '</div>'; }).join('') + '</div>' : '') + '<div class="gun">' + Array.apply(null, Array(T[iz][1])).map(function (_, i) { var d = i + 1, al = d <= gun[iz], sira = d === gun[iz] + 1 && !bugun[iz]; return '<div class="g' + (al ? ' al' : '') + (sira ? ' bg2' : '') + '">Gün ' + d + (d === 7 ? eksik() : '<img src="' + I + (d % 2 ? 'Cur_Altin' : 'Cur_Zumrut') + '.png" alt="">') + (sira ? '<button class="btn b-emer" data-topla="1">Topla</button>' : al ? 'Alındı' : d === 7 ? '<button class="btn b-ghost" data-gor="1">Görüntüle</button>' : '') + '</div>'; }).join('') + '</div>';
+    if (asama === 1) h += (iz === 'b' ? '<div class="yet">' + Y.map(function (y) { return '<div><img src="' + I + y[0] + '.png" alt="">' + y[1] + '</div>'; }).join('') + '</div>' : '') + '<div class="gun">' + Array.apply(null, Array(T[iz][1])).map(function (_, i) { var d = i + 1, al = d <= gun[iz], sira = d === gun[iz] + 1 && !bugun[iz]; return '<div class="g' + (al ? ' al' : '') + (sira ? ' bg2' : '') + '">Gün ' + d + (d === 7 ? '<img class="od" src="../assets/oyun/paket_' + (iz === 'b' ? 'SezonKarakterPaketi' : 'GumusPaket') + '.webp" alt="">' : '<img src="' + I + (d % 2 ? 'Cur_Altin' : 'Cur_Zumrut') + '.png" alt="">') + (sira ? '<button class="btn b-emer" data-topla="1">Topla</button>' : al ? 'Alındı' : d === 7 ? '<button class="btn b-ghost" data-gor="1">Görüntüle</button>' : '') + '</div>'; }).join('') + '</div>';
     else {
       var s = toplam();
-      h += '<div class="sat" style="min-height:22px;border:0"><span>Toplam puan</span><b>' + s + ' / 1.050</b></div>' + G.map(function (g, i) { var n = puan[i] || 0, tam = n >= g[1]; return '<div class="gs"><span>' + g[0] + '</span>' + n + '/' + g[1] + '<b style="color:#F6D88E">' + g[2] + ' puan</b><button class="btn ' + (alindi[i] ? 'b-off' : tam ? 'b-emer' : 'b-gold') + '" data-g="' + i + '">' + (alindi[i] ? '✓' : tam ? 'Topla' : 'Git') + '</button></div>'; }).join('') + '<div class="es">' + Array.apply(null, Array(14)).map(function (_, i) { var v = (i + 1) * 75, k = v === 600 || v === 1050; return '<div class="g' + (s < v ? ' al' : ' bg2') + '">' + (k ? eksik() : '<img src="' + I + 'Cur_Altin.png" alt="">') + WS.grp(v) + '</div>'; }).join('') + '</div>';
+      h += '<div class="sat" style="min-height:22px;border:0"><span>Toplam puan</span><b>' + s + ' / 1.050</b></div>' + G.map(function (g, i) { var n = puan[i] || 0, tam = n >= g[1]; return '<div class="gs"><span>' + g[0] + '</span>' + n + '/' + g[1] + '<b style="color:#F6D88E">' + g[2] + ' puan</b><button class="btn ' + (alindi[i] ? 'b-off' : tam ? 'b-emer' : 'b-gold') + '" data-g="' + i + '">' + (alindi[i] ? '✓' : tam ? 'Topla' : 'Git') + '</button></div>'; }).join('') + '<div class="es">' + Array.apply(null, Array(14)).map(function (_, i) { var v = (i + 1) * 75, k = v === 600 || v === 1050; return '<div class="g' + (s < v ? ' al' : ' bg2') + '">' + (k ? (v === 600 ? '<img class="od" src="../assets/oyun/paket_GumusPaket.webp" alt="">' : '<img class="od yv" src="../assets/tuval/img/292d018a5a5abb65c01a26f12822f4bf.webp" alt="">') : '<img src="' + I + 'Cur_Altin.png" alt="">') + WS.grp(v) + '</div>'; }).join('') + '</div>';
     }
   }
   $('pn').innerHTML = h;

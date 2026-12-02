@@ -24,7 +24,7 @@
 .iz{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:162px 162px;gap:6px;height:330px}
 .kt{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:8px;border:1px solid #C9A04E;border-radius:10px;background:linear-gradient(180deg,rgba(24,36,66,.94),rgba(10,16,32,.94));text-align:left}
 .kt.btn{align-items:stretch;justify-content:flex-start}
-.kt .eksik{height:94px;flex:none}
+.kt img.bn{display:block;width:100%;height:94px;object-fit:cover;border-radius:6px;flex:none}
 .kt b{font-size:14px;color:#F6D88E}
 .kt small{font-size:11px;font-weight:600;color:#C9D1E6}
 .kt .zm{position:absolute;right:14px;top:14px;padding:2px 8px;border-radius:999px;background:rgba(4,7,16,.92);box-shadow:inset 0 0 0 1px #C9A04E;font-size:10.5px;font-weight:700}
@@ -60,10 +60,10 @@
 var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
 $('kapat').addEventListener('click', function () { location.href = wsDon(); });
 var sek = 'Etkinlikler', alindi = 0;
-var L = [['Fetih Yarışı', 'Görev Modu · 150 Madalya', '3 gün açık', 'yaris', 'Banner_FetihYarisi.png'], ['Medeniyetler Savaşı', 'Hafta sonu etkinliği', 'Süreli etkinlik', '', 'Banner_MedeniyetlerSavasi.png'], ['Kuşatma', 'Haftanın boss etkinliği', 'Haftalık', '../kusatma/', 'Banner_Kusatma.png'], ['Etkinlik Giriş Ödülü', 'Etkinlik açıkken alınır', 'Süreli etkinlik', '../takip-merkezi/', 'Banner_EtkinlikGiris.png']];
+var L = [['Fetih Yarışı', 'Görev Modu · 150 Madalya', '3 gün açık', 'yaris', 'banner_fetihyarisi'], ['Medeniyetler Savaşı', 'Hafta sonu etkinliği', 'Süreli etkinlik', '', 'banner_medeniyetlersavasi'], ['Kuşatma', 'Haftanın boss etkinliği', 'Haftalık', '../kusatma/', 'banner_kusatma'], ['Etkinlik Giriş Ödülü', 'Etkinlik açıkken alınır', 'Süreli etkinlik', '../takip-merkezi/', 'banner_etkinlikgiris']];
 function ciz() {
   $('ray').innerHTML = ['Etkinlikler', 'Fetih Yarışı'].map(function (s) { return '<button class="btn ' + (sek === s ? 'b-gold' : 'b-ghost') + '" data-s="' + s + '">' + s + '</button>'; }).join('');
-  if (sek === 'Etkinlikler') $('ic').innerHTML = '<div class="iz">' + L.map(function (x, i) { return '<button class="btn kt" data-k="' + i + '"><span class="eksik"><b>Görsel gerekli</b>' + x[4] + ' · 322×94</span><span class="zm">' + x[2] + '</span><b>' + x[0] + '</b><small>' + x[1] + '</small></button>'; }).join('') + '</div>';
+  if (sek === 'Etkinlikler') $('ic').innerHTML = '<div class="iz">' + L.map(function (x, i) { return '<button class="btn kt" data-k="' + i + '"><img class="bn" src="' + O + x[4] + '.webp" alt=""><span class="zm">' + x[2] + '</span><b>' + x[0] + '</b><small>' + x[1] + '</small></button>'; }).join('') + '</div>';
   else $('ic').innerHTML = '<div class="iki"><div class="pnl2" style="position:relative"><span class="soluk">3 gün açık · 3 gün ara · Sezon yarışı 1 / 5</span><h3 class="cz">Görev Modu</h3><div class="cb"><u></u></div><div class="sat"><span>Kazanılan Puan</span><b>420 / 1.000</b></div><div class="sat"><span>Günlük puan sınırı</span><b>Görevlerle kazanılır</b></div><div class="soluk" style="line-height:1.5;margin-top:6px">Günlük sınır gece yarısı UTC yenilenir. Paket açmak ve Zümrüt harcamak puan kazandırmaz.<br>Sezon günleri: 1–3 Görev Modu · 7–9 Seviye Atlatma · 13–15 Arena · 19–21 Kule · 25–27 Kuşatma Hasarı</div></div><div class="pnl2" style="position:relative"><h3 class="cz">Anahtar Ödüller</h3><span class="soluk">Toplam ödül: 150 Madalya</span><div class="es">' + [['Cur_Altin', 250], ['Item_OrtaKitap', 500], ['Cur_Zumrut', 750], ['Cur_Madalya', 1000]].map(function (x, i) { return '<span class="' + (i === 0 ? 'a' : '') + '"><img src="' + I + x[0] + '.png" alt="">' + WS.grp(x[1]) + '</span>'; }).join('') + '</div><button class="btn ' + (alindi ? 'b-off' : 'b-emer') + ' al" id="hepsi">Hepsini Al</button></div></div>';
 }
 oyun.addEventListener('click', function (e) {
