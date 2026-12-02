@@ -4,46 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B1224">
-<title>Warsigil · İlerleme Vazifeleri ve Başarımlar</title>
+<meta name="theme-color" content="#060A16">
+<link rel="icon" href="data:,">
+<title>Warsigil · Vazifeler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0B1224;color:#F4ECD8;font-family:'Barlow Semi Condensed',sans-serif}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}#fit{position:absolute;inset:0;overflow:hidden}#stage{position:absolute;left:0;top:0;width:844px;height:390px;transform-origin:top left;background:radial-gradient(ellipse at 55% 40%,#182443 0,#0B1224 78%)}#liste{display:flex;align-items:center;justify-content:center;min-width:44px;height:44px;position:absolute;left:10px;top:5px;z-index:5;color:#F4ECD8;font-size:12px;text-decoration:none;padding:3px 7px;border-radius:999px;background:rgba(11,18,36,.8)}.panel{position:absolute;left:42px;right:18px;top:17px;bottom:14px;border:1px solid #C9A04E;border-radius:8px;background:#121B33;box-shadow:0 12px 36px #050912aa;overflow:hidden}.head{height:43px;display:flex;align-items:center;padding:0 15px;border-bottom:1px solid #765b2e;background:#10182c}.title{font:900 19px/1 'Cinzel',Georgia,serif;letter-spacing:.06em;color:#F6D88E;text-transform:uppercase}.close{margin-left:auto;width:44px;height:44px;border:0;background:transparent;color:#F4ECD8;font:500 28px/1 Arial,sans-serif}.tabs{position:absolute;left:0;top:43px;bottom:0;width:165px;padding:9px 8px;border-right:1px solid #796031;display:flex;flex-direction:column;gap:7px}.tab{position:relative;min-height:50px;text-align:left;padding:0 10px;border:1px solid #574b36;border-radius:7px;background:#17223b;font-size:15px;font-weight:700;color:#A9B4D0}.tab.active{border-color:#C9A04E;background:#28314a;color:#F6D88E}.tab .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#C83D45;margin-right:7px;vertical-align:2px}.content{position:absolute;left:165px;right:0;top:43px;bottom:0;padding:9px 11px 46px;overflow:hidden}.summary{height:70px;border:1px solid #836632;border-radius:7px;background:#192741;padding:7px 10px;display:flex;align-items:center;gap:10px}.summary .summaryText{min-width:0;flex:1}.summary h2{margin:0 0 5px;color:#F6D88E;font-size:16px;line-height:18px}.muted{color:#A9B4D0;font-size:12px}.bar{height:8px;border:1px solid #766039;border-radius:99px;background:#0B1224;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;width:0;background:#C9A04E;border-radius:99px}.timer{color:#FFB547;font-weight:700;font-size:12px;white-space:nowrap}.reward{width:56px;text-align:center;color:#A9B4D0;font-size:10px}.slot{width:56px;height:44px;margin:0 auto 2px;border:1px dashed #A9B4D0;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:13px;color:#A9B4D0}.take{height:44px;min-width:76px;padding:0 15px;border:1px solid #C9A04E;border-radius:999px;background:#6e5528;color:#F6D88E;font-weight:800;font-size:14px}.take:disabled{opacity:.48}.rows{position:absolute;left:11px;right:11px;top:88px;bottom:48px;overflow:auto;display:flex;flex-direction:column;gap:7px;touch-action:pan-y;scrollbar-color:#78613a #10182c}.row{min-height:62px;border:1px solid #78613a;border-radius:7px;background:#17243b;display:flex;align-items:center;padding:6px 8px;gap:9px}.rowmain{flex:1;min-width:0}.rowtitle{font-size:14px;font-weight:700;line-height:17px}.progress{margin-top:3px;display:flex;align-items:center;gap:7px;color:#A9B4D0;font-size:12px}.progress .bar{margin:0;width:130px;height:6px}.rowrewards{display:flex;gap:2px}.rowrewards .reward{width:40px}.rowrewards .slot{width:56px;height:44px;font-size:12px}.pill{height:44px;min-width:65px;padding:0 12px;border:1px solid #8a6930;border-radius:999px;background:#26314a;color:#F6D88E;font-weight:800;font-size:13px}.pill.go{border-color:#57779b;background:#243c59;color:#D6E8FF}.footer{position:absolute;left:165px;right:0;bottom:0;height:48px;border-top:1px solid #78613a;background:#10182c;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;gap:10px}.footer .label{margin-right:auto;color:#F6D88E;font-weight:700;font-size:13px}.bulk{height:44px;padding:0 19px;border:1px solid #C9A04E;border-radius:999px;background:#695126;color:#F6D88E;font-weight:800}.category{position:absolute;top:8px;right:12px;display:flex;gap:5px}.cat{height:44px;padding:0 12px;border:1px solid #675333;border-radius:999px;background:#17243b;color:#A9B4D0;font-size:12px;font-weight:700}.cat.active{color:#F6D88E;border-color:#C9A04E}.achievements .summary{display:none}.achievements .rows{top:48px}.achievements .footer{display:none}.chain .summary{height:70px}.chain .row{min-height:62px}.chain .rows{top:88px}.empty{height:100%;display:flex;align-items:center;justify-content:center;color:#A9B4D0;font-size:14px}.hidden{display:none!important}@media(orientation:portrait){#stage{visibility:hidden}}
-/* ws-x */
-button[aria-label="Kapat"]{font-size:0!important;line-height:0!important;color:transparent!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2L16 16M16 2L2 16' stroke='%23F4ECD8' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/18px 18px no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;-webkit-tap-highlight-color:transparent}
-button[aria-label="Kapat"]::before,button[aria-label="Kapat"]::after{content:none!important}
-/* ws-img */
-.ws-i{position:relative;display:flex;align-items:center;justify-content:center;border:0!important;background:none!important;padding:0!important;overflow:hidden}.ws-i img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-/* ws-sekil */
-.tab{border-radius:999px!important}
+.bg{position:absolute;inset:0;background:radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
+.ray{position:absolute;left:8px;top:52px;width:148px;height:330px;display:flex;flex-direction:column;gap:7px;padding:8px}
+.ray .btn{height:46px;flex:none;font-size:13px;font-weight:800;line-height:1.15;text-align:center;padding:0 8px}
+.ray .btn i{position:absolute;right:4px;top:3px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.ic{position:absolute;left:164px;right:8px;top:52px;height:330px}
+.sk{display:flex;gap:6px;height:32px}
+.sk .btn{flex:1;height:32px;font-size:12px;font-weight:800;white-space:nowrap}
+.sat{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;border-bottom:1px solid rgba(201,160,78,.3);font-size:13px;font-weight:600}
+.kb{height:30px;min-width:86px;padding:0 14px;font-size:12px;font-weight:800;gap:4px;white-space:nowrap;flex:none}
+.soluk{color:#A9B4D0;font-size:11.5px;font-weight:600}
+.pn{position:absolute;left:8px;right:8px;top:52px;height:330px;display:flex;flex-direction:column;gap:6px}
+.pn .sk{flex:none}
+.oz{flex:none;height:60px;display:flex;align-items:center;gap:12px;padding:0 10px}
+.oz.pnl2,.gs.pnl2{position:relative}
+.ad{flex:1;min-width:0;font-size:13.5px;font-weight:800}
+.ad span{display:block;font-size:11px;font-weight:600;color:#A9B4D0}
+.cb{display:block;height:7px;margin:4px 0;border-radius:4px;background:#0A1022;box-shadow:inset 0 0 0 1px #8A6420;overflow:hidden}
+.cb u{display:block;height:100%;background:linear-gradient(180deg,#43DDA0,#14925F)}
+.yv{width:62px;height:44px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:9.5px;font-weight:700;color:#C9D1E6;white-space:nowrap}
+.yv img{width:28px;height:28px;object-fit:contain}
+.lst{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:6px}
+.gs{flex:none;height:52px;display:flex;align-items:center;gap:8px;padding:0 10px}
+.alt{flex:none;height:38px;display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+.alt .btn{height:34px;width:170px;font-size:13px;font-weight:800}
 </style>
-<style id="ws-dondur">#dondur{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F6D88E;font:800 18px/1.3 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;background:#060A16}@media (orientation:portrait){#dondur{display:flex}}</style></head>
-<body><div id="fit"><main id="stage"><a id="liste" href="../">← Liste</a><section class="panel" aria-label="İlerleme Vazifeleri ve Başarımlar"><header class="head"><div class="title">Görevler</div><button class="close" type="button" aria-label="Kapat" id="close">×</button></header><nav class="tabs" aria-label="Görev ve başarım sekmeleri"><button class="tab active" data-tab="daily"><span class="dot"></span>Günlük</button><button class="tab" data-tab="weekly">Haftalık</button><button class="tab" data-tab="progress">İlerleme</button><button class="tab" data-tab="achievements">Başarımlar</button></nav><section class="content" id="content"><div class="summary" id="summary"><div class="summaryText"><h2 id="summaryTitle">Tüm Günlük Görevleri Tamamla</h2><span class="muted" id="summaryCount">Toplu ödül</span><div class="bar"><i></i></div></div><div class="timer" id="timer">Yenilenme: UTC</div><div class="reward"><span class="slot ws-i"><img src="../assets/ikon/Cur_Altin.png" alt=""></span>Ödül</div><button class="take" disabled>Al</button></div><div class="category hidden" id="categories"></div><div class="rows" id="rows"></div></section><footer class="footer" id="footer"><span class="label">Alınabilir ödüller</span><button class="bulk" id="bulk">Hepsini Al</button></footer></section></main></div>
+</head>
+<body>
+<div id="alan"><div id="sahne"><div id="oyun" class="ws">
+<div class="bg"></div><div class="ust"></div>
+<div class="cz bas1">Vazifeler</div>
+<a id="liste" href="../">← Liste</a>
+<div class="hap" style="left:590px"><i>+</i><img src="../assets/ikon/Cur_Altin.png" alt="Altın">4,95M</div>
+<div class="hap" style="left:690px"><i>+</i><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt">1.260</div>
+<button class="btn xbtn sx" id="kapat" aria-label="Kapat"><span class="xmark" aria-hidden="true"></span></button>
+<section class="pn"><div class="sk" id="sk"></div><div id="ara"></div><div class="lst" id="lst"></div><div class="alt" id="alt"><span class="soluk">Alınabilir ödüller</span><button class="btn b-emer" id="hepsi">Hepsini Al</button></div></section>
+</div></div><div id="dondur">Telefonu yatay çevir</div></div>
+<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/ornek-veri.js"></script>
+<script src="../assets/tuval/yardimci.js"></script>
+<script src="../assets/tuval/kapat.js"></script>
 <script>
-(function(){
-  'use strict';
-  var stage=document.getElementById('stage'), rows=document.getElementById('rows'), tabs=[].slice.call(document.querySelectorAll('.tab')), cats=document.getElementById('categories'), active='daily', category='Koleksiyon';
-  var achievementGroups={
-    'Koleksiyon':['İlk Altın komutanını edin','Her medeniyetten bir komutan topla','İlk F10 komutanını elde et'],
-    'İlerleme':['Medeniyet Kulesi’nde yeni bir kata ulaş','Bir medeniyetin Hikaye bölümünü tamamla','Çift Kule’yi tamamla'],
-    'Savaş':['İlk Arena zaferini kazan','Meydan Okuma’da Kadim’i tamamla','Savaş zaferlerinde yeni kilometre taşına ulaş'],
-    'Ekonomi':['Toplam Altın harcamasında yeni kilometre taşına ulaş','Sezon Bileti’ni tamamla'],
-    'Ustalık':['Üç sınıftan komutanları F10 yap','Üç formasyon şablonunu kullan','Üç formasyon türüyle savaş kazan']
-  };
-  var taskData={
-    daily:{title:'Tüm Günlük Görevleri Tamamla',count:'Görevler · örnek liste',timer:'Yenilenme: UTC',items:[['Arena savaşı yap','İlerleme sürüyor','Zümrüt','Tecrübe'],['Kule’de kat geç','İlerleme sürüyor','Altın','Tecrübe'],['Bir komutanın becerisini geliştir','İlerleme sürüyor','Zümrüt','Tecrübe'],['Görev Modu ödülünü topla','İlerleme sürüyor','Altın','Tecrübe']]},
-    weekly:{title:'Haftalık görevler',count:'Haftalık görev listesi',timer:'Yenilenme: Pazartesi',items:[['Günlük görevleri tamamla','İlerleme sürüyor','Sezon Puanı','Tecrübe'],['Bir komutanı geliştir','İlerleme sürüyor','Altın','Tecrübe'],['Kuşatma hakkını kullan','İlerleme sürüyor','Madalya','Tecrübe']]},
-    progress:{title:'İlerleme Vazifeleri',count:'Görev zinciri · mevcut adım',timer:'Zincir sonu ödülü',items:[['İlk adım','Görev zinciri','Altın','Zümrüt'],['Sonraki adım','Kilitli','Altın','Tecrübe'],['Zincirin sonu','Kilitli','Altın komutan','']]}
-  };
-  function fit(){var s=Math.min(innerWidth/844,innerHeight/390);stage.style.transform='translate('+((innerWidth-844*s)/2)+'px,'+((innerHeight-390*s)/2)+'px) scale('+s+')'}
-  var IC={'Altın':'Cur_Altin.png','Zümrüt':'Cur_Zumrut.png','Madalya':'Cur_Madalya.png','Tecrübe':'Item_OrtaKitap.png','Sezon Puanı':'Cur_SezonJetonu.png','Altın komutan':'Icon_KomutanPaketi.png'};
-  function slot(label){return '<span class="reward">'+(IC[label]?'<span class="slot ws-i"><img src="../assets/ikon/'+IC[label]+'" alt=""></span>':'<span class="slot">Görsel<br>gerekli</span>')+label+'</span>'}
-  function render(){
-    var achievement=active==='achievements';document.getElementById('content').classList.toggle('achievements',achievement);document.getElementById('content').classList.toggle('chain',active==='progress');document.getElementById('summary').classList.toggle('hidden',achievement);document.getElementById('footer').classList.toggle('hidden',achievement);cats.classList.toggle('hidden',!achievement);rows.innerHTML='';
-    if(achievement){document.getElementById('summaryTitle').textContent='Başarımlar';document.getElementById('summaryCount').textContent='Tek seferlik Zümrüt ödülleri';document.getElementById('timer').textContent='';cats.innerHTML=Object.keys(achievementGroups).map(function(k){return '<button class="cat '+(k===category?'active':'')+'" data-category="'+k+'">'+k+'</button>'}).join('');achievementGroups[category].forEach(function(t){addRow(t,'Tamamlanma durumu', ['Zümrüt'], 'İncele')});cats.querySelectorAll('.cat').forEach(function(b){b.addEventListener('click',function(){category=b.dataset.category;render()})});return}
-    var data=taskData[active];document.getElementById('summaryTitle').textContent=data.title;document.getElementById('summaryCount').textContent=data.count;document.getElementById('timer').textContent=data.timer;data.items.forEach(function(item,i){addRow(item[0],item[1],item.slice(2),active==='progress'&&i>0?'Kilitli':active==='progress'?'Aç':'Git')});
+(function () {
+var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
+$('kapat').addEventListener('click', function () { location.href = wsDon(); });
+var S = [['g', 'Günlük'], ['h', 'Haftalık'], ['i', 'İlerleme'], ['b', 'Başarımlar']], sec = 'i', kat = 'Koleksiyon', durum = {};
+var IC = { 'Altın': 'Cur_Altin', 'Zümrüt': 'Cur_Zumrut', 'Madalya': 'Cur_Madalya', 'Tecrübe': 'Item_OrtaKitap', 'Sezon Puanı': 'Cur_SezonJetonu', 'Altın komutan': 'Icon_KomutanPaketi' };
+var D = {
+  g: ['Tüm Günlük Görevleri Tamamla', 'Yenilenme: UTC gece yarısı', [['Arena savaşı yap', 1, 1, ['Zümrüt', 'Tecrübe']], ['Kule’de kat geç', 0, 1, ['Altın', 'Tecrübe']], ['Bir komutanın yeteneğini geliştir', 0, 1, ['Zümrüt', 'Tecrübe']], ['Görev Modu ödülünü topla', 0, 1, ['Altın', 'Tecrübe']]]],
+  h: ['Haftalık Görevler', 'Yenilenme: Pazartesi', [['Günlük görevleri tamamla', 4, 7, ['Sezon Puanı', 'Tecrübe']], ['Bir komutanı geliştir', 1, 1, ['Altın', 'Tecrübe']], ['Kuşatma hakkını kullan', 2, 3, ['Madalya', 'Tecrübe']]]],
+  i: ['İlerleme Vazifeleri', 'Zincir sonu ödülü: Altın komutan', [['12. adım · 1 komutanı 20. seviyeye yükselt', 0, 1, ['Altın', 'Zümrüt']], ['13. adım · Hikâyede 2 sahne geç', -1, 2, ['Altın', 'Tecrübe']], ['Zincirin sonu', -1, 40, ['Altın komutan']]]]
+};
+var B = {
+  'Koleksiyon': ['İlk Altın komutanını edin', 'Her medeniyetten bir komutan topla', 'İlk F10 komutanını elde et'],
+  'İlerleme': ['Medeniyet Kulesi’nde yeni bir kata ulaş', 'Bir medeniyetin Hikâye bölümünü tamamla', 'Çift Kule’yi tamamla'],
+  'Savaş': ['İlk Arena zaferini kazan', 'Meydan Okuma’da Kadim’i tamamla', 'Savaş zaferlerinde yeni kilometre taşına ulaş'],
+  'Ekonomi': ['Toplam Altın harcamasında yeni kilometre taşına ulaş', 'Sezon Bileti’ni tamamla'],
+  'Ustalık': ['Üç sınıftan komutanları F10 yap', 'Üç formasyon şablonunu kullan', 'Üç formasyon türüyle savaş kazan']
+};
+function yv(a) { return '<span class="yv"><img src="' + I + IC[a] + '.png" alt="">' + a + '</span>'; }
+function dugme(k, yazi, tur) { return '<button class="btn kb ' + tur + '" data-k="' + k + '" data-y="' + yazi + '">' + yazi + '</button>'; }
+function satir(ad, alt, oran, od, d) { return '<article class="gs pnl2"><div class="ad">' + ad + (oran < 0 ? '' : '<b class="cb"><u style="width:' + oran * 100 + '%"></u></b>') + '<span>' + alt + '</span></div>' + od.map(yv).join('') + d + '</article>'; }
+function ciz() {
+  $('sk').innerHTML = S.map(function (x) { return '<button class="btn ' + (sec === x[0] ? 'b-gold' : 'b-ghost') + '" data-s="' + x[0] + '">' + x[1] + '</button>'; }).join('');
+  $('alt').style.display = sec === 'b' ? 'none' : '';
+  if (sec === 'b') {
+    $('ara').innerHTML = '<div class="sk">' + Object.keys(B).map(function (k) { return '<button class="btn ' + (k === kat ? 'b-emer' : 'b-ghost') + '" data-kat="' + k + '">' + k + '</button>'; }).join('') + '</div>';
+    $('lst').innerHTML = B[kat].map(function (t) { return satir(t, 'Tek seferlik', -1, ['Zümrüt'], dugme('b' + t, durum['b' + t] ? 'Takipte' : 'İncele', durum['b' + t] ? 'b-off' : 'b-gold')); }).join('');
+    return;
   }
-  function addRow(title,progress,rewards,action){var el=document.createElement('article');el.className='row';el.innerHTML='<div class="rowmain"><div class="rowtitle"></div><div class="progress"><span></span><span class="bar"><i></i></span></div></div><div class="rowrewards"></div><button class="pill '+(action==='Git'?'go':'')+'" type="button"></button>';el.querySelector('.rowtitle').textContent=title;el.querySelector('.progress>span').textContent=progress;el.querySelector('.progress .bar').style.display=active==='achievements'?'none':'';el.querySelector('.rowrewards').innerHTML=rewards.filter(Boolean).map(slot).join('');var b=el.querySelector('button');b.textContent=action;b.disabled=action==='Kilitli';b.addEventListener('click',function(){if(action==='Git'){b.textContent='Açıldı';b.disabled=true}else if(action==='Aç'){b.textContent='Alındı';b.disabled=true}else if(action==='İncele'){b.textContent='Takipte';b.disabled=true}});rows.appendChild(el)}
-  tabs.forEach(function(b){b.addEventListener('click',function(){active=b.dataset.tab;tabs.forEach(function(t){t.classList.toggle('active',t===b)});render()})});document.getElementById('bulk').addEventListener('click',function(){this.textContent='Alındı';this.disabled=true});document.getElementById('close').addEventListener('click',function(){location.href=wsDon()});window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit);fit();render();
+  var d = D[sec], l = d[2], bitti = l.filter(function (x) { return x[1] >= x[2]; }).length;
+  $('ara').innerHTML = '<div class="oz pnl2"><img src="' + I + (sec === 'i' ? 'Icon_Ilerleme' : sec === 'h' ? 'Icon_Takvim' : 'Icon_Gorevler') + '.png" alt="" style="width:44px;height:44px;object-fit:contain"><div class="ad">' + d[0] + (sec === 'i' ? '<b class="cb"><u style="width:28%"></u></b><span>11 / 40 adım · ' + d[1] + '</span></div>' + yv('Altın komutan') : '<b class="cb"><u style="width:' + bitti / l.length * 100 + '%"></u></b><span>' + bitti + ' / ' + l.length + ' · ' + d[1] + '</span></div>' + yv('Zümrüt') + '<button class="btn kb b-off">Al</button>') + '</div>';
+  $('lst').innerHTML = l.map(function (x, i) {
+    var k = sec + i, kilit = x[1] < 0, tam = x[1] >= x[2];
+    var dg = kilit ? '<button class="btn kb b-off">Kilitli</button>' : durum[k] ? dugme(k, 'Alındı', 'b-off') : tam ? dugme(k, 'Al', 'b-emer') : dugme(k, 'Git', 'b-gold');
+    return satir(x[0], kilit ? 'Kilitli' : x[1] + ' / ' + x[2], kilit ? -1 : x[1] / x[2], x[3], dg);
+  }).join('');
+}
+var sr = WS.surukle($('lst'), 'y');
+oyun.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b || sr.moved) return;
+  if (b.dataset.s) { sec = b.dataset.s; $('lst').scrollTop = 0; }
+  else if (b.dataset.kat) kat = b.dataset.kat;
+  else if (b.dataset.y === 'Al') { durum[b.dataset.k] = 1; WS.toast('Ödül alındı'); }
+  else if (b.dataset.y === 'İncele') durum[b.dataset.k] = 1;
+  else if (b.dataset.y === 'Git') return WS.toast('İlgili görev ekranı açılır');
+  else if (b.id === 'hepsi') { var n = 0; (D[sec] || [0, 0, []])[2].forEach(function (x, i) { if (x[1] >= x[2] && !durum[sec + i]) { durum[sec + i] = 1; n++; } }); WS.toast(n ? n + ' ödül alındı' : 'Alınabilir ödül yok'); }
+  else return;
+  ciz();
+});
+ciz();
 })();
-</script><div id="dondur">Telefonu yatay çevir</div><script src="../assets/tuval/kapat.js" data-x='#close'></script>
-</body></html>
+</script>
+</body>
+</html>

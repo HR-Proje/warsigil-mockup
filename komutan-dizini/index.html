@@ -3,38 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#0B1224">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060A16">
+<link rel="icon" href="data:,">
 <title>Warsigil · Komutan Dizini</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0B1224;color:#F4ECD8;font-family:'Barlow Semi Condensed',system-ui,sans-serif}#fit{position:absolute;inset:0;display:grid;place-items:center}#stage{width:844px;height:390px;position:relative;overflow:hidden;transform-origin:center;background:radial-gradient(ellipse at 50% 0%,#1a294a,#0B1224 72%)}button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}.title{position:absolute;left:54px;top:11px;color:#F6D88E;font:900 19px/24px Cinzel,serif;letter-spacing:.06em}.sub{position:absolute;left:55px;top:37px;color:#A9B4D0;font-size:13px}.bar{position:absolute;left:0;right:0;top:0;height:55px;border-bottom:1px solid #6B4E1C;background:linear-gradient(#121B33,#0B1224)}#liste{position:absolute;z-index:4;left:12px;top:7px;color:#F4ECD8;text-decoration:none;font-size:13px;padding:7px 8px;min-height:32px}.x{position:absolute;right:7px;top:5px;width:44px;height:44px;border:0;background:transparent;color:#F4ECD8;font-size:28px;line-height:1}.circle{border:1px solid #C9A04E;background:#172441;border-radius:50%;width:44px;height:44px}.pill{border:1px solid #C9A04E;background:#172441;border-radius:999px;min-height:40px;padding:0 16px}.pill.active{background:#C9A04E;color:#0B1224}.panel{background:#121B33;border:1px solid #C9A04E;border-radius:7px}.scroll{overflow:auto;scrollbar-color:#C9A04E #121B33;scrollbar-width:thin;touch-action:pan-y}.section{position:absolute;left:18px;right:18px;top:68px;bottom:12px}.section-head{height:36px;display:flex;align-items:center;gap:10px}.section-head h2{margin:0;color:#F6D88E;font:800 15px Cinzel,serif;letter-spacing:.04em}.filterbtn{position:absolute;right:0;top:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:4px 2px 14px}.civ{height:124px;position:relative;padding:8px;text-align:center}.civ .art{width:68px;height:70px;margin:0 auto 5px}.slot{border:1px dashed #A9B4D0;border-radius:6px;display:grid;place-items:center;text-align:center;color:#A9B4D0;font-size:12px;line-height:1.15;padding:4px}.civ strong,.comm strong{display:block;font-size:14px}.count{position:absolute;right:6px;top:5px;border-radius:999px;background:#0B1224;border:1px solid #C9A04E;color:#F6D88E;padding:2px 7px;font-size:12px}.tier{margin:4px 0 10px}.tier h3{margin:4px 2px 7px;color:#F6D88E;font:800 13px Cinzel,serif;border-bottom:1px solid #26355F;padding-bottom:4px}.cards{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}.comm{height:122px;text-align:center;padding:5px;position:relative}.comm .portrait{height:78px;width:100%;margin-bottom:4px}.comm.dim{opacity:.48}.role{font-size:12px;color:#C9A04E}.back{position:absolute;left:0;top:0;width:46px;height:36px;border:0;background:none;color:#F4ECD8;font-size:20px}.overlay{position:absolute;inset:0;background:rgba(4,8,18,.78);display:grid;place-items:center;z-index:8}.dialog{width:440px;max-height:330px;position:relative;padding:18px}.dialog h2{margin:0 48px 12px 0;color:#F6D88E;font:800 17px Cinzel,serif}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.fields label{font-size:13px;color:#A9B4D0}.fields select,.fields input{width:100%;height:38px;background:#0B1224;border:1px solid #6B4E1C;border-radius:6px;padding:5px 8px}.accord{width:100%;text-align:left;margin:3px 0;min-height:36px}.dialog-foot{display:flex;justify-content:space-between;margin-top:12px}.detail{position:absolute;inset:55px 0 0;display:grid;grid-template-columns:1fr 300px;gap:10px;padding:10px 14px}.hero{position:relative;display:grid;grid-template-columns:45px 1fr 45px;align-items:center;text-align:center}.hero .full{height:220px;width:170px;margin:auto}.hero h2{position:absolute;top:0;left:55px;margin:0;color:#F6D88E;font:800 17px Cinzel,serif}.hero .story{position:absolute;left:0;bottom:2px;display:flex;gap:8px}.sidepanel{padding:10px;overflow:hidden}.tabs{display:flex;gap:5px}.tabs button{flex:1;padding:0 5px;font-size:13px}.stats{display:grid;grid-template-columns:1fr auto;gap:5px;padding-top:8px;font-size:13px}.stats span:nth-child(odd){color:#A9B4D0}.skillrow{display:flex;gap:8px;margin:12px 0}.skill{width:44px;height:44px;border-radius:50%;border:1px dashed #C9A04E;display:grid;place-items:center;color:#F6D88E}.hidden{display:none!important}
-/* ws-x */
-button[aria-label="Kapat"]{font-size:0!important;line-height:0!important;color:transparent!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2L16 16M16 2L2 16' stroke='%23F4ECD8' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/18px 18px no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;-webkit-tap-highlight-color:transparent}
-button[aria-label="Kapat"]::before,button[aria-label="Kapat"]::after{content:none!important}
-/* ws-img */
-.ws-i{position:relative;display:flex;align-items:center;justify-content:center;border:0!important;background:none!important;padding:0!important;overflow:hidden}.ws-i img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-/* ws-fix2 */
-#liste{top:-8px!important}
-/* ws-fix3 */
-.title{left:76px!important}
-</style><style id="ws-dondur">#dondur{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F6D88E;font:800 18px/1.3 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;background:#060A16}@media (orientation:portrait){#dondur{display:flex}}</style><style id="ws-fit">#fit{display:block}#stage{position:absolute;left:0;top:0;transform-origin:0 0}</style></head><body><div id="fit"><main id="stage"><header class="bar"><a id="liste" href="../">← Liste</a><div class="title">KOMUTAN DİZİNİ</div><div class="sub" id="crumb">Medeniyetler</div><button class="x" id="close" aria-label="Kapat">×</button></header><section id="home" class="section"><div class="section-head"><h2>MEDENİYETLER</h2><button id="filterOpen" class="pill filterbtn">Filtre</button></div><div id="civs" class="scroll" style="position:absolute;inset:38px 0 0"></div></section><section id="nation" class="section hidden"><button class="back" id="backNation" aria-label="Geri">‹</button><div class="section-head" style="padding-left:40px"><h2 id="nationTitle">TÜRK</h2><button id="info" class="circle" aria-label="Bilgi">i</button></div><div id="commanderList" class="scroll" style="position:absolute;inset:40px 0 0"></div></section><section id="profile" class="detail hidden"><div class="hero"><h2 id="profileName">Komutan</h2><button id="prev" class="circle" aria-label="Önceki">‹</button><div><div class="slot full">Görsel gerekli<br>170 × 220 px</div><div class="story"><button class="pill" id="history">Tarihçe</button><button class="circle" id="commInfo" aria-label="Komutan bilgisi">i</button></div></div><button id="next" class="circle" aria-label="Sonraki">›</button></div><aside class="sidepanel panel"><div class="tabs"><button class="pill active" data-tab="ability">Yetenek</button><button class="pill" data-tab="costume">Kostümler</button></div><div id="ability"><div class="skillrow"><div class="skill">Y1</div><div class="skill">Y2</div><div class="skill">Y3</div><div class="skill">F10</div></div><strong>Medeniyet Bonusu</strong><div class="stats"><span>Can</span><b>—</b><span>Saldırı</span><b>—</b><span>Savunma</span><b>—</b><span>Öfke Kazanımı</span><b>—</b><span>Hasar Azaltma</span><b>—</b><span>Zırh Kırma</span><b>—</b></div><hr><b>TOPLAM İSTATİSTİKLER · SV 60 / F10</b></div><div id="costume" class="hidden"><div class="slot" style="height:170px;margin-top:12px">Görsel gerekli<br>kostüm önizleme</div></div></aside></section><div id="modal" class="overlay hidden"><div class="dialog panel"><button class="x" id="modalX" aria-label="Kapat">×</button><h2 id="modalTitle">FİLTRE</h2><div id="modalBody"></div></div></div></main></div>
+.bg{position:absolute;inset:0;background:radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
+.ray{position:absolute;left:8px;top:52px;width:148px;height:330px;display:flex;flex-direction:column;gap:7px;padding:8px}
+.ray .btn{height:46px;flex:none;font-size:13px;font-weight:800;line-height:1.15;text-align:center;padding:0 8px}
+.ray .btn i{position:absolute;right:4px;top:3px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.ic{position:absolute;left:164px;right:8px;top:52px;height:330px}
+.sk{display:flex;gap:6px;height:32px}
+.sk .btn{flex:1;height:32px;font-size:12px;font-weight:800;white-space:nowrap}
+.sat{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;border-bottom:1px solid rgba(201,160,78,.3);font-size:13px;font-weight:600}
+.kb{height:30px;min-width:86px;padding:0 14px;font-size:12px;font-weight:800;gap:4px;white-space:nowrap;flex:none}
+.soluk{color:#A9B4D0;font-size:11.5px;font-weight:600}
+.pn{position:absolute;left:8px;right:8px;top:52px;height:330px}
+.bsl{height:32px;display:flex;align-items:center;gap:8px}
+.bsl h3{margin:0;font-size:14px;font-weight:900;color:#F6D88E}
+.bsl .soluk{flex:1}
+.yv{width:44px;height:30px;font-size:18px;font-weight:800}
+.civ{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:143px;gap:6px;margin-top:6px}
+.civ .btn{flex-direction:column;gap:6px;border:1px solid #C9A04E;border-radius:10px;background:linear-gradient(180deg,rgba(24,36,66,.94),rgba(10,16,32,.94));font-size:13px;font-weight:800}
+.civ img{width:62px;height:68px;object-fit:contain}
+.civ .eksik{width:66px;height:68px;font-size:8.5px}
+.civ small{font-size:11px;color:#A9B4D0}
+.tl{height:292px;margin-top:6px;overflow:hidden}
+.tl h4{margin:0 0 4px;font-size:11.5px;color:#F6D88E;letter-spacing:.1em}
+.tl .dz{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.kd{position:relative;width:74px;text-align:center;font-size:10.5px;font-weight:700;line-height:1.15;padding:0;border:0;background:none;color:#F4ECD8;cursor:pointer}
+.kd i{display:block;position:relative;width:74px;height:111px;margin-bottom:3px;border:1.5px solid;border-radius:6px;overflow:hidden;background:#0A1226}
+.kd i img{width:100%;height:100%;display:block}
+.kd.yok i img{filter:grayscale(1) brightness(.55)}
+.sol{position:absolute;left:0;top:36px;width:366px;height:294px}
+.tb{position:absolute;left:84px;top:0;width:196px;height:258px;overflow:hidden;border-radius:10px}
+.tb img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.tb .eksik{width:100%;height:100%}
+.ok{position:absolute;top:108px;width:44px;height:44px;font-size:22px}
+.al2{position:absolute;left:84px;width:196px;top:262px;display:flex;gap:8px;justify-content:center}
+.sag{position:absolute;right:0;top:36px;width:454px;height:294px;padding:8px 12px}
+.sag.pnl2{position:absolute}
+.yt{display:flex;gap:10px;margin:8px 0 6px}
+.yt span{width:46px;height:46px;border-radius:50%;border:1px solid #C9A04E;background:#0A1022;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.iz{display:grid;grid-template-columns:1fr auto 1fr auto;gap:3px 10px;font-size:12px;font-weight:600;color:#A9B4D0}
+.iz b{color:#F4ECD8;text-align:right;padding-right:10px}
+.ytx{font-size:11.5px;font-weight:600;line-height:1.35;color:#C9D1E6;min-height:32px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="alan"><div id="sahne"><div id="oyun" class="ws">
+<div class="bg"></div><div class="ust"></div>
+<div class="cz bas1">Komutan Dizini</div>
+<a id="liste" href="../">← Liste</a>
+
+<button class="btn xbtn sx" id="kapat" aria-label="Kapat"><span class="xmark" aria-hidden="true"></span></button>
+<div class="pn" id="pn"></div>
+</div></div><div id="dondur">Telefonu yatay çevir</div></div>
+<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/ornek-veri.js"></script>
+<script src="../assets/tuval/yardimci.js"></script>
+<script src="../assets/tuval/kapat.js"></script>
+<script src="../assets/tuval/komutan-veri.js"></script>
 <script>
-(function(){
-'use strict';
-var stage=document.getElementById('stage');function fit(){var s=Math.min(innerWidth/844,innerHeight/390);stage.style.transform='translate('+((innerWidth-844*s)/2)+'px,'+((innerHeight-390*s)/2)+'px) scale('+s+')'}addEventListener('resize',fit);fit();
-var civNames=['Türk','Roma','Yunan','Pers','Çin','Moğol','Arap','Alman','Viking','Fransız','İngiliz','Japon','Medeniyetsiz'];
-var CI={'Türk':'Icon_G_Civ_Turkish.png','Roma':'Icon_G_Civ_Roman.png','Yunan':'Icon_G_Civ_Greek.png','Pers':'Icon_G_Civ_Persian.png','Çin':'Icon_G_Civ_Chinese.png','Moğol':'Icon_G_Civ_Mongol.png','Arap':'Icon_G_Civ_Arab.png','Alman':'Icon_G_Civ_German.png','Viking':'Icon_G_Civ_Viking.png','Fransız':'Icon_G_Civ_French.png','İngiliz':'Icon_G_Civ_English.png','Japon':'Icon_G_Civ_Japanese.png'};function ci(n){return CI[n]?'<img src="../assets/ikon/'+CI[n]+'" alt="">':'Görsel gerekli<br>64 × 70 px'}
-var bronze=['Kalkan Nöbetçisi','Demir Duvar','Siper Muhafızı','Azimli Er','Keskin Nişancı','Alev Okçusu','Zırh Delen','Hızlı Kılıç','Gölge Süvari','Kasırga Atlısı'];
-var roster={'Medeniyetsiz':bronze,'Türk':['Mete Han','Bilge Kağan','Alparslan','Timur','Osman Gazi','Fatih Sultan Mehmet','Kanuni Sultan Süleyman']};
-var civRoot=document.getElementById('civs'), nation=document.getElementById('nation'), home=document.getElementById('home'), profile=document.getElementById('profile'), modal=document.getElementById('modal'),currentCiv='Türk',currentList=[],selected=0;
-function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function renderCivs(filter){var list=civNames.filter(function(n){return !filter||n.toLocaleLowerCase('tr').includes(filter.toLocaleLowerCase('tr'))});civRoot.innerHTML='<div class="panel" style="padding:10px;height:100%"><div style="display:flex;justify-content:space-between;color:#A9B4D0;margin-bottom:8px"><b>Medeniyetler</b><span> sahip olunan / toplam</span></div><div class="grid">'+list.map(function(n){return '<button class="civ panel" data-civ="'+esc(n)+'"><span class="count">— / —</span><span class="slot art'+(CI[n]?' ws-i':'')+'">'+ci(n)+'</span><strong>'+esc(n)+'</strong></button>'}).join('')+'</div></div>';civRoot.querySelectorAll('[data-civ]').forEach(function(b){b.addEventListener('pointerup',function(){openNation(b.dataset.civ)})})}
-function openNation(name){currentCiv=name;document.getElementById('nationTitle').textContent=name.toLocaleUpperCase('tr');home.classList.add('hidden');profile.classList.add('hidden');nation.classList.remove('hidden');document.getElementById('crumb').textContent=name;var names=roster[name]||[];currentList=names;var groups=['İMPARATOR','ALTIN','GÜMÜŞ','BRONZ'];document.getElementById('commanderList').innerHTML=groups.map(function(tier,i){var these=(name==='Medeniyetsiz'&&tier==='BRONZ')?names:[];if(!these.length)return '';return '<section class="tier"><h3>'+tier+'</h3><div class="cards">'+these.map(function(n,j){return '<button class="comm panel '+(j%3?'dim':'')+'" data-cmd="'+j+'"><span class="slot portrait">Görsel gerekli<br>kart portresi</span><span class="role">Piyade</span><strong>'+esc(n)+'</strong></button>'}).join('')+'</div></section>'}).join('')||'<div class="slot" style="height:110px">Görsel gerekli<br>komutan kartları</div>';document.querySelectorAll('[data-cmd]').forEach(function(b){b.addEventListener('pointerup',function(){showProfile(Number(b.dataset.cmd))})})}
-function showProfile(index){selected=index;var list=currentList.length?currentList:['Komutan'];document.getElementById('profileName').textContent=list[index];nation.classList.add('hidden');profile.classList.remove('hidden');document.getElementById('crumb').textContent=currentCiv+' · '+list[index]}
-function showModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;modal.classList.remove('hidden')}
-renderCivs();document.getElementById('filterOpen').addEventListener('pointerup',function(){showModal('KOMUTAN FİLTRESİ','<label>Komutan adı<input id="search" placeholder="Ad ara"></label><div class="fields"><label>Sınıf<select><option>Tümü</option><option>Piyade</option><option>Okçu</option><option>Süvari</option></select></label><label>Tier<select><option>Tümü</option><option>İmparator</option><option>Altın</option><option>Gümüş</option><option>Bronz</option></select></label><label>Medeniyet<select id="civSelect"><option>Tümü</option>'+civNames.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')+'</select></label></div><div class="dialog-foot"><button class="pill" id="reset">Filtreleri sıfırla</button><button class="pill active" id="apply">Gizle</button></div>');document.getElementById('apply').addEventListener('pointerup',function(){var q=document.getElementById('search').value;renderCivs(q);modal.classList.add('hidden')});document.getElementById('reset').addEventListener('pointerup',function(){renderCivs();modal.classList.add('hidden')})});
-document.getElementById('backNation').addEventListener('pointerup',function(){nation.classList.add('hidden');home.classList.remove('hidden');document.getElementById('crumb').textContent='Medeniyetler'});document.getElementById('close').addEventListener('pointerup',function(){if(!profile.classList.contains('hidden')){profile.classList.add('hidden');openNation(currentCiv)}else if(!nation.classList.contains('hidden')){document.getElementById('backNation').dispatchEvent(new PointerEvent('pointerup'))}else location.href='../ana-ekran/'});document.getElementById('modalX').addEventListener('pointerup',function(){modal.classList.add('hidden')});modal.addEventListener('pointerup',function(e){if(e.target===modal)modal.classList.add('hidden')});document.getElementById('info').addEventListener('pointerup',function(){showModal('MEDENİYET BİLGİSİ','<div class="slot ws-i" style="height:90px"><img src="../assets/ikon/Icon_G_Civ_Turkish.png" alt=""></div>')});document.getElementById('commInfo').addEventListener('pointerup',function(){showModal('KOMUTAN BİLGİSİ','<p>Çağrı Otağı paketleri · Pazar · Meydan Okuma · Fetih Yarışı</p><button class="pill active">Git</button>')});document.getElementById('history').addEventListener('pointerup',function(){showModal('TARİHÇE','<div class="slot" style="height:100px">Görsel gerekli · tarihçe görseli</div>')});['prev','next'].forEach(function(id){document.getElementById(id).addEventListener('pointerup',function(){var n=currentList.length||1;showProfile((selected+(id==='next'?1:n-1))%n)})});document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('pointerup',function(){document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.toggle('active',x===b)});document.getElementById('ability').classList.toggle('hidden',b.dataset.tab!=='ability');document.getElementById('costume').classList.toggle('hidden',b.dataset.tab!=='costume')})});
+(function () {
+var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
+$('kapat').addEventListener('click', function () { location.href = wsDon(); });
+var CIV = [['Türk', 'Turkish'], ['Roma', 'Roman'], ['Yunan', 'Greek'], ['Pers', 'Persian'], ['Çin', 'Chinese'], ['Moğol', 'Mongol'], ['Arap', 'Arab'], ['Alman', 'German'], ['Viking', 'Viking'], ['Fransız', 'French'], ['İngiliz', 'English'], ['Japon', 'Japanese'], ['Medeniyetsiz', '']];
+var K = window.WS_KOMUTAN, TIER = ['İmparator', 'Altın', 'Gümüş', 'Bronz'], BONUS = [['Can', 'hp'], ['Saldırı', 'atk'], ['Savunma', 'df']];
+var BRONZ = ['Kalkan Nöbetçisi', 'Demir Duvar', 'Siper Muhafızı', 'Azimli Er', 'Keskin Nişancı', 'Alev Okçusu', 'Zırh Delen', 'Hızlı Kılıç', 'Gölge Süvari', 'Kasırga Atlısı'];
+var EK = { 'Türk': [['Mete Han', 'Gümüş'], ['Bilge Kağan', 'Altın'], ['Alparslan', 'Altın'], ['Timur', 'Altın'], ['Osman Gazi', 'Gümüş'], ['Fatih Sultan Mehmet', 'İmparator'], ['Kanuni Sultan Süleyman', 'İmparator']], 'Medeniyetsiz': BRONZ.map(function (n) { return [n, 'Bronz']; }) };
+var ekran = 'ana', civ = 'Türk', sec = 0, sekme = 'Yetenek', sinif = 'Tümü';
+function liste(c) {
+  var var_ = K.filter(function (k) { return k.v === c; }).map(function (k) { return { n: k.n, t: k.t, k: k }; });
+  (EK[c] || []).forEach(function (e) { if (!var_.some(function (v) { return v.n.indexOf(e[0]) > -1 || e[0].indexOf(v.n) > -1; })) var_.push({ n: e[0], t: e[1] }); });
+  return var_.filter(function (v) { return sinif === 'Tümü' || (v.k && v.k.c === sinif); }).sort(function (a, b) { return TIER.indexOf(a.t) - TIER.indexOf(b.t); });
+}
+function eksik(a, b) { return '<span class="eksik"><b>Görsel gerekli</b>' + a + (b ? '<br>' + b : '') + '</span>'; }
+function simge(c) { var x = CIV.filter(function (v) { return v[0] === c; })[0]; return x[1] ? '<img src="' + I + 'Icon_G_Civ_' + x[1] + '.png" alt="">' : eksik('64×70'); }
+function bas(geri, ad, ek) { return '<div class="bsl">' + (geri ? '<button class="btn b-ghost yv" data-geri="1" aria-label="Geri">‹</button>' : '') + '<h3 class="cz">' + ad + '</h3>' + ek + '</div>'; }
+function ciz() {
+  var h, l = liste(civ);
+  if (ekran === 'ana') h = bas(false, 'Medeniyetler', '<span class="soluk">sahip olunan / toplam · Sınıf: ' + sinif + '</span><button class="btn b-ghost kb" data-filtre="1">Filtre</button>') + '<div class="civ">' + CIV.map(function (c) { var a = liste(c[0]); return '<button class="btn" data-civ="' + c[0] + '">' + simge(c[0]) + c[0] + '<small>' + a.filter(function (x) { return x.k; }).length + ' / ' + a.length + '</small></button>'; }).join('') + '</div>';
+  else if (ekran === 'civ') h = bas(true, civ, '<span class="soluk">' + l.length + ' komutan</span><button class="btn b-ghost kb" data-bilgi="1">Medeniyet Bilgisi</button>') + '<div class="tl" id="tl">' + (TIER.map(function (t) { var g = l.filter(function (x) { return x.t === t; }); return g.length ? '<h4 style="color:' + WS.TIER[t] + '">' + t.toLocaleUpperCase('tr') + '</h4><div class="dz">' + g.map(function (x) { return '<button class="kd' + (x.k ? '' : ' yok') + '" data-k="' + l.indexOf(x) + '"><i style="border-color:' + WS.TIER[t] + '">' + (x.k ? '<img src="' + x.k.av + '" alt="">' : eksik('kart')) + '</i>' + x.n + '</button>'; }).join('') + '</div>' : ''; }).join('') || '<div class="soluk">Bu filtrede komutan yok.</div>') + '</div>';
+  else {
+    var x = l[sec], k = x.k;
+    h = bas(true, x.n, '<span class="soluk" style="color:' + WS.TIER[x.t] + '">' + x.t + (k ? ' · ' + k.c : '') + '</span>') + '<div class="sol"><button class="btn b-ghost ok" data-yon="-1" style="left:20px" aria-label="Önceki">‹</button><div class="tb">' + (k && k.s === 'Fatih' ? '<img src="' + O + 'tamboy_fatih.webp" alt="">' : eksik('tam boy', '196×258')) + '</div><button class="btn b-ghost ok" data-yon="1" style="left:300px" aria-label="Sonraki">›</button><div class="al2"><button class="btn b-ghost kb" data-tarih="1">Tarihçe</button><button class="btn b-ghost kb" data-nerede="1">Nereden alınır</button></div></div><div class="sag pnl2"><div class="sk">' + ['Yetenek', 'Kostümler'].map(function (s) { return '<button class="btn ' + (sekme === s ? 'b-gold' : 'b-ghost') + '" data-s="' + s + '">' + s + '</button>'; }).join('') + '</div>' +
+      (sekme === 'Yetenek' ? '<div class="yt"><span>Y1</span><span>Y2</span><span>Y3</span><span>F10</span></div><div class="ytx">' + (k ? '<b>' + k.skn + '</b> · ' + k.skd : 'Yetenek bilgisi komutan edinilince görünür.') + '</div><div class="sat"><span>Medeniyet Bonusu</span><b>' + x.n.split(' ')[0] + ' · ' + civ + '</b></div><div class="soluk" style="margin:6px 0 4px">TOPLAM İSTATİSTİKLER · SV 60 / F10</div><div class="iz">' + BONUS.map(function (b) { return '<span>' + b[0] + '</span><b>' + (k ? WS.grp(k[b[1]]) : '—') + '</b>'; }).join('') + '<span>Öfke Kazanımı</span><b>—</b><span>Hasar Azaltma</span><b>—</b><span>Zırh Kırma</span><b>—</b></div>' : '<div style="display:flex;gap:10px;margin-top:12px">' + eksik('kostüm', '134×200').replace('class="eksik"', 'class="eksik" style="width:134px;height:200px"') + '</div>') + '</div>';
+  }
+  $('pn').innerHTML = h;
+  var t = $('tl'); if (t) sr = WS.surukle(t, 'y');
+}
+var sr = null;
+$('kapat').replaceWith($('kapat').cloneNode(true));
+$('kapat').addEventListener('click', function () { if (ekran === 'ana') location.href = wsDon(); else { ekran = ekran === 'profil' ? 'civ' : 'ana'; ciz(); } });
+oyun.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b || (sr && sr.moved && b.dataset.k)) return;
+  var d = b.dataset;
+  if (d.civ) { civ = d.civ; ekran = 'civ'; }
+  else if (d.geri) ekran = ekran === 'profil' ? 'civ' : 'ana';
+  else if (d.k) { sec = +d.k; sekme = 'Yetenek'; ekran = 'profil'; }
+  else if (d.yon) { var n = liste(civ).length; sec = (sec + +d.yon + n) % n; }
+  else if (d.s) sekme = d.s;
+  else if (d.sinif) { sinif = d.sinif; WS.kapa(); }
+  else if (d.filtre) return WS.pencere('Komutan Filtresi', '<div class="flt">' + ['Tümü', 'Piyade', 'Okçu', 'Süvari'].map(function (s) { return '<button class="btn kb ' + (sinif === s ? 'b-gold' : 'b-ghost') + '" data-sinif="' + s + '">' + s + '</button>'; }).join('') + '</div><div class="not">Tier sırası: İmparator, Altın, Gümüş, Bronz.</div>');
+  else if (d.bilgi) return WS.pencere(civ, '<div style="height:80px">' + simge(civ).replace('<img ', '<img style="height:80px" ') + '</div><div class="not">Medeniyet bonusu ve komutan listesi.</div>');
+  else if (d.tarih) return WS.pencere('Tarihçe', '<div class="eksik" style="height:110px"><b>Görsel gerekli</b>tarihçe görseli 360×110</div>');
+  else if (d.nerede) return WS.pencere('Nereden alınır', '<div class="not">Çağrı Otağı paketleri · Pazar · Meydan Okuma · Fetih Yarışı</div><div class="sir"><a class="btn b-gold ana" href="../cagri-otagi/" style="text-decoration:none">Git</a></div>');
+  else return;
+  ciz();
+});
+ciz();
 })();
-</script><div id="dondur">Telefonu yatay çevir</div><script src="../assets/tuval/kapat.js" data-x='#close'></script>
-</body></html>
+</script>
+</body>
+</html>
