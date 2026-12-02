@@ -61,7 +61,7 @@ var stage=document.getElementById('stage');
 var sv=parseInt((location.search.match(/[?&]sv=(\d+)/)||[])[1],10);if(!sv)sv=11;
 if(sv<6){document.getElementById('kilit').classList.add('on');document.getElementById('kilitSv').textContent=sv+' / 6';document.getElementById('kilitBar').style.width=Math.round(sv/6*100)+'%';}
 function modlar(){location.href='../mod-haritasi/?sv='+sv;}
-document.getElementById('kapat').addEventListener('click',modlar);document.getElementById('geri').addEventListener('click',modlar);
+document.getElementById('kapat').addEventListener('click',function(){location.href=wsDon()});document.getElementById('geri').addEventListener('click',modlar);
 function fit(){var s=Math.min(innerWidth/844,innerHeight/390);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
 fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);
 var difficulty='Normal', chestModal=document.getElementById('chestModal'),lootModal=document.getElementById('lootModal'),list=document.getElementById('chests');
@@ -75,7 +75,8 @@ document.querySelectorAll('[data-hint]').forEach(function(b){b.addEventListener(
 document.getElementById('fight').addEventListener('pointerup',function(){var n=document.getElementById('rights'),v=Number(n.textContent.split('/')[0].trim());if(v>0){v--;n.textContent=v+' / 3';document.getElementById('fight').textContent='Savaş · '+v+' hak';}});
 })();
 </script>
-<div id="dondur">Telefonu yatay çevir</div></body>
+<div id="dondur">Telefonu yatay çevir</div><script src="../assets/tuval/kapat.js" data-x='#kapat'></script>
+</body>
 </html>
 
 

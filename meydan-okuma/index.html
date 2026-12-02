@@ -55,12 +55,13 @@ var TM={Kadro:['Imp_Fatih','Altin_Leonidas','Gumus_Jebe'],Rakip:['Imp_Napoleon',
 document.querySelectorAll('.tower').forEach(function(btn){btn.addEventListener('pointerup',function(){selectedTower=Number(btn.dataset.tower);document.querySelectorAll('.tower').forEach(function(x){x.classList.toggle('selected',x===btn)});openTeam()})});
 document.querySelectorAll('.diff').forEach(function(btn){btn.addEventListener('pointerup',function(){if(btn.dataset.difficulty!=='Normal'&&selectedDifficulty==='Normal'){showDialog('ZORLUK',btn.dataset.difficulty+' zorluğu önceki zorluğun tamamlanmasıyla açılır.');return}selectedDifficulty=btn.dataset.difficulty;document.querySelectorAll('.diff').forEach(function(x){x.classList.toggle('active',x===btn)});renderRewards()})});
 document.querySelectorAll('[data-info]').forEach(function(btn){btn.addEventListener('pointerup',function(){var key=btn.dataset.info,copy=key==='Zorluk'?'Normal, Zorlu ve Kadim zorlukları sırasıyla açılır.':key==='Tamamlama ödülü'?'Normal: komutan kartı ve 10 Madalya. Zorlu: komutan kartı ve 20 Madalya. Kadim: komutan kartı, uygun F-Materyali ve 40 Madalya.':'Haftalık döngüde beş kule bulunur. Her kulenin dövüşleri sıralı ilerler.';showDialog(key,copy)})});
-document.querySelector('[data-exit]').addEventListener('pointerup',function(){window.location.href='../mod-haritasi/'});
+document.querySelector('[data-exit]').addEventListener('pointerup',function(){window.location.href=wsDon()});
 document.querySelectorAll('[data-close]').forEach(function(btn){btn.addEventListener('pointerup',function(){dialog.classList.remove('open')})});dialog.addEventListener('pointerdown',function(e){if(e.target===dialog)dialog.classList.remove('open')});
 document.querySelector('[data-edit]').addEventListener('pointerup',function(){editDialog.classList.add('open')});document.querySelectorAll('[data-close-edit]').forEach(function(btn){btn.addEventListener('pointerup',function(){editDialog.classList.remove('open')})});editDialog.addEventListener('pointerdown',function(e){if(e.target===editDialog)editDialog.classList.remove('open')});
 document.querySelectorAll('[data-toast]').forEach(function(btn){btn.addEventListener('pointerup',function(){showDialog('KADRO',btn.dataset.toast)})});
 document.querySelector('[data-fight]').addEventListener('pointerup',function(){showDialog('KADRO KISITLAMASI','Örnek kadro koşulu doğrulanamadı. Kadroyu düzenleyip tekrar dene.')});
 })();
 </script>
+<script src="../assets/tuval/kapat.js" data-x='[data-exit]'></script>
 </body>
 </html>

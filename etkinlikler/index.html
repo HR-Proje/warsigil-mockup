@@ -34,4 +34,5 @@ button[aria-label="Kapat"]::before,button[aria-label="Kapat"]::after{content:non
 </main><script>
 const stage=document.getElementById('stage');function fit(){const s=Math.min(innerWidth/844,innerHeight/390);stage.style.transform='translate(-50%,-50%) scale('+s+')'}addEventListener('resize',fit);fit();
 const tabs=[...document.querySelectorAll('.tab')],panels=[...document.querySelectorAll('.content')];function show(id){tabs.forEach(t=>t.classList.toggle('sel',t.dataset.tab===id));panels.forEach(p=>p.classList.toggle('sel',p.id===id))}tabs.forEach(t=>t.addEventListener('pointerup',()=>show(t.dataset.tab)));document.querySelectorAll('[data-open-race]').forEach(b=>b.addEventListener('pointerup',()=>show('race')));document.getElementById('close').addEventListener('pointerup',()=>location.href='../ana-ekran/');document.getElementById('collect').addEventListener('pointerup',e=>{e.currentTarget.textContent='Ödüller hazır olduğunda alınır';setTimeout(()=>e.currentTarget.textContent='Hepsini Al',1400)});
-</script><div id="dondur">Telefonu yatay çevir</div></body></html>
+</script><div id="dondur">Telefonu yatay çevir</div><script src="../assets/tuval/kapat.js" data-x='#close'></script>
+</body></html>

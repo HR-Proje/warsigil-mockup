@@ -35,10 +35,10 @@
 .pw{position:absolute;left:8px;right:8px;bottom:6px;height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-radius:999px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.5);font-size:11px;font-weight:700;color:#A9B4D0;letter-spacing:.06em}
 .pw b{font-size:14px;color:#F6D88E;letter-spacing:.02em}
 .en .pw b{color:#FFB3BD}
-.tool{position:absolute;left:10px;width:48px;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;color:#F4ECD8;cursor:pointer;padding:0}
+.tool{position:absolute;left:8px;width:56px;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;color:#F4ECD8;cursor:pointer;padding:0}
 .tool i{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#2A3B68,#141D36);box-shadow:inset 0 0 0 1px #EAD29A}
 .tool i img{width:22px;height:22px;object-fit:contain}
-.tool i.tx{font-size:10.5px;font-weight:800;color:#F6D88E}
+.tool span b{display:block;font-size:9.5px;font-weight:700;color:#F6D88E}.tool em{position:absolute;right:2px;top:-3px;min-width:22px;height:14px;padding:0 3px;border-radius:999px;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E;font-style:normal;font-size:9px;font-weight:800;line-height:14px;color:#F6D88E}
 .tool span{font-size:10px;font-weight:700;line-height:1.1;text-align:center}
 .tool:active{transform:scale(.95)}
 .mid{position:absolute;left:334px;width:176px;top:52px;height:250px}
@@ -89,18 +89,18 @@
     <div id="oyun" class="ws">
       <div class="bg"></div><div class="bgd"></div>
       <div class="top"></div>
-      <div class="cz ttl">Roma 2 · Normal</div>
+      <div class="cz ttl" id="ttl">Roma 2 · Normal</div>
       <a id="liste" href="../">← Liste</a>
       <div class="pill" style="left:560px;top:10px;width:124px"><div class="pf"></div><button class="btn pbtn" aria-label="Altın al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:0px 0px"></span></div><div class="pv" style="margin-left:5px">4,95M</div></div>
       <div class="pill" style="left:692px;top:10px;width:100px"><div class="pf"></div><button class="btn pbtn" aria-label="Zümrüt al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:-17px 0px"></span></div><div class="pv" style="margin-left:5px">1.260</div></div>
-      <button class="btn xbtn" id="kapat" aria-label="Kapat" style="right:8px;top:7px"><span class="xmark" aria-hidden="true"></span></button>
+      <button class="btn xbtn sx" id="kapat" aria-label="Kapat"><span class="xmark" aria-hidden="true"></span></button>
 
       <!-- Sol: Warsigil dizilimi (2 ön, 3 arka) -->
       <section class="pn al">
-        <div class="aura"><img src="../assets/ikon/Icon_G_Civ_Mongol.png" alt="">MOĞOL · MEDENİYET BONUSU · BAŞKOMUTAN</div>
-        <button class="tool" data-mo="kadro" style="top:36px" aria-label="Kayıtlı Kadro"><i class="tx" id="tK">0/3</i><span>Kayıtlı<br>Kadro</span></button>
-        <button class="tool" data-mo="filtre" style="top:106px" aria-label="Filtre"><i><img src="../assets/ikon/Icon_G_Filtre.png" alt=""></i><span>Filtre</span></button>
-        <button class="tool" data-mo="sirala" style="top:164px" aria-label="Sırala"><i class="tx" id="tS">Güç</i><span>Sırala</span></button>
+        <div class="aura" id="auraA"></div>
+        <button class="tool" data-mo="kadro" style="top:28px" aria-label="Kayıtlı Kadro"><i><img src="../assets/ikon/Icon_G_KayitliKadro.png" alt=""></i><span>Kayıtlı<br>Kadro</span><em id="tK">0/3</em></button>
+        <button class="tool" data-mo="filtre" style="top:96px" aria-label="Filtre"><i><img src="../assets/ikon/Icon_G_Filtre.png" alt=""></i><span>Filtre</span></button>
+        <button class="tool" data-mo="sirala" style="top:154px" aria-label="Sırala"><i><img src="../assets/ikon/Icon_G_Sirala.png" alt=""></i><span>Sırala <b id="tS">Güç</b></span></button>
         <div class="rl" style="left:76px;top:33px">Ön hat</div>
         <div class="row" id="onA" style="left:76px;top:44px;width:236px"></div>
         <div class="rl" style="left:76px;top:123px">Arka hat</div>
@@ -128,7 +128,7 @@
 
       <!-- Sağ: düşman -->
       <section class="pn en">
-        <div class="aura"><img src="../assets/ikon/Icon_G_Civ_Roman.png" alt="">ROMA · DÜŞMAN MEDENİYET BONUSU</div>
+        <div class="aura" id="auraE"></div>
         <div class="rl" style="left:10px;top:33px">Ön hat</div>
         <div class="row" id="onE" style="left:10px;top:44px;width:236px"></div>
         <div class="rl" style="left:10px;top:123px">Arka hat</div>
@@ -152,10 +152,23 @@
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
 <script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/hikaye-veri.js"></script>
 <script>
 (function () {
   var C = [{"s": "KalkanNobetcisi", "n": "Kalkan Nöbetçisi", "c": "Piyade", "lv": 24, "p": 3834, "av": "../assets/tuval/img/527ca851546d14875f1ae7815002a20e.webp"}, {"s": "SunBin", "n": "Sun Bin", "c": "Okçu", "lv": 50, "p": 8869, "av": "../assets/tuval/img/2a8d463e69b8894c06468a8ef2ca63aa.webp"}, {"s": "Berlichingen", "n": "Berlichingen", "c": "Süvari", "lv": 28, "p": 4872, "av": "../assets/tuval/img/2efe02b209a6a7cb9d01093c8ed1fa2f.webp"}, {"s": "WilliamMarshal", "n": "William Marshal", "c": "Piyade", "lv": 33, "p": 6328, "av": "../assets/tuval/img/ded5b530362884d0547e616e8b9c20c2.webp"}, {"s": "MiyamotoMusashi", "n": "Musashi", "c": "Süvari", "lv": 46, "p": 7397, "av": "../assets/tuval/img/a1922b55460cb9291d3d5cf025971e31.webp"}, {"s": "Leonidas", "n": "Leonidas", "c": "Piyade", "lv": 55, "p": 16012, "av": "../assets/tuval/img/d10dbf40c0e53e2d1283ef630fdc8115.webp"}, {"s": "Surena", "n": "Surena", "c": "Okçu", "lv": 45, "p": 9325, "av": "../assets/tuval/img/d162887dd073aacb311b9c9bf587bd4d.webp"}, {"s": "BjornIronside", "n": "Björn Ironside", "c": "Süvari", "lv": 38, "p": 7713, "av": "../assets/tuval/img/b8eb5b278691fa23e94d0e6706e23199.webp"}, {"s": "JoanOfArc", "n": "Joan of Arc", "c": "Süvari", "lv": 42, "p": 7987, "av": "../assets/tuval/img/8cda246c356292a7bec1749df43d5c3c.webp"}, {"s": "Barbaros", "n": "Barbaros", "c": "Okçu", "lv": 40, "p": 7640, "av": "../assets/tuval/img/775b79858123b176fbdab7fe6130d81b.webp"}, {"s": "Augustus", "n": "Augustus", "c": "Piyade", "lv": 35, "p": 8554, "av": "../assets/tuval/img/bee0342b76d8015f42e2f1aa924086ce.webp"}, {"s": "CengizHan", "n": "Cengiz Han", "c": "Okçu", "lv": 60, "p": 21222, "av": "../assets/tuval/img/e8af4c9e4d55c9a6fa62510106cd0096.webp"}, {"s": "TarikBinZiyad", "n": "Tarık bin Ziyad", "c": "Süvari", "lv": 30, "p": 6864, "av": "../assets/tuval/img/807558f8fe4ce7327d606362bac98810.webp"}], E = [{"s": "Augustus", "n": "Augustus", "c": "Piyade", "lv": 35, "p": 8554, "av": "../assets/tuval/img/bee0342b76d8015f42e2f1aa924086ce.webp"}, {"s": "Sulla", "n": "Sulla", "c": "Piyade", "lv": 33, "p": 3716, "av": "../assets/tuval/img/76d9da9e689e63f42a6300a108448bb0.webp"}, {"s": "Aurelianus", "n": "Aurelianus", "c": "Süvari", "lv": 34, "p": 3496, "av": "../assets/tuval/img/7cb494c50d72cccf869b8ecc957a1645.webp"}, {"s": "MarcusAntonius", "n": "Marcus Antonius", "c": "Süvari", "lv": 31, "p": 2848, "av": "../assets/tuval/img/21be60c7e8782f9eb0820eb331f00282.webp"}, {"s": "Germanicus", "n": "Germanicus", "c": "Piyade", "lv": 32, "p": 2992, "av": "../assets/tuval/img/f577442bb1d91c318f2d1effdf8c93dd.webp"}];
+  var BONUS = {"KalkanNobetcisi": null, "SunBin": "Çin", "Berlichingen": "Alman", "WilliamMarshal": "İngiliz", "MiyamotoMusashi": "Japon", "Leonidas": "Yunan", "Surena": "Pers", "BjornIronside": "Viking", "JoanOfArc": "Fransız", "Barbaros": "Türk", "Augustus": "Roma", "CengizHan": "Moğol", "TarikBinZiyad": "Arap"};   // komutan → medeniyet (Bronz medeniyetsiz)
   var byS = {}; C.forEach(function (c) { byS[c.s] = c; });
+  function civOf(ad) { return WS_CIV.filter(function (v) { return v.n === ad; })[0]; }
+  function buyuk(s) { return s.toLocaleUpperCase('tr'); }
+  // Hikâye'den gelen seçim: ?b=bölüm&s=sahne&z=zorluk (yoksa Roma 2 · Normal örneği)
+  var Q = new URLSearchParams(location.search), qb = Q.has('b') ? Math.max(0, Math.min(11, +Q.get('b') || 0)) : 1;
+  var qs = Math.max(1, Math.min(10, +Q.get('s') || 2)), qz = ['Normal', 'Zor', 'Kahraman'].indexOf(Q.get('z')) >= 0 ? Q.get('z') : 'Normal';
+  var BOLUM = WS_CIV[qb], FINAL = qs === 10;
+  var SEVIYE = 8 + qs * 4 + (qz === 'Zor' ? 10 : qz === 'Kahraman' ? 20 : 0);
+  var HP = { 'İmparator': 244, 'Altın': 110, 'Gümüş': 93 };
+  E = BOLUM.t5.map(function (m, i) { var lv = SEVIYE + (i === 0 ? 2 : 0); return { s: m.s, n: m.n, c: m.c, lv: lv, p: lv * (HP[m.t] || 93), av: m.av }; });
+  $('ttl').textContent = BOLUM.n + ' ' + (FINAL ? 'Bölüm Finali' : qs) + ' · ' + qz;
+  $('auraE').innerHTML = '<img src="../assets/ikon/' + BOLUM.ik + '.png" alt="">' + buyuk(BOLUM.n) + ' · DÜŞMAN MEDENİYET BONUSU';
   var CLS = { 'Piyade': 'Cls_Piyade', 'Okçu': 'Cls_Okcu', 'Süvari': 'Cls_Suvari' };
   var sq = ['Leonidas', 'WilliamMarshal', 'CengizHan', 'Surena', 'SunBin'];   // sıra: ön 2, arka 3; ilk = Başkomutan
   var saved = [null, null, null];
@@ -171,6 +184,8 @@
     var h1 = '', h2 = '', g = 0;
     for (var i = 0; i < 5; i++) { var c = sq[i] ? byS[sq[i]] : null; if (c) g += c.p; (i < 2 ? (h1 += slotHtml(c, i)) : (h2 += slotHtml(c, i))); }
     $('onA').innerHTML = h1; $('arkaA').innerHTML = h2; $('guc').textContent = grp(g);
+    var bas = sq[0], cv = bas && BONUS[bas] ? civOf(BONUS[bas]) : null;   // bonus başlığı Başkomutanın medeniyetinden
+    $('auraA').innerHTML = cv ? '<img src="../assets/ikon/' + cv.ik + '.png" alt="">' + buyuk(cv.n) + ' · MEDENİYET BONUSU · BAŞKOMUTAN' : (bas ? 'MEDENİYETSİZ BAŞKOMUTAN · BONUS YOK' : 'BAŞKOMUTAN SEÇ · MEDENİYET BONUSU');
     var n = sq.filter(Boolean).length; $('sayac').textContent = n + ' / 5'; $('kc').textContent = 'Kadro ' + n + '/5';
   }
   function drawEnemy() {

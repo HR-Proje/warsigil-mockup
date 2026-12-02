@@ -38,4 +38,5 @@ function open(m){document.getElementById('modalTitle').textContent=m.title;docum
 function collect(i){mail.splice(i,1);render()}
 document.getElementById('filter').addEventListener('change',render);document.getElementById('order').addEventListener('change',()=>{descending=document.getElementById('order').value==='date';render()});document.getElementById('direction').addEventListener('pointerup',e=>{descending=!descending;e.currentTarget.textContent=descending?'↓':'↑';render()});document.getElementById('collectAll').addEventListener('pointerup',()=>{for(let i=mail.length-1;i>=0;i--)if(mail[i].hasReward)mail.splice(i,1);render()});const shade=document.getElementById('shade');document.getElementById('close').addEventListener('pointerup',()=>shade.classList.add('hidden'));shade.addEventListener('pointerup',e=>{if(e.target===shade)shade.classList.add('hidden')});
 function fit(){const s=Math.min(innerWidth/844,innerHeight/390);document.getElementById('scene').style.transform='translate('+((innerWidth-844*s)/2)+'px,'+((innerHeight-390*s)/2)+'px) scale('+s+')'}addEventListener('resize',fit);fit();render();
-</script><div id="dondur">Telefonu yatay çevir</div></body></html>
+</script><div id="dondur">Telefonu yatay çevir</div><script src="../assets/tuval/kapat.js" data-yeni></script>
+</body></html>
