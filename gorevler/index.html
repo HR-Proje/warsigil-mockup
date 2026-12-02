@@ -55,29 +55,30 @@
 (function () {
 var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
 $('kapat').addEventListener('click', function () { location.href = wsDon(); });
-var S = [['g', 'Günlük'], ['h', 'Haftalık'], ['i', 'İlerleme'], ['b', 'Başarımlar']], sec = 'g';
+var S = [['g', 'Günlük'], ['h', 'Haftalık'], ['i', 'İlerleme'], ['b', 'Başarımlar']];
+var sec = new URLSearchParams(location.search).get('sekme') === 'haftalik' ? 'h' : 'g';
+/* İlerleme ve Başarımlar vazifeler sayfasındadır; kırmızı nokta alınabilir başarım olduğunu gösterir. */
+var DIGER = { i: 'ilerleme', b: 'basarimlar' }, NOKTA = { b: true };
 var A = 'Cur_Altin', Z = 'Cur_Zumrut';
 /* [ad, alt yazı, yapılan, hedef, 2. ödül] */
 var D = {
   g: { b: 'Tüm günlük görevleri tamamla', a: 'Günlük görevler · UTC gece yarısı yenilenir', s: 'Icon_Gorevler', k: 'Item_KucukKitap', l: [['3 Kule savaşı kazan', 'Kule', 1, 3], ['Arena saldırısı yap', 'Arena', 1, 1], ['Görev ödülünü topla', 'Görev Modu', 0, 1], ['Bir komutanın yeteneğini geliştir', 'Kışla', 0, 1]] },
-  h: { b: 'Tüm haftalık görevleri tamamla', a: 'Haftalık görevler · Pazartesi sıfırlanır', s: 'Icon_Takvim', k: 'Item_OrtaKitap', l: [['Kuşatma hakkı kullan', 'Kuşatma', 2, 3], ['Kule’de 10 kat geç', 'Kule', 10, 10], ['Pazar’dan alışveriş yap', 'Pazar', 0, 3], ['Fetih Yarışı puanı kazan', 'Etkinlik', 120, 500]] },
-  i: { b: 'İlerleme vazifeleri', a: 'Sıralı görev zinciri · zincir sonu: Altın komutan', s: 'Icon_Ilerleme', k: 'Icon_KomutanPaketi', l: [['Sıradaki vazife: 1 komutanı yükselt', 'Adım 12', 0, 1], ['Hikâyede sahne geç', 'Adım 13 · kilitli', 0, 1], ['Zincir ödülü: Altın komutan', 'Son adım', 12, 40]] },
-  b: { b: 'Başarımlar', a: 'Tek seferlik hedefler · tamamlanınca Zümrüt', s: 'Icon_Basarimlar', k: Z, l: [['Koleksiyon', '3 başarım', 1, 3], ['İlerleme', '3 başarım', 0, 3], ['Savaş', '3 başarım', 3, 3], ['Ekonomi · Ustalık', '5 başarım', 0, 5]] }
+  h: { b: 'Tüm haftalık görevleri tamamla', a: 'Haftalık görevler · Pazartesi sıfırlanır', s: 'Icon_Takvim', k: 'Item_OrtaKitap', l: [['Kuşatma hakkı kullan', 'Kuşatma', 2, 3], ['Kule’de 10 kat geç', 'Kule', 10, 10], ['Pazar’dan alışveriş yap', 'Pazar', 0, 3], ['Fetih Yarışı puanı kazan', 'Etkinlik', 120, 500]] }
 };
 var alindi = {};
 function yv(i, n) { return '<span class="yv"><img src="' + I + i + '.png" alt="">' + n + '</span>'; }
 function hazir(x, i) { return x[2] >= x[3] && !alindi[sec + i]; }
 function ciz() {
   var d = D[sec], bitti = d.l.filter(function (x) { return x[2] >= x[3]; }).length;
-  $('ray').innerHTML = S.map(function (x) { return '<button class="btn ' + (sec === x[0] ? 'b-gold' : 'b-ghost') + '" data-s="' + x[0] + '">' + x[1] + (D[x[0]].l.some(function (y, i) { return y[2] >= y[3] && !alindi[x[0] + i]; }) ? '<i></i>' : '') + '</button>'; }).join('');
+  $('ray').innerHTML = S.map(function (x) { return '<button class="btn ' + (sec === x[0] ? 'b-gold' : 'b-ghost') + '" data-s="' + x[0] + '">' + x[1] + ((D[x[0]] ? D[x[0]].l.some(function (y, i) { return y[2] >= y[3] && !alindi[x[0] + i]; }) : NOKTA[x[0]]) ? '<i></i>' : '') + '</button>'; }).join('');
   $('oz').innerHTML = '<img src="' + I + d.s + '.png" alt=""><div class="ad">' + d.b + '<b class="cb"><u style="width:' + bitti / d.l.length * 100 + '%"></u></b><span>' + d.a + ' · ' + bitti + '/' + d.l.length + '</span></div>' + yv(A, '20.000') + yv(Z, '30') + '<button class="btn b-off kb">Al</button>';
-  $('lst').innerHTML = d.l.map(function (x, i) { var h = hazir(x, i); return '<article class="gs pnl2"><div class="ad">' + x[0] + '<b class="cb"><u style="width:' + Math.min(100, x[2] / x[3] * 100) + '%"></u></b><span>' + x[1] + ' · ' + x[2] + '/' + x[3] + '</span></div>' + yv(A, '5.000') + yv(d.k, '1') + '<button class="btn kb ' + (h ? 'b-emer' : alindi[sec + i] ? 'b-off' : 'b-gold') + '" data-i="' + i + '">' + (h ? 'Al' : alindi[sec + i] ? 'Alındı' : sec === 'b' ? 'Aç' : 'Git') + '</button></article>'; }).join('');
+  $('lst').innerHTML = d.l.map(function (x, i) { var h = hazir(x, i); return '<article class="gs pnl2"><div class="ad">' + x[0] + '<b class="cb"><u style="width:' + Math.min(100, x[2] / x[3] * 100) + '%"></u></b><span>' + x[1] + ' · ' + x[2] + '/' + x[3] + '</span></div>' + yv(A, '5.000') + yv(d.k, '1') + '<button class="btn kb ' + (h ? 'b-emer' : alindi[sec + i] ? 'b-off' : 'b-gold') + '" data-i="' + i + '">' + (h ? 'Al' : alindi[sec + i] ? 'Alındı' : 'Git') + '</button></article>'; }).join('');
 }
 var sr = WS.surukle($('lst'), 'y');
 oyun.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b || sr.moved) return;
-  if (b.dataset.s) { sec = b.dataset.s; $('lst').scrollTop = 0; }
-  else if (b.dataset.i) { var i = +b.dataset.i, x = D[sec].l[i]; if (hazir(x, i)) { alindi[sec + i] = 1; WS.toast('Ödül alındı'); } else if (sec === 'b') { location.href = '../vazifeler-basarimlar/'; return; } else WS.toast(alindi[sec + i] ? 'Alındı' : 'İlgili ekran açılır: ' + x[1]); }
+  if (b.dataset.s) { if (DIGER[b.dataset.s]) return location.replace('../vazifeler-basarimlar/?sekme=' + DIGER[b.dataset.s]); sec = b.dataset.s; $('lst').scrollTop = 0; }
+  else if (b.dataset.i) { var i = +b.dataset.i, x = D[sec].l[i]; if (hazir(x, i)) { alindi[sec + i] = 1; WS.toast('Ödül alındı'); } else WS.toast(alindi[sec + i] ? 'Alındı' : 'İlgili ekran açılır: ' + x[1]); }
   else if (b.id === 'hepsi') { var n = 0; D[sec].l.forEach(function (x, i) { if (hazir(x, i)) { alindi[sec + i] = 1; n++; } }); WS.toast(n ? n + ' ödül alındı' : 'Alınabilir ödül yok'); }
   else if (b.closest('#oz')) WS.toast('Tümü tamamlanınca alınır');
   else return;

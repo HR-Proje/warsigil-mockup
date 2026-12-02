@@ -54,11 +54,12 @@
 (function () {
 var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
 $('kapat').addEventListener('click', function () { location.href = wsDon(); });
-var S = [['g', 'Günlük'], ['h', 'Haftalık'], ['i', 'İlerleme'], ['b', 'Başarımlar']], sec = 'i', kat = 'Koleksiyon', durum = {};
+var S = [['g', 'Günlük'], ['h', 'Haftalık'], ['i', 'İlerleme'], ['b', 'Başarımlar']], kat = 'Koleksiyon', durum = {};
+var sec = new URLSearchParams(location.search).get('sekme') === 'basarimlar' ? 'b' : 'i';
+/* Günlük ve Haftalık görevler sayfasındadır. */
+var DIGER = { g: 'gunluk', h: 'haftalik' };
 var IC = { 'Altın': 'Cur_Altin', 'Zümrüt': 'Cur_Zumrut', 'Madalya': 'Cur_Madalya', 'Tecrübe': 'Item_OrtaKitap', 'Sezon Puanı': 'Cur_SezonJetonu', 'Altın komutan': 'Icon_KomutanPaketi' };
 var D = {
-  g: ['Tüm Günlük Görevleri Tamamla', 'Yenilenme: UTC gece yarısı', [['Arena savaşı yap', 1, 1, ['Zümrüt', 'Tecrübe']], ['Kule’de kat geç', 0, 1, ['Altın', 'Tecrübe']], ['Bir komutanın yeteneğini geliştir', 0, 1, ['Zümrüt', 'Tecrübe']], ['Görev Modu ödülünü topla', 0, 1, ['Altın', 'Tecrübe']]]],
-  h: ['Haftalık Görevler', 'Yenilenme: Pazartesi', [['Günlük görevleri tamamla', 4, 7, ['Sezon Puanı', 'Tecrübe']], ['Bir komutanı geliştir', 1, 1, ['Altın', 'Tecrübe']], ['Kuşatma hakkını kullan', 2, 3, ['Madalya', 'Tecrübe']]]],
   i: ['İlerleme Vazifeleri', 'Zincir sonu ödülü: Altın komutan', [['12. adım · 1 komutanı 20. seviyeye yükselt', 0, 1, ['Altın', 'Zümrüt']], ['13. adım · Hikâyede 2 sahne geç', -1, 2, ['Altın', 'Tecrübe']], ['Zincirin sonu', -1, 40, ['Altın komutan']]]]
 };
 var B = {
@@ -79,8 +80,8 @@ function ciz() {
     $('lst').innerHTML = B[kat].map(function (t) { return satir(t, 'Tek seferlik', -1, ['Zümrüt'], dugme('b' + t, durum['b' + t] ? 'Takipte' : 'İncele', durum['b' + t] ? 'b-off' : 'b-gold')); }).join('');
     return;
   }
-  var d = D[sec], l = d[2], bitti = l.filter(function (x) { return x[1] >= x[2]; }).length;
-  $('ara').innerHTML = '<div class="oz pnl2"><img src="' + I + (sec === 'i' ? 'Icon_Ilerleme' : sec === 'h' ? 'Icon_Takvim' : 'Icon_Gorevler') + '.png" alt="" style="width:44px;height:44px;object-fit:contain"><div class="ad">' + d[0] + (sec === 'i' ? '<b class="cb"><u style="width:28%"></u></b><span>11 / 40 adım · ' + d[1] + '</span></div>' + yv('Altın komutan') : '<b class="cb"><u style="width:' + bitti / l.length * 100 + '%"></u></b><span>' + bitti + ' / ' + l.length + ' · ' + d[1] + '</span></div>' + yv('Zümrüt') + '<button class="btn kb b-off">Al</button>') + '</div>';
+  var d = D[sec], l = d[2];
+  $('ara').innerHTML = '<div class="oz pnl2"><img src="' + I + 'Icon_Ilerleme.png" alt="" style="width:44px;height:44px;object-fit:contain"><div class="ad">' + d[0] + '<b class="cb"><u style="width:28%"></u></b><span>11 / 40 adım · ' + d[1] + '</span></div>' + yv('Altın komutan') + '</div>';
   $('lst').innerHTML = l.map(function (x, i) {
     var k = sec + i, kilit = x[1] < 0, tam = x[1] >= x[2];
     var dg = kilit ? '<button class="btn kb b-off">Kilitli</button>' : durum[k] ? dugme(k, 'Alındı', 'b-off') : tam ? dugme(k, 'Al', 'b-emer') : dugme(k, 'Git', 'b-gold');
@@ -90,7 +91,7 @@ function ciz() {
 var sr = WS.surukle($('lst'), 'y');
 oyun.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b || sr.moved) return;
-  if (b.dataset.s) { sec = b.dataset.s; $('lst').scrollTop = 0; }
+  if (b.dataset.s) { if (DIGER[b.dataset.s]) return location.replace('../gorevler/?sekme=' + DIGER[b.dataset.s]); sec = b.dataset.s; $('lst').scrollTop = 0; }
   else if (b.dataset.kat) kat = b.dataset.kat;
   else if (b.dataset.y === 'Al') { durum[b.dataset.k] = 1; WS.toast('Ödül alındı'); }
   else if (b.dataset.y === 'İncele') durum[b.dataset.k] = 1;
