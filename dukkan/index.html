@@ -54,7 +54,7 @@
 </head>
 <body>
 <div id="alan"><div id="sahne"><div id="oyun" class="ws">
-  <div class="bg"></div><div class="bgyok">Görsel gerekli: Bg_Dukkan.png (844×390)</div>
+  <div class="bg" style="background:linear-gradient(rgba(6,10,22,.22),rgba(6,10,22,.38)),url(../assets/oyun/bg_dukkan.webp) center/cover"></div>
   <div class="ust"></div>
   <div class="cz bas1">Dükkân</div>
   <a id="liste" href="../">← Liste</a>
@@ -103,7 +103,7 @@
       h = '<div class="iki">' + [['Günlük Komutan Hediyesi', P.hed, 'Her gün bir kez'], ['Haftalık Ücretsiz Paket', P.nor, 'Haftada bir kez']].map(function (x) { return '<div class="uc pnl2"><img src="' + x[1] + '" alt=""><div><b>' + x[0] + '</b>' + x[2] + '</div><button class="btn ' + (alindi[x[0]] ? 'b-off' : 'b-emer') + '" data-al="' + x[0] + '">' + (alindi[x[0]] ? 'Alındı' : 'Ücretsiz Aç') + '</button></div>'; }).join('') + '</div>';
     } else {
       var n = 0; while (alindi['Basamak ' + (n + 1)]) n++;
-      h = '<div class="bs">' + Array.apply(null, Array(10)).map(function (_, i) { var son = i === 9, ad = 'Basamak ' + (i + 1); return '<article class="kt pnl2"><h3>' + (i + 1) + '. Basamak</h3><div class="gv">' + (son ? '<span class="eksik"><b>Görsel gerekli</b>Gizemli Paket</span>' : '<img src="' + (i % 3 === 2 ? P.a : P.z) + '" alt="">') + '</div><div class="al"><button class="btn ' + (alindi[ad] ? 'b-off' : i === n ? 'b-emer' : 'b-ghost') + '" data-al="' + ad + '" data-n="' + i + '">' + (alindi[ad] ? '✓' : 'İzle') + '</button></div></article>'; }).join('') + '</div>';
+      h = '<div class="bs">' + Array.apply(null, Array(10)).map(function (_, i) { var son = i === 9, ad = 'Basamak ' + (i + 1); return '<article class="kt pnl2"><h3>' + (i + 1) + '. Basamak</h3><div class="gv">' + (son ? '<img src="../assets/oyun/icon_gizemlipaket.webp" alt="Gizemli Paket">' : '<img src="' + (i % 3 === 2 ? P.a : P.z) + '" alt="">') + '</div><div class="al"><button class="btn ' + (alindi[ad] ? 'b-off' : i === n ? 'b-emer' : 'b-ghost') + '" data-al="' + ad + '" data-n="' + i + '">' + (alindi[ad] ? '✓' : 'İzle') + '</button></div></article>'; }).join('') + '</div>';
     }
     $('ic').innerHTML = h;
     var y = $('yat'); if (y) yatSurukle = WS.surukle(y, 'x');
