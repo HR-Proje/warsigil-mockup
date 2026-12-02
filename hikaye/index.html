@@ -12,8 +12,7 @@
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
 .bg{position:absolute;inset:0;background:#070B18 center/cover no-repeat}
-.bgd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,18,.6),rgba(5,8,18,.4) 40%,rgba(5,8,18,.75))}
-.top{position:absolute;left:0;right:0;top:0;height:44px;background:linear-gradient(180deg,rgba(6,10,22,.95),rgba(6,10,22,.75));box-shadow:inset 0 -1px 0 #8A6420;z-index:2}
+.bgd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,18,.6),rgba(5,8,18,.4) 40%,rgba(5,8,18,.75))}.top{position:absolute;left:0;right:0;top:0;height:44px;background:linear-gradient(180deg,rgba(6,10,22,.95),rgba(6,10,22,.75));box-shadow:inset 0 -1px 0 #8A6420;z-index:2}
 .ttl{position:absolute;left:16px;top:9px;font-size:20px;font-weight:900;color:#F6D88E;letter-spacing:.08em;white-space:nowrap;z-index:3}
 .scr{position:absolute;inset:0}
 .scr.off{display:none}
@@ -282,10 +281,13 @@
   $('oyun').addEventListener('click', function (e) { if (!e.target.closest('.pop,#dfb,#dfb2')) { $('pop1').classList.remove('a'); $('pop2').classList.remove('a'); } });
 
   // ---- bölüm (sahne listesi) ----
+  // harita ekranında eski dünya haritası, bölüm ekranında o medeniyetin salonu
+  function arka(url) { $('bg').style.backgroundImage = 'url(' + url + ')'; }
+  function haritaArka() { arka('../assets/oyun/bg_hikaye_harita.webp'); }
   function openBolum(i) {
     sel = i; var c = CIV[i]; $('bb').style.display = 'none';
     $('harita').classList.add('off'); $('bolum').classList.remove('off');
-    $('bg').style.backgroundImage = 'url(../assets/tuval/img/' + c.bg + ')'; $('ttl').textContent = c.n;
+    arka('../assets/tuval/img/' + c.bg); $('ttl').textContent = c.n;
     $('rwi').innerHTML = '<img src="../assets/ikon/Cur_Altin.png" alt=""><img src="../assets/ikon/Item_OrtaKitap.png" alt=""><img src="../assets/ikon/Cur_Zumrut.png" alt="">';
     $('rt1').innerHTML = '<b>İlk tamamlama</b> Altın, tecrübe<br><b>Tekrar</b> Altın, tecrübe, Zümrüt';
     $('rt3').innerHTML = '<b>Bölüm Finali</b><br>Altın, Zümrüt, 100 Madalya';
@@ -294,7 +296,7 @@
     var s = stars(i); $('rt4').innerHTML = '<b>Bölüm yıldızları</b><div class="mb"><i style="width:' + Math.round(164 * s / 30) + 'px"></i></div>★ ' + s + ' / 30';
     drawList(); lst.scrollTop = Math.max(0, (done(i) - 2) * 76);
   }
-  function backMap() { $('bb').style.display = ''; $('bolum').classList.add('off'); $('harita').classList.remove('off'); $('bg').style.backgroundImage = 'url(../assets/tuval/img/' + CIV[0].bg + ')'; $('ttl').textContent = 'Hikâye'; drawMap(); }
+  function backMap() { $('bb').style.display = ''; $('bolum').classList.add('off'); $('harita').classList.remove('off'); haritaArka(); $('ttl').textContent = 'Hikâye'; drawMap(); }
   function team(c, boss, n) {
     var lb = 8 + n * 4 + (dif === 'Zor' ? 10 : dif === 'Kahraman' ? 20 : 0);
     return c.t5.map(function (m, k) {
@@ -324,7 +326,7 @@
     cur = sel; location.href = '../kadro-hazirlik/?b=' + sel + '&s=' + b.dataset.n + '&z=' + encodeURIComponent(dif);
   });
   $('kapat').addEventListener('click', function () { if (!$('bolum').classList.contains('off')) backMap(); else location.href = wsDon(); });
-  $('bg').style.backgroundImage = 'url(../assets/tuval/img/' + CIV[0].bg + ')';
+  haritaArka();
   drawMap(); nokta();
 })();
 </script>
