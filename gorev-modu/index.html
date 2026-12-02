@@ -13,44 +13,63 @@
 <style>
 .alanh{position:absolute;left:0;right:0;top:44px;bottom:0;cursor:grab}
 .harita{position:relative;width:844px;height:563px;background:url(../assets/oyun/harita_sefer.webp) 0 0/844px 563px no-repeat}
-.im{position:absolute;width:56px;height:64px;padding:0;background:none;border:0;cursor:pointer;color:#F6D88E}
-.im i{position:absolute;left:4px;top:0;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(120% 120% at 50% 18%,#33467A,#0A1022);box-shadow:0 0 0 2px #C9A04E,0 6px 10px rgba(0,0,0,.65)}
-.im i img{width:34px;height:34px;object-fit:contain}
-.im b{position:absolute;left:8px;top:47px;width:40px;height:17px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(6,10,22,.92);box-shadow:inset 0 0 0 1px #C9A04E;font-size:11px}
+.im{position:absolute;width:104px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;background:none;border:0;cursor:pointer;color:#F6D88E}
+.im i{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(120% 120% at 50% 18%,#33467A,#0A1022);box-shadow:0 0 0 2px #C9A04E,0 6px 10px rgba(0,0,0,.65)}
+.im i img{width:30px;height:30px;object-fit:contain}
+.im b,.im small{padding:0 7px;border-radius:999px;background:rgba(6,10,22,.92);font-size:11px;line-height:15px;font-weight:700;white-space:nowrap}
+.im small{box-shadow:inset 0 0 0 1px #C9A04E;color:#F4ECD8;font-size:10.5px}
 .im.bitti i{box-shadow:0 0 0 2px #FFD37A,0 0 14px 3px rgba(255,200,90,.85)}
-.im.bitti:after{content:"Topla";position:absolute;left:6px;top:-18px;padding:1px 8px;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#B98222);color:#2A1D06;font-size:11px;font-weight:800}
-.im.yolda i{filter:saturate(.4)}.im.yolda:after{content:"Seferde";position:absolute;left:2px;top:-18px;padding:1px 6px;border-radius:999px;background:rgba(6,10,22,.92);color:#A9B4D0;font-size:10.5px;font-weight:800}
-.bol{position:absolute;left:12px;top:52px;width:190px;padding:7px 10px;text-align:center}
-.bol h3{margin:0;font-size:13px;color:#F6D88E}
-.bol div{margin-top:3px;font-size:11px;font-weight:600;color:#C9D1E6}
-.bol i{display:inline-block;width:13px;height:13px;margin-left:5px;border-radius:50%;vertical-align:-2px;box-shadow:inset 0 0 0 1px #C9A04E;background:#121B33}
-.bol i.d{background:#2FA777}
-.muh{position:absolute;right:8px;top:52px;display:flex;gap:6px;padding:6px}
-.muh.pnl2{position:absolute}
-.muh button{width:62px;height:60px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 0;background:none;border:0;color:#F4ECD8;font-size:10.5px;font-weight:700;cursor:pointer}
-.muh img{width:30px;height:30px}
+.im.bitti:after{content:"Topla";position:absolute;top:-18px;padding:1px 8px;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#B98222);color:#2A1D06;font-size:11px;font-weight:800}
+.im.yolda i{filter:saturate(.4)}.im.yolda:after{content:"Seferde";position:absolute;top:-18px;padding:1px 6px;border-radius:999px;background:rgba(6,10,22,.92);color:#A9B4D0;font-size:10.5px;font-weight:800}
+.slotlar,.muh{top:50px;display:flex;gap:5px;padding:5px}
+.slotlar{left:8px}.muh{right:8px}
+.slotlar button,.muh button{height:46px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 4px;border:0;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.5);color:#F4ECD8;font-size:11px;font-weight:700;line-height:13px;text-align:left;white-space:nowrap;cursor:pointer}
+.slotlar button{width:104px;flex-direction:column;gap:2px;text-align:center}
+.slotlar small,.muh small{display:block;font-size:10.5px;font-weight:600;color:#A9B4D0}
+.slotlar .bitti{box-shadow:inset 0 0 0 1px #FFD37A,0 0 8px rgba(255,200,90,.7)}.slotlar .bitti small{color:#FFE9AE;font-weight:800}
+.slotlar .bos{border:1px dashed rgba(201,160,78,.7);box-shadow:none}
+.slotlar .kilit{opacity:.85;background:rgba(3,6,14,.85)}.slotlar .kilit span{display:flex;align-items:center;gap:3px}.slotlar .kilit img{width:13px;height:13px}.slotlar .kilit small{color:#F6D88E}
+.muh button{width:102px}
+.muh img{width:28px;height:28px}
+.bolge{position:absolute;left:346px;width:160px;top:68px;text-align:center;font-size:13px;color:#F6D88E;pointer-events:none}
 .lej{position:absolute;left:12px;bottom:8px;padding:3px 10px;border-radius:999px;background:rgba(6,10,22,.85);font-size:11px;font-weight:700;color:#C9D1E6;pointer-events:none}
 .lej span{margin-left:10px}
 .gd{display:flex;gap:14px;text-align:left}
-.gd .s{flex:1}
-.gd .r{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid rgba(201,160,78,.25);font-size:12px;font-weight:600;color:#C9D1E6}
-.gd .r b{color:#F4ECD8}
-.gd .od{justify-content:flex-start;gap:6px;margin-top:5px}
-.gd .od>div{width:70px;padding:4px 2px}
-.gd .od img{height:28px}
-.gd .y{width:150px;flex:none;text-align:center;font-size:11px;font-weight:600;color:#A9B4D0}
-.gd .y .kk{width:96px;height:144px;margin:4px auto 6px;display:block;cursor:default}
+.gd .s{flex:1;min-width:0}
+.gd .y{flex:none;text-align:center;font-size:11px;font-weight:600;color:#A9B4D0}
 .dlg .gd .btn{height:34px;font-size:12.5px;font-weight:800}
-.sans{position:relative;height:22px;margin:2px 0 10px;border-radius:999px;background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px #6B4E1C;overflow:hidden;font-size:12px;font-weight:800;line-height:22px}
+.alt{font-size:11.5px;font-weight:600;color:#A9B4D0}
+.sure{display:flex;align-items:baseline;gap:6px;margin:3px 0 4px;font-size:12px;font-weight:600;color:#C9D1E6}
+.sure s{color:#8791AE}.sure b{color:#F4ECD8;font-size:13.5px}.sure em{margin-left:auto;font-style:normal;color:#8FE3BB;font-size:11px}
+.ks{display:flex;align-items:center;gap:6px;height:23px;border-top:1px solid rgba(201,160,78,.25);font-size:11.5px;font-weight:600;color:#C9D1E6;white-space:nowrap}
+.ks .is{flex:none;width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8791AE;position:relative}
+.ks.tam .is{background:#2FA777;box-shadow:inset 0 0 0 1px #EAD29A}
+.ks.tam .is:after{content:"";position:absolute;left:5px;top:2.5px;width:3px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ks.yarim .is{background:linear-gradient(90deg,#2FA777 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px #2FA777}
+.ks.tam{color:#F4ECD8}
+.ks .tur{flex:none;width:56px;font-size:10.5px;color:#F6D88E}
+.ks .m{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ks .il{font-size:10.5px;color:#A9B4D0}
+.ks .ag{flex:none;width:32px;text-align:right;font-weight:800;color:#F4ECD8}
+.sans{position:relative;height:19px;margin:3px 0 5px;border-radius:999px;background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px #6B4E1C;overflow:hidden;font-size:11.5px;font-weight:800;line-height:19px;text-align:center}
 .sans i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#43DDA0,#0A4A32)}
 .sans span{position:relative}
-.yuva{display:flex;justify-content:center;gap:8px;height:84px}
-.yuva .kk{width:56px;height:84px}
-.bos{width:56px;height:84px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px dashed rgba(201,160,78,.6);background:rgba(6,10,22,.5);font-size:22px;color:#C9A04E}
-.fl{display:flex;justify-content:space-between;margin:7px 2px 4px;font-size:11px;font-weight:700;color:#A9B4D0}
-.kad{height:84px;cursor:grab}
+.odl{display:flex;gap:5px}
+.odl>div{flex:1;padding:3px 2px 2px;border-radius:7px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.5);text-align:center;font-size:10.5px;font-weight:600;line-height:13px;color:#A9B4D0}
+.odl img{display:block;width:24px;height:22px;object-fit:contain;margin:0 auto}
+.odl b{display:block;font-size:13px;line-height:15px;color:#F4ECD8}
+.frm{margin:4px 0 3px;font-size:10.5px;font-weight:700;color:#F6D88E}
+.sns{display:flex;justify-content:space-between;gap:8px;border-top:1px solid rgba(201,160,78,.25);padding-top:3px;font-size:11px;font-weight:700;color:#C9D1E6;line-height:15px}
+.yuva{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.yuva .kk,.yuva .bs{width:50px;height:75px}
+.yuva .kk{cursor:pointer}
+.bs{display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px dashed rgba(201,160,78,.6);background:rgba(6,10,22,.5);font-size:20px;color:#C9A04E}
+.fl{display:flex;justify-content:space-between;margin:9px 2px 4px;font-size:11px;font-weight:700;color:#A9B4D0}
+.kad{height:82px;cursor:grab}
 .kad>div{display:flex;gap:6px;width:max-content;padding:2px}
 .kad .kk{width:52px;height:78px;cursor:pointer}
+.kad .kk.gorevde img{filter:grayscale(1) brightness(.5)}
+.kad .kk.gorevde:after{content:"Görevde";position:absolute;left:0;right:0;top:31px;background:rgba(6,10,22,.9);font-size:10px;font-weight:800;color:#F6D88E;line-height:14px}
 .mh{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(201,160,78,.25);text-align:left;font-size:12px;font-weight:600;color:#C9D1E6}
 .mh img{width:40px;height:40px}.mh div{flex:1}.mh b{display:block;color:#F6D88E}
 </style>
@@ -61,11 +80,12 @@
   <div class="ust"></div>
   <div class="cz bas1">Sefer Çadırı</div>
   <a id="liste" href="../">← Liste</a>
-  <div class="hap" style="left:492px"><img src="../assets/ikon/Icon_Sefer.png" alt="Hak">Hak ∞</div>
+  <div class="hap" style="left:492px"><img src="../assets/ikon/Icon_Sefer.png" alt=""><span id="slothap"></span></div>
   <div class="hap" style="left:590px"><i>+</i><img src="../assets/ikon/Cur_Altin.png" alt="Altın">4,95M</div>
   <div class="hap" style="left:690px"><i>+</i><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt">1.260</div>
   <button class="ws-x" id="kapat" aria-label="Kapat"></button>
-  <div class="bol pnl2"><h3 class="cz">Batı Sınırı</h3><div>Etkin seferler<i class="d"></i><i></i><i></i></div></div>
+  <div class="slotlar pnl2" id="slotlar"></div>
+  <div class="bolge cz ts">Batı Sınırı</div>
   <div class="muh pnl2" id="muh"></div>
   <div class="lej">Haritayı sürükle<span style="color:#FFE9AE">● Tamamlandı</span></div>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
@@ -75,46 +95,143 @@
 <script>
 (function () {
   var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/';
-  var MUHUR = [['yol', 'Yol', 'Görev süresi kısalır'], ['ganimet', 'Ganimet', 'Ganimet şansı artar'], ['kervan', 'Kervan', 'Sabit ödül artar']];
+  /* GDD 03 Bölüm 3. Mühürler örnekte Sv 1: Yol süre -%10, Ganimet şansı ×1,10, Kervan sabit ödül +%5. */
+  var MUHUR = [['yol', 'Yol', 'Görev süresi kısalır', 'süre -%10'], ['ganimet', 'Ganimet', 'Ganimet şansı artar', 'şans ×1,10'], ['kervan', 'Kervan', 'Sabit ödül artar', 'ödül +%5']];
+  var YOL = 0.10, GANIMET = 1.10, KERVAN = 0.05, TABAN = 0.40;
+  var SURE = {
+    1: { kat: 'Kısa', muhur: 2, gan: 0, odul: [['Cur_Altin', 'Altın', 8000], ['Item_KucukKitap', 'Küçük Kitap', 1]] },
+    4: { kat: 'Orta', muhur: 5, gan: 0, odul: [['Cur_Altin', 'Altın', 20000], ['Cur_Zumrut', 'Zümrüt', 10], ['Item_KucukKitap', 'Küçük Kitap', 2], ['Cur_Madalya_Kucuk', 'Madalya', 1]] },
+    8: { kat: 'Uzun', muhur: 8, gan: 0, odul: [['Cur_Altin', 'Altın', 30000], ['Cur_Zumrut', 'Zümrüt', 25], ['Item_OrtaKitap', 'Orta Kitap', 1], ['Cur_Madalya_Kucuk', 'Madalya', 2]] },
+    24: { kat: 'Günlük', muhur: 12, gan: 4, odul: [['Cur_Altin', 'Altın', 60000], ['Cur_Zumrut', 'Zümrüt', 60], ['Item_BuyukKitap', 'Büyük Kitap', 1], ['Cur_Madalya_Kucuk', 'Madalya', 5]] }
+  };
+  /* Koşullar: her görevde ağırlık toplamı %100. */
+  function sinif(c, n, w) { return { tur: 'Sınıf', c: c, n: n, w: w }; }
+  function med(v, per, w) { return { tur: 'Medeniyet', v: v, per: per, w: w }; }
+  function tier(t, n, w) { return { tur: 'Tier', t: t, n: n, w: w }; }
+  function lv(min, w) { return { tur: 'Seviye', min: min, w: w }; }
+  function fus(min, w) { return { tur: 'Seviye', f: true, min: min, w: w }; }
+  function ozel(s, w) { return { tur: 'Komutan', s: s, w: w }; }
   var GOREV = [
-    { ad: 'Kervan Yolu', alt: 'Sınır yolundaki kervana eşlik et.', m: 'kervan', x: 190, y: 190, d: 'uygun' },
-    { ad: 'Gözcü Kulesi', alt: 'Görev tamamlandı. Ödüllerini al.', m: 'yol', x: 420, y: 270, d: 'bitti' },
-    { ad: 'Kuzey Geçidi', alt: 'Geçidi ganimet peşindeki akıncılardan temizle.', m: 'ganimet', x: 640, y: 262, d: 'uygun' },
-    { ad: 'Güney Limanı', alt: 'Limana giden yolu aç.', m: 'yol', x: 300, y: 420, d: 'uygun' }];
-  var KADRO = (window.WS_KOMUTAN || []).slice().sort(function (a, b) { return (a.c === 'Süvari' ? 0 : 1) - (b.c === 'Süvari' ? 0 : 1); });
-  var sec = 0, takim = [];
-  function harita() {
-    $('harita').innerHTML = GOREV.map(function (g, i) { return '<button class="im ' + (g.d === 'uygun' ? '' : g.d) + '" data-g="' + i + '" style="left:' + g.x + 'px;top:' + g.y + 'px" aria-label="' + g.ad + '"><i><img src="' + O + 'muhur_' + g.m + '.webp" alt=""></i><b>0' + (i + 1) + '</b></button>'; }).join('');
+    { ad: 'Kervan Yolu', alt: 'Sınır yolundaki kervana eşlik et.', saat: 4, x: 40, y: 180, k: [sinif('Süvari', 2, 40), med('Türk', 15, 30), lv(30, 30)] },
+    { ad: 'Gözcü Kulesi', alt: 'Kuledeki nöbeti devral.', saat: 1, x: 250, y: 180, k: [sinif('Okçu', 1, 60), lv(25, 40)] },
+    { ad: 'Kuzey Geçidi', alt: 'Geçidi akıncılardan temizle.', saat: 8, x: 460, y: 180, k: [tier('Altın', 1, 30), med('Viking', 20, 40), sinif('Piyade', 2, 30)] },
+    { ad: 'Güney Limanı', alt: 'Limana giden yolu aç.', saat: 24, x: 670, y: 180, k: [ozel('Surena', 30), tier('Altın', 2, 40), fus(4, 30)] },
+    { ad: 'Tuz Yolu', alt: 'Tuz yüklü arabaları koru.', saat: 1, x: 100, y: 285, k: [tier('Gümüş', 1, 100)] },
+    { ad: 'Taş Köprü', alt: 'Köprünün onarımına gözcülük et.', saat: 4, x: 310, y: 285, k: [ozel('Leonidas', 25), sinif('Piyade', 2, 45), med('Yunan', 15, 30)] },
+    { ad: 'Dağ Karakolu', alt: 'Karakola erzak ulaştır.', saat: 8, x: 520, y: 285, k: [lv(40, 50), sinif('Süvari', 1, 50)] },
+    { ad: 'Sınır Kalesi', alt: 'Kalenin savunmasını güçlendir.', saat: 24, x: 722, y: 285, k: [tier('Altın', 1, 30), med('Japon', 20, 40), lv(35, 30)] }];
+  GOREV.forEach(function (g) { g.d = 'uygun'; g.takim = []; });
+
+  /* Slotlar: hesap seviyesi 1 / 3 / 5 (GDD 03 "Seviyeyle açılan içerikler"). Biten sefer ödülü toplanana kadar slotu tutar. */
+  var SLOT_SV = [1, 3, 5], ACIK = SLOT_SV.filter(function (s) { return WS.sv >= s; }).length;
+  [[1, 'bitti', ['SunBin']], [2, 'yolda', ['BjornIronside', 'WilliamMarshal', 'KalkanNobetcisi']]].slice(0, ACIK).forEach(function (a, i) {
+    var g = GOREV[a[0]]; g.d = a[1]; g.takim = a[2]; g.slot = i; if (g.d === 'yolda') g.kalan = '2 sa 10 dk';
+  });
+  function aktif() { return GOREV.filter(function (g) { return g.d !== 'uygun'; }); }
+  function bosSlot() { var dolu = aktif().map(function (g) { return g.slot; }); for (var i = 0; i < ACIK; i++) if (dolu.indexOf(i) < 0) return i; return -1; }
+
+  var SIRA = { 'Bronz': 0, 'Gümüş': 1, 'Altın': 2, 'İmparator': 3 };
+  function uyar(k, c) { return k.tur === 'Sınıf' ? c.c === k.c : k.tur === 'Medeniyet' ? c.v === k.v : k.tur === 'Tier' ? SIRA[c.t] >= SIRA[k.t] : k.tur === 'Komutan' ? c.s === k.s : c[k.f ? 'F' : 'lv'] >= k.min; }
+  function ondalik(v) { return String(Math.round(v * 10) / 10).replace('.', ','); }
+  function olc(k, ek) {
+    var n = ek.filter(function (c) { return uyar(k, c); }).length;
+    if (k.tur === 'Sınıf') return { m: 'En az ' + k.n + ' ' + k.c, p: n >= k.n ? k.w : 0, il: n + '/' + k.n };
+    if (k.tur === 'Medeniyet') { var p = Math.min(k.w, n * k.per); return { m: k.v + ' komutanı başına %' + k.per + ', en çok %' + k.w, p: p, il: p && p < k.w ? '+%' + p : '' }; }
+    if (k.tur === 'Tier') return { m: k.t + ' veya üstü en az ' + k.n + ' komutan', p: n >= k.n ? k.w : 0, il: n + '/' + k.n };
+    if (k.tur === 'Komutan') return { m: WS.komutan(k.s).n + ' gönderilirse', p: n ? k.w : 0, il: '' };
+    var ort = ek.length ? ek.reduce(function (t, c) { return t + c[k.f ? 'F' : 'lv']; }, 0) / ek.length : 0;
+    return { m: 'Ortalama ' + (k.f ? 'F' : 'Lv ') + k.min + ' ve üzeri', p: ek.length && ort >= k.min ? k.w : 0, il: ek.length ? 'ort. ' + ondalik(ort) : '' };
   }
-  $('muh').innerHTML = MUHUR.map(function (m) { return '<button data-p="muhur"><img src="' + O + 'muhur_' + m[0] + '.webp" alt="">' + m[1] + ' · Sv 1</button>'; }).join('');
+  function hesap(g, ek) {
+    var s = g.k.map(function (k) { var r = olc(k, ek); r.tur = k.tur; r.w = k.w; r.d = r.p >= k.w ? 'tam' : r.p ? 'yarim' : 'yok'; return r; });
+    var u = s.reduce(function (t, r) { return t + r.p; }, 0);
+    return { satir: s, uyum: u, oran: TABAN + (1 - TABAN) * u / 100 };
+  }
+  function sureYazi(dk) { var s = Math.floor(dk / 60), d = Math.round(dk % 60); return (s ? s + ' sa' : '') + (s && d ? ' ' : '') + (d ? d + ' dk' : ''); }
+  function miktar(v) { return v >= 100 ? WS.grp(v) : ondalik(v); }
+
+  /* Görev kartının ve atama ekranının ortak bölümü: süre, koşullar, uyum, ödül önizlemesi, şanslar. */
+  function bilgi(g, ek) {
+    var h = hesap(g, ek), s = SURE[g.saat];
+    return '<div class="sure"><span>Süre</span><s>' + g.saat + ' sa</s><b>' + sureYazi(g.saat * 60 * (1 - YOL)) + '</b><em>Yol Mührü -%' + YOL * 100 + '</em></div>' +
+      h.satir.map(function (r) { return '<div class="ks ' + r.d + '"><i class="is"></i><span class="tur">' + r.tur + '</span><span class="m">' + r.m + '</span><span class="il">' + r.il + '</span><span class="ag">%' + r.w + '</span></div>'; }).join('') +
+      '<div class="sans"><i style="width:' + h.uyum + '%"></i><span>Uyum Oranı %' + h.uyum + '</span></div>' +
+      '<div class="odl">' + s.odul.map(function (o) { var tam = o[2] * (1 + KERVAN); return '<div><img src="' + I + o[0] + '.png" alt=""><b>' + miktar(tam * h.oran) + '</b>' + o[1] + '<br>tam ' + miktar(tam) + '</div>'; }).join('') + '</div>' +
+      '<div class="frm">Tam ödül × %' + Math.round(h.oran * 100) + ' (taban %40 + %60 × uyum %' + h.uyum + ') · Kervan Mührü +%' + KERVAN * 100 + '</div>' +
+      '<div class="sns"><span>' + (s.gan ? 'Ganimet: Altın F-Materyali %' + ondalik(s.gan * h.uyum / 100 * GANIMET) : 'Ganimet: yalnız 24 saatlik görevde') + '</span><span>Sefer Mührü %' + ondalik(s.muhur * h.uyum / 100) + '</span></div>';
+  }
+  function yuvalar(ek) {
+    var h = '<div class="yuva">';
+    for (var i = 0; i < 5; i++) h += ek[i] ? WS.kart(ek[i]) : '<span class="bs">+</span>';
+    return h + '</div>';
+  }
+  function kisiler(s) { return s.map(WS.komutan); }
+
+  var sec = 0, takim = [], kadSt = null;
+  function ciz() {
+    $('harita').innerHTML = GOREV.map(function (g, i) { return '<button class="im ' + (g.d === 'uygun' ? '' : g.d) + '" data-g="' + i + '" style="left:' + g.x + 'px;top:' + g.y + 'px"><i><img src="' + I + 'Icon_Sefer.png" alt=""></i><b>' + g.ad + '</b><small>' + g.saat + ' sa · ' + SURE[g.saat].kat + '</small></button>'; }).join('');
+    $('slothap').textContent = 'Slot ' + aktif().length + '/' + ACIK;
+    $('slotlar').innerHTML = SLOT_SV.map(function (sv, i) {
+      if (i >= ACIK) return '<button class="kilit" data-sv="' + sv + '"><span><img src="' + I + 'Icon_G_Kilit.png" alt="">Slot ' + (i + 1) + '</span><small>Sv ' + sv + '\'te açılır</small></button>';
+      var g = aktif().filter(function (a) { return a.slot === i; })[0];
+      if (!g) return '<button class="bos"><span>Slot ' + (i + 1) + '</span><small>Boş</small></button>';
+      return '<button class="' + g.d + '" data-g="' + GOREV.indexOf(g) + '"><span>' + g.ad + '</span><small>' + (g.d === 'bitti' ? 'Ödülü topla' : 'Kalan ' + g.kalan) + '</small></button>';
+    }).join('');
+  }
+  $('muh').innerHTML = MUHUR.map(function (m) { return '<button><img src="' + O + 'muhur_' + m[0] + '.webp" alt=""><span>' + m[1] + ' · Sv 1<small>' + m[3] + '</small></span></button>'; }).join('');
+  function slotUyari() { return ACIK < 3 ? 'Boş slot yok · Slot ' + (ACIK + 1) + ' Sv ' + SLOT_SV[ACIK] + '\'te açılır' : 'En fazla 3 sefer · önce biten seferin ödülünü topla'; }
+
   var alan = $('alanh'), st = WS.surukle(alan, 'y');
-  function gorev(i) {
-    sec = i; var g = GOREV[i], bitti = g.d === 'bitti', yolda = g.d === 'yolda', k = KADRO[0];
-    WS.pencere(g.ad, '<div class="gd"><div class="s"><div class="not" style="margin:0 0 6px">' + g.alt + '</div><div class="r"><span>Süre</span><b>4 saat</b></div><div class="r"><span>Koşul</span><b>En az 2 Süvari · Altın tier</b></div><div class="r"><span>Uyum oranı</span><b>%64</b></div><div class="r" style="display:block">Olası ödüller<div class="od"><div><img src="' + I + 'Cur_Altin.png" alt="">Altın</div><div><img src="' + I + 'Item_OrtaKitap.png" alt="">Kitap</div><div><img src="' + I + 'Item_FMateryal_Altin.png" alt="">F-Materyali</div><div><img src="' + O + 'muhur_' + g.m + '.webp" alt="">Mühür</div></div></div></div>' +
-      '<div class="y">Komutanlar · 1–5' + (k ? WS.kart(k) : '') + 'Seferdeki komutan ödül toplanana kadar kullanılamaz.<div style="margin-top:8px">' + (bitti ? '<button class="btn b-gold" id="topla" style="width:100%">Topla</button>' : yolda ? '<button class="btn b-off" style="width:100%">Seferde</button>' : '<button class="btn b-emer" id="komutan" style="width:100%">Komutan Seç</button>') + '</div></div></div>', 600);
+  function kartAc(i) {
+    sec = i; var g = GOREV[i];
+    var dugme = g.d === 'bitti' ? '<button class="btn b-gold" id="topla" style="width:100%">Topla</button>' :
+      g.d === 'yolda' ? '<button class="btn b-off" style="width:100%">Kalan ' + g.kalan + '</button>' :
+      bosSlot() < 0 ? '<button class="btn b-off" id="dolu" style="width:100%">Slot dolu</button>' : '<button class="btn b-emer" id="komutan" style="width:100%">Komutan Seç</button>';
+    WS.pencere(g.ad + ' · ' + g.saat + ' sa', '<div class="gd"><div class="s"><div class="alt">' + g.alt + '</div>' + bilgi(g, kisiler(g.takim)) + '</div>' +
+      '<div class="y" style="width:170px"><div style="margin-bottom:5px">Komutanlar · 1–5</div>' + yuvalar(kisiler(g.takim)) + '<div style="margin:7px 0">Seferdeki komutan ödül toplanana kadar kullanılamaz.</div>' + dugme + '</div></div>', 660);
   }
-  function gonder() {
-    var h = '<div class="sans"><i style="width:' + Math.min(100, takim.length * 32) + '%"></i><span>Başarı uyumu %' + Math.min(100, takim.length * 32) + '</span></div><div class="yuva">';
-    for (var i = 0; i < 5; i++) { var k = takim[i] && WS.komutan(takim[i]); h += k ? WS.kart(k) : '<span class="bos">+</span>'; }
-    h += '</div><div class="fl"><span>Filtre: Tümü</span><span>Sırala: Görev uyumu</span></div><div class="kad" id="kad"><div>' + KADRO.map(function (k) { return WS.kart(k, { sec: takim.indexOf(k.s) >= 0 }); }).join('') + '</div></div><button class="btn ' + (takim.length ? 'b-gold' : 'b-off') + ' ana" id="basla">Seferi Başlat</button>';
+  function ata() {
+    var g = GOREV[sec], gorevde = [].concat.apply([], aktif().map(function (a) { return a.takim; }));
+    function puan(c) { return (gorevde.indexOf(c.s) >= 0 ? -100 : 0) + g.k.filter(function (k) { return uyar(k, c); }).length; }
+    var kadro = (window.WS_KOMUTAN || []).slice().sort(function (a, b) { return puan(b) - puan(a); });
     var eski = $('kad') ? $('kad').scrollLeft : 0;
-    WS.pencere(GOREV[sec].ad, h, 660);
+    WS.pencere(g.ad + ' · ' + g.saat + ' sa', '<div class="gd"><div class="s">' + bilgi(g, kisiler(takim)) + '</div>' +
+      '<div class="y" style="width:320px"><div style="margin-bottom:5px">Komutanlar ' + takim.length + '/5 · en az 1</div>' + yuvalar(kisiler(takim)) +
+      '<div class="fl"><span>Filtre: Tümü</span><span>Sırala: Görev uyumu</span></div><div class="kad" id="kad"><div>' +
+      kadro.map(function (c) { var h = WS.kart(c, { sec: takim.indexOf(c.s) >= 0 }); return gorevde.indexOf(c.s) >= 0 ? h.replace('class="kk', 'class="kk gorevde') : h; }).join('') +
+      '</div></div><button class="btn ' + (takim.length ? 'b-gold' : 'b-off') + ' ana" id="basla" style="width:180px;margin-top:10px">Seferi Başlat</button></div></div>', 790);
     var el = $('kad'); kadSt = WS.surukle(el, 'x'); el.scrollLeft = eski;
   }
-  var kadSt = null;
-  $('harita').addEventListener('click', function (e) { if (st.moved) return; var b = e.target.closest('.im'); if (b) gorev(+b.dataset.g); });
+  $('harita').addEventListener('click', function (e) { if (st.moved) return; var b = e.target.closest('.im'); if (b) kartAc(+b.dataset.g); });
+  $('slotlar').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.g) kartAc(+b.dataset.g);
+    else WS.toast(b.dataset.sv ? 'Bu slot hesap seviyesi ' + b.dataset.sv + '\'te açılır' : 'Boş slot · haritadan görev seç');
+  });
   $('muh').addEventListener('click', function () {
-    WS.pencere('Sefer Mühürleri', MUHUR.map(function (m) { return '<div class="mh"><img src="' + O + 'muhur_' + m[0] + '.webp" alt=""><div><b>' + m[1] + ' Mührü</b>' + m[2] + ' · Seviye 1–5</div><span>Sv 1</span></div>'; }).join('') + '<div class="not">Mühürler görevlerden kazanılır; yükseltme satın alınmaz.</div>', 440);
+    WS.pencere('Sefer Mühürleri', MUHUR.map(function (m) { return '<div class="mh"><img src="' + O + 'muhur_' + m[0] + '.webp" alt=""><div><b>' + m[1] + ' Mührü</b>' + m[2] + ' · ' + m[3] + '</div><span>Sv 1</span></div>'; }).join('') + '<div class="not">Mühürler görevlerden kazanılır; yükseltme satın alınmaz.</div>', 440);
   });
   $('moB').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'topla') { GOREV[sec].d = 'uygun'; WS.kapa(); harita(); WS.toast('Sefer ödülü alındı'); }
-    else if (b.id === 'komutan') { takim = []; gonder(); }
-    else if (b.classList.contains('kk') && b.closest('.kad')) { if (kadSt.moved) return; var s = b.dataset.s, i = takim.indexOf(s); if (i >= 0) takim.splice(i, 1); else if (takim.length < 5) takim.push(s); gonder(); }
-    else if (b.id === 'basla' && takim.length) { GOREV[sec].d = 'yolda'; WS.kapa(); harita(); WS.toast('Sefer başladı · süre dolunca haritadan topla'); }
+    var g = GOREV[sec], s = b.dataset.s, i = takim.indexOf(s);
+    if (b.id === 'topla') { g.d = 'uygun'; g.takim = []; WS.kapa(); ciz(); WS.toast('Sefer ödülü alındı · slot boşaldı'); }
+    else if (b.id === 'dolu') WS.toast(slotUyari());
+    else if (b.id === 'komutan') { takim = []; ata(); }
+    else if (b.classList.contains('gorevde')) WS.toast('Bu komutan görevde');
+    else if (b.classList.contains('kk') && $('kad')) {
+      if (b.closest('.kad') && kadSt.moved) return;
+      if (i >= 0) takim.splice(i, 1); else if (takim.length < 5) takim.push(s); else WS.toast('En fazla 5 komutan');
+      ata();
+    }
+    else if (b.id === 'basla' && takim.length) {
+      var slot = bosSlot();
+      if (slot < 0) return WS.toast(slotUyari());
+      g.d = 'yolda'; g.slot = slot; g.takim = takim.slice(); g.kalan = sureYazi(g.saat * 60 * (1 - YOL)); WS.kapa(); ciz(); WS.toast('Sefer başladı · süre dolunca ödülü topla');
+    }
   });
   $('kapat').addEventListener('click', function () { location.href = wsDon(); });
-  harita(); alan.scrollTop = 90;
+  WS.sefer = { gorev: GOREV, hesap: hesap, acik: ACIK };
+  ciz(); alan.scrollTop = 90;
 })();
 </script>
 </body>
