@@ -29,4 +29,7 @@
   }
   x.classList.add('ws-x');
   kok.appendChild(x);
+  /* kökün kenarlığı varsa konum ondan düşülür */
+  x.style.setProperty('left', (796 - kok.clientLeft) + 'px', 'important');
+  x.style.setProperty('top', (-kok.clientTop) + 'px', 'important');
 })();

@@ -4,49 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B1224">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Cinzel:wght@800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#060A16">
+<link rel="icon" href="data:,">
 <title>Warsigil · Çağrı Otağı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0B1224;color:#F4ECD8;font-family:"Barlow Semi Condensed",sans-serif}#wrap{position:absolute;inset:0;display:grid;place-items:center}#scene{position:relative;width:844px;height:390px;overflow:hidden;transform-origin:center;background:radial-gradient(ellipse at 54% 46%,#20365A 0,#121B33 43%,#0B1224 78%)}button,a{font:inherit;color:inherit}#liste{position:absolute;left:8px;top:4px;z-index:3;min-width:60px;height:44px;display:flex;align-items:center;color:#F4ECD8;text-decoration:none;font-size:13px;text-shadow:0 1px #000}.top{position:absolute;left:0;right:0;top:0;height:45px;background:rgba(7,13,28,.86);border-bottom:1px solid #C9A04E;display:flex;align-items:center;padding:0 51px 0 88px;gap:12px}.title{margin:0 auto 0 0;font:900 17px Cinzel,Georgia,serif;letter-spacing:.07em;color:#F6D88E;text-shadow:0 1px #000}.currency{height:28px;min-width:82px;padding:0 10px;border:1px solid rgba(201,160,78,.72);border-radius:999px;background:#121B33;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;text-shadow:0 1px #000}.close{position:absolute;right:3px;top:1px;width:44px;height:44px;border:0;background:none;color:#F4ECD8;font-size:27px;line-height:1;cursor:pointer}.left{position:absolute;left:8px;top:51px;bottom:8px;width:213px;display:flex;flex-direction:column;gap:5px;overflow:auto;scrollbar-width:none}.left::-webkit-scrollbar{display:none}.pack{position:relative;flex:0 0 68px;min-height:68px;padding:5px 7px 5px 59px;text-align:left;background:#121B33;border:1px solid #6B4E1C;border-radius:7px;cursor:pointer}.pack.selected{border-color:#8CD5E7;box-shadow:inset 0 0 0 1px rgba(140,213,231,.35);background:#172644}.pack .name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:800;color:#F4ECD8}.pack .owned{display:block;margin-top:2px;color:#A9B4D0;font-size:12px}.tiers{display:flex;gap:5px;margin-top:3px;font-size:12px;font-weight:800}.silver{color:#C7D3E8}.gold{color:#F6D88E}.imperial{color:#D9B5FF}.bronze{color:#D2A078}.slot{position:absolute;left:7px;top:8px;width:42px;height:48px;border:1px dashed #C9A04E;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#F6D88E;font-size:9px;line-height:1.05}.slot b{font-size:12px}.center{position:absolute;left:230px;right:117px;top:48px;bottom:8px;display:flex;flex-direction:column;align-items:center}.select{align-self:flex-start;display:flex;gap:5px;margin:0 0 5px 4px}.pill{height:44px;padding:0 18px;border:1px solid #C9A04E;border-radius:999px;background:#182541;color:#F4ECD8;font-size:14px;font-weight:800;cursor:pointer}.pill.active{background:#C9A04E;color:#111827}.pill:disabled{opacity:.38}.info{position:absolute;left:127px;top:0;width:44px;height:44px;border-radius:50%;border:1px solid #C9A04E;background:#121B33;color:#F6D88E;font-weight:800;cursor:pointer}.chamber{position:relative;width:100%;flex:1;min-height:0;border:1px solid #C9A04E;border-radius:8px;background:radial-gradient(ellipse at 50% 55%,rgba(29,179,119,.15),rgba(18,27,51,.55) 47%,rgba(11,18,36,.9));display:grid;place-items:center}.chamber:before,.chamber:after{content:"";position:absolute;border:1px solid rgba(201,160,78,.27);border-radius:50%;width:218px;height:218px}.chamber:after{width:166px;height:166px;border-color:rgba(201,160,78,.17)}.visual{position:relative;z-index:1;width:148px;height:132px;border:1px dashed #C9A04E;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#F6D88E;font-size:13px;line-height:1.2;background:rgba(11,18,36,.55)}.visual strong{font-weight:800}.details{width:100%;height:60px;display:flex;align-items:center;justify-content:center;gap:15px}.details strong{font-size:16px;color:#F6D88E}.guarantee{font-size:12px;color:#A9B4D0}.guarantee b{color:#F4ECD8}.action{height:44px;min-width:190px;padding:0 22px;border:1px solid #C9A04E;border-radius:999px;background:#1DB377;color:#061C14;font-size:15px;font-weight:800;cursor:pointer}.action:active,.pill:active,.pack:active{transform:scale(.98)}.right{position:absolute;right:8px;top:52px;bottom:8px;width:101px}.tab{width:100%;height:58px;border:1px solid #C9A04E;border-radius:7px;background:#121B33;color:#F6D88E;font-weight:800;font-size:14px}.tab.active{background:#1A2948}.tab-empty{margin-top:8px;height:calc(100% - 66px);border:1px solid rgba(201,160,78,.45);border-radius:7px;background:rgba(18,27,51,.55);display:grid;place-items:center;color:#A9B4D0;font-size:12px;text-align:center;padding:8px}.overlay{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:rgba(3,7,16,.78)}.overlay.open{display:flex}.dialog{position:relative;width:340px;min-height:190px;padding:24px;border:1px solid #C9A04E;border-radius:8px;background:#121B33;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}.dialog h2{margin:0;font:900 18px Cinzel,Georgia,serif;color:#F6D88E}.dialog p{margin:0;color:#A9B4D0;font-size:14px}.dialog .close{right:2px;top:2px}.result-slots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.result-slots span{width:46px;height:58px;border:1px dashed #C9A04E;border-radius:6px;color:#F6D88E;font-size:12px;display:grid;place-items:center}.toast{position:absolute;z-index:5;bottom:7px;left:50%;transform:translateX(-50%);padding:6px 12px;border:1px solid #C9A04E;border-radius:999px;background:#121B33;color:#F4ECD8;font-size:13px;display:none}.toast.show{display:block}
-/* ws-x */
-button[aria-label="Kapat"]{font-size:0!important;line-height:0!important;color:transparent!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2L16 16M16 2L2 16' stroke='%23F4ECD8' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/18px 18px no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;-webkit-tap-highlight-color:transparent}
-button[aria-label="Kapat"]::before,button[aria-label="Kapat"]::after{content:none!important}
-/* ws-img */
-.ws-i{position:relative;display:flex;align-items:center;justify-content:center;border:0!important;background:none!important;padding:0!important;overflow:hidden}.ws-i img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-/* ws-sekil */
-.tab{border-radius:999px!important}
-/* /ws-sekil */
+#oyun{background:radial-gradient(60% 90% at 56% 46%,#3C2366 0%,#171232 52%,#060A16 100%)}
+.sol{position:absolute;left:8px;top:52px;width:224px;height:330px;cursor:grab}
+.pk{position:relative;display:flex;align-items:center;gap:8px;width:224px;height:76px;margin-bottom:7px;padding:0 8px;border:1px solid #6B5A8A;border-radius:10px;background:linear-gradient(180deg,rgba(24,36,66,.94),rgba(10,16,32,.94));color:#F4ECD8;text-align:left;cursor:pointer}
+.pk.sec{border:2px solid #7DB8FF;box-shadow:0 0 8px rgba(125,184,255,.6)}
+.pk .res{position:relative;width:58px;height:58px;flex:none}
+.pk .res img{width:58px;height:58px;object-fit:contain}
+.pk .res .eksik{width:58px;height:58px;font-size:8.5px}
+.pk .res em{position:absolute;right:-3px;bottom:-3px;min-width:20px;height:18px;padding:0 5px;border-radius:999px;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E;font-style:normal;font-size:11px;font-weight:800;line-height:18px;text-align:center;color:#F6D88E}
+.pk b{display:block;font-size:12.5px;line-height:1.15}
+.pk .t{display:flex;flex-wrap:wrap;gap:0 6px;margin-top:3px;font-size:10px;font-weight:700}
+.sc{position:absolute;left:244px;top:54px;display:flex;z-index:2}
+.sc .btn{width:58px;height:34px;font-size:12px;font-weight:800;border-radius:999px 0 0 999px!important}
+.sc .btn+.btn{border-radius:0 999px 999px 0!important}
+.hale{position:absolute;left:360px;top:66px;width:224px;height:224px;border-radius:50%;background:radial-gradient(circle,rgba(190,150,255,.55) 0%,rgba(120,80,220,.18) 46%,rgba(120,80,220,0) 70%);animation:nbz 2.4s ease-in-out infinite}
+@keyframes nbz{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.07);opacity:1}}
+.buyuk{position:absolute;left:372px;top:78px;width:200px;height:200px;display:block;filter:drop-shadow(0 12px 16px rgba(0,0,0,.7))}
+.sayac{position:absolute;left:244px;top:96px;width:116px;font-size:11px;font-weight:700;color:#C9D1E6;line-height:1.3}
+.sayac b{display:block;font-size:14px;color:#F6D88E}
+.pad{position:absolute;left:240px;width:464px;top:288px;text-align:center}
+.pad b{font-size:16px;font-weight:900;color:#F6D88E}
+.pad small{display:block;margin-top:2px;font-size:11px;font-weight:600;color:#C9D1E6}
+.ac{position:absolute;left:372px;bottom:8px;width:200px;height:40px;font-size:13.5px;font-weight:900}
+.sek{position:absolute;left:712px;top:54px;width:124px;height:42px;font-size:13px;font-weight:800}
+.acilis{position:absolute;inset:0;z-index:15;display:none;background:radial-gradient(70% 90% at 50% 45%,rgba(70,40,130,.97),rgba(4,3,12,.99))}
+.acilis.a{display:block}
+.kartlar{position:absolute;left:0;right:0;top:56px;height:250px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 14px;padding:0 110px}
+.mk{position:relative;perspective:600px;width:80px;height:120px}
+.mk.tek{width:150px;height:225px}
+.mk .y{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s ease}
+.mk.ac1 .y{transform:rotateY(180deg)}
+.mk .y>div{position:absolute;inset:0;backface-visibility:hidden;border-radius:9px;overflow:hidden;box-shadow:0 0 0 1.5px #EAD29A,0 8px 16px rgba(0,0,0,.7)}
+.mk .y img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mk .ar{transform:rotateY(180deg)}
+.mk .rz{position:absolute;left:0;right:0;bottom:0;padding:2px 2px 3px;font-size:9.5px;font-weight:800;text-align:center;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.4));white-space:nowrap;overflow:hidden}
+.mk.tek .rz{font-size:13px;padding:5px}
+.mk.tek .rz small{display:block;font-size:11px;font-weight:600}
+.atl{position:absolute;bottom:14px;height:40px;font-size:13px;font-weight:800}
 </style>
-<style id="ws-dondur">#dondur{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F6D88E;font:800 18px/1.3 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;background:#060A16}@media (orientation:portrait){#dondur{display:flex}}</style><style id="ws-fit">#wrap{display:block}#scene{position:absolute;left:0;top:0;transform-origin:0 0}</style></head>
+</head>
 <body>
-<div id="wrap"><main id="scene" aria-label="Çağrı Otağı">
-<a id="liste" href="../">← Liste</a>
-<header class="top"><h1 class="title">ÇAĞRI OTAĞI</h1><div class="currency" aria-label="Altın miktarı">Altın <span>—</span></div><div class="currency" aria-label="Zümrüt miktarı">Zümrüt <span>—</span></div><button class="close" id="exit" aria-label="Kapat">×</button></header>
-<section class="left" id="packs" aria-label="Paketler"></section>
-<section class="center"><div class="select"><button class="pill active" data-count="1">Tekli</button><button class="pill" data-count="10">10'lu</button></div><button class="info" id="info" aria-label="Paket bilgisi">i</button><div class="chamber"><div class="visual"><strong>Görsel gerekli</strong><span>Otağ içi · 490×340</span></div></div><div class="details"><strong id="selected-name"></strong><span class="guarantee" id="guarantee"></span></div><button class="action" id="open"></button></section>
-<aside class="right"><button class="tab active">Paketler</button><div class="tab-empty">Füzyon ve parça sistemleri</div></aside>
-<div class="overlay" id="modal"><div class="dialog"><button class="close" data-close aria-label="Kapat">×</button><h2 id="modal-title"></h2><p id="modal-text"></p><div class="result-slots" id="results"></div><button class="pill" data-close>Kapat</button></div></div><div class="toast" id="toast" role="status"></div>
-</main></div>
+<div id="alan">
+  <div id="sahne">
+    <div id="oyun" class="ws">
+      <div class="ust"></div>
+      <div class="cz bas1">Çağrı Otağı</div>
+      <div class="hap" style="left:586px"><img src="../assets/ikon/Cur_Altin.png" alt="Altın"><span id="ha"></span></div>
+      <div class="hap" style="left:688px"><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt"><span id="hz"></span></div>
+      <button class="btn xbtn sx" id="kapat" aria-label="Kapat"><span class="xmark" aria-hidden="true"></span></button>
+      <div class="eksik" style="position:absolute;left:712px;top:340px;width:124px;height:42px;font-size:9.5px"><span>Otağ içi arka planı:<br>görsel gerekli</span></div>
+      <div class="sol" id="sol"><div id="sin"></div></div>
+      <div class="hale"></div>
+      <img class="buyuk" id="buyuk" alt="">
+      <div class="eksik buyuk" id="buyukE" style="filter:none"></div>
+      <div class="sc" id="sc"></div>
+      <button class="btn" id="bilgi" aria-label="Rehber" style="position:absolute;left:368px;top:57px;z-index:2"></button>
+      <div class="sayac" id="sayac"></div>
+      <div class="pad" id="pad"></div>
+      <button class="btn ac b-gold" id="ac"></button>
+      <button class="btn sek b-gold"><span>Paketler</span></button>
+      <div class="acilis" id="acilis">
+        <button class="btn xbtn sx" id="aX" aria-label="Kapat"><span class="xmark" aria-hidden="true"></span></button>
+        <div class="kartlar" id="kartlar"></div>
+        <button class="btn b-ghost atl" id="devam" style="left:262px;width:140px"></button>
+        <button class="btn b-gold atl" id="tekrar" style="left:442px;width:150px"><span class="cz">Tekrar Aç</span></button>
+      </div>
+      <a id="liste" href="../">← Liste</a>
+    </div>
+  </div>
+  <div id="dondur">Telefonu yatay çevir</div>
+</div>
+<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/ornek-veri.js"></script>
+<script src="../assets/tuval/komutan-veri.js"></script>
+<script src="../assets/tuval/yardimci.js"></script>
 <script>
-const packages=[
- {name:'Normal Paket',owned:'—',tiers:['Gümüş','Altın','İmparator'],price:100,currency:'Zümrüt'},
- {name:'Elite İmparator Paketi',owned:'—',tiers:['Gümüş','Altın','İmparator'],price:300,currency:'Zümrüt',counter:true},
- {name:'Altın Komutan Paketi',owned:'—',tiers:['Altın'],price:150,currency:'Zümrüt'},
- {name:'Gümüş Paket',owned:'—',tiers:['Bronz','Gümüş'],price:20000,currency:'Altın'},
- {name:'Medeniyet Elite Paketi',owned:'—',tiers:['Gümüş','Altın','İmparator'],price:null,currency:'Zümrüt'},
- {name:'Sınıf Elite Paketi',owned:'—',tiers:['Gümüş','Altın','İmparator'],price:null,currency:'Zümrüt'}
-];
-const packs=document.querySelector('#packs'), selectedName=document.querySelector('#selected-name'), guarantee=document.querySelector('#guarantee'), openButton=document.querySelector('#open'), modal=document.querySelector('#modal'), countButtons=[...document.querySelectorAll('[data-count]')];let selected=0,count=1;const RS=['Imp_Napoleon','Altin_Surena','Gumus_Jebe','Bronz_HizliKilic','Imp_Kiros','Altin_Rollo','Gumus_Hotspur','Bronz_AlevOkcusu','Imp_Ivar','Altin_Sulla'];
-function render(){packs.innerHTML=packages.map((p,i)=>`<button class="pack ${i===selected?'selected':''}" data-pack="${i}"><span class="slot ws-i"><img src="../assets/ikon/Icon_KomutanPaketi.png" alt=""></span><span class="name">${p.name}</span><span class="owned">Sahip: ${p.owned}</span><span class="tiers">${p.tiers.map(t=>`<span class="${t==='Gümüş'?'silver':t==='Altın'?'gold':t==='İmparator'?'imperial':'bronze'}">${t}</span>`).join('')}</span></button>`).join('');packs.querySelectorAll('[data-pack]').forEach(b=>b.addEventListener('pointerup',()=>{selected=Number(b.dataset.pack);if(packages[selected].name==='Altın Komutan Paketi')count=1;update()}));selectedName.textContent=packages[selected].name;const p=packages[selected];guarantee.textContent=p.counter?'İmparator garantisi: ':'';if(p.counter){const b=document.createElement('b');b.textContent='— / 50';guarantee.append(b)}openButton.textContent=p.owned!=='—'?'Aç':p.price?`${count===10?p.price*9:p.price} ${p.currency} · ${count===10?'10’unu Aç':'Aç'}`:'Fiyat · Aç';countButtons[1].disabled=p.name==='Altın Komutan Paketi';countButtons.forEach(b=>b.classList.toggle('active',Number(b.dataset.count)===count))}
-function update(){render()}
-countButtons.forEach(b=>b.addEventListener('pointerup',()=>{if(!b.disabled){count=Number(b.dataset.count);update()}}));
-openButton.addEventListener('pointerup',()=>{document.querySelector('#modal-title').textContent=count===10?'10 Komutan Özeti':'Çağrı Sonucu';document.querySelector('#modal-text').textContent='Komutan görseli ve sonucu için içerik gerekli.';document.querySelector('#results').innerHTML=Array.from({length:count},(_,i)=>'<span class="ws-i"><img src="../assets/avatar/'+RS[i%RS.length]+'.webp" alt=""></span>').join('');modal.classList.add('open')});
-document.querySelector('#info').addEventListener('pointerup',()=>{document.querySelector('#modal-title').textContent=packages[selected].name;document.querySelector('#modal-text').textContent=packages[selected].counter?'50 çekilişte İmparator garantisi. Sayaç sezon geçişinde sıfırlanmaz.':'Paket oranları ve havuz içeriği oyun verisinden gösterilir.';document.querySelector('#results').innerHTML='';modal.classList.add('open')});
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('pointerup',()=>modal.classList.remove('open')));modal.addEventListener('pointerup',e=>{if(e.target===modal)modal.classList.remove('open')});document.querySelector('#exit').addEventListener('pointerup',()=>location.href='../');
-function fit(){const s=Math.min(innerWidth/844,innerHeight/390);document.querySelector('#scene').style.transform=`translate(${(innerWidth-844*s)/2}px,${(innerHeight-390*s)/2}px) scale(${s})`}addEventListener('resize',fit);fit();render();
+(function () {
+  var $ = WS.$;
+  // GDD 03 paket fiyatları; sahip sayıları örnek
+  var P = [
+    { ad: 'Normal Paket', g: 'paket_NormalPaket', n: 3, f: 100, f10: 900, p: 'z', t: ['Gümüş', 'Altın', 'İmparator'], o: 'Gümüş %80 · Altın %18 · İmparator %2' },
+    { ad: 'Elite İmparator Paketi', g: 'paket_EliteImparatorPaketi', n: 0, f: 300, f10: 2700, p: 'z', t: ['Gümüş', 'Altın', 'İmparator'], o: 'Gümüş %52 · Altın %38 · İmparator %10 · 50 çekilişte İmparator garantisi', say: 12 },
+    { ad: 'Altın Komutan Paketi', g: 'paket_GoldKarakterPaketi', n: 1, f: 150, f10: 0, p: 'z', t: ['Altın'], o: 'Altın %100 · haftada 1' },
+    { ad: 'Gümüş Paket', g: 'paket_GumusPaket', n: 12, f: 20000, f10: 180000, p: 'a', t: ['Bronz', 'Gümüş'], o: 'Bronz %65 · Gümüş %35' },
+    { ad: 'Medeniyet Elite Paketi', g: null, dosya: 'Icon_MedeniyetElitePaketi', n: 0, f: null, p: 'z', t: ['Gümüş', 'Altın', 'İmparator'], o: 'Dönemlik paket; seçili medeniyetin komutanları.' },
+    { ad: 'Sınıf Elite Paketi', g: null, dosya: 'Icon_SinifElitePaketi', n: 0, f: null, p: 'z', t: ['Gümüş', 'Altın', 'İmparator'], o: 'Dönemlik paket; seçili sınıfın komutanları.' }
+  ];
+  var sec = 0, adet = 1, altin = 4950000, zumrut = 1260, zam = [];
+  function paraYaz() { $('ha').textContent = (altin / 1e6).toFixed(2).replace('.', ',') + 'M'; $('hz').textContent = WS.grp(zumrut); }
+  function fiyat(p) { return p.f == null ? null : (adet === 10 ? p.f10 : p.f); }
+  function ciz() {
+    var p = P[sec]; if (adet === 10 && (p.f10 === 0)) adet = 1;
+    $('sin').innerHTML = P.map(function (x, i) { return '<button class="pk' + (i === sec ? ' sec' : '') + '" data-i="' + i + '"><span class="res">' + (x.g ? '<img src="../assets/oyun/' + x.g + '.webp" alt="">' : '<span class="eksik">Görsel<br>gerekli</span>') + '<em>' + x.n + '</em></span><span><b>' + x.ad + '</b><span class="t">' + x.t.map(function (t) { return '<span style="color:' + WS.TIER[t] + '">' + t + '</span>'; }).join('') + '</span></span></button>'; }).join('');
+    $('buyuk').style.display = p.g ? '' : 'none'; $('buyukE').style.display = p.g ? 'none' : ''; if (p.g) $('buyuk').src = '../assets/oyun/' + p.g + '.webp'; else $('buyukE').innerHTML = '<b>Görsel gerekli</b>' + p.dosya;
+    var on = p.f10 !== 0 && p.f != null && !(p.n > 0 && p.n < 10);
+    $('sc').innerHTML = '<button class="btn ' + (adet === 1 ? 'b-gold' : 'b-ghost') + '" data-a="1">Tekli</button><button class="btn ' + (adet === 10 ? 'b-gold' : 'b-ghost') + '" data-a="10" style="' + (on ? '' : 'opacity:.4') + '">10’lu</button>';
+    $('sayac').innerHTML = p.say != null ? 'İmparator garantisi<b>' + p.say + ' / 50</b>' : '';
+    $('pad').innerHTML = '<b class="cz">' + p.ad + '</b><small>' + p.o + '</small>';
+    var a = $('ac'), sahip = p.n >= adet, yazi = sahip ? (adet === 10 ? '10’unu Aç' : 'Aç') : p.f == null ? 'Dükkân’da' : WS.grp(fiyat(p)) + ' ' + (p.p === 'z' ? 'Zümrüt' : 'Altın') + ' · ' + (adet === 10 ? '10’unu Aç' : 'Aç');
+    a.className = 'btn ac ' + (sahip ? 'b-gold' : p.p === 'z' ? 'b-emer' : 'b-gold'); a.innerHTML = '<span>' + yazi + '</span>';
+  }
+  var BRONZ = [['Gölge Süvari', 'Süvari', 'GolgeSuvari'], ['Siper Muhafızı', 'Piyade', 'SiperMuhafizi'], ['Keskin Nişancı', 'Okçu', 'KeskinNisanci'], ['Alev Okçusu', 'Okçu', 'AlevOkcusu'], ['Hızlı Kılıç', 'Süvari', 'HizliKilic'], ['Kasırga Atlısı', 'Süvari', 'KasirgaAtlisi'], ['Zırh Delen', 'Piyade', 'ZirhDelen']].map(function (a) { return { n: a[0], c: a[1], t: 'Bronz', av: '../assets/avatar/Bronz_' + a[2] + '.webp' }; });
+  function cek(p) { var h = WS_KOMUTAN.concat(BRONZ).filter(function (c) { return p.t.indexOf(c.t) >= 0; }); var r = Math.random(), t = p.ad === 'Altın Komutan Paketi' ? 'Altın' : p.ad === 'Gümüş Paket' ? (r < 0.65 ? 'Bronz' : 'Gümüş') : (r < 0.02 ? 'İmparator' : r < 0.2 ? 'Altın' : 'Gümüş'); var a = h.filter(function (c) { return c.t === t; }); a = a.length ? a : h; return a[Math.floor(Math.random() * a.length)]; }
+  function temizle() { zam.forEach(clearTimeout); zam = []; }
+  function ac() {
+    var p = P[sec];
+    if (p.n >= adet) p.n -= adet;
+    else { if (p.f == null) { location.href = '../dukkan/'; return; } var f = fiyat(p); if (p.p === 'z') { if (zumrut < f) { WS.toast('Zümrüt yetmiyor'); return; } zumrut -= f; } else { if (altin < f) { WS.toast('Altın yetmiyor'); return; } altin -= f; } }
+    if (p.say != null) p.say = (p.say + adet) % 50;
+    paraYaz(); ciz(); temizle();
+    var son = []; for (var i = 0; i < adet; i++) son.push(cek(p));
+    $('kartlar').innerHTML = son.map(function (c, i) { return '<div class="mk' + (adet === 1 ? ' tek' : '') + '"><div class="y"><div><img src="../assets/oyun/kart_arkasi.webp" alt=""></div><div class="ar" style="box-shadow:0 0 0 2px ' + WS.TIER[c.t] + ',0 0 18px ' + WS.TIER[c.t] + '"><img src="' + c.av + '" alt="' + c.n + '"><div class="rz" style="color:' + WS.TIER[c.t] + '">' + c.n + (adet === 1 ? '<small>' + c.t + ' · ' + c.c + ' · +1 F ilerlemesi</small>' : '') + '</div></div></div></div>'; }).join('');
+    $('acilis').classList.add('a'); $('devam').innerHTML = '<span>Hepsini Aç</span>';
+    var k = $('kartlar').querySelectorAll('.mk');
+    k.forEach(function (el, i) { zam.push(setTimeout(function () { el.classList.add('ac1'); if (i === k.length - 1) $('devam').innerHTML = '<span>Tamam</span>'; }, 700 + i * 420)); });
+  }
+  var st = WS.surukle($('sol'), 'y');
+  $('sin').addEventListener('click', function (e) { if (st.moved) return; var b = e.target.closest('.pk'); if (!b) return; sec = +b.dataset.i; ciz(); });
+  $('sc').addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; var p = P[sec], n = +b.dataset.a; if (n === 10 && (p.f10 === 0 || p.f == null || (p.n > 0 && p.n < 10))) { WS.toast(p.f10 === 0 ? 'Bu paket haftada 1' : '10’lu için paket yetmiyor'); return; } adet = n; ciz(); });
+  $('ac').addEventListener('click', ac);
+  $('tekrar').addEventListener('click', ac);
+  $('devam').addEventListener('click', function () { var k = $('kartlar').querySelectorAll('.mk:not(.ac1)'); if (k.length) { temizle(); k.forEach(function (el) { el.classList.add('ac1'); }); $('devam').innerHTML = '<span>Tamam</span>'; } else $('acilis').classList.remove('a'); });
+  $('aX').addEventListener('click', function () { temizle(); $('acilis').classList.remove('a'); });
+  $('bilgi').addEventListener('click', function () { WS.pencere(P[sec].ad, '<div class="not" style="font-size:12.5px;color:#F4ECD8">' + P[sec].o + '</div>'); });
+  $('kapat').addEventListener('click', function () { location.href = '../ana-ekran/'; });
+  paraYaz(); ciz();
+})();
 </script>
-<div id="dondur">Telefonu yatay çevir</div></body>
+</body>
 </html>

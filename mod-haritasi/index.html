@@ -4,139 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B1224">
+<meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-<title>Warsigil · Mod haritası</title>
+<title>Warsigil · Savaş modları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0B1224;color:#F4ECD8}
-body{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;font-family:"Barlow Semi Condensed",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#alan{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
-#sahne{position:absolute;width:844px;height:390px;left:0;top:0;transform-origin:0 0;overflow:hidden;background:radial-gradient(90% 120% at 50% 35%,#192747,#0B1224 72%)}
-#liste{position:absolute;z-index:8;left:10px;top:6px;min-width:66px;min-height:44px;padding:14px 7px 4px;color:#F4ECD8;opacity:.65;font-size:12px;text-decoration:none;text-shadow:0 1px #000}
-.top{height:50px;display:flex;align-items:center;padding:0 6px 0 80px;border-bottom:1px solid #C9A04E;background:rgba(18,27,51,.94);gap:10px}
-.title{flex:1;color:#F6D88E;font:900 18px/1 "Cinzel",Georgia,serif;letter-spacing:.07em;text-transform:uppercase;text-shadow:0 1px #000}
-.pill{height:36px;min-width:104px;padding:0 10px 0 4px;border:1px solid rgba(201,160,78,.6);border-radius:999px;background:#0B1224;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;text-shadow:0 1px #000,0 -1px #000,1px 0 #000,-1px 0 #000;position:relative}
-.pill:before{content:"";position:absolute;inset:-4px 0}
-.pill img{width:22px;height:22px;object-fit:contain}
-.pill .plus{width:26px;height:26px;border-radius:50%;border:1px solid #C9A04E;background:#172441;color:#F6D88E;font-weight:700;font-size:16px;line-height:22px;padding:0;position:relative}
-.pill .plus:before{content:"";position:absolute;inset:-9px}
-.pill.rights{min-width:88px;padding:0 12px;justify-content:center;color:#F4ECD8}
-.xb{position:relative;width:44px;height:44px;min-width:44px;border:0;border-radius:0;background:none;box-shadow:none;padding:0;color:transparent;font-size:0}
-.xb:before,.xb:after{content:"";position:absolute;left:50%;top:50%;width:17px;height:2px;border-radius:1px;background:#F4ECD8}
-.xb:before{transform:translate(-50%,-50%) rotate(45deg)}
-.xb:after{transform:translate(-50%,-50%) rotate(-45deg)}
-.scroller{position:absolute;left:0;right:0;top:57px;bottom:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;scroll-snap-type:x mandatory;padding:8px 20px 10px 20px;display:flex;gap:25px}
-.scroller::-webkit-scrollbar{display:none}
-.card{flex:0 0 160px;height:300px;scroll-snap-align:start;position:relative;overflow:hidden;border:1px solid #8B713E;border-radius:7px;background:#121B33;display:flex;flex-direction:column;box-shadow:0 6px 18px #050914aa}
-.card.selected{border:2px solid #E5BD62;box-shadow:0 0 12px #C9A04E88,0 6px 18px #050914aa}
-.name{height:36px;flex:0 0 36px;display:grid;place-items:center;background:#172441;border-bottom:1px solid #C9A04E;color:#F4ECD8;font-size:16px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 5px}
-.selected .name{color:#F6D88E}
-.card.locked .name{color:#A9B4D0;background:#182035}
-.art{position:relative;flex:1;min-height:0;background:linear-gradient(160deg,#24385c,#111a30 70%)}
-.placeholder{position:absolute;inset:0;border:1px dashed #A9B4D0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;color:#A9B4D0;text-align:center;font-size:12px;line-height:1.2;padding:8px 5px}
-.placeholder strong{width:100%;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.placeholder>span{font-size:11px}
-.emblem{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:64px;height:64px;display:grid;place-items:center}
-.emblem img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px #000a)}
-.emblem.eksik{border:1px dashed #C9A04E;border-radius:50%;color:#A9B4D0;background:#0B1224aa;font-size:12px;line-height:1.15;text-align:center}
-.locked .emblem{opacity:.4}
-.kilit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;border:1px solid #C9A04E;background:#0B1224e6;display:grid;place-items:center}
-.info{height:70px;flex:0 0 70px;border-top:1px solid #6B5935;padding:5px 6px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px;font-size:13px}
-.info>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sv{color:#F6D88E;font:900 17px "Cinzel",Georgia,serif;letter-spacing:.06em}
-.sure{color:#FFB547;font-size:13px;font-weight:700}
-.puan{color:#F4ECD8;font-size:13px;font-weight:600}
-.details{position:relative;border:0;border-radius:999px;background:none;color:#F6D88E;font-size:13px;height:30px;min-height:0;padding:0 8px;white-space:nowrap}
-.details:before{content:"";position:absolute;inset:-7px}
-.etiket{position:absolute;z-index:3;top:6px;left:6px;padding:3px 7px;border:1px solid #C9A04E;border-radius:999px;background:#0B1224;color:#F6D88E;font-size:12px;line-height:1.1}
-.nokta{position:absolute;z-index:3;top:9px;right:9px;width:12px;height:12px;border-radius:50%;background:#E5384A;box-shadow:0 0 0 2px #121B33}
-.event{position:absolute;z-index:2;top:72px;left:5px;right:5px;min-height:22px;background:#8C4E20;border:1px solid #FFB547;border-radius:999px;color:#FFF0D1;text-align:center;padding:4px 3px;font-size:12px;font-weight:700;text-shadow:0 1px #000}
-.rutbe{position:absolute;left:0;right:0;top:78px;text-align:center;color:#F6D88E;font:900 15px "Cinzel",Georgia,serif;letter-spacing:.05em;text-transform:uppercase;text-shadow:0 1px #000}
-.toast{position:absolute;z-index:9;left:50%;bottom:14px;transform:translateX(-50%);padding:10px 18px;min-height:44px;border:1px solid #C9A04E;border-radius:7px;background:#121B33;color:#F6D88E;font-size:14px;display:none;white-space:nowrap;box-shadow:0 5px 20px #0009;align-items:center}
-.veil{position:absolute;z-index:10;inset:0;background:#0009;display:none;align-items:center;justify-content:center}
-.modal{width:310px;min-height:150px;border:1px solid #C9A04E;border-radius:8px;background:#121B33;padding:18px;text-align:center;position:relative}
-.modal h2{font:800 18px "Cinzel",Georgia,serif;color:#F6D88E;margin:6px 30px 14px;text-transform:uppercase}
-.modal p{font-size:15px;margin:0;color:#F4ECD8}
-.modal .xb{position:absolute;right:4px;top:4px}
-.backdrop{position:absolute;inset:0}
-.turn{display:none;position:absolute;inset:0;z-index:20;background:#0B1224;align-items:center;justify-content:center;font:800 18px "Cinzel",serif;color:#F6D88E}
-@media(orientation:portrait){#sahne{visibility:hidden}.turn{display:flex}}
+#oyun{background:radial-gradient(90% 120% at 50% 42%,#1E2B52 0%,#0D1426 55%,#060A16 100%)}
+.ser{position:absolute;left:0;right:0;top:52px;height:330px;cursor:grab}
+.in{position:relative;display:flex;gap:12px;padding:2px 12px;width:max-content}
+.mk{position:relative;flex:none;width:170px;height:324px;padding:0;border:1px solid #8A6420;border-radius:10px;background:linear-gradient(180deg,#1A2748,#0A1022);color:#F4ECD8;cursor:pointer;overflow:hidden}
+.mk.sec{border:2px solid #FFD37A;box-shadow:0 0 12px rgba(255,200,90,.55)}
+.mk h3{position:absolute;left:0;right:0;top:0;height:30px;margin:0;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:900;letter-spacing:.05em;color:#F6D88E;white-space:nowrap}
+.art{position:absolute;left:4px;top:30px;width:160px;height:240px;border-radius:7px;overflow:hidden;background:#070B18}
+.mk.sec .art{left:3px;top:29px}
+.art>img.g{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art .eksik{position:absolute;inset:0}
+.amb{position:absolute;left:50%;top:158px;width:62px;height:62px;margin-left:-31px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 50% 18%,#33467A 0%,#18223F 55%,#0A1022 100%);box-shadow:inset 0 0 0 1.5px #EAD29A,0 3px 10px rgba(0,0,0,.7)}
+.amb img{width:42px;height:42px;object-fit:contain}
+.rut{position:absolute;left:0;right:0;top:20px;text-align:center}
+.rut img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 4px 8px #000)}
+.rut b{display:block;font-size:15px;font-weight:900;color:#F6D88E}
+.alt{position:absolute;left:6px;right:6px;top:140px;display:flex;flex-direction:column;gap:5px}
+.alt span{height:24px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(6,10,22,.85);box-shadow:inset 0 0 0 1px #C9A04E;font-size:11px;font-weight:700}
+.olay{position:absolute;left:4px;right:4px;bottom:4px;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:7px;background:linear-gradient(180deg,#C8762F,#7A3A12);font-size:11px;font-weight:800;line-height:1.2;color:#FFF3E0}
+.bilgi{position:absolute;left:6px;right:6px;top:272px;bottom:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-top:1px solid rgba(201,160,78,.35);font-size:11px;font-weight:600;color:#C9D1E6;line-height:1.15}
+.bilgi b{color:#FFB547;font-size:11.5px}
+.bilgi .dy{color:#F6D88E;font-size:11.5px;font-weight:700}
+.mk.lk .art>img.g,.mk.lk .amb{filter:grayscale(1) brightness(.5)}
+.mk.lk h3{color:#8C96B4}
+.kil{position:absolute;left:0;right:0;top:70px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#F4ECD8}
+.kil i{position:relative;width:46px;height:46px;border-radius:50%;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E}
+.kil i:before{content:"";position:absolute;left:15px;top:10px;width:12px;height:12px;border:2.5px solid #F6D88E;border-bottom:0;border-radius:8px 8px 0 0}
+.kil i:after{content:"";position:absolute;left:12px;top:21px;width:22px;height:15px;border-radius:3px;background:#F6D88E}
+.nok{position:absolute;right:8px;top:9px;width:11px;height:11px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff;z-index:2}
 </style>
 </head>
 <body>
-<div id="alan"><div id="sahne">
-  <a id="liste" href="../">← Liste</a>
-  <header class="top"><div class="title">Savaş Modları</div>
-    <div class="pill"><button class="plus" aria-label="Altın satın al" data-git="../dukkan/">+</button><img src="../assets/ikon/Cur_Altin.png" alt=""><span>4,95M</span></div>
-    <div class="pill"><button class="plus" aria-label="Zümrüt satın al" data-git="../dukkan/">+</button><img src="../assets/ikon/Cur_Zumrut.png" alt=""><span style="color:#43D69B">1.260</span></div>
-    <button class="pill rights" id="haklar">Haklar ▾</button>
-    <button class="xb" id="kapat" aria-label="Kapat">×</button>
-  </header>
-  <main class="scroller" id="cards" aria-label="Savaş modları"></main>
-  <div class="toast" id="toast" role="status"></div>
-  <div class="veil" id="veil"><div class="backdrop" data-close="1"></div><section class="modal" role="dialog" aria-modal="true"><button class="xb" aria-label="Kapat" data-close="1">×</button><h2 id="modal-title"></h2><p id="modal-text"></p></section></div>
-</div><div class="turn">Telefonu yatay çevir</div></div>
+<div id="alan">
+  <div id="sahne">
+    <div id="oyun" class="ws">
+      <div class="ust"></div>
+      <div class="cz bas1">Savaş Modları</div>
+      <button class="hap" id="ha" style="left:468px"><i>+</i><img src="../assets/ikon/Cur_Altin.png" alt="">4,95M</button>
+      <button class="hap" id="hz" style="left:572px"><i>+</i><img src="../assets/ikon/Cur_Zumrut.png" alt="">1.260</button>
+      <button class="btn b-ghost" id="haklar" style="position:absolute;left:690px;top:9px;width:96px;height:26px;font-size:12px;font-weight:800;z-index:3"><span>Haklar ▾</span></button>
+      <button class="btn xbtn sx" id="kapat" aria-label="Kapat"><span class="xmark" aria-hidden="true"></span></button>
+      <div class="ser" id="ser"><div class="in" id="in"></div></div>
+      <a id="liste" href="../">← Liste</a>
+    </div>
+  </div>
+  <div id="dondur">Telefonu yatay çevir</div>
+</div>
+<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/ornek-veri.js"></script>
+<script src="../assets/tuval/yardimci.js"></script>
 <script>
-(function(){
-  var area=document.getElementById('alan'),scene=document.getElementById('sahne'),scroller=document.getElementById('cards'),toast=document.getElementById('toast'),veil=document.getElementById('veil'),timer;
-  function fit(){var w=area.clientWidth,h=area.clientHeight,s=Math.min(w/844,h/390);scene.style.transform='translate('+((w-844*s)/2)+'px,'+((h-390*s)/2)+'px) scale('+s+')'}
-  fit();window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit);
-
-  /* Komutan Seviyesi: ana ekrandan ?sv= ile gelir; yoksa ana ekrandaki örnek seviye (11). */
-  var sv=parseInt((location.search.match(/[?&]sv=(\d+)/)||[])[1],10);if(!sv)sv=11;
-  var SV='?sv='+sv;
-
-  /* Lig haftalık: Pazartesi 00:00 UTC'de biter. */
-  function ligKalan(){var n=new Date(),g=(8-n.getUTCDay())%7||7,b=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+g);var ms=b-n.getTime(),s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d>0?d+'g '+h+'sa':h+'sa '+m+'dk'}
-
-  /* Günlük Arena görevi (örnek): arena sayfasında savaş yapılınca ilerler; 5/5 olunca nokta kalkar. */
-  var arenaSavas=3;try{var kv=parseInt(localStorage.getItem('wsArenaSavas'),10);if(!isNaN(kv))arenaSavas=kv}catch(e){}
-
-  var KILIT='<span class="kilit"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" fill="none" stroke="#E2B04A" stroke-width="2.2"></path><rect x="5" y="10.5" width="14" height="10" rx="2" fill="#E2B04A"></rect><circle cx="12" cy="15.5" r="1.6" fill="#2A1D06"></circle></svg></span>';
-  function amblem(ikon,ad){return ikon?'<div class="emblem"><img src="../assets/ikon/'+ikon+'" alt=""></div>':'<div class="emblem eksik">Amblem<br>64×64</div>'}
-  function kart(k){
-    var req=k.sv||0,locked=sv<req,ph='<div class="placeholder"><strong>Mod_'+k.dosya+'_Kart.png</strong><span>160×194 px · Görsel gerekli</span>'+(k.ikon?'':'<span>Mod_'+k.dosya+'_Amblem.png</span>')+'</div>';
-    var art=ph,info='';
-    if(locked){art+=KILIT;info='<span class="sv">Sv '+req+'</span>'}
-    else if(k.ad==='Arena'){art+='<div class="rutbe">Yüzbaşı II</div><div class="emblem eksik" style="width:72px;height:72px;font-size:11px">Rutbe_<br>Yuzbasi.png<br>72×72</div>';info='<span class="puan">Zafer Puanı 1.240</span><span class="sure">Lig sonu '+ligKalan()+'</span>'}
-    else{art+=amblem(k.ikon);if(k.olay)art+='<div class="event">'+k.olay+'</div>';if(k.sure)info='<span class="sure">Kalan süre '+k.sure+'</span>'}
-    var x='<article class="card'+(k.ad==='Hikaye'?' selected':'')+(locked?' locked':'')+'" data-mode="'+k.ad+'" data-href="'+k.href+'" data-sv="'+req+'">';
-    if(k.ad==='Arena'&&!locked){x+='<span class="etiket">ÖRNEK</span>';if(arenaSavas<5)x+='<span class="nokta" aria-label="Günlük Arena görevi bitmedi"></span>'}
-    return x+'<div class="name">'+k.ad+'</div><div class="art">'+art+'</div><div class="info">'+info+'<button class="details">ⓘ Detaylar</button></div></article>';
-  }
-  var KARTLAR=[
-    {ad:'Hikaye',dosya:'Hikaye',href:'../hikaye/'},
-    {ad:'Meydan Okuma',dosya:'MeydanOkuma',href:'../meydan-okuma/'},
-    {ad:'Arena',dosya:'Arena',ikon:'Icon_Arena.png',sv:8,href:'../arena/'+SV},
-    {ad:'Kuşatma',dosya:'Kusatma',ikon:'Icon_Kusatma.png',sv:6,olay:'Fetih Yarışı',sure:'2g 14sa',href:'../kusatma/'+SV},
-    {ad:'Medeniyet Kulesi',dosya:'MedeniyetKulesi',ikon:'Icon_Kule.png',href:'../medeniyet-kulesi/'},
-    {ad:'Görev Modu',dosya:'GorevModu',ikon:'Icon_Sefer.png',olay:'Görev Modu Yarışı',sure:'—',href:'../gorev-modu/'}
+(function () {
+  var $ = WS.$;
+  var sv = WS.sv, SV = '?sv=' + sv;
+  function ligKalan() { var n = new Date(), g = (8 - n.getUTCDay()) % 7 || 7, b = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + g), s = Math.floor((b - n.getTime()) / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d > 0 ? d + 'g ' + h + 'sa' : h + 'sa ' + m + 'dk'; }
+  var arena = 3; try { var kv = parseInt(localStorage.getItem('wsArenaSavas'), 10); if (!isNaN(kv)) arena = kv; } catch (e) {}
+  var bosta = WS_ORNEK.bostaVar();
+  var K = [
+    { ad: 'Hikâye', art: 'mod_hikaye', amb: 'Icon_Rehber', href: '../hikaye/', sec: true, nok: bosta, alt: bosta ? '<b>Boşta birikim hazır</b>' : '', bilgi: '12 bölüm · 10 sahne; 3 zorluk. Boşta birikim Hikâye ekranından toplanır.' },
+    { ad: 'Meydan Okuma', art: 'mod_meydan', amb: 'Icon_Savas', href: '../meydan-okuma/', bilgi: 'Haftalık döngüde beş kule; her kulenin dövüşleri sırayla ilerler.' },
+    { ad: 'Arena', art: 'mod_arena', href: '../arena/' + SV, sv: 8, nok: arena < 5, arena: true, alt: '<b>Zafer Puanı 1.240</b><span>Lig sonu ' + ligKalan() + '</span>', bilgi: 'Zafer Zinciri ve Sıralama Arenası; haftalık lig ödülü Arena Jetonu ve Madalya.' },
+    { ad: 'Kuşatma', amb: 'Icon_Kusatma', href: '../kusatma/' + SV, sv: 6, olay: 'Fetih Yarışı · 2g 14sa ›', alt: '<span>Boss saldırıları</span>', bilgi: 'Boss’a haftalık saldırılar; geçilen hasar eşikleri sandık verir.' },
+    { ad: 'Medeniyet Kulesi', art: 'mod_kule', amb: 'Icon_Kule', href: '../medeniyet-kulesi/', bilgi: 'Kat kat ilerlenen kule; boss katları ve kat ödülleri.' },
+    { ad: 'Görev Modu', art: 'mod_gorev', amb: 'Icon_Sefer', href: '../gorev-modu/', olay: 'Görev Modu Yarışı ›', bilgi: '1, 4, 8 ve 24 saatlik görevler; dönüşte ödül toplanır.' }
   ];
-  scroller.innerHTML=KARTLAR.map(kart).join('');
-
-  function message(t){toast.textContent=t;toast.style.display='flex';clearTimeout(timer);timer=setTimeout(function(){toast.style.display='none'},1800)}
-  var drag=null;
-  scroller.addEventListener('pointerdown',function(e){drag={x:e.clientX,l:scroller.scrollLeft,m:false}});
-  scroller.addEventListener('pointermove',function(e){if(!drag||e.pointerType==='touch')return;var dx=drag.x-e.clientX;if(Math.abs(dx)>6)drag.m=true;if(drag.m)scroller.scrollLeft=drag.l+dx});
-  scroller.addEventListener('pointerup',function(){setTimeout(function(){drag=null},0)});
-  scroller.addEventListener('click',function(e){
-    if(drag&&drag.m)return;
-    var card=e.target.closest('.card');if(!card)return;
-    if(e.target.closest('.details')){document.getElementById('modal-title').textContent=card.dataset.mode;document.getElementById('modal-text').textContent='Mod bilgisi';veil.style.display='flex';return}
-    var req=parseInt(card.dataset.sv,10)||0;
-    if(sv<req){message('Sv '+req+'’de açılır');return}
-    document.querySelectorAll('.card').forEach(function(c){c.classList.remove('selected')});card.classList.add('selected');
-    window.location.href=card.dataset.href;
+  $('in').innerHTML = K.map(function (k, i) {
+    var kilit = k.sv && sv < k.sv, h = '<article class="mk' + (k.sec ? ' sec' : '') + (kilit ? ' lk' : '') + '" data-i="' + i + '">';
+    h += '<h3 class="cz">' + k.ad + '</h3><div class="art">' + (k.art ? '<img class="g" src="../assets/oyun/' + k.art + '.webp" alt="">' : '<div class="eksik" style="justify-content:flex-start;padding-top:34px"><b>Görsel gerekli</b>Mod_Kusatma_Kart<br>2:3</div>');
+    if (kilit) h += '<div class="kil"><i></i><span>Seviye ' + k.sv + '</span></div>';
+    else if (k.arena) h += '<div class="rut"><img src="../assets/oyun/rutbe_05.webp" alt=""><b class="cz">Yüzbaşı II</b></div><div class="alt"><span>Zafer Zinciri</span><span>Sıralama Arenası</span></div>';
+    if (k.amb && !k.arena) h += '<div class="amb"><img src="../assets/ikon/' + k.amb + '.png" alt=""></div>';
+    if (k.olay && !kilit) h += '<div class="olay">' + k.olay + '</div>';
+    h += '</div>' + (k.nok && !kilit ? '<span class="nok" aria-label="Bekleyen iş"></span>' : '');
+    h += '<div class="bilgi">' + (!kilit && k.alt ? k.alt : '<span class="dy">ⓘ Detaylar</span>') + '</div></article>';
+    return h;
+  }).join('');
+  var st = WS.surukle($('ser'), 'x');
+  $('in').addEventListener('click', function (e) {
+    if (st.moved) return; var c = e.target.closest('.mk'); if (!c) return; var k = K[+c.dataset.i];
+    if (e.target.closest('.bilgi')) { WS.pencere(k.ad, '<div class="not">' + k.bilgi + '</div>'); return; }
+    if (k.sv && sv < k.sv) { WS.toast(k.ad + ' ' + k.sv + '. seviyede açılır'); return; }
+    location.href = k.href;
   });
-  veil.addEventListener('pointerdown',function(e){if(e.target.dataset.close)veil.style.display='none'});
-  document.getElementById('kapat').addEventListener('click',function(){window.location.href='../ana-ekran/'});
-  document.getElementById('haklar').addEventListener('click',function(){message('Haklar')});
-  document.querySelectorAll('.plus').forEach(function(b){b.addEventListener('click',function(){window.location.href=b.dataset.git})});
+  $('kapat').addEventListener('click', function () { location.href = '../ana-ekran/'; });
+  $('ha').addEventListener('click', function () { location.href = '../dukkan/'; });
+  $('hz').addEventListener('click', function () { location.href = '../dukkan/'; });
+  $('haklar').addEventListener('click', function () { location.href = '../haklar-listesi/'; });
 })();
 </script>
 </body>

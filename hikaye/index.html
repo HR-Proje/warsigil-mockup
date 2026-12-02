@@ -221,7 +221,7 @@
     var s = total(), g = got[dif], w = xOf(360) + 36, h = '<div class="yl" style="width:' + w + 'px"></div><div class="yf" style="width:' + Math.max(0, xOf(Math.min(360, s))) + 'px"></div>';
     for (var n = 10; n <= 360; n += 10) {
       var cl = (n % 90 === 0 ? ' big' : '') + (g[n] ? ' got' : (s >= n ? ' rdy' : ''));
-      h += '<button class="yc' + cl + '" data-n="' + n + '" style="left:' + xOf(n) + 'px" aria-label="' + n + ' yıldız sandığı"><span class="yr"><img src="../assets/ikon/Icon_Sandik.png" alt=""></span><span class="yn">' + n + '</span><span class="yp"></span></button>';
+      h += '<button class="yc' + cl + '" data-n="' + n + '" style="left:' + xOf(n) + 'px" aria-label="' + n + ' yıldız sandığı"><span class="yr"><img src="../assets/' + (n % 90 === 0 ? 'oyun/sandik_buyuk.webp' : 'ikon/Icon_Sandik.png') + '" alt=""></span><span class="yn">' + n + '</span><span class="yp"></span></button>';
     }
     var y = $('yin'); y.style.width = w + 'px'; y.innerHTML = h; $('byl').textContent = '★ ' + s + ' / 360';
     if (ykIlk) { var ilk = 10; while (ilk < 360 && g[ilk]) ilk += 10; yk.scrollLeft = Math.max(0, xOf(ilk) - 100); ykIlk = false; }

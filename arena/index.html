@@ -4,149 +4,194 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B1224">
+<meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Barlow+Semi+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
 <title>Warsigil · Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080e1c;color:#F4ECD8;font-family:'Barlow Semi Condensed',Arial,sans-serif}
-body{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-text-size-adjust:100%}
-button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#alan{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
-#stage{position:absolute;width:844px;height:390px;left:0;top:0;transform-origin:0 0;background:radial-gradient(ellipse at 50% 35%,#1b2944,#0B1224 68%);overflow:hidden}
-.gold{color:#F6D88E}.muted{color:#A9B4D0}
-.title{font:900 20px Cinzel,serif;letter-spacing:1px;color:#F6D88E;text-transform:uppercase}
-.panel{background:#121B33;border:1px solid #80673b;border-radius:7px}
-.pill{border:1px solid #C9A04E;border-radius:22px;background:#1b2740;color:#F4ECD8;font:700 14px 'Barlow Semi Condensed';min-height:44px;padding:0 15px}
-.pill.active,.pill.goldbtn{background:#8f6a29;color:#fff1c8}
-.xb{position:absolute;width:44px;height:44px;min-width:44px;border:0;border-radius:0;background:none;box-shadow:none;padding:0;color:transparent;font-size:0;z-index:4}
-.xb:before,.xb:after{content:"";position:absolute;left:50%;top:50%;width:17px;height:2px;border-radius:1px;background:#F4ECD8}
-.xb:before{transform:translate(-50%,-50%) rotate(45deg)}
-.xb:after{transform:translate(-50%,-50%) rotate(-45deg)}
-#liste{position:absolute;left:8px;top:2px;min-width:64px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 7px;color:#F4ECD8;font-size:12px;text-decoration:none;z-index:3;opacity:.7}
-.top{position:absolute;left:0;right:0;top:0;height:48px;padding:0 62px;display:flex;justify-content:center;align-items:center;border-bottom:1px solid #6c5735;background:#0c1427}
-.curr{position:absolute;right:56px;top:8px;display:flex;gap:8px}
-.cp{height:32px;min-width:84px;padding:0 10px 0 6px;border:1px solid rgba(201,160,78,.6);border-radius:999px;background:#0B1224;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;text-shadow:0 1px #000,0 -1px #000,1px 0 #000,-1px 0 #000}
-.cp img{width:20px;height:20px;object-fit:contain}
-.rail{position:absolute;top:54px;left:12px;width:118px;bottom:12px;display:flex;flex-direction:column;gap:7px;padding:8px}
-.rail button{width:100%;padding:0 8px;font-size:13px}
-.rail .season{margin-top:auto;text-align:center;font-size:12px;line-height:1.3}
-.rail .season b{display:block;color:#FFB547;font-size:13px}
-.body{position:absolute;left:142px;right:14px;top:57px;bottom:12px}
-.map{height:100%;display:flex;align-items:center;justify-content:center;gap:26px}
-.mode{width:280px;height:260px;padding:14px;text-align:center;display:flex;align-items:center;flex-direction:column;justify-content:space-between}
-.crest{width:96px;height:96px;border:1px dashed #C9A04E;border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:1.2;color:#A9B4D0;text-align:center}
-.mode h2{font:900 18px Cinzel;margin:0;color:#F6D88E;text-transform:uppercase}
-.mode p{margin:0;color:#A9B4D0;font-size:14px}
-.window{position:absolute;inset:0;background:rgba(5,9,18,.7);display:none;align-items:center;justify-content:center;z-index:5}
-.window.open{display:flex}
-.box{width:660px;height:316px;position:relative;padding:16px 18px}
-.box h2{margin:0 0 10px;font:900 18px Cinzel;color:#F6D88E;text-transform:uppercase}
-.box .xb{right:2px;top:2px}
-.tabs{display:flex;gap:7px;margin:4px 0 10px}
-.tabs .pill{min-height:36px;padding:0 12px;position:relative}
-.tabs .pill:before{content:"";position:absolute;inset:-4px 0}
-.scroll{height:214px;overflow:auto;touch-action:pan-y}
-.row{min-height:54px;border-bottom:1px solid #34405a;display:flex;align-items:center;gap:10px;padding:5px;font-size:13px}
-.av{width:32px;height:48px;border-radius:6px;object-fit:cover;flex:none;border:1px solid #6B5935}
-.grow{flex:1}.small{font-size:12px;color:#A9B4D0}.score{color:#F6D88E;font-weight:800}
-.fight{background:#742b32;border-color:#c35c59}
-.rankcard{display:inline-flex;vertical-align:top;width:112px;height:170px;margin:6px;padding:12px;align-items:center;justify-content:space-between;flex-direction:column;text-align:center}
-.rankcard .crest{width:76px;height:76px;font-size:12px}
-.cmd{flex:1;text-align:center}
-.cmd img{width:60px;height:90px;border-radius:7px;object-fit:cover;border:1px solid #C9A04E;display:block;margin:0 auto 4px}
-.cmd .bk{color:#FFB547;font-size:12px;font-weight:700}
-.sticky{position:absolute;bottom:9px;left:18px;right:18px;height:37px;background:#202b42;border:1px solid #C9A04E;border-radius:6px;display:flex;align-items:center;padding:0 10px;gap:12px;font-size:13px}
-.kilit{position:absolute;z-index:6;left:0;right:0;top:48px;bottom:0;background:#080e1c;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.kilit.on{display:flex}
-.kilit .daire{width:86px;height:86px;border-radius:50%;border:1px solid #C9A04E;background:#0B1224;display:grid;place-items:center}
-.kilit .sv{font:900 24px Cinzel,serif;color:#F6D88E;letter-spacing:.08em;text-transform:uppercase}
-.kilit .cubuk{width:300px;height:10px;border-radius:999px;background:#070B18;box-shadow:0 0 0 1px #B8862B;overflow:hidden}
-.kilit .cubuk i{display:block;height:100%;background:linear-gradient(90deg,#B8862B,#FFB547)}
-.kilit .et{width:300px;font-size:13px;color:#C9D1E6;display:flex;justify-content:space-between}
-.toast{position:absolute;z-index:9;left:50%;bottom:16px;transform:translateX(-50%);padding:0 18px;min-height:44px;border:1px solid #C9A04E;border-radius:7px;background:#121B33;color:#F6D88E;font-size:14px;display:none;align-items:center;white-space:nowrap;box-shadow:0 5px 20px #0009}
-.turn{display:none;position:absolute;inset:0;z-index:20;background:#080e1c;align-items:center;justify-content:center;font:800 18px Cinzel,serif;color:#F6D88E;text-transform:uppercase}
-@media(orientation:portrait){#stage{visibility:hidden}.turn{display:flex}}
+.bg{position:absolute;inset:0;background:#070B18 url(../assets/oyun/bg_arena.webp) center/cover no-repeat}
+.bgd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,18,.45),rgba(5,8,18,.35) 45%,rgba(5,8,18,.8))}
+.scr{position:absolute;inset:0;display:none}
+.scr.a{display:block}
+.sn{position:absolute;top:50px;width:156px;height:332px;padding:0;background:none;border:0;color:#F4ECD8;cursor:pointer}
+.sn:active{transform:scale(.97)}
+.sn img{position:absolute;left:11px;top:0;width:134px;height:262px;display:block;border-radius:67px 67px 12px 12px;box-shadow:0 0 0 1.5px #EAD29A,0 8px 18px rgba(0,0,0,.7)}
+.sn b{position:absolute;left:0;right:0;top:270px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(6,10,22,.9);box-shadow:inset 0 0 0 1px #C9A04E;font-size:12px;font-weight:900;color:#F6D88E;white-space:nowrap}
+.sn span{position:absolute;left:0;right:0;top:304px;text-align:center;font-size:11px;font-weight:700;color:#C9D1E6;text-shadow:0 1px 0 #000,0 0 4px #000}
+.dg{position:absolute;height:34px;font-size:12px;font-weight:800}
+.ray{position:absolute;left:8px;top:52px;width:128px;height:330px;display:flex;flex-direction:column;gap:6px;padding:8px}
+.ray .btn{height:40px;font-size:12px;font-weight:800;position:relative}
+.ray .sz{margin-top:auto;text-align:center;font-size:10.5px;font-weight:600;color:#A9B4D0;line-height:1.35}
+.ray .sz b{display:block;color:#FFB547;font-size:12px}
+.ic{position:absolute;left:144px;right:8px;top:52px;height:330px}
+.lig{position:absolute;left:0;right:0;top:0;height:60px;display:flex;align-items:center;gap:10px;padding:0 10px}
+.lig>img{width:46px;height:46px;object-fit:contain}
+.lig .o{flex:1}
+.lig .o b{font-size:12px;color:#F6D88E}
+.lig .o small{display:block;font-size:11px;font-weight:600;color:#A9B4D0}
+.ilr{height:9px;margin:4px 0 3px;border-radius:999px;background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px #6B4E1C;overflow:hidden}
+.ilr i{display:block;height:100%;background:linear-gradient(180deg,#FFE9AE,#B98222)}
+.lst{position:absolute;left:0;right:0;bottom:0;cursor:grab}
+.sat{position:relative;height:84px;margin-bottom:6px;display:flex;align-items:center;gap:8px;padding:0 10px}
+.sat.pnl2{position:relative}
+.sat .kim{width:118px;font-size:12px;font-weight:800;line-height:1.3}
+.sat .kim small{display:block;font-size:10.5px;font-weight:600;color:#A9B4D0}
+.sat .kim em{font-style:normal;display:inline-block;margin-top:2px;padding:0 7px;border-radius:999px;font-size:10px;font-weight:800;background:#121B33;box-shadow:inset 0 0 0 1px currentColor}
+.mini{display:flex;gap:4px}
+.mini .kk{width:36px;height:54px;cursor:default}
+.mini .kk .f{display:none}
+.mini .kk .ci{width:11px;height:11px}
+.mini .kk .lv{font-size:9px}
+.gc{width:88px;text-align:center;font-size:10.5px;font-weight:600;color:#A9B4D0;line-height:1.35}
+.gc b{display:block;font-size:13px;color:#F6D88E}
+.sat .btn{margin-left:auto;width:86px;height:36px;font-size:12px;font-weight:800;flex:none}
+.sk{display:flex;gap:6px;margin-bottom:6px}
+.sk .btn{width:104px;height:28px;font-size:12px;font-weight:800}
+.sv5{position:absolute;left:0;right:0;top:0;height:268px;display:flex;justify-content:center;gap:16px}
+.fg{position:relative;width:108px;text-align:center;font-size:10.5px;font-weight:700}
+.fg:before{content:"";position:absolute;left:6px;right:6px;top:168px;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,210,120,.55),rgba(255,210,120,0) 70%)}
+.fg>img{position:relative;display:block;width:108px;height:162px;margin-top:20px}
+.fg .kk{display:block;margin:6px auto 0;width:40px;height:60px}
+.fg .ld{position:absolute;left:50%;top:2px;transform:translateX(-50%);padding:0 7px;height:15px;line-height:15px;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#B98222);color:#2A1D06;font-size:8.5px;font-weight:800;white-space:nowrap}
+.at{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:14px;padding:0 14px;font-size:11.5px;font-weight:600;color:#C9D1E6}
+.at b{color:#F6D88E}
+.at .btn{margin-left:auto;width:110px;height:36px;font-size:12.5px;font-weight:800}
+.ligs{display:flex;gap:8px;width:max-content;height:100%}
+.lk{position:relative;width:118px;height:330px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;text-align:center;font-size:11px;font-weight:600;color:#C9D1E6}
+.lk.pnl2{position:relative}
+.lk img{width:72px;height:72px;object-fit:contain}
+.lk>b{font-size:13px;color:#F6D88E}
+.lk .o{display:flex;align-items:center;gap:5px;justify-content:center;font-weight:800;color:#F4ECD8}
+.lk .o img{width:18px;height:18px}
+.lk.siz{border:2px solid #FFD37A;box-shadow:0 0 10px rgba(255,200,90,.6)}
+.lk .sz{padding:1px 12px;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#B98222);color:#2A1D06;font-weight:900}
+.sr{height:42px;margin-bottom:5px;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:12px;font-weight:700}
+.sr.pnl2{position:relative}
+.sr .kk{width:24px;height:36px;border-width:1px}
+.sr .kk span,.sr .kk .ci{display:none}
+.sr .a{flex:1}
+.zn{position:absolute;left:0;right:0;top:44px;display:flex;justify-content:space-between;padding:0 6px}
+.hl{width:88px;height:196px;padding:8px 4px;text-align:center;font-size:10.5px;font-weight:600;color:#C9D1E6}
+.hl.pnl2{position:relative}
+.hl>b{display:block;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;line-height:34px;font-size:15px;color:#F6D88E;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E}
+.hl img{width:26px;height:24px;object-fit:contain;display:block;margin:6px auto 0}
+.hl.pas{opacity:.42}
+.nok{position:absolute;right:6px;top:4px;width:9px;height:9px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
 </style>
 </head>
 <body>
-<div id="alan"><main id="stage">
-<a id="liste" href="../">← Liste</a>
-<header class="top"><div class="title">Arena</div>
-  <div class="curr">
-    <span class="cp"><img src="../assets/ikon/Cur_ArenaJetonu.png" alt="Arena Jetonu">860</span>
-    <span class="cp"><img src="../assets/ikon/Cur_Altin.png" alt="Altın">4,95M</span>
-    <span class="cp"><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt"><b style="color:#43D69B">1.260</b></span>
+<div id="alan">
+  <div id="sahne">
+    <div id="oyun" class="ws">
+      <div class="bg" id="bg"></div><div class="bgd"></div>
+      <div class="ust"></div>
+      <div class="cz bas1" id="bas">Arena</div>
+      <div class="hap" style="left:470px"><img src="../assets/ikon/Cur_ArenaJetonu.png" alt="Arena Jetonu"><span id="hj"></span></div>
+      <div class="hap" style="left:576px"><img src="../assets/ikon/Cur_Altin.png" alt="Altın">4,95M</div>
+      <div class="hap" style="left:678px"><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt">1.260</div>
+      <button class="btn xbtn sx" id="kapat" aria-label="Kapat"><span class="xmark" aria-hidden="true"></span></button>
+
+      <div class="scr a" id="harita">
+        <button class="sn" data-git="zincir" style="left:218px"><img src="../assets/oyun/sancak_zincir.webp" alt=""><b class="cz">Zafer Zinciri</b><span>Altın, XP ve kitap zinciri</span></button>
+        <button class="sn" data-git="savas" style="left:470px"><img src="../assets/oyun/sancak_siralama.webp" alt=""><b class="cz">Sıralama Arenası</b><span>Zafer Puanı 1.240 · Yüzbaşı II</span></button>
+        <button class="btn b-ghost dg" id="odul" style="left:12px;bottom:10px;width:150px"><span>Arena Ödülleri (i)</span></button>
+        <button class="btn b-ghost dg" id="sehir" style="right:12px;bottom:10px;width:110px"><span>Şehir</span></button>
+      </div>
+
+      <div class="scr" id="sira">
+        <nav class="pnl2 ray" id="ray"></nav>
+        <div class="ic" id="ic"></div>
+      </div>
+
+      <div class="scr" id="zincir">
+        <div class="ic" style="left:12px;right:12px">
+          <div class="sk" id="uz" style="justify-content:center"></div>
+          <div class="zn" id="zn"></div>
+          <div class="pnl2" style="left:0;right:0;bottom:0;height:70px;display:flex;align-items:center;gap:14px;padding:0 14px;font-size:11.5px;font-weight:600;color:#C9D1E6" id="zt"></div>
+        </div>
+      </div>
+      <a id="liste" href="../">← Liste</a>
+    </div>
   </div>
-  <button class="xb" id="kapat" aria-label="Kapat" style="right:6px;top:2px">×</button>
-</header>
-<nav class="rail panel"><button class="pill" data-open="battle">Savaş</button><button class="pill" data-open="record">Savaş Kaydı</button><button class="pill" data-open="defense">Savunma</button><button class="pill" data-open="leagues">Ligler</button><button class="pill" data-open="leaders">Sıralama</button><div class="season muted">Günlük görev <b id="gorev">3 / 5</b>Sezon sonu <b id="sezon">—</b></div></nav>
-<section class="body"><div class="map">
-  <article class="mode panel"><div class="crest">Arena_<br>Zafer.png<br>96×96<br>Görsel gerekli</div><h2>Zafer Zinciri</h2><p>Arena · Asenkron savaş</p><button class="pill goldbtn" data-open="battle">Aç</button></article>
-  <article class="mode panel"><div class="crest">Arena_<br>Siralama.png<br>96×96<br>Görsel gerekli</div><h2>Sıralama Arenası</h2><p>Zafer Puanı · Ligler</p><button class="pill" data-open="battle">Aç</button></article>
-</div></section>
-<div class="window" id="window"><section class="box panel"><button class="xb" id="close" aria-label="Kapat">×</button><h2 id="heading">Savaş</h2><div class="tabs"><button class="pill active" data-open="battle">Savaş</button><button class="pill" data-open="record">Savaş Kaydı</button><button class="pill" data-open="defense">Savunma</button><button class="pill" data-open="leagues">Ligler</button><button class="pill" data-open="leaders">Sıralama</button></div><div id="content" class="scroll"></div></section></div>
-<div class="kilit" id="kilit"><div class="daire"><svg viewBox="0 0 24 24" width="46" height="46" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" fill="none" stroke="#E2B04A" stroke-width="2.2"></path><rect x="5" y="10.5" width="14" height="10" rx="2" fill="#E2B04A"></rect><circle cx="12" cy="15.5" r="1.6" fill="#2A1D06"></circle></svg></div><div class="sv">Sv 8</div><div class="cubuk"><i id="kilitBar" style="width:62%"></i></div><div class="et"><span>Komutan Seviyesi</span><b id="kilitSv">5 / 8</b></div><button class="pill goldbtn" id="geri">Savaş Modları</button></div>
-<div class="toast" id="toast" role="status"></div>
-</main><div class="turn">Telefonu yatay çevir</div></div>
+  <div id="dondur">Telefonu yatay çevir</div>
+</div>
+<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/ornek-veri.js"></script>
+<script src="../assets/tuval/komutan-veri.js"></script>
+<script src="../assets/tuval/yardimci.js"></script>
 <script>
-(function(){
-  var area=document.getElementById('alan'),stage=document.getElementById('stage'),overlay=document.getElementById('window'),content=document.getElementById('content'),heading=document.getElementById('heading'),toast=document.getElementById('toast'),tt;
-  function fit(){var w=area.clientWidth,h=area.clientHeight,s=Math.min(w/844,h/390);stage.style.transform='translate('+((w-844*s)/2)+'px,'+((h-390*s)/2)+'px) scale('+s+')'}
-  fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);
-
-  /* Komutan Seviyesi ana ekrandan ?sv= ile gelir; yoksa ana ekrandaki örnek seviye (11). Arena Sv 8'de açılır. */
-  var sv=parseInt((location.search.match(/[?&]sv=(\d+)/)||[])[1],10);if(!sv)sv=11;
-  var SV='?sv='+sv;
-  if(sv<8){document.getElementById('kilit').classList.add('on');document.getElementById('kilitSv').textContent=sv+' / 8';document.getElementById('kilitBar').style.width=Math.round(sv/8*100)+'%'}
-  document.getElementById('geri').addEventListener('click',function(){location.href='../mod-haritasi/'+SV});
-  document.getElementById('kapat').addEventListener('click',function(){location.href='../mod-haritasi/'+SV});
-
-  function msg(t){toast.textContent=t;toast.style.display='flex';clearTimeout(tt);tt=setTimeout(function(){toast.style.display='none'},1600)}
-  /* Sezon: haftalık, Pazartesi 00:00 UTC'de biter. */
-  function kalan(){var n=new Date(),g=(8-n.getUTCDay())%7||7,b=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+g),s=Math.floor((b-n.getTime())/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d>0?d+'g '+h+'sa':h+'sa '+m+'dk'}
-  function sezon(){document.getElementById('sezon').textContent=kalan()}sezon();setInterval(sezon,30000);
-
-  /* Günlük Arena görevi (örnek): 5 savaş; ilerleme mod haritasındaki kırmızı noktayı yönetir. */
-  var sav=3;try{var k=parseInt(localStorage.getItem('wsArenaSavas'),10);if(!isNaN(k))sav=k}catch(e){}
-  function gorev(){document.getElementById('gorev').textContent=sav+' / 5'}gorev();
-
-  var IMG='../assets/tuval/img/';
-  var KM={cengiz:['Cengiz Han','e8af4c9e4d55c9a6fa62510106cd0096'],augustus:['Augustus','bee0342b76d8015f42e2f1aa924086ce'],leonidas:['Leonidas','d10dbf40c0e53e2d1283ef630fdc8115'],surena:['Surena','d162887dd073aacb311b9c9bf587bd4d'],joan:['Joan of Arc','8cda246c356292a7bec1749df43d5c3c'],napoleon:['Napoléon Bonaparte','36c86c279d124241e287b503ce58fc7c'],fatih:['Fatih Sultan Mehmet','5aeb9f5ec3a6ec90cd50bfb806bf05b5'],kanuni:['Kanuni Sultan Süleyman','f1713d355eaa6d0bc0d69206f89a472b'],iskender:['Büyük İskender','e5c2d26b85e442c6d17d55d61131bef0'],barbaros:['Barbaros','775b79858123b176fbdab7fe6130d81b']};
-  function av(k){return '<img class="av" src="'+IMG+KM[k][1]+'.webp" alt="'+KM[k][0]+'">'}
-  var titles={battle:'Savaş · Rakipler',record:'Savaş Kaydı',defense:'Savunma Kadrosu',leagues:'Ligler',leaders:'Sıralama Arenası'};
-  var ORN=['napoleon','iskender','kanuni','fatih','barbaros','joan','surena','leonidas'];
-  function show(k){
-    heading.textContent=titles[k];overlay.classList.add('open');
-    document.querySelectorAll('.tabs .pill').forEach(function(b){b.classList.toggle('active',b.dataset.open===k)});
-    var h='';
-    if(k==='battle'){
-      h='<div class="row"><div class="grow"><b>Mevcut Lig</b> · Yüzbaşı II <span class="small">Zafer Puanı 1.240</span></div><div class="score">Lig ilerlemesi —</div></div><div class="row"><div class="grow">Yeni Rakipler Edin</div><button class="pill" id="refresh">Listeyi Yenile</button></div>';
-      ['Rakip A','Rakip B','Rakip C'].forEach(function(n,i){h+='<div class="row">'+av(ORN[i])+'<div class="grow"><b>'+n+'</b><div class="small">Sv. — · Zafer Puanı —</div></div><span class="small">Rakip kadrosu: 5 komutan · Kadro Gücü —</span><button class="pill fight" data-savas="1">Savaş</button></div>'});
-    }else if(k==='record'){
-      h='<div class="tabs"><button class="pill active">Savunma</button><button class="pill">Saldırı</button></div>';
-      ['Rakip A','Rakip B','Rakip C'].forEach(function(n,i){h+='<div class="row">'+av(ORN[i+3])+'<div class="grow"><b>'+n+'</b><div class="small">Kadro Gücü — · — önce</div></div><span>Zafer Puanı —</span><b class="gold">Sonuç —</b></div>'});
-    }else if(k==='defense'){
-      var D=['cengiz','augustus','leonidas','surena','joan'];
-      h='<div class="row" style="align-items:flex-start;border:0">'+D.map(function(c,i){return '<div class="cmd"><img src="'+IMG+KM[c][1]+'.webp" alt="'+KM[c][0]+'"><b>'+KM[c][0]+'</b><div class="bk">'+(i===0?'Başkomutan':'&nbsp;')+'</div></div>'}).join('')+'</div><div class="row"><b>Başkomutan</b><span class="grow">Medeniyet bonusu —</span><b>Kadro Gücü —</b><button class="pill goldbtn">Düzenle</button></div>';
-    }else if(k==='leagues'){
-      h=['Er','Onbaşı','Çavuş','Teğmen','Yüzbaşı','Binbaşı','Yarbay','Albay','General','Mareşal'].map(function(n,i){var d=n.replace(/ş/g,'s').replace(/ı/g,'i').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/Ç/g,'C').replace(/Ş/g,'S').replace(/İ/g,'I');return '<article class="rankcard panel"><div class="crest">Rutbe_<br>'+d+'.png<br>76×76</div><b>'+n+(i<9?' III':'')+'</b><span class="small">Zafer Puanı —</span><span class="small">Haftalık ödül —</span></article>'}).join('');
-    }else{
-      var R=['Mareşal','General','Albay','Yarbay','Binbaşı','Yüzbaşı','Teğmen','Çavuş'];
-      h=R.map(function(n,i){return '<div class="row"><b style="width:30px">'+(i+1)+'</b>'+av(ORN[i])+'<div class="grow"><b>'+n+'</b><div class="small">İttifak —</div></div><span>Zafer Puanı —</span><span>Kadro Gücü —</span></div>'}).join('')+'<div style="height:46px"></div><div class="sticky"><b>Siz</b><span class="grow">Sıra — · Zafer Puanı —</span><button class="pill" style="min-height:32px">Dünya Sıralaması</button></div>';
-    }
-    content.innerHTML=h;content.scrollTop=0;
+(function () {
+  var $ = WS.$;
+  var sv = WS.sv, mod = 'harita', sekme = 'savas';
+  $('hj').textContent = WS.grp(WS_ORNEK.arena);
+  var savas = 3; try { var k = parseInt(localStorage.getItem('wsArenaSavas'), 10); if (!isNaN(k)) savas = k; } catch (e) {}
+  function kalan() { var n = new Date(), g = (8 - n.getUTCDay()) % 7 || 7, b = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + g), s = Math.floor((b - n.getTime()) / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d > 0 ? d + 'g ' + h + 'sa' : h + 'sa ' + m + 'dk'; }
+  var RUT = ['Er', 'Onbaşı', 'Çavuş', 'Teğmen', 'Yüzbaşı', 'Binbaşı', 'Yarbay', 'Albay', 'General', 'Mareşal'];
+  // GDD 03 haftalık lig ödülü (taslak): Arena Jetonu, Madalya, ilk terfi bonusu
+  var LIG = [['40-50', 35, '—'], ['70-90', 40, '+80'], ['120-150', 50, '+120'], ['200-250', 65, '+180'], ['300-350', 80, '+250'], ['400-500', 95, '+350'], ['550-650', 110, '+450'], ['700-800', 125, '+600'], ['900-1.000', 150, '+800'], ['1.200', 175, '+1.000']];
+  function kadro(list) { return '<div class="mini">' + list.map(function (s) { return WS.kart(WS.komutan(s)); }).join('') + '</div>'; }
+  var RAKIP = [
+    ['Demirhan', 'Yüzbaşı III', 'Zayıf', '#7CF0B8', '54.200', ['Barbaros', 'Berlichingen', 'KalkanNobetcisi', 'WilliamMarshal', 'SunBin']],
+    ['Selçuk', 'Yüzbaşı II', 'Denk', '#F6D88E', '61.400', ['Augustus', 'JoanOfArc', 'MiyamotoMusashi', 'Surena', 'SunBin']],
+    ['Ordu', 'Yüzbaşı I', 'Güçlü', '#FF9AA5', '68.900', ['TarikBinZiyad', 'Leonidas', 'BjornIronside', 'CengizHan', 'Surena']],
+    ['Aybars', 'Yüzbaşı II', 'Zayıf', '#7CF0B8', '55.800', ['Leonidas', 'Berlichingen', 'SunBin', 'Barbaros', 'KalkanNobetcisi']],
+    ['Temur', 'Yüzbaşı I', 'Güçlü', '#FF9AA5', '66.100', ['CengizHan', 'Augustus', 'JoanOfArc', 'Surena', 'MiyamotoMusashi']]
+  ];
+  var SAVUNMA = ['Leonidas', 'Augustus', 'CengizHan', 'Surena', 'SunBin'];
+  var kayit = 'savunma', ic = $('ic');
+  function ray() {
+    $('ray').innerHTML = [['savas', 'Savaş'], ['kayit', 'Savaş Kaydı'], ['savunma', 'Savunma'], ['ligler', 'Ligler'], ['siralama', 'Sıralama']].map(function (a) { return '<button class="btn ' + (a[0] === sekme ? 'b-gold' : 'b-ghost') + '" data-s="' + a[0] + '"><span>' + a[1] + '</span>' + (a[0] === 'savas' && savas < 5 ? '<i class="nok"></i>' : '') + '</button>'; }).join('') + '<div class="sz">Günlük görev ' + savas + ' / 5<br>Sezon sonu<b>' + kalan() + '</b></div>';
   }
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('[data-open]');if(b){show(b.dataset.open);return}
-    if(e.target.closest('#close')){overlay.classList.remove('open');return}
-    if(e.target===overlay){overlay.classList.remove('open');return}
-    if(e.target.id==='refresh'){show('battle');return}
-    var f=e.target.closest('[data-savas]');if(f){if(sav<5)sav++;try{localStorage.setItem('wsArenaSavas',String(sav))}catch(x){}gorev();msg('Arena savaşı '+sav+' / 5')}
+  function ciz() {
+    ray(); var h = '';
+    if (sekme === 'savas') {
+      h = '<div class="pnl2 lig"><img src="../assets/oyun/rutbe_05.webp" alt=""><div class="o"><b class="cz">Yüzbaşı II</b><div class="ilr"><i style="width:62%"></i></div><small>Zafer Puanı 1.240 · galibiyet +20</small></div><img src="../assets/oyun/rutbe_06.webp" alt="" style="opacity:.55"><button class="btn b-ghost" id="yenile" style="width:104px;height:34px;font-size:11.5px;font-weight:800"><span>Listeyi Yenile</span></button></div><div class="lst" id="lst" style="top:68px">';
+      h += RAKIP.map(function (r) { return '<div class="pnl2 sat"><div class="kim">' + r[0] + '<small>' + r[1] + '</small><em style="color:' + r[3] + '">' + r[2] + '</em></div>' + kadro(r[5]) + '<div class="gc">Kadro Gücü<b>' + r[4] + '</b>+20 puan</div><button class="btn b-crim" data-savas="1"><span class="cz">Savaş</span></button></div>'; }).join('') + '</div>';
+    } else if (sekme === 'kayit') {
+      h = '<div class="sk"><button class="btn ' + (kayit === 'savunma' ? 'b-gold' : 'b-ghost') + '" data-k="savunma">Savunma</button><button class="btn ' + (kayit === 'saldiri' ? 'b-gold' : 'b-ghost') + '" data-k="saldiri">Saldırı</button></div><div class="lst" id="lst" style="top:34px">';
+      h += RAKIP.slice(0, 4).map(function (r, i) { var z = (i % 2 === 0) === (kayit === 'saldiri'); return '<div class="pnl2 sat"><div class="kim">' + r[0] + '<small>' + r[1] + '</small></div>' + kadro(r[5]) + '<div class="gc">Zafer Puanı<b style="color:' + (z ? '#7CF0B8' : '#FF9AA5') + '">' + (z ? '+20' : '−20') + '</b></div><div class="gc" style="margin-left:auto"><b style="color:' + (z ? '#7CF0B8' : '#FF9AA5') + '">' + (z ? 'Zafer' : 'Yenilgi') + '</b>' + (i + 1) * 3 + ' sa önce</div></div>'; }).join('') + '</div>';
+    } else if (sekme === 'savunma') {
+      h = '<div class="sv5">' + SAVUNMA.map(function (s, i) { var c = WS.komutan(s); return '<div class="fg">' + (i === 0 ? '<span class="ld cz">Başkomutan</span>' : '') + '<img src="' + c.fb + '" alt="' + c.n + '">' + WS.kart(c) + '</div>'; }).join('') + '</div><div class="pnl2 at"><span>Başkomutan medeniyet bonusu<br><b>' + WS.komutan(SAVUNMA[0]).v + '</b></span><span>Kadro Gücü<br><b>63.700</b></span><button class="btn b-gold" id="duzenle"><span class="cz">Düzenle</span></button></div>';
+    } else if (sekme === 'ligler') {
+      h = '<div class="lst" id="lst" style="top:0"><div class="ligs">' + RUT.map(function (n, i) { var l = LIG[i]; return '<div class="pnl2 lk' + (i === 4 ? ' siz' : '') + '"><img src="../assets/oyun/rutbe_' + (i < 9 ? '0' : '') + (i + 1) + '.webp" alt=""><b class="cz">' + n + '</b><span>' + (i < 9 ? 'III · II · I' : 'Tek kademe') + '</span><span>Haftalık ödül</span><span class="o"><img src="../assets/ikon/Cur_ArenaJetonu.png" alt="Arena Jetonu">' + l[0] + '</span><span class="o"><img src="../assets/ikon/Cur_Madalya_Kucuk.png" alt="Madalya">' + l[1] + '</span><span>İlk terfi<br><b style="color:#F4ECD8">' + l[2] + '</b></span>' + (i === 4 ? '<span class="sz">Siz</span>' : '') + '</div>'; }).join('') + '</div></div>';
+    } else {
+      h = '<div class="lst" id="lst" style="top:0;bottom:48px">' + ['CengizHan', 'Augustus', 'Leonidas', 'Surena', 'JoanOfArc', 'Barbaros', 'TarikBinZiyad', 'SunBin'].map(function (s, i) { return '<div class="pnl2 sr"><b style="width:22px;color:#F6D88E">' + (i + 1) + '</b>' + WS.kart(WS.komutan(s)) + '<span class="a">' + ['Kara Kartal', 'Bozkurt', 'Alp', 'Yıldırım', 'Poyraz', 'Tuğrul', 'Atsız', 'Kayra'][i] + '</span><span>Zafer Puanı ' + WS.grp(4820 - i * 190) + '</span><span style="width:92px;text-align:right">Güç ' + WS.grp(118400 - i * 3100) + '</span></div>'; }).join('') + '</div><div class="pnl2 sr" style="position:absolute;left:0;right:0;bottom:0;margin:0;border-color:#FFD37A"><b style="width:44px;color:#F6D88E">Siz</b><span class="a">Sıra 1.284</span><span>Zafer Puanı 1.240</span><span style="width:92px;text-align:right">Güç 63.700</span></div>';
+    }
+    ic.innerHTML = h;
+    var l = $('lst'); if (l) { var st = WS.surukle(l, sekme === 'ligler' ? 'x' : 'y'); WS.st = st; if (sekme === 'ligler') l.scrollLeft = 250; }
+  }
+  // ---- Zafer Zinciri (GDD 03 zincir tablosu) ----
+  var ZN = [['%90', 120, '1.500'], ['%95', 180, '1.800'], ['%100', 240, '2.200'], ['%100', 360, '2.800'], ['%110', 540, '3.500'], ['%120', 780, '4.200'], ['%135', 1080, '5.000']], uz = 5;
+  function zincirCiz() {
+    $('uz').innerHTML = [1, 3, 5, 7].map(function (n) { return '<button class="btn ' + (n === uz ? 'b-gold' : 'b-ghost') + '" data-u="' + n + '">' + n + ' savaş</button>'; }).join('');
+    $('zn').innerHTML = ZN.map(function (z, i) { return '<div class="pnl2 hl' + (i >= uz ? ' pas' : '') + '"><b>' + (i + 1) + '</b>Rakip ' + z[0] + '<img src="../assets/ikon/Cur_Altin.png" alt="Altın">' + z[2] + '<img src="../assets/ikon/Item_KucukKitap.png" alt="Küçük Tecrübe Kitabı">×1<div style="margin-top:6px;color:#BFDCFF;font-weight:800">' + WS.grp(z[1]) + ' XP</div></div>'; }).join('');
+    var xp = 0; for (var i = 0; i < uz; i++) xp += ZN[i][1];
+    $('zt').innerHTML = '<span>Zincir toplamı<br><b style="color:#F6D88E;font-size:13px">' + WS.grp(xp) + ' XP · ' + uz + ' kitap</b></span><span>Ödül yalnız kazanılan savaşa verilir; yenilgi zinciri bitirir.<br>İlk savaştan sonra kadroya komutan eklenmez.</span><button class="btn b-crim" id="zbas" style="margin-left:auto;width:112px;height:40px;flex:none;font-size:13px;font-weight:800"><span class="cz">Savaş</span></button>';
+  }
+  function git(m, s) {
+    mod = m; if (s) sekme = s;
+    ['harita', 'sira', 'zincir'].forEach(function (x) { $(x).classList.toggle('a', x === m); });
+    $('bas').textContent = m === 'harita' ? 'Arena' : m === 'zincir' ? 'Zafer Zinciri' : 'Sıralama Arenası';
+    $('bg').style.backgroundImage = 'url(../assets/oyun/' + (m === 'zincir' ? 'bg_zincir' : 'bg_arena') + '.webp)';
+    if (m === 'sira') ciz(); if (m === 'zincir') zincirCiz();
+  }
+  $('oyun').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || (WS.st && WS.st.moved && e.target.closest('#lst'))) return;
+    if (b.dataset.git) git(b.dataset.git === 'zincir' ? 'zincir' : 'sira', 'savas');
+    else if (b.dataset.s && b.closest('#ray')) { sekme = b.dataset.s; ciz(); }
+    else if (b.dataset.k) { kayit = b.dataset.k; ciz(); }
+    else if (b.dataset.u) { uz = +b.dataset.u; zincirCiz(); }
+    else if (b.dataset.savas || b.id === 'zbas') { if (savas < 5) savas++; try { localStorage.setItem('wsArenaSavas', String(savas)); } catch (x) {} location.href = '../kadro-hazirlik/'; }
+    else if (b.id === 'yenile') { RAKIP.push(RAKIP.shift()); ciz(); WS.toast('Rakip listesi yenilendi'); }
+    else if (b.id === 'duzenle') WS.pencere('Savunma kadrosu', '<div class="sir" style="flex-wrap:wrap;gap:6px">' + WS_KOMUTAN.map(function (c) { return WS.kart(c, { sec: SAVUNMA.indexOf(c.s) >= 0, stil: 'width:44px;height:66px' }); }).join('') + '</div><button class="btn b-gold ana" id="kaydet">Kaydet</button>');
+    else if (b.id === 'kaydet') { WS.kapa(); WS.toast('Savunma kadrosu kaydedildi'); }
+    else if (b.id === 'odul') { git('sira', 'ligler'); }
+    else if (b.id === 'sehir') location.href = '../ana-ekran/';
   });
+  $('kapat').addEventListener('click', function () { if (mod !== 'harita') git('harita'); else location.href = /\/mod-haritasi\//.test(document.referrer) ? '../mod-haritasi/?sv=' + sv : '../ana-ekran/'; });
+  if (sv < 8) { WS.pencere('Arena kilitli', '<div class="not">Arena 8. seviyede açılır. Komutan Seviyesi ' + sv + ' / 8</div>'); }
 })();
 </script>
 </body>
