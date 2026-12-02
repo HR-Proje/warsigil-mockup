@@ -3,36 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#0B1224">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060A16">
+<link rel="icon" href="data:,">
 <title>Warsigil · Medeniyet Kulesi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0B1224;color:#F4ECD8}body{position:fixed;inset:0;font:600 14px "Barlow Semi Condensed",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}#area{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}#scene{position:absolute;width:844px;height:390px;left:0;top:0;transform-origin:0 0;overflow:hidden;background:radial-gradient(ellipse at 49% 42%,#263658 0,#141f38 48%,#0B1224 100%)}#liste{position:absolute;z-index:5;left:9px;top:2px;min-height:44px;padding:15px 7px 4px;color:#F4ECD8;opacity:.7;font-size:12px;text-decoration:none;text-shadow:0 1px #000}.top{position:absolute;inset:0 0 auto;height:54px;display:flex;align-items:center;padding:0 58px 0 84px;gap:12px;background:rgba(11,18,36,.94);border-bottom:1px solid #C9A04E;z-index:2}.title{flex:1;color:#F6D88E;font:900 19px/1 Cinzel,Georgia,serif;letter-spacing:.06em;text-shadow:0 1px #000}.season{color:#A9B4D0;font-size:13px}.rights{height:42px;padding:0 12px;border:1px solid #C9A04E;border-radius:999px;background:#121B33;display:flex;align-items:center;gap:8px;text-shadow:0 1px #000}.rights b{color:#F6D88E}.x{position:absolute;right:4px;top:5px;width:44px;height:44px;border:0;background:none;color:#F4ECD8;font-size:25px;font-weight:500;z-index:4}.map{position:absolute;inset:54px 0 0;overflow:auto;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#C9A04E #121B33;background:linear-gradient(165deg,rgba(84,104,139,.18),transparent 45%),repeating-linear-gradient(0deg,transparent 0 44px,rgba(201,160,78,.055) 45px 46px),linear-gradient(135deg,#182540,#101a30 48%,#202d47)}.map:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 10%,rgba(5,10,22,.4) 100%);pointer-events:none}.path{position:absolute;left:calc(50% - 2px);top:60px;width:4px;height:1380px;background:linear-gradient(#C9A04E,#35476a 70%,#C9A04E);opacity:.48}.floors{position:relative;width:100%;height:1500px}.floor{position:absolute;width:112px;height:48px;min-height:44px;border:1px solid #7182a0;border-radius:8px;background:#15223b;display:flex;align-items:center;gap:8px;padding:5px 9px;box-shadow:0 4px 10px #07101f;color:#A9B4D0}.floor:nth-child(odd){left:calc(50% - 166px)}.floor:nth-child(even){left:calc(50% + 54px)}.floor .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid #7485a1;background:#0B1224}.floor .num{font:800 13px Cinzel,Georgia,serif}.floor.done{border-color:#6D9CBE;color:#C9E6FA}.floor.done .dot{color:#9BD4F5;border-color:#6D9CBE}.floor.current{border-color:#C9A04E;background:#302a21;color:#F6D88E;box-shadow:0 0 14px rgba(201,160,78,.45)}.floor.current .dot{border-color:#C9A04E;color:#F6D88E}.floor.boss{width:132px;height:52px;left:calc(50% - 66px);border-color:#C9A04E;background:#33271e;color:#F6D88E}.floor.locked{opacity:.7}.floor small{font-size:12px;color:#A9B4D0}.badge{position:absolute;left:calc(50% + 28px);top:8px;display:flex;gap:10px;color:#A9B4D0}.badge span{padding:5px 9px;border:1px solid rgba(201,160,78,.5);border-radius:999px;background:#101a30}.side{position:absolute;right:14px;top:72px;display:flex;flex-direction:column;gap:9px}.side button{width:70px;height:62px;border:1px solid #C9A04E;border-radius:8px;background:#121B33;color:#F6D88E;font-size:12px}.side b{display:block;font-size:20px}.bottom{position:absolute;left:14px;bottom:12px;padding:7px 11px;border:1px solid rgba(201,160,78,.65);border-radius:8px;background:rgba(11,18,36,.9);font-size:13px}.bottom b{color:#FFB547}.modal{position:absolute;inset:0;z-index:8;background:rgba(3,7,16,.76);display:none;align-items:center;justify-content:center}.modal.show{display:flex}.dialog{position:relative;width:450px;min-height:270px;padding:24px;border:1px solid #C9A04E;border-radius:8px;background:#121B33;box-shadow:0 14px 50px #050914}.dialog h2{margin:3px 44px 18px 0;color:#F6D88E;font:900 20px Cinzel,Georgia,serif;letter-spacing:.04em}.dialog .x{right:7px;top:6px}.bossrow{display:flex;gap:18px;align-items:center}.portrait{width:112px;height:112px;border:1px dashed #C9A04E;border-radius:8px;background:#0B1224;display:grid;place-content:center;text-align:center;color:#A9B4D0;font-size:12px;line-height:1.5}.facts{display:grid;gap:9px;font-size:14px}.facts b{color:#F6D88E}.condition{margin:16px 0 12px;padding:9px 12px;border:1px solid #354765;border-radius:7px;color:#A9B4D0}.actions{display:flex;justify-content:flex-end;gap:9px}.pill{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #C9A04E;background:#1a2947}.pill.gold{background:#C9A04E;color:#121B33;font-weight:700}.reward{display:none;text-align:center}.reward.show{display:block}.reward-items{display:flex;justify-content:center;gap:12px;margin:14px 0 18px}.reward-item{width:90px;height:76px;padding:10px 4px;border:1px dashed #C9A04E;border-radius:7px;color:#A9B4D0;font-size:12px}.reward-item b{display:block;color:#F6D88E;font-size:16px;margin-bottom:5px}.toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:10;display:none;padding:9px 18px;border:1px solid #C9A04E;border-radius:999px;background:#121B33;color:#F4ECD8}
-/* ws-x */
-button[aria-label="Kapat"]{font-size:0!important;line-height:0!important;color:transparent!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2L16 16M16 2L2 16' stroke='%23F4ECD8' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/18px 18px no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;-webkit-tap-highlight-color:transparent}
-button[aria-label="Kapat"]::before,button[aria-label="Kapat"]::after{content:none!important}
-/* ws-img */
-.ws-i{position:relative;display:flex;align-items:center;justify-content:center;border:0!important;background:none!important;padding:0!important;overflow:hidden}.ws-i img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-/* ws-sekil */
-.floor{border-radius:999px!important}
+.bg{position:absolute;inset:0;background:radial-gradient(60% 120% at 48% 40%,#33497C 0%,#18233F 46%,#070B17 100%)}
+.bgyok{position:absolute;left:8px;bottom:0;height:8px;font-size:8px;line-height:8px;font-weight:700;color:#F6D88E;opacity:.8;z-index:1}
+.sol{position:absolute;left:8px;top:52px;width:154px;height:330px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px;text-align:center}
+.sol .kart{width:122px;height:183px;border-radius:9px;box-shadow:0 0 0 1.5px #EAD29A,0 6px 14px rgba(0,0,0,.6)}
+.sol .med{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#F6D88E}
+.sol .med img{width:28px;height:28px}
+.sol small{font-size:10.5px;font-weight:600;color:#A9B4D0;line-height:1.3}
+.sol .btn{width:134px;height:30px;font-size:12px;font-weight:800;flex:none}
+.sol .b1{margin-top:auto}
+.kule{position:absolute;left:170px;width:360px;top:44px;bottom:0;cursor:grab}
+.ic{position:relative;width:360px}
+.gvd{position:absolute;left:82px;width:196px;top:0;bottom:0;background:repeating-linear-gradient(0deg,rgba(201,160,78,.16) 0 2px,transparent 2px 62px),linear-gradient(90deg,rgba(6,10,22,.7),rgba(36,50,88,.75) 50%,rgba(6,10,22,.7));border-left:2px solid rgba(201,160,78,.5);border-right:2px solid rgba(201,160,78,.5)}
+.kat{position:absolute;left:96px;width:168px;height:50px;display:flex;align-items:center;gap:8px;padding:0 10px 0 7px;border-radius:999px;border:1px solid #6B7CA3;background:linear-gradient(180deg,#26355F,#121B33);color:#A9B4D0;cursor:pointer;text-align:left}
+.kat .d{width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#0B1224;box-shadow:inset 0 0 0 1px #6B7CA3;font-size:15px;font-weight:800;overflow:hidden}
+.kat .d img{width:100%;height:100%;object-fit:cover}
+.kat b{display:block;font-size:12.5px;color:#F4ECD8}
+.kat small{font-size:10.5px;font-weight:600}
+.kat.ok{border-color:#2FA777}.kat.ok .d{color:#6EF0B4;box-shadow:inset 0 0 0 1px #2FA777}
+.kat.kl{opacity:.6}
+.kat.sm{border-color:#FFD37A;box-shadow:0 0 0 2px rgba(255,211,122,.7),0 0 14px rgba(255,200,90,.55)}
+.kat.boss{left:72px;width:216px;height:56px;background:linear-gradient(180deg,#5A2530,#2A1016);border-color:#E2B04A;color:#FFB547}
+.kat.boss .d{width:44px;height:44px;box-shadow:0 0 0 1.5px #E2B04A}
+.snd{position:absolute;left:290px;width:46px;height:46px;object-fit:contain}
+.dt{position:absolute;left:538px;right:8px;top:52px;height:330px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;text-align:center}
+.dt h3{margin:0;font-size:15px;color:#F6D88E}
+.dt .por{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #E2B04A,0 6px 14px rgba(0,0,0,.6)}
+.dt .rk{font-size:12px;font-weight:700}
+.dt .rk small{display:block;font-size:10.5px;font-weight:600;color:#A9B4D0}
+.dt .od>div{width:84px;padding:5px 2px 4px}
+.dt .od{gap:6px;flex-wrap:nowrap}
+.dt .od img{height:28px;width:32px}
+.dt .kos{width:100%;padding:5px 8px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:11px;font-weight:600;color:#C9D1E6}
+.dt .btn{width:200px;height:38px;font-size:13.5px;font-weight:800;margin-top:auto;flex:none}
 </style>
-<style id="ws-dondur">#dondur{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F6D88E;font:800 18px/1.3 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;background:#060A16}@media (orientation:portrait){#dondur{display:flex}}</style></head>
-<body><div id="area"><main id="scene">
-<a id="liste" href="../">← Liste</a>
-<header class="top"><div class="title">MEDENİYET KULESİ</div><div class="season">SEZON · 30 GÜN</div><div class="rights">Günlük hak <b id="rightCount">10 / 10</b></div><button class="x" aria-label="Kapat" id="close">×</button></header>
-<section class="map" id="map" aria-label="Kat haritası"><div class="badge"><span>AKTİF MEDENİYET</span><span>İLK 50 KAT · SERBEST KADRO</span></div><div class="floors" id="floors"><div class="path"></div></div></section>
-<aside class="side"><button id="medals"><b>◎</b>Madalya</button><button id="rules"><b>≡</b>Koşullar</button></aside><div class="bottom">İlerleme <b>9 / 200</b>　·　Sıradaki: <b>10. kat · Boss</b></div>
-<div class="modal" id="modal"><section class="dialog" role="dialog" aria-modal="true"><button class="x" aria-label="Kapat" id="modalClose">×</button><div id="bossView"><h2>10. KAT · BOSS</h2><div class="bossrow"><div class="portrait">Görsel gerekli<br>BossAvatar.png<br>112×112 px</div><div class="facts"><div>Rakip: <b>Medeniyet komutanı</b></div><div>Kat ödülü: <b>20 Madalya</b></div><div>İlk geçiş: <b>+2 Madalya</b></div></div></div><div class="condition">Savaş Koşulu　·　Koşul bu katta uygulanır</div><div class="actions"><button class="pill" id="rewardOpen">Ödülleri Gör</button><button class="pill gold" id="fight">Savaşa Hazırla</button></div></div><div class="reward" id="rewardView"><h2>KAT ÖDÜLÜ</h2><div class="reward-items"><div class="reward-item"><b>22</b>Madalya</div><div class="reward-item"><b class="ws-i" style="display:flex;width:48px;height:48px;margin:0 auto 5px"><img src="../assets/ikon/Cur_Altin.png" alt=""></b>Altın</div><div class="reward-item"><b class="ws-i" style="display:flex;width:48px;height:48px;margin:0 auto 5px"><img src="../assets/ikon/Cur_SezonJetonu.png" alt=""></b>Sezon Jetonu</div></div><div class="facts">Boss zaferinde ek Madalya, yüksek Altın ve Zümrüt ile Sezon Jetonu kazanılır.</div><div class="actions" style="margin-top:18px"><button class="pill gold" id="rewardDone">Devam</button></div></div></section></div><div class="toast" id="toast"></div>
-</main></div>
+</head>
+<body>
+<div id="alan"><div id="sahne"><div id="oyun" class="ws">
+  <div class="bg"></div><div class="bgyok">Görsel gerekli: Bg_MedeniyetKulesi.png (844×390)</div>
+  <div class="kule" id="kule"><div class="ic" id="ic"></div></div>
+  <div class="ust"></div>
+  <div class="cz bas1">Medeniyet Kulesi</div>
+  <a id="liste" href="../" style="left:290px">← Liste</a>
+  <div class="hap" style="left:470px"><img src="../assets/ikon/Icon_Kule.png" alt="Kule hakkı">Hak 10 / 10</div>
+  <div class="hap" style="left:600px"><img src="../assets/ikon/Cur_Madalya_Kucuk.png" alt="Madalya"><span id="md"></span></div>
+  <div class="hap" style="left:690px"><i>+</i><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt">1.260</div>
+  <button class="btn xbtn sx" id="kapat" aria-label="Kapat" style="z-index:5"><span class="xmark" aria-hidden="true"></span></button>
+  <aside class="sol pnl2">
+    <img class="kart" src="../assets/oyun/kart_kule_turk.webp" alt="">
+    <div class="med"><img src="../assets/ikon/Icon_G_Civ_Turkish.png" alt="">Türk Kulesi</div>
+    <small>Sezon 30 gün · İlk 50 kat serbest kadro</small>
+    <button class="btn b-ghost b1" data-p="madalya">Madalya</button>
+    <button class="btn b-ghost" data-p="kosul">Koşullar</button>
+  </aside>
+  <aside class="dt pnl2" id="dt"></aside>
+</div></div><div id="dondur">Telefonu yatay çevir</div></div>
+<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/ornek-veri.js"></script>
+<script src="../assets/tuval/yardimci.js"></script>
+<script src="../assets/tuval/kapat.js"></script>
 <script>
-(function(){
-var area=document.getElementById('area'),scene=document.getElementById('scene'),floors=document.getElementById('floors'),map=document.getElementById('map'),modal=document.getElementById('modal'),boss=document.getElementById('bossView'),reward=document.getElementById('rewardView'),toast=document.getElementById('toast'),timer;
-function fit(){var w=area.clientWidth,h=area.clientHeight,s=Math.min(w/844,h/390);scene.style.transform='translate('+((w-844*s)/2)+'px,'+((h-390*s)/2)+'px) scale('+s+')'}fit();window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit);
-for(var n=1;n<=24;n++){var b=document.createElement('button'),y=1380-(n-1)*56;b.className='floor '+(n<10?'done ':n===10?'boss current':'locked');b.style.top=y+'px';b.dataset.floor=n;b.innerHTML='<span class="dot">'+(n<10?'✓':n===10?'★':'·')+'</span><span><span class="num">'+n+'. KAT</span><br><small>'+(n===10?'BOSS':n<10?'GEÇİLDİ':'KİLİTLİ')+'</small></span>';b.addEventListener('click',function(){if(Number(this.dataset.floor)<=10){modal.classList.add('show');boss.style.display='block';reward.classList.remove('show')}});floors.appendChild(b)}map.scrollTop=910;
-function close(){modal.classList.remove('show')}document.getElementById('modalClose').addEventListener('click',close);modal.addEventListener('pointerdown',function(e){if(e.target===modal)close()});document.getElementById('close').addEventListener('click',function(){location.href=wsDon()});
-document.getElementById('rewardOpen').addEventListener('click',function(){boss.style.display='none';reward.classList.add('show')});document.getElementById('rewardDone').addEventListener('click',close);
-document.getElementById('fight').addEventListener('click',function(){showToast('Kadro hazırlığı açılıyor')});document.getElementById('medals').addEventListener('click',function(){showToast('İlk geçiş: kat başına 2 Madalya · boss ek 20')});document.getElementById('rules').addEventListener('click',function(){showToast('51–100: 1 · 101–200: 3 medeniyet komutanı')});function showToast(t){toast.textContent=t;toast.style.display='block';clearTimeout(timer);timer=setTimeout(function(){toast.style.display='none'},2200)}
+(function () {
+  var $ = WS.$, I = '../assets/ikon/', GECEN = 9, TOP = 30, ADIM = 62, sec = 10;
+  var BOSS = { 10: ['Gumus_KilicArslan', 'Kılıç Arslan'], 20: ['Gumus_AfsinBey', 'Afşin Bey'], 30: ['Imp_Fatih', 'Fatih S. Mehmet'] };
+  function y(n) { return 14 + (TOP - n) * ADIM; }
+  function ciz() {
+    var h = '<div class="gvd"></div>';
+    for (var n = TOP; n >= 1; n--) {
+      var b = BOSS[n], d = n <= GECEN ? 'ok' : n > GECEN + 1 ? 'kl' : '';
+      h += '<button class="kat ' + d + (b ? ' boss' : '') + (n === sec ? ' sm' : '') + '" data-n="' + n + '" style="top:' + y(n) + 'px"><span class="d">' + (b ? '<img src="../assets/avatar/' + b[0] + '.webp" alt="">' : n <= GECEN ? '✓' : n) + '</span><span><b class="cz">' + n + '. Kat' + (b ? ' · Boss' : '') + '</b><small>' + (n <= GECEN ? 'Geçildi' : n === GECEN + 1 ? 'Sıradaki' : 'Kilitli') + '</small></span></button>';
+      if (n % 5 === 0 && !b) h += '<img class="snd" src="../assets/oyun/sandik_arakat.webp" alt="" style="top:' + (y(n) + 2) + 'px">';
+      if (b) h += '<img class="snd" src="../assets/oyun/sandik_buyuk.webp" alt="" style="top:' + (y(n) + 5) + 'px">';
+    }
+    $('ic').innerHTML = h; $('ic').style.height = (y(1) + 66) + 'px';
+  }
+  function detay() {
+    var b = BOSS[sec], ad = b ? b[1] : 'Medeniyet komutanları', kilit = sec > GECEN + 1, gec = sec <= GECEN;
+    $('dt').innerHTML = '<h3 class="cz">' + sec + '. Kat' + (b ? ' · Boss' : '') + '</h3>' +
+      '<img class="por" src="' + (b ? '../assets/avatar/' + b[0] + '.webp' : I + 'Icon_G_Civ_Turkish.png') + '" alt="">' +
+      '<div class="rk">' + ad + '<small>' + (b ? 'Kat boss’u' : 'Kat rakibi') + '</small></div>' +
+      '<div class="od"><div><img src="' + I + 'Cur_Madalya.png" alt=""><b>' + (b ? 22 : 2) + '</b>Madalya</div><div><img src="' + I + 'Cur_Altin.png" alt=""><b>' + (b ? 'Yüksek' : 'Var') + '</b>Altın</div>' + (b ? '<div><img src="' + I + 'Cur_SezonJetonu.png" alt=""><b>Var</b>Jeton</div>' : '') + '</div>' +
+      '<div class="kos">' + (sec <= 50 ? 'Serbest kadro' : 'Medeniyet koşulu') + (b ? ' · Savaş Koşulu bu katta uygulanır' : '') + '</div>' +
+      (kilit || gec ? '<button class="btn b-off">' + (gec ? 'Geçildi' : 'Kilitli') + '</button>' : '<a class="btn b-gold" href="../kadro-hazirlik/" style="text-decoration:none">Savaşa Hazırla</a>');
+  }
+  var kule = $('kule'), st = WS.surukle(kule, 'y');
+  $('ic').addEventListener('click', function (e) { if (st.moved) return; var b = e.target.closest('.kat'); if (!b) return; sec = +b.dataset.n; ciz(); detay(); });
+  document.querySelector('.sol').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.p === 'madalya') WS.pencere('Madalya', '<div class="od"><div><img src="' + I + 'Cur_Madalya.png" alt=""><b>2</b>Kat ilk geçişi</div><div><img src="' + I + 'Cur_Madalya.png" alt=""><b>+20</b>Boss katı</div></div><div class="not">Madalya ekipman Cephaneliğinde harcanır.</div><a class="btn b-gold ana" href="../pazar/" style="text-decoration:none">Cephanelik</a>');
+    else WS.pencere('Koşullar', '<div class="not">1–50. kat: serbest kadro.<br>51–100. kat: kadroda en az 1 medeniyet komutanı.<br>101–200. kat: kadroda en az 3 medeniyet komutanı.<br>Boss katlarında Savaş Koşulu uygulanır.</div>');
+  });
+  $('kapat').addEventListener('click', function () { location.href = wsDon(); });
+  $('md').textContent = WS_ORNEK.madalya;
+  ciz(); detay(); kule.scrollTop = y(10) - 150;
 })();
-</script><div id="dondur">Telefonu yatay çevir</div><script src="../assets/tuval/kapat.js" data-x='#close'></script>
-</body></html>
+</script>
+</body>
+</html>

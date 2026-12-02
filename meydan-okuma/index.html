@@ -4,64 +4,119 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B1224">
+<meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <title>Warsigil · Meydan Okuma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0B1224;color:#F4ECD8}body{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;font-family:"Barlow Semi Condensed",system-ui,sans-serif;-webkit-text-size-adjust:100%}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}#alan{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}#sahne{position:absolute;width:844px;height:390px;left:0;top:0;transform-origin:0 0;overflow:hidden;background:radial-gradient(100% 120% at 50% 0%,#1A2949,#0B1224 72%)}#liste{position:absolute;z-index:12;left:8px;top:2px;min-width:66px;min-height:44px;padding:14px 7px 4px;color:#F4ECD8;opacity:.75;font-size:12px;text-decoration:none;text-shadow:0 1px #000}.top{position:absolute;left:0;right:0;top:0;height:48px;padding:0 55px 0 82px;display:flex;align-items:center;gap:9px;background:rgba(18,27,51,.96);border-bottom:1px solid #C9A04E}.title{flex:1;min-width:0;color:#F6D88E;font:900 17px/1 Cinzel,Georgia,serif;letter-spacing:.07em;text-shadow:0 1px #000}.week{height:34px;display:flex;align-items:center;padding:0 11px;border:1px solid #796233;border-radius:999px;background:#0B1224;color:#FFB547;font-size:14px;white-space:nowrap}.x{position:absolute;right:4px;top:2px;width:44px;height:44px;min-width:44px;min-height:44px;border:0;border-radius:0;background:transparent;color:transparent;font-size:0}.info{width:44px;height:44px;flex:0 0 44px;border:1px solid #C9A04E;border-radius:50%;background:#172441;color:#F6D88E;font-weight:700;font-size:18px}.main{position:absolute;inset:53px 12px 6px;display:grid;grid-template-columns:238px 1fr;grid-template-rows:1fr 48px;gap:6px 10px}.hero{position:relative;grid-row:1/2;border:1px solid #80683C;border-radius:7px;background:linear-gradient(145deg,#243653,#111A2F 70%);overflow:hidden}.hero .placeholder{position:absolute;inset:6px 6px 32px}.hero-title{position:absolute;left:8px;right:8px;bottom:5px;text-align:center;color:#F6D88E;font-weight:700;font-size:15px;line-height:1.1}.placeholder{border:1px dashed #A9B4D0;background:rgba(5,10,20,.36);color:#A9B4D0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:5px;font-size:12px;line-height:1.15;overflow:hidden}.placeholder strong{font-size:12px;font-weight:600;overflow-wrap:anywhere}.placeholder small{font-size:12px}.right{min-width:0;display:flex;flex-direction:column;gap:6px}.meta{height:48px;flex:0 0 48px;display:flex;align-items:center;gap:8px}.week-commander{flex:1;min-width:0;color:#F6D88E;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.difficulty{display:flex;align-items:center;gap:4px}.diff{height:34px;padding:0 10px;border:1px solid #76633D;border-radius:999px;background:#121B33;color:#A9B4D0;font-size:13px;white-space:nowrap}.diff.active{border-color:#C9A04E;color:#F6D88E;background:#263453}.tower-list{flex:1;min-height:0;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;padding:1px 2px 2px}.tower-list::-webkit-scrollbar{display:none}.tower{position:relative;flex:0 0 126px;min-width:126px;border:1px solid #C9A04E;border-radius:7px;background:linear-gradient(160deg,#1B2B49,#10182A 70%);padding:7px 6px 6px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}.tower.selected{box-shadow:inset 0 0 0 1px #F6D88E;background:linear-gradient(160deg,#26395D,#121B33 70%)}.roman{width:34px;height:34px;flex:0 0 34px;border:1px solid #C9A04E;border-radius:50%;display:grid;place-items:center;color:#F6D88E;font:800 16px Cinzel,Georgia,serif;background:#0B1224}.match{margin-top:5px;font-size:13px;color:#F4ECD8;white-space:nowrap}.restrict{height:35px;min-height:35px;margin-top:3px;display:flex;align-items:center;justify-content:center;color:#A9B4D0;font-size:12px;line-height:1.12}.rewards-label{margin-top:auto;padding-top:2px;color:#F6D88E;font-size:12px;letter-spacing:.04em}.reward{font-size:13px;color:#F4ECD8;line-height:1.1;min-height:29px;display:flex;align-items:center;justify-content:center}.bottom{grid-column:1/3;display:flex;align-items:center;gap:10px;padding:4px 9px;border:1px solid #C9A04E;border-radius:7px;background:#121B33}.reward-art{width:60px;height:37px;flex:0 0 60px;overflow-wrap:anywhere;border:1px dashed #A9B4D0;border-radius:5px;display:grid;place-items:center;text-align:center;color:#A9B4D0;font-size:9px;line-height:1}.reward-name{flex:1;min-width:0;color:#F6D88E;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tier{border:1px solid #C9A04E;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;color:#F6D88E;font:800 11px Cinzel,serif}.pill{height:40px;min-width:90px;padding:0 14px;border:1px solid #C9A04E;border-radius:999px;background:#172441;color:#F6D88E;font-size:14px;font-weight:700}.view{position:absolute;z-index:5;inset:48px 0 0;background:radial-gradient(90% 120% at 50% 38%,#1A2949,#0B1224 72%);display:none}.view.active{display:block}.team-back{position:absolute;left:8px;top:4px;width:44px;height:44px;border:1px solid #C9A04E;border-radius:50%;background:#172441;color:#F6D88E;font-size:21px}.team-head{height:52px;display:flex;align-items:center;justify-content:center;gap:12px;border-bottom:1px solid #76633D;color:#F6D88E;font-size:16px;font-weight:700}.progress{height:5px;width:110px;border-radius:999px;background:#283451;overflow:hidden}.progress i{display:block;height:100%;width:8%;background:#C9A04E}.modifier{position:absolute;top:57px;left:0;right:0;text-align:center;font-size:14px;color:#A9B4D0}.modifier b{color:#D96965}.squads{position:absolute;left:32px;right:32px;top:88px;bottom:64px;display:grid;grid-template-columns:1fr 36px 1fr;align-items:center;gap:8px}.slots{display:flex;justify-content:center;gap:8px;min-width:0}.slot{position:relative;width:110px;height:164px;min-width:0;border:1px solid #C9A04E;border-radius:7px;background:#121B33;overflow:hidden}.slot .placeholder{position:absolute;inset:5px}.vs{font:900 16px Cinzel,serif;color:#F6D88E;text-align:center}.arrow{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border:1px solid #C9A04E;border-radius:50%;background:#172441;color:#F6D88E;font-size:22px}.arrow.left{left:4px}.arrow.right{right:4px}.actions{position:absolute;left:24px;right:24px;bottom:7px;height:46px;display:flex;align-items:center;gap:10px}.actions .spacer{flex:1}.edit{border-color:#B84A55;color:#F4ECD8;background:#291923}.fight{min-width:120px;background:#263044;border-color:#596174;color:#818BA2}.fight.ready{background:#176344;color:#F4ECD8}.skip{min-width:98px}.shade{position:absolute;z-index:8;inset:0;background:rgba(0,0,0,.64);display:none;align-items:center;justify-content:center}.shade.open{display:flex}.dialog{position:relative;width:350px;min-height:150px;padding:22px 20px 16px;border:1px solid #C9A04E;border-radius:8px;background:#121B33;text-align:center}.dialog h2{margin:0 42px 12px;color:#F6D88E;font:800 17px Cinzel,Georgia,serif}.dialog p{margin:0;color:#F4ECD8;font-size:14px}.dialog .pill{margin-top:12px}.hidden{display:none!important}.turn{display:none;position:absolute;inset:0;z-index:20;background:#0B1224;align-items:center;justify-content:center;font:800 18px Cinzel,serif;color:#F6D88E}@media(orientation:portrait){#sahne{visibility:hidden}.turn{display:flex}}
-
-/* Denetim grubu 4/5: ortak dokunma ve kapatma ?l??s? */
-#liste{left:8px!important;top:2px!important;min-width:64px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 7px!important;border:0!important;border-radius:0!important;background:transparent!important;text-shadow:none!important;opacity:1!important}
-.x,.close{width:44px!important;height:44px!important;min-width:44px;min-height:44px;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#F4ECD8!important;box-shadow:none!important}
-/* ws-x */
-button[aria-label="Kapat"]{font-size:0!important;line-height:0!important;color:transparent!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2L16 16M16 2L2 16' stroke='%23F4ECD8' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/18px 18px no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;-webkit-tap-highlight-color:transparent}
-button[aria-label="Kapat"]::before,button[aria-label="Kapat"]::after{content:none!important}
-/* ws-img */
-.slot.ws-i{border:1px solid #C9A04E!important;background:#121B33!important}.ws-i img{object-fit:contain}.ws-i{position:relative;display:flex;align-items:center;justify-content:center;padding:0!important;overflow:hidden}.ws-i img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.bg{position:absolute;inset:0;background:radial-gradient(90% 110% at 30% 20%,#5A2432 0%,#1C1F3C 48%,#080C19 100%)}
+.bgyok{position:absolute;left:8px;bottom:0;height:8px;font-size:8px;line-height:8px;font-weight:700;color:#F6D88E;opacity:.8;z-index:1}
+.scr{position:absolute;inset:0;display:none}.scr.a{display:block}
+.kah{position:absolute;left:8px;top:52px;width:196px;height:274px}
+.kah .eksik{position:absolute;left:8px;top:8px;width:178px;height:232px}
+.kah h3{position:absolute;left:4px;right:4px;bottom:7px;margin:0;text-align:center;font-size:12.5px;color:#F6D88E;white-space:nowrap}
+.mt{position:absolute;left:212px;right:8px;top:52px;height:30px;display:flex;align-items:center;gap:6px}
+.mt .btn{width:78px;height:28px;font-size:12px;font-weight:800}
+.mt .bi{width:28px;border-radius:50%;font-size:14px}
+.mt span{margin-left:auto;font-size:12px;font-weight:700;color:#FFB547}
+.kls{position:absolute;left:212px;right:8px;top:88px;height:238px;cursor:grab}
+.kls>div{display:flex;gap:7px;width:max-content;height:100%;padding:2px}
+.kl{position:relative;width:118px;height:234px;display:flex;flex-direction:column;align-items:center;padding:6px 5px;text-align:center;color:#F4ECD8;border:1px solid #C9A04E;border-radius:59px 59px 10px 10px;background:linear-gradient(180deg,rgba(40,52,92,.96),rgba(10,16,32,.96));cursor:pointer}
+.kl .am{width:58px;height:58px}
+.kl .rm{margin-top:-4px;font-size:17px;font-weight:900;color:#F6D88E}
+.kl .sv{font-size:11.5px;font-weight:800}
+.kl .ks{height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:600;color:#C9D1E6;line-height:1.15}
+.kl .ks span{display:flex;gap:3px;height:18px}.kl .ks img{width:18px;height:18px;object-fit:contain}
+.kl .od1{margin-top:auto;width:100%;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:8px;background:rgba(6,10,22,.65);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:10.5px;font-weight:700;line-height:1.1}
+.kl .od1 img{width:30px;height:30px;object-fit:contain}
+.alt{position:absolute;left:8px;right:8px;bottom:8px;height:48px;display:flex;align-items:center;gap:10px;padding:0 10px}
+.alt.pnl2{position:absolute}
+.alt>img{width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px #E2B04A}
+.alt b{flex:1;font-size:13px;color:#F6D88E}
+.alt .btn{width:110px;height:34px;font-size:12.5px;font-weight:800}
+.kb{position:absolute;left:0;right:0;top:50px;text-align:center;font-size:12.5px;font-weight:700;color:#C9D1E6}
+.kb b{color:#FF8C8C}
+.tk{position:absolute;left:0;right:0;top:84px;height:238px;display:flex;align-items:center;justify-content:center;gap:10px}
+.tk .kk{width:104px;height:156px;cursor:default}
+.tk .kk .ci{width:22px;height:22px}.tk .kk .lv{font-size:13px}.tk .kk .f{font-size:12px}
+.tk .vs{width:48px;text-align:center;font-size:22px;font-weight:900;color:#F6D88E}
+.ok{position:absolute;top:182px;width:40px;height:40px;border-radius:50%;font-size:18px}
+.at{position:absolute;left:8px;right:8px;bottom:10px;height:42px;display:flex;align-items:center;gap:10px}
+.at .btn{height:40px;width:150px;font-size:13px;font-weight:800}
+.at .fg{margin-left:auto}
 </style>
 </head>
 <body>
-<div id="alan"><div id="sahne">
-  <a id="liste" href="../">← Liste</a>
-  <header class="top"><div class="title">MEYDAN OKUMA</div><div class="week">Haftalık döngü</div><button class="info" data-info="Meydan Okuma" aria-label="Bilgi">i</button><button class="x" aria-label="Kapat" data-exit>×</button></header>
-  <main class="main" id="towerView">
-    <section class="hero"><div class="placeholder"><strong>Meydan_Okuma_Komutani.png</strong><small>2D tam boy · Görsel gerekli</small><small>238×272 px</small></div><div class="hero-title">Haftanın Meydan Okuma Komutanı</div></section>
-    <section class="right"><div class="meta"><div class="week-commander">Haftanın komutanı · Altın Tier</div><div class="difficulty" aria-label="Zorluk"><button class="diff active" data-difficulty="Normal">Normal</button><button class="diff" data-difficulty="Zorlu">Zorlu</button><button class="diff" data-difficulty="Kadim">Kadim</button></div><button class="info" data-info="Zorluk" aria-label="Zorluk bilgisi">i</button></div>
-      <div class="tower-list" aria-label="Meydan Okuma kuleleri">
-        <button class="tower selected" data-tower="1"><span class="roman">I</span><span class="match">Savaş 1 / 12</span><span class="restrict">Bronz ve Gümüş<br>Tier komutanlar</span><span class="rewards-label">KULE ÖDÜLÜ</span><span class="reward">10.000 Altın</span></button>
-        <button class="tower" data-tower="2"><span class="roman">II</span><span class="match">Savaş 1 / 12</span><span class="restrict">Belirlenen sınıftan<br>en az 2 komutan</span><span class="rewards-label">KULE ÖDÜLÜ</span><span class="reward">20.000 Altın</span></button>
-        <button class="tower" data-tower="3"><span class="roman">III</span><span class="match">Savaş 1 / 12</span><span class="restrict">Temalı medeniyetten<br>en az 2 komutan</span><span class="rewards-label">KULE ÖDÜLÜ</span><span class="reward">Altın Tier<br>F-Materyali</span></button>
-        <button class="tower" data-tower="4"><span class="roman">IV</span><span class="match">Savaş 1 / 12</span><span class="restrict">Sınıf ve medeniyet<br>kısıtlaması</span><span class="rewards-label">KULE ÖDÜLÜ</span><span class="reward">Gümüş Paket</span></button>
-        <button class="tower" data-tower="5"><span class="roman">V</span><span class="match">Savaş 1 / 15</span><span class="restrict">Temalı medeniyetten<br>en az 3 komutan</span><span class="rewards-label">KULE ÖDÜLÜ</span><span class="reward">Altın Tier F-Materyali<br>+ Sezon Jetonu</span></button>
-      </div></section>
-    <footer class="bottom"><div class="reward-art">Meydan_Okuma_Komutani.png<br>60×37 px · Görsel gerekli</div><div class="reward-name">ÖDÜL · Haftanın Meydan Okuma Komutanı</div><span class="tier">ALTIN</span><button class="pill" data-info="Tamamlama ödülü">Ödül bilgisi</button></footer>
-  </main>
-  <section class="view" id="teamView" aria-label="Kadro hazırlık"><button class="team-back" data-back aria-label="Kulelere dön">‹</button><header class="team-head"><span id="teamTitle">KULE I</span><span id="teamMatch">Savaş 1 / 12</span><span class="progress"><i></i></span></header><div class="modifier">KISITLAMA: <b id="teamRule">Bronz ve Gümüş Tier komutanlar</b></div><button class="arrow left" aria-label="Önceki takım" data-toast="Önceki takım">‹</button><div class="squads"><div class="slots" id="playerSlots"></div><div class="vs">VS</div><div class="slots" id="enemySlots"></div></div><button class="arrow right" aria-label="Sonraki takım" data-toast="Sonraki takım">›</button><footer class="actions"><button class="pill" data-toast="Hazır kadro bulunamadı">Hazır kadro</button><button class="pill edit" data-edit>Kadroyu Düzenle</button><span class="spacer"></span><button class="pill fight" id="fight" data-fight>Başla</button></footer></section>
-  <div class="shade" id="dialog"><div class="dialog"><button class="x" aria-label="Kapat" data-close>×</button><h2 id="dialogTitle"></h2><p id="dialogText"></p><button class="pill" data-close>Kapat</button></div></div>
-  <div class="shade" id="editDialog"><div class="dialog"><button class="x" aria-label="Kapat" data-close-edit>×</button><h2>KADROYU DÜZENLE</h2><p>Kadro kısıtlamasını karşılamak için komutan seç.</p><button class="pill" data-close-edit>Tamam</button></div></div>
-</div><div class="turn">Telefonu yatay çevir</div></div>
+<div id="alan"><div id="sahne"><div id="oyun" class="ws">
+  <div class="bg"></div><div class="bgyok" style="left:430px">Görsel gerekli: Bg_MeydanOkuma.png (844×390)</div>
+  <div class="ust"></div>
+  <div class="cz bas1" id="ttl">Meydan Okuma</div>
+  <a id="liste" href="../" style="left:262px">← Liste</a>
+  <div class="hap" style="left:492px"><img src="../assets/ikon/Cur_Madalya_Kucuk.png" alt="Madalya"><span id="md"></span></div>
+  <div class="hap" style="left:590px"><i>+</i><img src="../assets/ikon/Cur_Altin.png" alt="Altın">4,95M</div>
+  <div class="hap" style="left:690px"><i>+</i><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt">1.260</div>
+  <button class="btn xbtn sx" id="kapat" aria-label="Kapat" style="z-index:5"><span class="xmark" aria-hidden="true"></span></button>
+
+  <div class="scr a" id="kuleler">
+    <section class="kah pnl2"><div class="eksik"><b>Görsel gerekli</b>Altin_Leonidas<br>tam boy</div><h3 class="cz">Haftanın komutanı</h3></section>
+    <div class="mt" id="zr"></div>
+    <div class="kls" id="kls"><div id="kl"></div></div>
+    <footer class="alt pnl2"><img src="../assets/avatar/Altin_Leonidas.webp" alt=""><b>Tamamlama ödülü · Leonidas (Altın Tier)</b><button class="btn b-ghost" data-p="odul">Ödül bilgisi</button></footer>
+  </div>
+
+  <div class="scr" id="takim">
+    <div class="kb" id="kb"></div>
+    <button class="btn b-ghost ok" style="left:10px" data-t="Önceki takım" aria-label="Önceki takım">‹</button>
+    <button class="btn b-ghost ok" style="right:10px" data-t="Sonraki takım" aria-label="Sonraki takım">›</button>
+    <div class="tk" id="tk"></div>
+    <div class="at"><button class="btn b-ghost" data-t="Kayıtlı hazır kadro yok">Hazır Kadro</button><a class="btn b-crim" href="../kadro-hazirlik/" style="text-decoration:none">Kadroyu Düzenle</a><button class="btn b-gold fg" id="basla">Başla</button></div>
+  </div>
+</div></div><div id="dondur">Telefonu yatay çevir</div></div>
+<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/ornek-veri.js"></script>
+<script src="../assets/tuval/yardimci.js"></script>
+<script src="../assets/tuval/kapat.js"></script>
 <script>
-(function(){
-var area=document.getElementById('alan'),scene=document.getElementById('sahne'),towerView=document.getElementById('towerView'),teamView=document.getElementById('teamView'),dialog=document.getElementById('dialog'),editDialog=document.getElementById('editDialog'),selectedTower=1,selectedDifficulty='Normal';
-var rules={1:'Bronz ve Gümüş Tier komutanlar',2:'Belirlenen sınıftan en az 2 komutan',3:'Temalı medeniyetten en az 2 komutan',4:'Sınıf ve medeniyet kısıtlaması',5:'Temalı medeniyetten en az 3 komutan'};var rewards={Normal:['10.000 Altın','20.000 Altın','Altın Tier F-Materyali (küçük)','Gümüş Paket','Altın Tier F-Materyali (orta) + 1 Sezon Jetonu'],Zorlu:['16.000 Altın','32.000 Altın','Altın Tier F-Materyali (orta)','Gümüş Paket','Altın Tier F-Materyali (büyük) + 2 Sezon Jetonu'],Kadim:['25.000 Altın','Altın Tier F-Materyali','Gold Paket','Altın Tier F-Materyali','Altın Tier F-Materyali (büyük) + 3 Sezon Jetonu']};
-function fit(){var w=area.clientWidth,h=area.clientHeight,s=Math.min(w/844,h/390);scene.style.transform='translate('+((w-844*s)/2)+'px,'+((h-390*s)/2)+'px) scale('+s+')'}fit();window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit);
-function showDialog(title,text){document.getElementById('dialogTitle').textContent=title;document.getElementById('dialogText').textContent=text;dialog.classList.add('open')}
-function renderRewards(){document.querySelectorAll('.tower .reward').forEach(function(node,i){node.textContent=rewards[selectedDifficulty][i]})}function openTeam(){towerView.classList.add('hidden');teamView.classList.add('active');document.getElementById('teamTitle').textContent='KULE '+['I','II','III','IV','V'][selectedTower-1];document.getElementById('teamMatch').textContent='Savaş 1 / '+(selectedTower===5?'15':'12');document.getElementById('teamRule').textContent=rules[selectedTower];}
-function closeTeam(){teamView.classList.remove('active');towerView.classList.remove('hidden')}document.querySelector('[data-back]').addEventListener('pointerup',closeTeam);
-var TM={Kadro:['Imp_Fatih','Altin_Leonidas','Gumus_Jebe'],Rakip:['Imp_Napoleon','Altin_Surena','Gumus_Hotspur']};function makeSlots(target,prefix){var host=document.getElementById(target);for(var i=1;i<=3;i++){var slot=document.createElement('div');slot.className='slot ws-i';slot.innerHTML='<img src="../assets/avatar/'+TM[prefix][i-1]+'.webp" alt="">';host.appendChild(slot)}}makeSlots('playerSlots','Kadro');makeSlots('enemySlots','Rakip');
-document.querySelectorAll('.tower').forEach(function(btn){btn.addEventListener('pointerup',function(){selectedTower=Number(btn.dataset.tower);document.querySelectorAll('.tower').forEach(function(x){x.classList.toggle('selected',x===btn)});openTeam()})});
-document.querySelectorAll('.diff').forEach(function(btn){btn.addEventListener('pointerup',function(){if(btn.dataset.difficulty!=='Normal'&&selectedDifficulty==='Normal'){showDialog('ZORLUK',btn.dataset.difficulty+' zorluğu önceki zorluğun tamamlanmasıyla açılır.');return}selectedDifficulty=btn.dataset.difficulty;document.querySelectorAll('.diff').forEach(function(x){x.classList.toggle('active',x===btn)});renderRewards()})});
-document.querySelectorAll('[data-info]').forEach(function(btn){btn.addEventListener('pointerup',function(){var key=btn.dataset.info,copy=key==='Zorluk'?'Normal, Zorlu ve Kadim zorlukları sırasıyla açılır.':key==='Tamamlama ödülü'?'Normal: komutan kartı ve 10 Madalya. Zorlu: komutan kartı ve 20 Madalya. Kadim: komutan kartı, uygun F-Materyali ve 40 Madalya.':'Haftalık döngüde beş kule bulunur. Her kulenin dövüşleri sıralı ilerler.';showDialog(key,copy)})});
-document.querySelector('[data-exit]').addEventListener('pointerup',function(){window.location.href=wsDon()});
-document.querySelectorAll('[data-close]').forEach(function(btn){btn.addEventListener('pointerup',function(){dialog.classList.remove('open')})});dialog.addEventListener('pointerdown',function(e){if(e.target===dialog)dialog.classList.remove('open')});
-document.querySelector('[data-edit]').addEventListener('pointerup',function(){editDialog.classList.add('open')});document.querySelectorAll('[data-close-edit]').forEach(function(btn){btn.addEventListener('pointerup',function(){editDialog.classList.remove('open')})});editDialog.addEventListener('pointerdown',function(e){if(e.target===editDialog)editDialog.classList.remove('open')});
-document.querySelectorAll('[data-toast]').forEach(function(btn){btn.addEventListener('pointerup',function(){showDialog('KADRO',btn.dataset.toast)})});
-document.querySelector('[data-fight]').addEventListener('pointerup',function(){showDialog('KADRO KISITLAMASI','Örnek kadro koşulu doğrulanamadı. Kadroyu düzenleyip tekrar dene.')});
+(function () {
+  var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', ZOR = ['Normal', 'Zorlu', 'Kadim'], zor = 'Normal', sec = 0;
+  var ROMA = ['I', 'II', 'III', 'IV', 'V'];
+  var KULE = [['Bronz ve Gümüş Tier komutanlar', []], ['Belirlenen sınıftan en az 2 komutan', ['Cls_Okcu']], ['Temalı medeniyetten en az 2 komutan', ['Icon_G_Civ_Greek']], ['Sınıf ve medeniyet kısıtlaması', ['Cls_Piyade', 'Icon_G_Civ_Greek']], ['Temalı medeniyetten en az 3 komutan', ['Icon_G_Civ_Greek']]];
+  var A = [I + 'Cur_Altin.png'], F = [I + 'Item_FMateryal_Altin.png'];
+  var ODUL = {
+    Normal: [['10.000 Altın', A[0]], ['20.000 Altın', A[0]], ['F-Materyali (küçük)', F[0]], ['Gümüş Paket', O + 'paket_GumusPaket.webp'], ['F-Materyali (orta) + 1 Jeton', F[0]]],
+    Zorlu: [['16.000 Altın', A[0]], ['32.000 Altın', A[0]], ['F-Materyali (orta)', F[0]], ['Gümüş Paket', O + 'paket_GumusPaket.webp'], ['F-Materyali (büyük) + 2 Jeton', F[0]]],
+    Kadim: [['25.000 Altın', A[0]], ['F-Materyali', F[0]], ['Gold Paket', O + 'paket_GoldKarakterPaketi.webp'], ['F-Materyali', F[0]], ['F-Materyali (büyük) + 3 Jeton', F[0]]]
+  };
+  function komutan(s, ad, t, c, lv, f) { return { s: s, n: ad, t: t, c: c, lv: lv, F: f, av: '../assets/avatar/' + s + '.webp' }; }
+  var BIZ = [komutan('Imp_Fatih', 'Fatih', 'İmparator', 'Okçu', 44, 3), komutan('Altin_Surena', 'Surena', 'Altın', 'Süvari', 40, 2), komutan('Gumus_Jebe', 'Jebe', 'Gümüş', 'Okçu', 38, 4)];
+  var RAKIP = [komutan('Imp_Napoleon', 'Napolyon', 'İmparator', 'Okçu', 42, 1), komutan('Altin_Leonidas', 'Leonidas', 'Altın', 'Piyade', 45, 3), komutan('Gumus_Hotspur', 'Hotspur', 'Gümüş', 'Süvari', 36, 2)];
+  function ciz() {
+    $('zr').innerHTML = ZOR.map(function (z) { return '<button class="btn ' + (z === zor ? 'b-gold' : 'b-ghost') + '" data-z="' + z + '">' + z + '</button>'; }).join('') + '<button class="btn b-ghost bi" data-p="zorluk" aria-label="Zorluk bilgisi">i</button><span>Haftalık döngü · 4g 12sa</span>';
+    $('kl').innerHTML = KULE.map(function (k, i) { var o = ODUL[zor][i]; return '<button class="kl" data-k="' + i + '"><img class="am" src="' + O + 'amblem_meydan.webp" alt=""><span class="rm cz">' + ROMA[i] + '</span><span class="sv">Savaş 1 / ' + (i === 4 ? 15 : 12) + '</span><span class="ks"><span>' + k[1].map(function (x) { return '<img src="' + I + x + '.png" alt="">'; }).join('') + '</span>' + k[0] + '</span><span class="od1"><img src="' + o[1] + '" alt="">' + o[0] + '</span></button>'; }).join('');
+  }
+  function goster(t) {
+    $('kuleler').classList.toggle('a', !t); $('takim').classList.toggle('a', t);
+    $('ttl').textContent = t ? 'Kule ' + ROMA[sec] : 'Meydan Okuma';
+    if (!t) return;
+    $('kb').innerHTML = 'Savaş 1 / ' + (sec === 4 ? 15 : 12) + ' · ' + zor + ' · <b>' + KULE[sec][0] + '</b>';
+    $('tk').innerHTML = BIZ.map(function (c) { return WS.kart(c); }).join('') + '<span class="vs cz">VS</span>' + RAKIP.map(function (c) { return WS.kart(c); }).join('');
+  }
+  var kls = $('kls'), st = WS.surukle(kls, 'x');
+  document.getElementById('oyun').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.z) { if (b.dataset.z !== 'Normal') { zor = zor === b.dataset.z ? zor : b.dataset.z; WS.toast(b.dataset.z + ' önceki zorluk bitince açılır (örnek görünüm)'); } else zor = 'Normal'; ciz(); }
+    else if (b.dataset.k) { if (st.moved) return; sec = +b.dataset.k; goster(true); }
+    else if (b.dataset.p === 'zorluk') WS.pencere('Zorluk', '<div class="not">Normal, Zorlu ve Kadim sırasıyla açılır. Haftalık döngüde beş kule bulunur; her kulenin savaşları sırayla ilerler.</div>');
+    else if (b.dataset.p === 'odul') WS.pencere('Tamamlama ödülü', '<div class="od"><div><img src="../assets/avatar/Altin_Leonidas.webp" alt="" style="border-radius:50%">Normal<br>Komutan kartı + 10 Madalya</div><div><img src="' + I + 'Cur_Madalya.png" alt="">Zorlu<br>Komutan kartı + 20 Madalya</div><div><img src="' + I + 'Item_FMateryal_Altin.png" alt="">Kadim<br>Kart, F-Materyali + 40 Madalya</div></div>', 420);
+    else if (b.dataset.t) WS.toast(b.dataset.t);
+    else if (b.id === 'basla') WS.toast('Kadro koşulu karşılanmıyor · Kadroyu Düzenle');
+  });
+  $('kapat').addEventListener('click', function () { if ($('takim').classList.contains('a')) goster(false); else location.href = wsDon(); });
+  $('md').textContent = WS_ORNEK.madalya;
+  ciz();
 })();
 </script>
-<script src="../assets/tuval/kapat.js" data-x='[data-exit]'></script>
 </body>
 </html>
