@@ -4,35 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>Warsigil · Etkinlikler ve Fetih Yarışı</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#060A16">
+<link rel="icon" href="data:,">
+<title>Warsigil · Etkinlikler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0B1224;color:#F4ECD8;font-family:"Barlow Semi Condensed",sans-serif}#stage{position:absolute;width:844px;height:390px;left:50%;top:50%;transform-origin:center;overflow:hidden;background:radial-gradient(90% 120% at 50% 0%,#1A2647,#0B1224 70%)}#liste{position:absolute;left:10px;top:0;min-width:68px;height:44px;display:flex;align-items:center;color:#F4ECD8;font-size:12px;z-index:2;text-decoration:none}.head{position:absolute;left:146px;right:20px;top:10px;height:38px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #6B4E1C}.head h1{margin:0;color:#F6D88E;font:900 18px Cinzel,serif;letter-spacing:.06em}.close{position:absolute;right:0;top:-4px;width:44px;height:44px;border:0;background:none;color:#F4ECD8;font-size:26px;cursor:pointer}.rail{position:absolute;left:14px;top:64px;width:118px;display:grid;gap:8px}.tab{min-height:48px;border:1px solid #C9A04E;border-radius:999px;background:#121B33;color:#F4ECD8;font:700 14px "Barlow Semi Condensed";cursor:pointer}.tab.sel{background:#26355F;color:#F6D88E}.content{position:absolute;left:146px;right:20px;top:60px;bottom:16px;display:none}.content.sel{display:block}.bannerlist{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:100%}.card{position:relative;min-height:145px;border:1px solid #C9A04E;border-radius:7px;background:#121B33;overflow:hidden;text-align:left;color:inherit;padding:10px;cursor:pointer}.visual{height:64px;border:1px dashed #A9B4D0;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#A9B4D0;font-size:12px;margin:15px 0 8px}.card strong{font:900 15px Cinzel,serif;color:#F6D88E}.card small{display:block;color:#A9B4D0;font-size:12px}.timer{position:absolute;left:10px;top:8px;font-size:12px;color:#FFB547}.detail{height:100%;display:grid;grid-template-columns:1.14fr .86fr;gap:10px}.panel{border:1px solid #C9A04E;border-radius:7px;background:#121B33;padding:10px;overflow:auto;touch-action:pan-y}.eyebrow{font-size:12px;color:#FFB547}.panel h2{font:900 16px Cinzel,serif;color:#F6D88E;margin:4px 0 8px}.bar{height:15px;border:1px solid #C9A04E;border-radius:999px;overflow:hidden;background:#0B1224;margin:8px 0}.bar i{display:block;width:0;height:100%;background:#C9A04E}.pill{border:1px solid #C9A04E;border-radius:999px;padding:6px 12px;background:#26355F;color:#F4ECD8;min-height:36px;font:700 13px "Barlow Semi Condensed";cursor:pointer}.milestones{display:flex;justify-content:space-between;margin:10px 0}.milestones span{width:32px;height:32px;display:grid;place-items:center;border:1px solid #C9A04E;border-radius:50%;color:#F6D88E;font-size:12px}.rewards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.reward{height:62px;border:1px dashed #A9B4D0;border-radius:6px;display:grid;place-items:center;text-align:center;color:#A9B4D0;font-size:12px}.rows{display:grid;gap:5px}.row{display:flex;justify-content:space-between;border-bottom:1px solid #26355F;padding:5px 2px;font-size:13px}.row b{color:#F6D88E}.note{font-size:12px;color:#A9B4D0;margin-top:7px}@media(max-aspect-ratio:844/390){#stage{transform:translate(-50%,-50%) scale(calc(100vw / 844))}}@media(min-aspect-ratio:844/390){#stage{transform:translate(-50%,-50%) scale(calc(100vh / 390))}}
-/* ws-x */
-button[aria-label="Kapat"]{font-size:0!important;line-height:0!important;color:transparent!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2L16 16M16 2L2 16' stroke='%23F4ECD8' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/18px 18px no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;-webkit-tap-highlight-color:transparent}
-button[aria-label="Kapat"]::before,button[aria-label="Kapat"]::after{content:none!important}
-/* ws-img */
-.ws-i{position:relative;display:flex;align-items:center;justify-content:center;border:0!important;background:none!important;padding:0!important;overflow:hidden}.ws-i img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.bg{position:absolute;inset:0;background:radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
+.ray{position:absolute;left:8px;top:52px;width:148px;height:330px;display:flex;flex-direction:column;gap:7px;padding:8px}
+.ray .btn{height:46px;flex:none;font-size:13px;font-weight:800;line-height:1.15;text-align:center;padding:0 8px}
+.ray .btn i{position:absolute;right:4px;top:3px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.ic{position:absolute;left:164px;right:8px;top:52px;height:330px}
+.sk{display:flex;gap:6px;height:32px}
+.sk .btn{flex:1;height:32px;font-size:12px;font-weight:800;white-space:nowrap}
+.sat{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;border-bottom:1px solid rgba(201,160,78,.3);font-size:13px;font-weight:600}
+.kb{height:30px;min-width:86px;padding:0 14px;font-size:12px;font-weight:800;gap:4px;white-space:nowrap;flex:none}
+.soluk{color:#A9B4D0;font-size:11.5px;font-weight:600}
+.iz{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:162px 162px;gap:6px;height:330px}
+.kt{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:8px;border:1px solid #C9A04E;border-radius:10px;background:linear-gradient(180deg,rgba(24,36,66,.94),rgba(10,16,32,.94));text-align:left}
+.kt.btn{align-items:stretch;justify-content:flex-start}
+.kt .eksik{height:94px;flex:none}
+.kt b{font-size:14px;color:#F6D88E}
+.kt small{font-size:11px;font-weight:600;color:#C9D1E6}
+.kt .zm{position:absolute;right:14px;top:14px;padding:2px 8px;border-radius:999px;background:rgba(4,7,16,.92);box-shadow:inset 0 0 0 1px #C9A04E;font-size:10.5px;font-weight:700}
+.iki{display:flex;gap:8px;height:330px}
+.iki>div{position:relative;flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.iki h3{margin:0;font-size:13.5px;font-weight:900;color:#F6D88E}
+.cb{height:10px;flex:none;border-radius:5px;background:#0A1022;box-shadow:inset 0 0 0 1px #8A6420;overflow:hidden}
+.cb u{display:block;height:100%;width:42%;background:linear-gradient(180deg,#43DDA0,#14925F)}
+.es{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.es span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:11px;font-weight:800}
+.es img{width:34px;height:34px;object-fit:contain}
+.es .a{box-shadow:inset 0 0 0 2px #43DDA0}
+.al{margin:auto auto 0;height:36px;width:200px;font-size:13px;font-weight:800}
 </style>
-<style id="ws-dondur">#dondur{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F6D88E;font:800 18px/1.3 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;background:#060A16}@media (orientation:portrait){#dondur{display:flex}}</style></head>
-<body><main id="stage">
+</head>
+<body>
+<div id="alan"><div id="sahne"><div id="oyun" class="ws">
+<div class="bg"></div><div class="ust"></div>
+<div class="cz bas1">Etkinlikler</div>
 <a id="liste" href="../">← Liste</a>
-<header class="head"><h1>Etkinlikler ve Fetih Yarışı</h1><button class="close" aria-label="Kapat" id="close">×</button></header>
-<nav class="rail" aria-label="Etkinlik sekmeleri"><button class="tab sel" data-tab="events">Etkinlikler</button><button class="tab" data-tab="race">Fetih Yarışı</button></nav>
-<section class="content sel" id="events"><div class="bannerlist">
-<button class="card" data-open-race><span class="timer">3 gün açık</span><span class="visual">Görsel gerekli · etkinlik bannerı</span><strong>Fetih Yarışı</strong><small>Görev Modu · 150 Madalya</small></button>
-<button class="card"><span class="timer">Süreli etkinlik</span><span class="visual">Görsel gerekli · Medeniyetler Savaşı bannerı</span><strong>Medeniyetler Savaşı</strong><small>Hafta sonu etkinliği</small></button>
-<button class="card"><span class="timer">Haftalık</span><span class="visual">Görsel gerekli · Kuşatma bannerı</span><strong>Kuşatma</strong><small>Haftanın boss etkinliği</small></button>
-<button class="card"><span class="timer">Süreli etkinlik</span><span class="visual">Görsel gerekli · etkinlik bannerı</span><strong>Etkinlik Giriş Ödülü</strong><small>Etkinlik etkin olduğunda açılır</small></button>
-</div></section>
-<section class="content" id="race"><div class="detail">
-<article class="panel"><div class="eyebrow">3 gün açık · 3 gün ara</div><h2>Fetih Yarışı · Görev Modu</h2><div class="eyebrow">Sezon yarışları · 1 / 5</div><div class="bar" aria-label="Kazanılan puan ilerlemesi"><i></i></div><div class="row"><span>Kazanılan Puan</span><b>—</b></div><div class="row"><span>Günlük puan sınırı</span><b>Görevlerle kazanılır</b></div><p class="note">Günlük sınır gece yarısı UTC yenilenir. Paket açmak ve Zümrüt harcamak puan kazandırmaz.</p><p class="note">Sezon günleri: 1–3 Görev Modu · 7–9 Seviye Atlatma · 13–15 Arena · 19–21 Kule · 25–27 Kuşatma Hasarı</p></article>
-<article class="panel"><h2>ANAHTAR ÖDÜLLER</h2><div class="eyebrow">Toplam ödül: 150 Madalya</div><div class="milestones" aria-label="Ödül eşikleri"><span>·</span><span>·</span><span>·</span><span>·</span></div><div class="rewards"><div class="reward ws-i"><img src="../assets/ikon/Cur_Madalya.png" alt=""></div><div class="reward ws-i"><img src="../assets/ikon/Cur_Altin.png" alt=""></div><div class="reward ws-i"><img src="../assets/ikon/Cur_Zumrut.png" alt=""></div></div><button class="pill" id="collect" style="margin-top:8px">Hepsini Al</button></article>
-</div></section>
-</main><script>
-const stage=document.getElementById('stage');function fit(){const s=Math.min(innerWidth/844,innerHeight/390);stage.style.transform='translate(-50%,-50%) scale('+s+')'}addEventListener('resize',fit);fit();
-const tabs=[...document.querySelectorAll('.tab')],panels=[...document.querySelectorAll('.content')];function show(id){tabs.forEach(t=>t.classList.toggle('sel',t.dataset.tab===id));panels.forEach(p=>p.classList.toggle('sel',p.id===id))}tabs.forEach(t=>t.addEventListener('pointerup',()=>show(t.dataset.tab)));document.querySelectorAll('[data-open-race]').forEach(b=>b.addEventListener('pointerup',()=>show('race')));document.getElementById('close').addEventListener('pointerup',()=>location.href='../ana-ekran/');document.getElementById('collect').addEventListener('pointerup',e=>{e.currentTarget.textContent='Ödüller hazır olduğunda alınır';setTimeout(()=>e.currentTarget.textContent='Hepsini Al',1400)});
-</script><div id="dondur">Telefonu yatay çevir</div><script src="../assets/tuval/kapat.js" data-x='#close'></script>
-</body></html>
+<div class="hap" style="left:590px"><i>+</i><img src="../assets/ikon/Cur_Madalya.png" alt="Madalya">412</div>
+<div class="hap" style="left:690px"><i>+</i><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt">1.260</div>
+<button class="btn xbtn sx" id="kapat" aria-label="Kapat"><span class="xmark" aria-hidden="true"></span></button>
+<nav class="ray pnl2" id="ray"></nav>
+<section class="ic" id="ic"></section>
+</div></div><div id="dondur">Telefonu yatay çevir</div></div>
+<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/ornek-veri.js"></script>
+<script src="../assets/tuval/yardimci.js"></script>
+<script src="../assets/tuval/kapat.js"></script>
+<script>
+(function () {
+var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
+$('kapat').addEventListener('click', function () { location.href = wsDon(); });
+var sek = 'Etkinlikler', alindi = 0;
+var L = [['Fetih Yarışı', 'Görev Modu · 150 Madalya', '3 gün açık', 'yaris', 'Banner_FetihYarisi.png'], ['Medeniyetler Savaşı', 'Hafta sonu etkinliği', 'Süreli etkinlik', '', 'Banner_MedeniyetlerSavasi.png'], ['Kuşatma', 'Haftanın boss etkinliği', 'Haftalık', '../kusatma/', 'Banner_Kusatma.png'], ['Etkinlik Giriş Ödülü', 'Etkinlik açıkken alınır', 'Süreli etkinlik', '../takip-merkezi/', 'Banner_EtkinlikGiris.png']];
+function ciz() {
+  $('ray').innerHTML = ['Etkinlikler', 'Fetih Yarışı'].map(function (s) { return '<button class="btn ' + (sek === s ? 'b-gold' : 'b-ghost') + '" data-s="' + s + '">' + s + '</button>'; }).join('');
+  if (sek === 'Etkinlikler') $('ic').innerHTML = '<div class="iz">' + L.map(function (x, i) { return '<button class="btn kt" data-k="' + i + '"><span class="eksik"><b>Görsel gerekli</b>' + x[4] + ' · 322×94</span><span class="zm">' + x[2] + '</span><b>' + x[0] + '</b><small>' + x[1] + '</small></button>'; }).join('') + '</div>';
+  else $('ic').innerHTML = '<div class="iki"><div class="pnl2" style="position:relative"><span class="soluk">3 gün açık · 3 gün ara · Sezon yarışı 1 / 5</span><h3 class="cz">Görev Modu</h3><div class="cb"><u></u></div><div class="sat"><span>Kazanılan Puan</span><b>420 / 1.000</b></div><div class="sat"><span>Günlük puan sınırı</span><b>Görevlerle kazanılır</b></div><div class="soluk" style="line-height:1.5;margin-top:6px">Günlük sınır gece yarısı UTC yenilenir. Paket açmak ve Zümrüt harcamak puan kazandırmaz.<br>Sezon günleri: 1–3 Görev Modu · 7–9 Seviye Atlatma · 13–15 Arena · 19–21 Kule · 25–27 Kuşatma Hasarı</div></div><div class="pnl2" style="position:relative"><h3 class="cz">Anahtar Ödüller</h3><span class="soluk">Toplam ödül: 150 Madalya</span><div class="es">' + [['Cur_Altin', 250], ['Item_OrtaKitap', 500], ['Cur_Zumrut', 750], ['Cur_Madalya', 1000]].map(function (x, i) { return '<span class="' + (i === 0 ? 'a' : '') + '"><img src="' + I + x[0] + '.png" alt="">' + WS.grp(x[1]) + '</span>'; }).join('') + '</div><button class="btn ' + (alindi ? 'b-off' : 'b-emer') + ' al" id="hepsi">Hepsini Al</button></div></div>';
+}
+oyun.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s) sek = b.dataset.s;
+  else if (b.dataset.k) { var x = L[+b.dataset.k]; if (x[3] === 'yaris') sek = 'Fetih Yarışı'; else if (x[3]) { location.href = x[3]; return; } else return WS.toast('Etkinlik açıldığında girilir'); }
+  else if (b.id === 'hepsi') { WS.toast(alindi ? 'Alınabilir ödül yok' : '250 puan ödülü alındı'); alindi = 1; }
+  else return;
+  ciz();
+});
+ciz();
+})();
+</script>
+</body>
+</html>

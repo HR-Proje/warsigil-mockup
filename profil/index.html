@@ -2,46 +2,89 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060A16">
+<link rel="icon" href="data:,">
 <title>Warsigil · Profil</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
-:root{--bg:#0B1224;--panel:#121B33;--edge:#C9A04E;--head:#F6D88E;--text:#F4ECD8;--muted:#A9B4D0;--green:#1DB377;--red:#C8283A}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#060A16;color:var(--text);font-family:"Barlow Semi Condensed",sans-serif}button,a{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}.stage{position:absolute;width:844px;height:390px;left:50%;top:50%;transform-origin:center;background:radial-gradient(90% 120% at 50% 35%,#1E2B52 0%,#0D1426 55%,#060A16 100%);overflow:hidden}.topbar{position:absolute;left:0;right:0;top:0;height:46px;background:linear-gradient(#090F20,#111A30);border-bottom:1px solid #765923}.title{position:absolute;left:20px;top:9px;margin:0;color:var(--head);font:900 19px Cinzel,serif;letter-spacing:.08em;text-shadow:0 1px #000}.list{position:absolute;left:16px;top:51px;color:var(--muted);font-size:14px;text-decoration:none;min-height:44px;display:flex;align-items:center}.close{position:absolute;right:8px;top:1px;width:44px;height:44px;border:0;background:none;color:var(--text);font-size:27px;line-height:1}.panel{position:absolute;top:56px;height:319px;background:rgba(18,27,51,.92);border:1px solid var(--edge);border-radius:7px}.hero{left:18px;width:335px}.side{right:18px;width:449px;padding:8px 9px;display:grid;grid-template-rows:98px 104px 1fr;gap:7px}.herohead{position:absolute;left:14px;right:14px;top:10px;height:34px;display:flex;align-items:center;justify-content:space-between}.herohead h2,.sect h2{margin:0;color:var(--head);font:800 13px Cinzel,serif;letter-spacing:.04em}.round{height:44px;min-width:44px;border-radius:50%;border:1px solid var(--edge);background:#172441;color:var(--head);font-size:18px}.portrait{position:absolute;left:16px;top:51px;width:184px;height:202px}.placeholder{height:100%;width:100%;border:1px dashed #A9B4D0;border-radius:6px;background:rgba(8,14,29,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:12px;line-height:1.35;padding:6px}.portrait .placeholder{font-size:12px}.hero-info{position:absolute;left:210px;right:13px;top:59px}.hero-info .name{font:900 14px Cinzel,serif;color:var(--head);margin-bottom:8px}.hero-info .role{font-size:12px;color:var(--muted);margin-bottom:9px}.pill{border:1px solid var(--edge);border-radius:999px;background:#192643;color:var(--text);padding:7px 12px;min-height:38px;font-weight:700;font-size:12px}.bio{position:absolute;left:14px;right:14px;bottom:10px;height:52px;border-top:1px solid #26355F;padding-top:7px;display:grid;grid-template-columns:52px 1fr;gap:9px;align-items:center}.avatar{width:48px;height:48px;border-radius:50%;overflow:hidden}.bio-data{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;font-size:12px}.bio-data b{color:var(--head);font-size:13px}.bio-data .wide{grid-column:1/-1}.edit{border:0;background:none;color:var(--head);text-decoration:underline;padding:0 5px;min-height:44px;font-size:12px}.sect{border:1px solid #344363;border-radius:6px;padding:6px 8px;position:relative}.secthead{display:flex;align-items:center;justify-content:space-between;height:40px}.slots{display:flex;gap:7px;align-items:center;height:48px}.badge-slot{width:44px;height:44px;border-radius:50%;overflow:hidden}.medals{display:flex;gap:6px;margin-top:6px}.medal{flex:1;min-width:0;height:62px;text-align:center;border:1px solid #344363;border-radius:6px;padding:6px 3px;font-size:11px;color:var(--muted);display:flex;flex-direction:column;justify-content:center;gap:4px}.medal strong{color:var(--text);font-size:11px}.favslots{display:flex;gap:8px;align-items:center;height:59px}.fav-slot{width:49px;height:49px;border-radius:6px;overflow:hidden}.overlay{position:absolute;inset:0;background:rgba(3,7,16,.78);display:none;align-items:center;justify-content:center}.overlay.open{display:flex}.dialog{position:relative;width:610px;height:310px;background:#121B33;border:1px solid var(--edge);border-radius:7px;padding:14px}.dialog h2{margin:0 0 12px;color:var(--head);font:800 16px Cinzel,serif}.dialog .close{top:3px;right:4px}.dialogbody{height:234px;display:flex;gap:14px}.preview{width:145px;height:100%;border:1px solid #344363;border-radius:6px;padding:5px}.choices{flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);gap:7px}.choice{border:1px dashed #A9B4D0;border-radius:6px;background:#0B1224;padding:4px}.choice .placeholder{font-size:12px}.dialogfoot{position:absolute;bottom:11px;right:14px;display:flex;gap:8px}.confirm{min-width:104px;background:#146F4E;border:1px solid #37C58A;border-radius:999px;height:40px;font-weight:700}.cancel{min-width:90px;border:1px solid #66718B;border-radius:999px;background:#172441;height:40px}.tabs{display:flex;gap:7px;margin:-4px 0 8px}.tab{height:38px;border:1px solid #465574;border-radius:999px;background:#172441;padding:0 14px}.tab.active{border-color:var(--edge);color:var(--head)}.hidden{display:none!important}
-/* ws-x */
-button[aria-label="Kapat"]{font-size:0!important;line-height:0!important;color:transparent!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 2L16 16M16 2L2 16' stroke='%23F4ECD8' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/18px 18px no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;-webkit-tap-highlight-color:transparent}
-button[aria-label="Kapat"]::before,button[aria-label="Kapat"]::after{content:none!important}
-/* ws-img */
-#previewSlot.ws-k{border:0!important;background:none!important;padding:0!important}.avatar{background:#0B1224}
-/* ws-fix2 */
-#liste{top:-6px!important}
-/* ws-fix3 */
-.title{left:72px!important}
-/* ws-fix4 */
-.side{grid-template-rows:92px 98px 1fr!important}.secthead{height:28px!important}.medal{height:50px!important}.badge-slot,.fav-slot{background:#0B1224;border:1px solid #344363;padding:0}.bio{height:56px!important;padding-top:3px!important}.bio-data{gap:1px 8px!important}
+.bg{position:absolute;inset:0;background:radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
+.ray{position:absolute;left:8px;top:52px;width:148px;height:330px;display:flex;flex-direction:column;gap:7px;padding:8px}
+.ray .btn{height:46px;flex:none;font-size:13px;font-weight:800;line-height:1.15;text-align:center;padding:0 8px}
+.ray .btn i{position:absolute;right:4px;top:3px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.ic{position:absolute;left:164px;right:8px;top:52px;height:330px}
+.sk{display:flex;gap:6px;height:32px}
+.sk .btn{flex:1;height:32px;font-size:12px;font-weight:800;white-space:nowrap}
+.sat{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;border-bottom:1px solid rgba(201,160,78,.3);font-size:13px;font-weight:600}
+.kb{height:30px;min-width:86px;padding:0 14px;font-size:12px;font-weight:800;gap:4px;white-space:nowrap;flex:none}
+.soluk{color:#A9B4D0;font-size:11.5px;font-weight:600}
+.pn{position:absolute;top:52px;height:330px;padding:8px 10px}
+.pn.pnl2{position:absolute}
+.pn h3{margin:0;font-size:12px;font-weight:900;color:#F6D88E;display:flex;justify-content:space-between;align-items:center;height:26px}
+.pn h3 .btn{height:22px;padding:0 10px;font-size:10.5px;font-weight:800;font-family:'Barlow Semi Condensed';letter-spacing:0;text-transform:none}
+.tb{position:absolute;left:10px;top:38px;width:164px;height:222px;overflow:hidden}
+.tb img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.hb{position:absolute;left:186px;right:10px;top:40px;display:flex;flex-direction:column;gap:6px}
+.hb b{font-size:15px}
+.hb .btn{height:28px;font-size:11.5px;font-weight:800}
+.av{width:56px;height:56px;border-radius:50%;border:1.5px solid #C9A04E;overflow:hidden;padding:0;background:#0A1022;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+.alt{position:absolute;left:10px;right:10px;bottom:8px;height:58px;display:flex;gap:10px;align-items:center;border-top:1px solid rgba(201,160,78,.35);padding-top:6px;font-size:12px;font-weight:700}
+.alt .btn.kb{height:24px;min-width:0;padding:0 10px;font-size:11px}
+.rz{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px}
+.rz .eksik{height:46px;font-size:9px;border-radius:50%}
+.ni{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.ni div{display:flex;flex-direction:column;align-items:center;justify-content:center;height:62px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:11px;font-weight:600;color:#A9B4D0}
+.ni b{font-size:12.5px;color:#F4ECD8}
+.fv{display:flex;gap:8px;justify-content:center}
+.sec{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-height:210px;overflow:hidden}
+.sec .eksik{width:62px;height:62px;font-size:9px}
 </style>
-<style id="ws-dondur">#dondur{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F6D88E;font:800 18px/1.3 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;background:#060A16}@media (orientation:portrait){#dondur{display:flex}}</style></head>
+</head>
 <body>
-<main class="stage" id="stage" aria-label="Oyuncu profili">
-  <header class="topbar"><h1 class="title">PROFİL</h1><button class="close" aria-label="Kapat" id="close">×</button></header>
-  <a class="list" id="liste" href="../">← Liste</a>
-  <section class="panel hero" aria-label="Komutan ve oyuncu bilgileri">
-    <div class="herohead"><h2>KART KOMUTANI</h2><button class="round" data-modal="champion" aria-label="Kart komutanını düzenle">✎</button></div>
-    <div class="portrait"><div class="placeholder">Görsel gerekli<br>Komutan modeli · 184×202</div></div>
-    <div class="hero-info"><div class="name">Komutan</div><div class="role">Nadirlik · Rol</div><button class="pill" data-modal="background">Arka Plan</button></div>
-    <div class="bio"><button class="round avatar" data-modal="avatar" aria-label="Avatarı düzenle"><img src="../assets/ikon/A0_Emblem_Warsigil.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></button><div class="bio-data"><div>Oyuncu adı <button class="edit" data-modal="identity">Düzenle</button></div><div>Komutan Seviyesi <b>—</b></div><div class="wide">Güç <b>—</b>　·　İttifak yok</div></div></div>
-  </section>
-  <aside class="panel side">
-    <section class="sect"><div class="secthead"><h2>FAVORİ ROZETLER</h2><button class="edit" data-modal="badges">Düzenle</button></div><div class="slots" id="badgeSlots"></div></section>
-    <section class="sect"><div class="secthead"><h2>NİŞANLAR</h2></div><div class="medals"><div class="medal"><strong>Arena</strong><span>Lig —</span></div><div class="medal"><strong>Kule</strong><span>En yüksek kat —</span></div><div class="medal"><strong>Kuşatma</strong><span>En yüksek zorluk —</span></div><div class="medal"><strong>Hikaye</strong><span>İlerleme —</span></div></div></section>
-    <section class="sect"><div class="secthead"><h2>FAVORİ KOMUTANLAR</h2><button class="edit" data-modal="favorites">Düzenle</button></div><div class="favslots" id="favSlots"></div></section>
-  </aside>
-  <div class="overlay" id="overlay" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><h2 id="dialogTitle">Düzenle</h2><button class="close" id="dialogClose" aria-label="Kapat">×</button><div id="tabs" class="tabs hidden"><button class="tab active" data-tab="avatars">Avatarlar</button><button class="tab" data-tab="frames">Avatar Çerçevesi</button></div><div class="dialogbody"><div class="preview"><div class="placeholder ws-k" id="previewSlot"><img src="../assets/avatar/Imp_Fatih.webp" alt="" style="width:100%;height:100%;object-fit:contain"></div></div><div class="choices" id="choices"></div></div><div class="dialogfoot"><button class="cancel" id="cancel">İptal</button><button class="confirm" id="confirm">Onayla</button></div></section></div>
-</main>
+<div id="alan"><div id="sahne"><div id="oyun" class="ws">
+<div class="bg"></div><div class="ust"></div>
+<div class="cz bas1">Profil</div>
+<a id="liste" href="../">← Liste</a>
+
+<button class="btn xbtn sx" id="kapat" aria-label="Kapat"><span class="xmark" aria-hidden="true"></span></button>
+<section class="pn pnl2" style="left:8px;width:340px" id="sol"></section>
+<section class="pn pnl2" style="left:356px;right:8px" id="sag"></section>
+</div></div><div id="dondur">Telefonu yatay çevir</div></div>
+<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/ornek-veri.js"></script>
+<script src="../assets/tuval/yardimci.js"></script>
+<script src="../assets/tuval/kapat.js"></script>
+<script src="../assets/tuval/komutan-veri.js"></script>
 <script>
-(()=>{const stage=document.getElementById('stage'),overlay=document.getElementById('overlay'),title=document.getElementById('dialogTitle'),choices=document.getElementById('choices'),tabs=document.getElementById('tabs');let active='';function scale(){const s=Math.min(innerWidth/844,innerHeight/390);stage.style.transform=`translate(-50%,-50%) scale(${s})`}addEventListener('resize',scale);scale();function slot(label,size,cls='choice'){return cls==='choice'?`<button class="${cls}" type="button"><span class="placeholder">Görsel gerekli<br>${label} · ${size}</span></button>`:`<button class="${cls}" type="button" aria-label="${label} · Görsel gerekli ${size}" title="Görsel gerekli · ${label} · ${size}"><span class="placeholder" style="padding:0;font-size:12px">${size}</span></button>`}document.getElementById('badgeSlots').innerHTML=Array.from({length:6},(_,i)=>slot(`Rozet ${i+1}`,'44×44','badge-slot')).join('');document.getElementById('favSlots').innerHTML=Array.from({length:4},(_,i)=>slot(`Komutan ${i+1}`,'49×49','fav-slot')).join('');const config={champion:['Kart Komutanı',15],background:['Arka Plan',15],avatar:['Avatar',15],badges:['Favori Rozetler',15],favorites:['Favori Komutanlar',15],identity:['Oyuncu Kimliği',10]};function open(key){active=key;title.textContent=config[key][0];tabs.classList.toggle('hidden',key!=='avatar');choices.innerHTML=Array.from({length:config[key][1]},(_,i)=>slot(key==='background'?'Arka Plan':key==='badges'?'Rozet':key==='favorites'||key==='champion'?'Komutan':'Avatar','72×62')).join('');overlay.classList.add('open');overlay.setAttribute('aria-hidden','false')}function close(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')}document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('pointerup',()=>open(b.dataset.modal)));document.getElementById('close').addEventListener('pointerup',()=>location.href='../ana-ekran/');document.getElementById('dialogClose').addEventListener('pointerup',close);document.getElementById('cancel').addEventListener('pointerup',close);document.getElementById('confirm').addEventListener('pointerup',close);overlay.addEventListener('pointerup',e=>{if(e.target===overlay)close()});tabs.addEventListener('pointerup',e=>{if(e.target.matches('[data-tab]')){tabs.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===e.target));document.getElementById('previewSlot').innerHTML=e.target.dataset.tab==='avatars'?'<img src="../assets/avatar/Imp_Fatih.webp" alt="" style="width:100%;height:100%;object-fit:contain">':'<img src="../assets/ikon/UI_Frame_Avatar.png" alt="" style="width:100%;height:100%;object-fit:contain">'}});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
+(function () {
+var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
+$('kapat').addEventListener('click', function () { location.href = wsDon(); });
+var K = [{ s: 'Fatih', n: 'Fatih Sultan Mehmet', t: 'İmparator', c: 'Okçu', v: 'Türk', av: '../assets/avatar/Imp_Fatih.webp', lv: 60, F: 10, skn: 'Yetenek', skd: 'Ayrıntı komutan detayında.' }].concat(window.WS_KOMUTAN), komutan = 0, favori = [0, 1, 2, 3], ad = 'Oyuncu';
+function eksik(a) { return '<span class="eksik"><b>Görsel gerekli</b>' + a + '</span>'; }
+function ciz() {
+  var k = K[komutan];
+  $('sol').innerHTML = '<h3 class="cz">Kart Komutanı<button class="btn b-ghost" data-ac="kom">Düzenle</button></h3><div class="tb">' + (k.s === 'Fatih' ? '<img src="' + O + 'tamboy_fatih.webp" alt="">' : eksik('tam boy 164×222').replace('class="eksik"', 'class="eksik" style="height:100%"')) + '</div><div class="hb"><b>' + k.n + '</b><span class="soluk" style="color:' + WS.TIER[k.t] + '">' + k.t + ' · ' + k.c + '</span><button class="btn b-ghost" data-ac="arka">Arka Plan</button></div><div class="alt"><button class="btn av" data-ac="av" aria-label="Avatarı düzenle"><img src="' + k.av + '" alt=""></button><div style="flex:1;line-height:1.5">' + ad + '<br><span class="soluk">Komutan Seviyesi ' + WS.sv + ' · Güç 48.200</span></div><button class="btn b-ghost kb" data-ac="ad">Düzenle</button></div>';
+  $('sag').innerHTML = '<h3 class="cz">Favori Rozetler<a class="btn b-ghost" href="../avatar-rozetleri/" style="text-decoration:none">Düzenle</a></h3><div class="rz">' + [1, 2, 3, 4, 5, 6].map(function () { return eksik('').replace('<b>Görsel gerekli</b>', '<b style="font-size:8px">Görsel<br>gerekli</b>'); }).join('') + '</div><h3 class="cz">Nişanlar</h3><div class="ni">' + [['Arena', 'Gümüş III'], ['Kule', 'Kat 42'], ['Kuşatma', 'Sv 6'], ['Hikâye', 'Bölüm 4']].map(function (x) { return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('') + '</div><h3 class="cz">Favori Komutanlar<button class="btn b-ghost" data-ac="fav">Düzenle</button></h3><div class="fv">' + favori.map(function (i) { return WS.kart(K[i]); }).join('') + '</div>';
+}
+function secim(t, mod) { WS.pencere(t, '<div class="sec">' + K.map(function (c, i) { return WS.kart(c, { sec: mod === 'fav' ? favori.indexOf(i) > -1 : i === komutan }).replace('<button ', '<button data-' + mod + '="' + i + '" '); }).join('') + '</div><button class="btn b-gold ana" data-tamam="1">Onayla</button>', 520); }
+oyun.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  var d = b.dataset;
+  if (d.ac === 'kom') secim('Kart Komutanı', 'kom');
+  else if (d.ac === 'av') secim('Avatar', 'kom');
+  else if (d.ac === 'fav') secim('Favori Komutanlar', 'fav');
+  else if (d.ac === 'arka') WS.pencere('Arka Plan', '<div class="sec">' + [1, 2, 3, 4, 5].map(function () { return eksik('arka plan').replace('class="eksik"', 'class="eksik" style="width:120px;height:70px"'); }).join('') + '</div><button class="btn b-gold ana" data-tamam="1">Onayla</button>', 440);
+  else if (d.ac === 'ad') WS.pencere('Oyuncu Kimliği', '<input id="adi" value="' + ad + '" maxlength="16" style="width:240px;height:38px;border:1px solid #C9A04E;border-radius:999px;background:#0A1022;color:#F4ECD8;text-align:center;font-size:15px;user-select:text;-webkit-user-select:text"><br><button class="btn b-gold ana" data-tamam="1">Onayla</button>');
+  else if (d.kom) { komutan = +d.kom; ciz(); secim('Kart Komutanı', 'kom'); }
+  else if (d.fav) { var i = +d.fav, p = favori.indexOf(i); if (p > -1) favori.splice(p, 1); else if (favori.length < 4) favori.push(i); else return WS.toast('En çok 4 favori'); ciz(); secim('Favori Komutanlar', 'fav'); }
+  else if (d.tamam) { var a = $('adi'); if (a && a.value.trim()) ad = a.value.trim().replace(/[<>&"]/g, ''); WS.kapa(); ciz(); }
+});
+ciz();
+})();
 </script>
-<div id="dondur">Telefonu yatay çevir</div><script src="../assets/tuval/kapat.js" data-x='#close'></script>
 </body>
 </html>
