@@ -63,7 +63,6 @@
 .mo.a{display:flex}
 .dlg{position:relative;width:400px;border:1px solid #C9A04E;border-radius:10px;background:linear-gradient(180deg,rgba(24,36,66,.98),rgba(10,16,32,.98));padding:14px 18px 16px;text-align:center;animation:popIn .18s ease-out}
 .dlg h2{margin:0 0 10px;font-size:15px;font-weight:900;color:#F6D88E;letter-spacing:.08em}
-.dlg .xbtn{right:-2px;top:-2px}
 .od{display:flex;justify-content:center;gap:10px}
 .od div{width:88px;padding:8px 4px 6px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.5);font-size:11px;font-weight:600;color:#A9B4D0}
 .od img{display:block;width:38px;height:34px;object-fit:contain;margin:0 auto 4px}
@@ -138,7 +137,7 @@
       <div class="pill" style="left:560px;top:10px;width:124px;z-index:3"><div class="pf"></div><button class="btn pbtn" aria-label="Altın al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:0px 0px"></span></div><div class="pv" style="margin-left:5px">4,95M</div></div>
       <div class="pill" style="left:692px;top:10px;width:100px;z-index:3"><div class="pf"></div><button class="btn pbtn" aria-label="Zümrüt al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:-17px 0px"></span></div><div class="pv" style="margin-left:5px" id="zp">1.260</div></div>
       <button class="btn b-ghost bb" id="bb" aria-label="Boşta Birikim"><img src="../assets/ikon/Icon_Sandik.png" alt=""><span>Boşta Birikim</span><i id="bbd"></i></button>
-      <button class="btn xbtn sx" id="kapat" aria-label="Kapat" style="z-index:5"><span class="xmark" aria-hidden="true"></span></button>
+      <button class="ws-x" id="kapat" aria-label="Kapat"></button>
 
       <!-- Bölüm haritası -->
       <div class="scr" id="harita">
@@ -167,7 +166,7 @@
         <div class="lst" id="lst"><div class="in" id="lin"></div></div>
       </div>
 
-      <div class="mo" id="mo"><div class="dlg"><button class="btn xbtn" id="moX" aria-label="Kapat"><span class="xmark" aria-hidden="true"></span></button><h2 class="cz" id="moT"></h2><div id="moB"></div></div></div>
+      <div class="mo" id="mo"><div class="dlg"><button class="ws-x" id="moX" aria-label="Kapat"></button><h2 class="cz" id="moT"></h2><div id="moB"></div></div></div>
       <div class="toast" id="toast"></div>
     </div>
   </div>
@@ -176,7 +175,6 @@
 <script src="../assets/tuval/kabuk.js"></script>
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/hikaye-veri.js"></script>
-<script src="../assets/tuval/kapat.js"></script>
 <script>
 (function () {
   var CIV = window.WS_CIV;

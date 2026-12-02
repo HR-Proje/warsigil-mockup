@@ -71,7 +71,6 @@
 .mo.a{display:flex}
 .dlg{position:relative;width:330px;border:1px solid #C9A04E;border-radius:8px;background:linear-gradient(180deg,rgba(24,36,66,.98),rgba(10,16,32,.98));padding:14px 16px 16px;animation:popIn .18s ease-out}
 .dlg h2{margin:0 0 10px;font-size:15px;font-weight:900;color:#F6D88E;letter-spacing:.08em}
-.dlg .xbtn{right:-4px;top:-4px}
 .opt{display:flex;flex-wrap:wrap;gap:8px}
 .opt .btn{height:32px;padding:0 16px;font-size:12.5px;font-weight:700}
 .kr{display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 8px;border-radius:7px;background:rgba(6,10,22,.55);box-shadow:inset 0 0 0 1px rgba(201,160,78,.4);font-size:12.5px;font-weight:600}
@@ -93,7 +92,7 @@
       <a id="liste" href="../">← Liste</a>
       <div class="pill" style="left:560px;top:10px;width:124px"><div class="pf"></div><button class="btn pbtn" aria-label="Altın al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:0px 0px"></span></div><div class="pv" style="margin-left:5px">4,95M</div></div>
       <div class="pill" style="left:692px;top:10px;width:100px"><div class="pf"></div><button class="btn pbtn" aria-label="Zümrüt al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:-17px 0px"></span></div><div class="pv" style="margin-left:5px">1.260</div></div>
-      <button class="btn xbtn sx" id="kapat" aria-label="Kapat"><span class="xmark" aria-hidden="true"></span></button>
+      <button class="ws-x" id="kapat" aria-label="Kapat"></button>
 
       <!-- Sol: Warsigil dizilimi (2 ön, 3 arka) -->
       <section class="pn al">
@@ -145,7 +144,7 @@
         <button class="btn b-crim bas" id="basla" aria-label="Başla"><span class="cz">Başla</span></button>
       </footer>
 
-      <div class="mo" id="mo"><div class="dlg"><button class="btn xbtn" id="moX" aria-label="Kapat"><span class="xmark" aria-hidden="true"></span></button><h2 class="cz" id="moT"></h2><div id="moB"></div></div></div>
+      <div class="mo" id="mo"><div class="dlg"><button class="ws-x" id="moX" aria-label="Kapat"></button><h2 class="cz" id="moT"></h2><div id="moB"></div></div></div>
       <div class="toast" id="toast"></div>
     </div>
   </div>

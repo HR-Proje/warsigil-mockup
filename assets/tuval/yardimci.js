@@ -1,7 +1,7 @@
 /* Yeni sayfaların ortak yardımcıları: bildirim, pencere, sürükleme, komutan kartı. */
 (function () {
   var oyun = document.getElementById('oyun');
-  oyun.insertAdjacentHTML('beforeend', '<div class="mo" id="mo"><div class="dlg" id="dlg"><button class="btn xbtn" id="moX" aria-label="Kapat"><span class="xmark" aria-hidden="true"></span></button><h2 class="cz" id="moT"></h2><div id="moB"></div></div></div><div class="toast" id="toast"></div>');
+  oyun.insertAdjacentHTML('beforeend', '<div class="mo" id="mo"><div class="dlg" id="dlg"><button class="ws-x" id="moX" aria-label="Kapat"></button><h2 class="cz" id="moT"></h2><div id="moB"></div></div></div><div class="toast" id="toast"></div>');
   function $(id) { return document.getElementById(id); }
   var W = window.WS = {
     $: $,
