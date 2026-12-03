@@ -7,6 +7,8 @@ const fs = require('fs'), path = require('path'), http = require('http');
 
 const KOK = path.resolve(import.meta.dirname, '..');
 const XSIZ = ['ana-ekran', 'avatar-rozetleri', 'haklar-listesi', 'yapi-yakinlasma', 'savas-hud'];
+/* ana ekran üstünde pencere (popup.js): X ekranın değil pencerenin sağ üst köşesinde */
+const PENCERE = ['takip-merkezi', 'gunluk-giris-oduller', 'promosyon-kodu'];
 /* beklenen: kutu 44×44, sağ üst köşe (0/0); şekil fildişi #F4ECD8, merkezi (828, 16), ~13×13. Tek tanım: assets/tuval/kabuk.js */
 const BEKLENEN = { sag: 0, ust: 0, g: 44, y: 44, mx: 828, my: 16 };
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
@@ -94,6 +96,7 @@ for (const { s, x, cizim, jsHata } of satirlar) {
   const sayfaX = x.find(k => koseMi(k) && !k.ortulu);
   const pencere = x.filter(k => !koseMi(k));
   if (XSIZ.includes(s)) { if (x.length) neden.push('X olmamalı'); }
+  else if (PENCERE.includes(s)) { if (!pencere.some(k => !k.ortulu)) neden.push('pencerede açık X yok'); }
   else if (!sayfaX) neden.push(x.length ? 'sağ üst köşede açık X yok' : 'X yok');
   else {
     if (!yakin(sayfaX.g, BEKLENEN.g) || !yakin(sayfaX.y, BEKLENEN.y)) neden.push('kutu ölçüsü');

@@ -67,3 +67,10 @@ img{-webkit-user-drag:none;user-select:none}
 .not{margin-top:8px;font-size:11.5px;font-weight:600;line-height:1.4;color:#A9B4D0}
 .dlg .ana{margin:10px auto 0;min-width:140px;height:36px;padding:0 18px;font-size:13.5px;font-weight:800}
 .sir{display:flex;gap:10px;justify-content:center}
+
+/* ---- ana ekran üstünde pencere (popup.js, 2026-12-03) ---- */
+.arka{position:absolute;left:0;top:0;width:844px;height:390px;border:0;pointer-events:none}
+.perde{position:absolute;inset:0;background:rgba(3,7,16,.68)}
+.pen{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;border:1px solid #C9A04E;border-radius:10px;background:linear-gradient(180deg,rgba(24,36,66,.98),rgba(10,16,32,.98))}
+.pen h2{margin:0;height:36px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#F6D88E;letter-spacing:.08em}
+.pop #liste{left:2px;top:2px}

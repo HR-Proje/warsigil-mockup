@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060A16">
+<link rel="icon" href="data:,">
+<title>Warsigil · Promosyon Kodu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css">
+<style>
+.pen{width:420px;height:288px;background:linear-gradient(rgba(6,10,22,.35),rgba(6,10,22,.78)),url(../assets/oyun/bg_promosyonhazine.webp) center/100% 100%}
+.fm{display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 20px 0;text-align:center}
+.fm h3{margin:0;font-size:17px;font-weight:900;color:#F6D88E}
+.fm small{font-size:12px;font-weight:600;color:#E6E9F4}
+.fm input{width:260px;height:44px;border:1px solid #C9A04E;border-radius:999px;background:#0A1022;color:#F4ECD8;text-align:center;font:700 16px 'Barlow Semi Condensed',sans-serif;letter-spacing:.12em;user-select:text;-webkit-user-select:text}
+.fm .btn{height:44px;width:200px;font-size:14px;font-weight:800}
+.so{min-height:26px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:26px;color:#F4ECD8}
+.so.ok{background:rgba(10,74,50,.94);box-shadow:inset 0 0 0 1px #43DDA0}
+.so.no{background:rgba(106,14,27,.94);box-shadow:inset 0 0 0 1px #EE5263}
+</style>
+</head>
+<body>
+<div id="alan"><div id="sahne"><div id="oyun" class="ws pop">
+<a id="liste" href="../">← Liste</a>
+<section class="pen" aria-label="Promosyon Kodu"><button class="ws-x" id="kapat" aria-label="Kapat"></button><h2 class="cz">Promosyon Kodu</h2>
+<form class="fm" id="fm"><h3 class="cz">Ödülünü Al</h3><small>Kodlar genelde hesap başına bir kez kullanılır</small><input id="kod" aria-label="Promosyon kodu" maxlength="16" autocomplete="off" placeholder="Örnek: WARSIGIL"><button class="btn b-emer">Uygula</button><span class="so" id="so" role="status"></span></form></section>
+</div></div><div id="dondur">Telefonu yatay çevir</div></div>
+<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/yardimci.js"></script>
+<script src="../assets/tuval/popup.js"></script>
+<script>
+(function () {
+  var $ = WS.$, kullanildi = false;
+  function sonuc(sinif, m) { $('so').className = 'so ' + sinif; $('so').textContent = m; }
+  $('kapat').addEventListener('click', function () { location.href = wsDon(); });
+  /* örnek veri: tek geçerli kod WARSIGIL */
+  $('fm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var k = $('kod').value.trim().toLocaleUpperCase('en-US');
+    if (!k) return sonuc('no', 'Kod girin');
+    if (k !== 'WARSIGIL') return sonuc('no', 'Geçersiz kod');
+    if (kullanildi) return sonuc('no', 'Bu kod daha önce kullanıldı');
+    kullanildi = true; sonuc('ok', 'Alındı: 100 Zümrüt · 30.000 Altın');
+  });
+})();
+</script>
+</body>
+</html>

@@ -3,22 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#0B1224">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060A16">
+<link rel="icon" href="data:,">
 <title>Warsigil · Giriş ve İlerleme Ödülleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0B1224;color:#F4ECD8;font-family:"Barlow Semi Condensed",system-ui,sans-serif}body{position:fixed;inset:0;touch-action:manipulation}.stage{position:absolute;width:844px;height:390px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#1a2746,#0B1224 70%)}#liste{position:absolute;left:10px;top:8px;z-index:3;color:#F4ECD8;font-size:12px;text-decoration:none;padding:8px}.window{position:absolute;left:50%;top:50%;width:700px;height:330px;transform:translate(-50%,-50%);border:1px solid #C9A04E;border-radius:8px;background:#121B33;box-shadow:0 12px 40px #0009;overflow:hidden}.head{height:48px;border-bottom:1px solid #765a2e;display:flex;align-items:center;justify-content:center}.head h1{margin:0;color:#F6D88E;font:900 19px/1 Cinzel,Georgia,serif;letter-spacing:.06em;text-transform:uppercase}.tabs{display:flex;gap:8px;justify-content:center;padding:9px 12px 5px}.tab,.action{min-height:38px;border:1px solid #92743b;border-radius:999px;padding:0 17px;background:#172441;color:#F4ECD8;font:700 14px "Barlow Semi Condensed",system-ui;cursor:pointer}.tab[aria-selected=true]{background:#C9A04E;color:#151626}.content{height:207px;padding:7px 20px 12px}.status{text-align:center;color:#A9B4D0;font-size:13px;margin:0 0 8px}.cards{height:164px;display:flex;gap:8px;overflow:auto;align-items:stretch;scrollbar-color:#92743b #121B33;scrollbar-width:thin}.card{flex:0 0 88px;border:1px solid #705a35;border-radius:7px;background:#172441;padding:7px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}.card.current{border-color:#F6D88E;box-shadow:inset 0 0 0 1px #F6D88E}.card small{font-size:12px;color:#A9B4D0}.slot{width:60px;height:70px;border:1px dashed #A9B4D0;border-radius:6px;display:grid;place-content:center;color:#A9B4D0;font-size:12px;line-height:1.2}.reward{font-weight:700;font-size:12px}.foot{height:48px;display:flex;align-items:center;justify-content:center;border-top:1px solid #293653}.action{min-width:130px;background:#246447;border-color:#3f9668;font-weight:800}.action:disabled{background:#293653;border-color:#52607a;color:#A9B4D0}.hidden{display:none}
-/* ws-x */
-
-/* ws-img */
-.ws-i{position:relative;display:flex;align-items:center;justify-content:center;border:0!important;background:none!important;padding:0!important;overflow:hidden}.ws-i img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-/* ws-fix */
-.window{height:366px!important}
+.pen{width:680px;height:340px;padding:0 12px}
+.sk{display:flex;gap:8px;justify-content:center}
+.sk .btn{height:34px;min-width:150px;padding:0 14px;font-size:13px;font-weight:800}
+.dur{height:28px;line-height:28px;text-align:center;font-size:12px;font-weight:600;color:#A9B4D0}
+.kay{height:176px;cursor:grab}
+.kay>div{display:flex;gap:6px;width:max-content;height:100%;padding:2px}
+.kart{width:86px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 5px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.5);text-align:center;font-size:12px;font-weight:700}
+.kart.bu{box-shadow:inset 0 0 0 2px #FFD37A,0 0 8px rgba(255,200,90,.6)}
+.kart small{font-size:11.5px;font-weight:600;color:#A9B4D0}
+.kart img{width:60px;height:70px;object-fit:contain}
+.kart .eksik{width:60px;height:70px;font-size:10px}
+.alt{display:flex;justify-content:center;padding-top:12px}
+.alt .btn{height:38px;width:200px;font-size:14px;font-weight:800}
 </style>
-<style id="ws-dondur">#dondur{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F6D88E;font:800 18px/1.3 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;background:#060A16}@media (orientation:portrait){#dondur{display:flex}}</style></head>
-<body><main class="stage" id="stage"><button class="ws-x" id="close" aria-label="Kapat"></button><a id="liste" href="../">← Liste</a><section class="window" aria-label="Ödül pencereleri"><header class="head"><h1 id="title">Günlük Giriş</h1></header><nav class="tabs" aria-label="Ödül türleri"><button class="tab" data-page="daily" aria-selected="true">Günlük Giriş</button><button class="tab" data-page="level" aria-selected="false">Seviye Ödülleri</button><button class="tab" data-page="play" aria-selected="false">Oynayış Ödülleri</button></nav><div class="content"><p class="status" id="status"></p><div class="cards" id="cards"></div></div><footer class="foot"><button class="action" id="claim">Ödülü Topla</button></footer></section></main>
+</head>
+<body>
+<div id="alan"><div id="sahne"><div id="oyun" class="ws pop">
+<a id="liste" href="../">← Liste</a>
+<section class="pen" aria-label="Ödül pencereleri"><button class="ws-x" id="kapat" aria-label="Kapat"></button><h2 class="cz" id="bas"></h2><nav class="sk" id="sk"></nav><div class="dur" id="dur"></div><div class="kay" id="kay"><div id="kartlar"></div></div><div class="alt"><button class="btn b-emer" id="al"></button></div></section>
+</div></div><div id="dondur">Telefonu yatay çevir</div></div>
+<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/yardimci.js"></script>
+<script src="../assets/tuval/popup.js"></script>
 <script>
-const pages={daily:{title:'Günlük Giriş',status:'7 günlük döngü · Kaçırılan gün döngüyü sıfırlamaz',items:['20.000 Altın','20 Zümrüt','Komutan XP','30 Zümrüt','20 Madalya','50 Zümrüt','1 Gümüş Paket + 50 Zümrüt'],button:'Ödülü Topla',current:0},level:{title:'Seviye Ödülleri',status:'Seviye ödülleri · Seviye 60 sonrası Hesap XP’si birikmez',items:['20 Zümrüt · 10.000 Altın','3: Tecrübe Desteği','5: Gümüş Paket','6: Tecrübe Desteği','9: Tecrübe Desteği','10: Altın Komutan Paketi','15: Gümüş Paket','20: Altın Komutan Paketi','25: Gümüş Paket','30: Altın Komutan Paketi','35: Gümüş Paket','40: Altın Komutan Paketi','45: Gümüş Paket','50: Altın Komutan Paketi','55: Gümüş Paket','60: Unvan + avatar çerçevesi'],button:'Seviyeye Git',current:-1},play:{title:'Oynayış Ödülleri',status:'Ödül eşikleri ve miktarları GDD’de belirtilmemiştir',items:['Görsel gerekli · ödül kartı · 88×164 px','Görsel gerekli · ödül kartı · 88×164 px','Görsel gerekli · ödül kartı · 88×164 px','Görsel gerekli · ödül kartı · 88×164 px'],button:'Ödülü Topla',current:-1}};
-function ic(t){return /Paket/.test(t)?'Icon_KomutanPaketi.png':/Zümrüt/.test(t)?'Cur_Zumrut.png':/Altın/.test(t)?'Cur_Altin.png':/Madalya/.test(t)?'Cur_Madalya.png':/XP|Tecrübe/.test(t)?'Item_OrtaKitap.png':/çerçeve/.test(t)?'UI_Frame_Avatar.png':null}
-const title=document.getElementById('title'),status=document.getElementById('status'),cards=document.getElementById('cards'),claim=document.getElementById('claim');let active='daily';function show(key){active=key;const p=pages[key];title.textContent=p.title;status.textContent=p.status;cards.replaceChildren();p.items.forEach((item,i)=>{const card=document.createElement('article');card.className='card'+(i===p.current?' current':'');const label=key==='daily'?'Gün '+(i+1):key==='level'?(i===0?'Her seviye':'Seviye eşiği'):'Ödül';card.innerHTML='<small>'+label+'</small><div class="slot">Görsel gerekli<br>60×70 px</div><div class="reward"></div>';card.querySelector('.reward').textContent=item;var im=ic(item);if(im){var sl=card.querySelector('.slot');sl.classList.add('ws-i');sl.innerHTML='<img src="../assets/ikon/'+im+'" alt="">'}cards.append(card)});claim.textContent=p.button;claim.disabled=key==='play';document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.page===key)))}document.querySelectorAll('.tab').forEach(b=>b.addEventListener('pointerup',()=>show(b.dataset.page)));claim.addEventListener('pointerup',()=>{if(active==='daily'){claim.textContent='Toplandı';claim.disabled=true}});document.getElementById('close').addEventListener('pointerup',()=>location.href='../ana-ekran/');document.querySelector('.window').addEventListener('pointerup',e=>e.stopPropagation());document.getElementById('stage').addEventListener('pointerup',e=>{if(e.target.id!=='liste')location.href='../ana-ekran/'});function fit(){document.getElementById('stage').style.setProperty('--scale',Math.min(innerWidth/844,innerHeight/390))}addEventListener('resize',fit);fit();show('daily');
-</script><div id="dondur">Telefonu yatay çevir</div><script src="../assets/tuval/kabuk.js"></script>
-</body></html>
+(function () {
+  var $ = WS.$, I = '../assets/ikon/';
+  var S = { gunluk: { ad: 'Günlük Giriş', dur: '7 günlük döngü · Kaçırılan gün döngüyü sıfırlamaz', l: ['20.000 Altın', '20 Zümrüt', 'Komutan XP', '30 Zümrüt', '20 Madalya', '50 Zümrüt', '1 Gümüş Paket + 50 Zümrüt'], dg: 'Ödülü Topla', bu: 0 },
+    seviye: { ad: 'Seviye Ödülleri', dur: 'Seviye ödülleri · Seviye 60 sonrası Hesap XP’si birikmez', l: ['20 Zümrüt · 10.000 Altın', '3: Tecrübe Desteği', '5: Gümüş Paket', '6: Tecrübe Desteği', '9: Tecrübe Desteği', '10: Altın Komutan Paketi', '15: Gümüş Paket', '20: Altın Komutan Paketi', '25: Gümüş Paket', '30: Altın Komutan Paketi', '35: Gümüş Paket', '40: Altın Komutan Paketi', '45: Gümüş Paket', '50: Altın Komutan Paketi', '55: Gümüş Paket', '60: Unvan + avatar çerçevesi'], dg: 'Seviyeye Git', bu: -1 },
+    oynayis: { ad: 'Oynayış Ödülleri', dur: 'Ödül eşikleri ve miktarları GDD’de belirtilmemiştir', l: ['Ödül kartı', 'Ödül kartı', 'Ödül kartı', 'Ödül kartı'], dg: 'Ödülü Topla', bu: -1 } };
+  var q = new URLSearchParams(location.search).get('sekme'), sec = S[q] ? q : 'gunluk', toplandi = false;
+  function ikon(t) { return /Paket/.test(t) ? 'Icon_KomutanPaketi' : /Zümrüt/.test(t) ? 'Cur_Zumrut' : /Altın/.test(t) ? 'Cur_Altin' : /Madalya/.test(t) ? 'Cur_Madalya' : /XP|Tecrübe/.test(t) ? 'Item_OrtaKitap' : /çerçeve/.test(t) ? 'UI_Frame_Avatar' : ''; }
+  function ciz() {
+    var p = S[sec];
+    $('bas').textContent = p.ad; $('dur').textContent = p.dur;
+    $('sk').innerHTML = Object.keys(S).map(function (k) { return '<button class="btn ' + (sec === k ? 'b-gold' : 'b-ghost') + '" data-s="' + k + '">' + S[k].ad + '</button>'; }).join('');
+    $('kartlar').innerHTML = p.l.map(function (t, i) { var im = ikon(t); return '<article class="kart' + (i === p.bu ? ' bu' : '') + '"><small>' + (sec === 'gunluk' ? 'Gün ' + (i + 1) : sec === 'seviye' ? (i ? 'Seviye eşiği' : 'Her seviye') : 'Ödül') + '</small>' + (im ? '<img src="' + I + im + '.png" alt="">' : '<span class="eksik"><b>Görsel gerekli</b>60×70</span>') + t + '</article>'; }).join('');
+    var kapali = sec === 'oynayis' || (sec === 'gunluk' && toplandi);
+    $('al').textContent = sec === 'gunluk' && toplandi ? 'Toplandı' : p.dg; $('al').className = 'btn ' + (kapali ? 'b-off' : 'b-emer');
+  }
+  WS.surukle($('kay'), 'x');
+  $('sk').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; sec = b.dataset.s; $('kay').scrollLeft = 0; ciz(); });
+  $('al').addEventListener('click', function () { if (sec === 'gunluk' && !toplandi) { toplandi = true; ciz(); } });
+  $('kapat').addEventListener('click', function () { location.href = wsDon(); });
+  ciz();
+})();
+</script>
+</body>
+</html>

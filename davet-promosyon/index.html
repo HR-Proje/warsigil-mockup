@@ -40,12 +40,6 @@ button.c.al{box-shadow:inset 0 0 0 2px #43DDA0}
 .bos .btn{width:138px;height:30px;font-size:11px;font-weight:800}
 .alt{display:flex;justify-content:space-between;align-items:center;height:42px;margin-top:6px}
 .alt .btn{height:34px;width:200px;font-size:13px;font-weight:800}
-.pr{display:flex;gap:18px;height:100%;align-items:center}
-.pr>img{width:360px;height:245px;object-fit:cover;border-radius:10px;flex:none}
-.fm{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.fm h3{margin:0;font-size:17px;font-weight:900;color:#F6D88E}
-.fm input{width:260px;height:42px;border:1px solid #C9A04E;border-radius:999px;background:#0A1022;color:#F4ECD8;text-align:center;font:700 16px 'Barlow Semi Condensed',sans-serif;letter-spacing:.12em;user-select:text;-webkit-user-select:text}
-.fm .btn{height:40px;width:200px;font-size:14px;font-weight:800}
 </style>
 </head>
 <body>
@@ -70,8 +64,7 @@ var KOL = ['Arkadaş', 'Güven', 'Seviye', '10', '20', '30', '40', '50', 'Bonus'
 var R = ['Icon_KomutanPaketi', 'Cur_Zumrut', 'Item_OrtaKitap', 'Icon_KomutanPaketi', 'Item_FMateryal_Altin'];
 var A = [['Davetli 1', 'Yüksek', 32, 'yeni'], ['Davetli 2', 'Orta', 14, ''], null];
 function ciz() {
-  $('sk').innerHTML = ['Davet Programı', 'Promosyon Kodu'].map(function (s) { return '<button class="btn ' + (sek === s ? 'b-gold' : 'b-ghost') + '" data-s="' + s + '">' + s + '</button>'; }).join('');
-  if (sek === 'Promosyon Kodu') { $('pn').innerHTML = '<div class="pr"><img src="../assets/oyun/bg_promosyonhazine.webp" alt=""><div class="fm"><h3 class="cz">Ödülünü Al</h3><span class="soluk">Kodlar genelde hesap başına bir kez kullanılır</span><input id="kod" aria-label="Promosyon kodu" maxlength="16" placeholder="KOD"><button class="btn b-emer" id="onay">Onayla</button></div></div>'; return; }
+  $('sk').innerHTML = ['Davet Programı'].map(function (s) { return '<button class="btn ' + (sek === s ? 'b-gold' : 'b-ghost') + '" data-s="' + s + '">' + s + '</button>'; }).join('');
   var h = '<div class="pu">Davet Puanı<span class="cb"><u></u></span>8 / 25<span class="soluk" style="margin-left:auto">Sv 50 arkadaşların günlük görevleri</span></div><div class="tbl">' + KOL.map(function (k) { return '<div class="h">' + k + '</div>'; }).join('');
   A.forEach(function (a, s) {
     if (!a) { h += '<div class="c bos" style="grid-column:1/-1"><button class="btn b-ghost" data-pay="1">Davet Bağlantısı Al</button></div>'; return; }
@@ -85,7 +78,6 @@ oyun.addEventListener('click', function (e) {
   if (d.s) sek = d.s;
   else if (d.pay) return WS.toast('Davet bağlantısı hazır');
   else if (d.o) { if (d.h !== '1') return WS.toast('Arkadaşın bu seviyeye gelmeli'); if (!alinan[d.o]) WS.toast('Ödül alındı'); alinan[d.o] = 1; }
-  else if (b.id === 'onay') return WS.toast($('kod').value.trim() ? 'Kod kontrol ediliyor' : 'Kod girin');
   else return;
   ciz();
 });
