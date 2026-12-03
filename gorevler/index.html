@@ -78,7 +78,7 @@ var S = [['gunluk', 'Günlük', 'Icon_Gorev_Sekme_Gunluk'], ['haftalik', 'Haftal
 var OD = {
   A: ['Altın', I + 'Cur_Altin.png'], Z: ['Zümrüt', I + 'Cur_Zumrut.png'], M: ['Madalya', I + 'Cur_Madalya_Kucuk.png'], AJ: ['Arena Jetonu', I + 'Cur_ArenaJetonu.png'],
   OK: ['Orta Tecrübe Kitabı', I + 'Item_OrtaKitap.png'], AF: ['Altın Tier F-Materyali', I + 'Item_FMateryal_Altin.png'], GP: ['Gümüş Paket', O + 'paket_GumusPaket.webp'],
-  XP: ['Hesap XP', null, '<small class="xp">XP</small>', 'Icon_HesapXP'], SP: ['Sezon Puanı', null, '<small>Sezon<br>Puanı</small>', 'Icon_SezonPuani'], U: ['Destekçi unvanı', null, '<small>Unvan</small>', 'Icon_Unvan']
+  XP: ['Hesap XP', null, '<small class="xp">XP</small>', 'Icon_HesapXP'], SP: ['Sezon Puanı'], U: ['Destekçi unvanı', null, '<small>Unvan</small>', 'Icon_Unvan']
 };
 var KULE = '../medeniyet-kulesi/', ARENA = '../arena/', HIK = '../hikaye/', GM = '../gorev-modu/', KISLA = '../kisla/';
 /* görev: [ad, yapılan, hedef, ödüller, Git adresi, gereken Komutan Seviyesi, kilitliyse yerine gelen [ad, hedef, adres]] */
@@ -110,26 +110,26 @@ var D = {
     ['Günlük görevi 5 kez tamamla', 2, 5, [['OK', 2], ['XP', 100]], '#gunluk'],
     ['8 komutan çağır (ücretsiz paketler dahil)', 8, 8, [['A', 25000], ['XP', 100]], '../cagri-otagi/'],
     ['Ekipman parçasına 5 yükseltme denemesi yap', 5, 5, [['A', 20000], ['XP', 100]], '../techizat-depo/'],
-    ['Arena’da 25 savaş yap', 9, 25, [['AJ', 1000], ['XP', 100]], ARENA, 8, ['Hikâye’de 25 sahne kazan', 25, HIK]],
+    ['Arena’da 25 savaş yap', 9, 25, [['AJ', 1000], ['XP', 100]], ARENA, 8, ['Hikâye’de 15 sahne kazan', 15, HIK]],
     ['Kule’de 20 savaş kazan', 11, 20, [['Z', 10], ['XP', 100]], KULE],
     ['Görev Modu’nda 10 görev topla', 4, 10, [['Z', 20], ['XP', 100]], GM]
   ] },
   aylik: { b: 'Aylık', ikon: 'Icon_Gorev_Ozet_Aylik', ozet: [['Z', 100], ['AF', 1], ['XP', 1000]], l: [
     ['Günlük görevi 20 kez tamamla', 9, 20, [['OK', 3], ['XP', 300]], '#gunluk'],
     ['1 komutanı F+1 yükselt', 1, 1, [['Z', 50], ['XP', 300]], KISLA + '?t=f'],
-    ['Medeniyet Kartı’nı 1 seviye geliştir', 0, 1, [['A', 50000], ['XP', 300]], '../sancak-salonu/', 10, ['Görev Modu’nda 20 görev topla', 20, GM]],
-    ['Arena’da 100 savaş yap', 34, 100, [['AJ', 3000], ['XP', 300]], ARENA, 8, ['Hikâye’de 100 sahne kazan', 100, HIK]],
-    ['Kuşatma’da 40 hak kullan', 12, 40, [['M', 50], ['XP', 300]], '../kusatma/', 6, ['Kule’de 40 savaş kazan', 40, KULE]]
+    ['Medeniyet Kartı’nı 1 seviye geliştir', 0, 1, [['A', 50000], ['XP', 300]], '../sancak-salonu/', 10, ['Kışla’da 10 Tecrübe Kitabı kullan', 10, KISLA + '?t=sev']],
+    ['Arena’da 100 savaş yap', 34, 100, [['AJ', 3000], ['XP', 300]], ARENA, 8, ['Hikâye’de 60 sahne kazan', 60, HIK]],
+    ['Kuşatma’da 40 hak kullan', 12, 40, [['M', 50], ['XP', 300]], '../kusatma/', 6, ['Kule’de 60 savaş kazan', 60, KULE]]
   ] }
 };
-/* başarım: [ad, yapılan, hedef, Zümrüt (0: unvan, null: miktar yazılmadı), Git adresi, alındı] — sayılar MockData/account.json */
+/* başarım: [ad, yapılan, hedef, Zümrüt (0: unvan), Git adresi, alındı] — sayılar MockData/account.json; Ustalık Bekleyen_Sistemler §10.1 */
 var DIZ = '../komutan-dizini/';
 var B = {
   'Koleksiyon': [['İlk Gümüş komutanını edin', 1, 1, 20, DIZ, 1], ['İlk Altın komutanını edin', 1, 1, 30, DIZ, 1], ['İlk İmparator komutanını edin', 1, 1, 50, DIZ, 1], ['Her medeniyetten en az 1 komutan topla', 9, 12, 100, DIZ], ['Türk medeniyetinin tüm komutanlarını topla', 6, 10, 100, DIZ], ['Bir komutanı F10’a yükselt', 1, 1, 100, KISLA + '?t=f'], ['İlk Turuncu seti tamamla (4 parça)', 0, 1, 100, '../techizat-depo/']],
   'İlerleme': [['Medeniyet Kulesi’nde 25. kata ulaş', 25, 25, 30, KULE, 1], ['Medeniyet Kulesi’nde 50. kata ulaş', 50, 50, 50, KULE], ['Medeniyet Kulesi’nde 100. kata ulaş', 64, 100, 100, KULE], ['Hikaye Modu’nda bir medeniyet bölümünü bitir', 1, 1, 50, HIK, 1], ['Hikaye Modu’nda 12 medeniyetin tümünü bitir', 2, 12, 300, HIK]],
   'Savaş': [['Arena’da ilk zaferini kazan', 1, 1, 30, ARENA, 1], ['Arena’da Yüzbaşı ligine ulaş', 0, 1, 100, ARENA], ['Meydan Okuma’da ilk Kadim tamamla', 0, 1, 150, '../meydan-okuma/'], ['Toplam 100 savaş kazan', 100, 100, 50, '../mod-haritasi/'], ['Toplam 1.000 savaş kazan', 412, 1000, 150, '../mod-haritasi/']],
   'Ekonomi': [['Toplam 1.000.000 Altın harca', 640000, 1000000, 50, '../pazar/'], ['İlk gerçek para satın alımını yap', 0, 1, 0, '../dukkan/'], ['Sezon Bileti’ni ilk kez tamamla', 0, 1, 100, '../sezon-bileti/']],
-  'Ustalık': [['Piyade, Okçu ve Süvari’den birer komutanı F10 yap', 1, 3, 200, KISLA + '?t=f'], ['Üç formasyon şablonunu da en az bir kez kullan', 2, 3, 50, '../kadro-hazirlik/'], ['Bir savaşı üç formasyon türüyle de kazan', 0, 1, null, '../kadro-hazirlik/']]
+  'Ustalık': [['Piyade, Okçu ve Süvari’den birer komutanı F10 yap', 1, 3, 100, KISLA + '?t=f'], ['Üç formasyon şablonunu da en az bir kez kullan', 2, 3, 20, '../kadro-hazirlik/'], ['Bir savaşı üç formasyon türüyle de kazan', 0, 1, 30, '../kadro-hazirlik/']]
 };
 
 /* kilitli modun görevi listede görünmez; yerine aynı ödüllü başka görev gelir */
@@ -141,7 +141,7 @@ Object.keys(D).forEach(function (k) {
 ['1 görev topla', 'Günlük ödülü topla', 'Kadroyu kaydet', 'Posta kutusundan bir ek topla', 'Profilini görüntüle'].forEach(function (a) { D.gunluk.l.forEach(function (g) { if (g.ad === a) g.alindi = true; }); });
 D.haftalik.l[2].alindi = true;
 Object.keys(B).forEach(function (kat) {
-  B[kat] = B[kat].map(function (g, i) { return { k: kat + i, ad: g[0], n: g[1], m: g[2], od: [g[3] === 0 ? ['U', ''] : ['Z', g[3] === null ? '' : g[3]]], git: g[4], alindi: !!g[5] }; });
+  B[kat] = B[kat].map(function (g, i) { return { k: kat + i, ad: g[0], n: g[1], m: g[2], od: [g[3] === 0 ? ['U', ''] : ['Z', g[3]]], git: g[4], alindi: !!g[5] }; });
   /* alınabilir üstte, alınmış altta; sıra yalnız açılışta kurulur, Al'a basınca satır yerinde kalır */
   B[kat].sort(function (a, b) { return sira(a) - sira(b); });
 });
@@ -162,7 +162,9 @@ function cubuk(n, m) { return '<b class="cb"><u style="width:' + Math.min(100, n
 function kalan() { var s = new Date(), dk = Math.ceil((Date.UTC(s.getUTCFullYear(), s.getUTCMonth(), s.getUTCDate() + 1) - s) / 60000); return Math.floor(dk / 60) + 'sa ' + (dk % 60) + 'dk kaldı'; }
 function satir(g) {
   var d = g.alindi ? ['Alındı', 'b-off'] : hazir(g) ? ['Al', 'b-emer'] : ['Git', 'b-gold'];
-  return '<article class="gs pnl2' + (g.alindi ? ' alindi' : hazir(g) ? ' al' : '') + '"><div class="ad">' + g.ad + cubuk(g.n, g.m) + '</div><div class="odl">' + g.od.map(yv).join('') + '</div><button class="btn kb ' + d[1] + '" data-k="' + g.k + '">' + d[0] + '</button></article>';
+  /* Sezon Puanı verilir ve bildirimde yazılır, kutu olarak gösterilmez; satırda en çok 3 kutu */
+  var kutu = g.od.filter(function (o) { return o[0] !== 'SP'; }).slice(0, 3);
+  return '<article class="gs pnl2' + (g.alindi ? ' alindi' : hazir(g) ? ' al' : '') + '"><div class="ad">' + g.ad + cubuk(g.n, g.m) + '</div><div class="odl">' + kutu.map(yv).join('') + '</div><button class="btn kb ' + d[1] + '" data-k="' + g.k + '">' + d[0] + '</button></article>';
 }
 function ozet() {
   var d = D[sec], n = tamam(sec), m = d.l.length, h = ozetHazir(sec);
