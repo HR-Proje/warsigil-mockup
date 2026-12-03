@@ -56,6 +56,7 @@
     <div id="oyun" class="ws">
       <div class="ust"></div>
       <div class="cz bas1">Çağrı Otağı</div>
+      <div class="hap" style="left:480px"><img src="../assets/ikon/Cur_SezonJetonu.png" alt="Sezon Jetonu"><span id="hj"></span></div>
       <div class="hap" style="left:586px"><img src="../assets/ikon/Cur_Altin.png" alt="Altın"><span id="ha"></span></div>
       <div class="hap" style="left:688px"><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt"><span id="hz"></span></div>
       <button class="ws-x" id="kapat" aria-label="Kapat"></button>
@@ -88,37 +89,51 @@
 <script>
 (function () {
   var $ = WS.$;
-  // GDD 03 paket fiyatları; sahip sayıları örnek
+  // GDD 03 paket fiyatları ve oranları; sahip sayıları ortak Otağ stoğundan (ornek-veri.js). yer: stok yokken paketin alındığı yer
+  var KOM = ['Bronz', 'Gümüş'], UST = ['Gümüş', 'Altın', 'İmparator'], NOR = { 'Gümüş': 80, 'Altın': 18, 'İmparator': 2 };
   var P = [
-    { ad: 'Normal Paket', g: 'paket_NormalPaket', n: 3, f: 100, f10: 900, p: 'z', t: ['Gümüş', 'Altın', 'İmparator'], o: 'Gümüş %80 · Altın %18 · İmparator %2' },
-    { ad: 'Elite İmparator Paketi', g: 'paket_EliteImparatorPaketi', n: 0, f: 300, f10: 2700, p: 'z', t: ['Gümüş', 'Altın', 'İmparator'], o: 'Gümüş %52 · Altın %38 · İmparator %10 · 50 çekilişte İmparator garantisi', say: 12 },
-    { ad: 'Altın Komutan Paketi', g: 'paket_GoldKarakterPaketi', n: 1, f: 150, f10: 0, p: 'z', t: ['Altın'], o: 'Altın %100 · haftada 1' },
-    { ad: 'Gümüş Paket', g: 'paket_GumusPaket', n: 12, f: 20000, f10: 180000, p: 'a', t: ['Bronz', 'Gümüş'], o: 'Bronz %65 · Gümüş %35' },
-    { ad: 'Medeniyet Elite Paketi', g: null, dosya: 'Icon_MedeniyetElitePaketi', n: 0, f: null, p: 'z', t: ['Gümüş', 'Altın', 'İmparator'], o: 'Dönemlik paket; seçili medeniyetin komutanları.' },
-    { ad: 'Sınıf Elite Paketi', g: null, dosya: 'Icon_SinifElitePaketi', n: 0, f: null, p: 'z', t: ['Gümüş', 'Altın', 'İmparator'], o: 'Dönemlik paket; seçili sınıfın komutanları.' }
+    { k: 'normal', g: 'paket_NormalPaket', f: 100, f10: 900, p: 'z', t: UST, r: NOR, o: 'Gümüş %80 · Altın %18 · İmparator %2' },
+    { k: 'elite', g: 'paket_EliteImparatorPaketi', f: 300, f10: 2700, p: 'z', t: UST, r: { 'Gümüş': 52, 'Altın': 38, 'İmparator': 10 }, o: 'Gümüş %52 · Altın %38 · İmparator %10 · 50 çekilişte İmparator garantisi', say: 12 },
+    { k: 'altinp', g: 'paket_GoldKarakterPaketi', f: 150, f10: 0, p: 'z', t: ['Altın'], r: { 'Altın': 100 }, o: 'Altın %100 · haftada 1' },
+    { k: 'gumus', g: 'paket_GumusPaket', f: 20000, f10: 180000, p: 'a', t: KOM, r: { 'Bronz': 65, 'Gümüş': 35 }, o: 'Bronz %65 · Gümüş %35' },
+    { k: 'sezon', g: 'paket_SezonKarakterPaketi', f: 15, f10: 150, p: 'j', t: UST, r: { 'Sezon': 7, 'Gümüş': 45, 'Altın': 35, 'İmparator': 13 }, o: 'Sezonun komutanı %7 · Gümüş %45 · Altın %35 · İmparator %13' },
+    { k: 'medeniyet', g: null, dosya: 'Icon_MedeniyetElitePaketi', f: null, p: 'z', t: UST, r: NOR, o: 'Dönemlik paket; seçili medeniyetin komutanları.', yer: 'Dükkân' },
+    { k: 'sinif', g: null, dosya: 'Icon_SinifElitePaketi', f: null, p: 'z', t: UST, r: NOR, o: 'Dönemlik paket; seçili sınıfın komutanları.', yer: 'Dükkân' },
+    { k: 'komutanh', g: null, dosya: 'Paket_GunlukKomutanHediyesi', f: null, t: KOM, r: { 'Bronz': 75, 'Gümüş': 25 }, o: 'Bronz %75 · Gümüş %25', yer: 'Ücretsiz Ödüller' },
+    { k: 'haftalik', g: null, dosya: 'Paket_HaftalikUcretsiz', f: null, t: ['Gümüş', 'Altın'], r: { 'Gümüş': 80, 'Altın': 20 }, o: 'Gümüş %80 · Altın %20', yer: 'Ücretsiz Ödüller' },
+    { k: 'gizemli', g: 'icon_gizemlipaket', f: null, t: UST, r: NOR, o: '1 Normal Paket çekilişi: Gümüş %80 · Altın %18 · İmparator %2', yer: 'Ücretsiz Ödüller' }
   ];
-  var sec = 0, adet = 1, altin = 4950000, zumrut = 1260, zam = [];
-  function paraYaz() { $('ha').textContent = (altin / 1e6).toFixed(2).replace('.', ',') + 'M'; $('hz').textContent = WS.grp(zumrut); }
+  P.forEach(function (x) { x.ad = WS_OTAG.AD[x.k]; });
+  var BIRIM = { z: 'Zümrüt', a: 'Altın', j: 'Sezon Jetonu' };
+  var sec = 0, adet = 1, para = { a: 4950000, z: 1260, j: WS_ORNEK.sezon }, zam = [];
+  function paraYaz() { $('ha').textContent = (para.a / 1e6).toFixed(2).replace('.', ',') + 'M'; $('hz').textContent = WS.grp(para.z); $('hj').textContent = WS.grp(para.j); }
   function fiyat(p) { return p.f == null ? null : (adet === 10 ? p.f10 : p.f); }
   function ciz() {
-    var p = P[sec]; if (adet === 10 && (p.f10 === 0)) adet = 1;
-    $('sin').innerHTML = P.map(function (x, i) { return '<button class="pk' + (i === sec ? ' sec' : '') + '" data-i="' + i + '"><span class="res">' + (x.g ? '<img src="../assets/oyun/' + x.g + '.webp" alt="">' : '<span class="eksik">Görsel<br>gerekli</span>') + '<em>' + x.n + '</em></span><span><b>' + x.ad + '</b><span class="t">' + x.t.map(function (t) { return '<span style="color:' + WS.TIER[t] + '">' + t + '</span>'; }).join('') + '</span></span></button>'; }).join('');
+    var p = P[sec], n = WS_OTAG.stok(p.k), tek = p.f10 === 0 || (p.f == null && n < 10) || (n > 0 && n < 10); if (tek) adet = 1;
+    $('sin').innerHTML = P.map(function (x, i) { return '<button class="pk' + (i === sec ? ' sec' : '') + '" data-i="' + i + '"><span class="res">' + (x.g ? '<img src="../assets/oyun/' + x.g + '.webp" alt="">' : '<span class="eksik">Görsel<br>gerekli</span>') + '<em>' + WS_OTAG.stok(x.k) + '</em></span><span><b>' + x.ad + '</b><span class="t">' + x.t.map(function (t) { return '<span style="color:' + WS.TIER[t] + '">' + t + '</span>'; }).join('') + '</span></span></button>'; }).join('');
     $('buyuk').style.display = p.g ? '' : 'none'; $('buyukE').style.display = p.g ? 'none' : ''; if (p.g) $('buyuk').src = '../assets/oyun/' + p.g + '.webp'; else $('buyukE').innerHTML = '<b>Görsel gerekli</b>' + p.dosya;
-    var on = p.f10 !== 0 && p.f != null && !(p.n > 0 && p.n < 10);
+    var on = !tek;
     $('sc').innerHTML = '<button class="btn ' + (adet === 1 ? 'b-gold' : 'b-ghost') + '" data-a="1">Tekli</button><button class="btn ' + (adet === 10 ? 'b-gold' : 'b-ghost') + '" data-a="10" style="' + (on ? '' : 'opacity:.4') + '">10’lu</button>';
-    $('sayac').innerHTML = p.say != null ? 'İmparator garantisi<b>' + p.say + ' / 50</b>' : '';
+    $('sayac').innerHTML = p.say != null ? 'İmparator garantisi<b>' + p.say + ' / 50</b>' : p.k === 'sezon' ? 'Sezon komutanı kopyası<b>' + WS_OTAG.acilan() + ' / ' + WS_OTAG.esik() + '</b>' : '';
     $('pad').innerHTML = '<b class="cz">' + p.ad + '</b><small>' + p.o + '</small>';
-    var a = $('ac'), sahip = p.n >= adet, yazi = sahip ? (adet === 10 ? '10’unu Aç' : 'Aç') : p.f == null ? 'Dükkân’da' : WS.grp(fiyat(p)) + ' ' + (p.p === 'z' ? 'Zümrüt' : 'Altın') + ' · ' + (adet === 10 ? '10’unu Aç' : 'Aç');
-    a.className = 'btn ac ' + (sahip ? 'b-gold' : p.p === 'z' ? 'b-emer' : 'b-gold'); a.innerHTML = '<span>' + yazi + '</span>';
+    var a = $('ac'), sahip = n >= adet, yazi = sahip ? (adet === 10 ? '10’unu Aç' : 'Aç') : p.f == null ? p.yer + '’' + (p.yer === 'Dükkân' ? 'da' : 'de') : WS.grp(fiyat(p)) + ' ' + BIRIM[p.p] + ' · ' + (adet === 10 ? '10’unu Aç' : 'Aç');
+    a.className = 'btn ac ' + (sahip ? 'b-gold' : p.f == null ? 'b-ghost' : p.p === 'z' || p.p === 'j' ? 'b-emer' : 'b-gold'); a.innerHTML = '<span>' + yazi + '</span>';
   }
   var BRONZ = [['Gölge Süvari', 'Süvari', 'GolgeSuvari'], ['Siper Muhafızı', 'Piyade', 'SiperMuhafizi'], ['Keskin Nişancı', 'Okçu', 'KeskinNisanci'], ['Alev Okçusu', 'Okçu', 'AlevOkcusu'], ['Hızlı Kılıç', 'Süvari', 'HizliKilic'], ['Kasırga Atlısı', 'Süvari', 'KasirgaAtlisi'], ['Zırh Delen', 'Piyade', 'ZirhDelen']].map(function (a) { return { n: a[0], c: a[1], t: 'Bronz', av: '../assets/avatar/Bronz_' + a[2] + '.webp' }; });
-  function cek(p) { var h = WS_KOMUTAN.concat(BRONZ).filter(function (c) { return p.t.indexOf(c.t) >= 0; }); var r = Math.random(), t = p.ad === 'Altın Komutan Paketi' ? 'Altın' : p.ad === 'Gümüş Paket' ? (r < 0.65 ? 'Bronz' : 'Gümüş') : (r < 0.02 ? 'İmparator' : r < 0.2 ? 'Altın' : 'Gümüş'); var a = h.filter(function (c) { return c.t === t; }); a = a.length ? a : h; return a[Math.floor(Math.random() * a.length)]; }
+  var SEZON = { n: 'Kanuni Sultan Süleyman', c: 'Süvari', t: 'İmparator', s: 'KanuniSultanSuleyman', av: '../assets/avatar/Imp_KanuniSultanSuleyman.webp' };
+  function cek(p) {
+    var r = Math.random() * 100, t = null; Object.keys(p.r).some(function (k) { r -= p.r[k]; if (r < 0) { t = k; return true; } return false; });
+    if (t === 'Sezon') return SEZON;
+    var h = WS_KOMUTAN.concat(BRONZ).filter(function (c) { return c.t === t && c.s !== SEZON.s; }); h = h.length ? h : WS_KOMUTAN; return h[Math.floor(Math.random() * h.length)];
+  }
   function temizle() { zam.forEach(clearTimeout); zam = []; }
   function ac() {
     var p = P[sec];
-    if (p.n >= adet) p.n -= adet;
-    else { if (p.f == null) { location.href = '../dukkan/'; return; } var f = fiyat(p); if (p.p === 'z') { if (zumrut < f) { WS.toast('Zümrüt yetmiyor'); return; } zumrut -= f; } else { if (altin < f) { WS.toast('Altın yetmiyor'); return; } altin -= f; } }
+    if (WS_OTAG.stok(p.k) >= adet) WS_OTAG.degis(p.k, -adet);
+    else { if (p.f == null) { location.href = '../dukkan/'; return; } var f = fiyat(p); if (para[p.p] < f) { WS.toast(BIRIM[p.p] + ' yetmiyor'); return; } para[p.p] -= f; }
+    /* sayaçlar açılışa göre işler */
     if (p.say != null) p.say = (p.say + adet) % 50;
+    if (p.k === 'sezon') WS_OTAG.acildi(adet);
     paraYaz(); ciz(); temizle();
     var son = []; for (var i = 0; i < adet; i++) son.push(cek(p));
     $('kartlar').innerHTML = son.map(function (c, i) { return '<div class="mk' + (adet === 1 ? ' tek' : '') + '"><div class="y"><div><img src="../assets/oyun/kart_arkasi.webp" alt=""></div><div class="ar" style="box-shadow:0 0 0 2px ' + WS.TIER[c.t] + ',0 0 18px ' + WS.TIER[c.t] + '"><img src="' + c.av + '" alt="' + c.n + '"><div class="rz" style="color:' + WS.TIER[c.t] + '">' + c.n + (adet === 1 ? '<small>' + c.t + ' · ' + c.c + ' · +1 F ilerlemesi</small>' : '') + '</div></div></div></div>'; }).join('');
@@ -128,7 +143,7 @@
   }
   var st = WS.surukle($('sol'), 'y');
   $('sin').addEventListener('click', function (e) { if (st.moved) return; var b = e.target.closest('.pk'); if (!b) return; sec = +b.dataset.i; ciz(); });
-  $('sc').addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; var p = P[sec], n = +b.dataset.a; if (n === 10 && (p.f10 === 0 || p.f == null || (p.n > 0 && p.n < 10))) { WS.toast(p.f10 === 0 ? 'Bu paket haftada 1' : '10’lu için paket yetmiyor'); return; } adet = n; ciz(); });
+  $('sc').addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; var p = P[sec], n = +b.dataset.a, k = WS_OTAG.stok(p.k); if (n === 10 && (p.f10 === 0 || (p.f == null && k < 10) || (k > 0 && k < 10))) { WS.toast(p.f10 === 0 ? 'Bu paket haftada 1' : '10’lu için paket yetmiyor'); return; } adet = n; ciz(); });
   $('ac').addEventListener('click', ac);
   $('tekrar').addEventListener('click', ac);
   $('devam').addEventListener('click', function () { var k = $('kartlar').querySelectorAll('.mk:not(.ac1)'); if (k.length) { temizle(); k.forEach(function (el) { el.classList.add('ac1'); }); $('devam').innerHTML = '<span>Tamam</span>'; } else $('acilis').classList.remove('a'); });

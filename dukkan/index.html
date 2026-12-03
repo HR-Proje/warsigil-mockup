@@ -33,6 +33,12 @@
 .yat>div{display:flex;gap:6px;width:max-content;height:100%}
 .uk{width:188px;height:294px}
 .uk .eksik.bg1{width:170px;height:170px}
+.gk{width:220px}
+.kt .gv{position:relative}
+.otn{position:absolute;right:6px;top:6px;padding:2px 8px;border-radius:999px;background:rgba(6,10,22,.9);box-shadow:inset 0 0 0 1px #C9A04E;font-size:11px;font-weight:800;color:#F6D88E;white-space:nowrap}
+.yarin{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:11px;font-weight:600;color:#A9B4D0}
+.gk .gv{flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:#F4ECD8;text-align:center}
+.uc .otn{position:static}
 .gp{width:150px;height:294px}
 .gp h3{font-size:11.5px}
 .gp .gv{flex-direction:column;gap:5px;font-size:11px;font-weight:600;color:#C9D1E6}
@@ -69,9 +75,7 @@
 .lst2 div{display:flex;justify-content:space-between;gap:10px;padding:5px 10px;margin-bottom:4px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:12px;font-weight:600}
 .lst2 b{color:#F6D88E;white-space:nowrap}
 .sd{height:190px;cursor:grab}
-.gerek{padding:26px 12px;border:1px dashed #C9A04E;border-radius:8px;text-align:center;font-size:12px;font-weight:600;color:#C9D1E6}
-.gerek b{display:block;font-size:14px;color:#F6D88E;margin-bottom:4px}
-.dlg .sir .btn{height:34px;min-width:130px;padding:0 16px;font-size:13px;font-weight:800}
+.dlg .sir .btn{height:36px;min-width:130px;padding:0 16px;font-size:13px;font-weight:800;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -86,6 +90,7 @@
   <nav class="ray pnl2" id="ray" aria-label="Dükkân bölümleri"></nav>
   <section class="ic"><div class="sk" id="sk"></div><div id="ic"></div></section>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
+<script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/kabuk.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script>
@@ -94,37 +99,40 @@
   var BOLUM = [['genel', 'Genel'], ['gelisim', 'Gelişim Paketleri'], ['ucretsiz', 'Ücretsiz Ödüller']];
   var SEKME = { genel: ['Önerilen', 'Özel Teklifler', 'Kart Paketleri', 'Para Birimleri', 'Günlük'], gelisim: ['Zümrüt Paketleri', 'Sezon Jetonu Paketleri'], ucretsiz: ['Ücretsiz Paketler', 'Reklam İzle'] };
   var P = {
-    gel: O + 'paket_BaslangicPaketi.webp', nor: O + 'paket_NormalPaket.webp', alt: O + 'paket_GoldKarakterPaketi.webp', imp: O + 'paket_EliteImparatorPaketi.webp', gum: O + 'paket_GumusPaket.webp', sez: O + 'paket_SezonKarakterPaketi.webp', ekp: O + 'paket_SezonEkipman.webp',
+    gel: O + 'paket_BaslangicPaketi.webp', nor: O + 'paket_NormalPaket.webp', alt: O + 'paket_GoldKarakterPaketi.webp', imp: O + 'paket_EliteImparatorPaketi.webp', gum: O + 'paket_GumusPaket.webp', sez: O + 'paket_SezonKarakterPaketi.webp',
     ay: I + 'Icon_AylikKart.png', gun: I + 'Icon_GunlukGiris.png', ozel: I + 'Icon_SinirliTeklif.png', hed: I + 'Icon_YeniKomutan.png',
     z: I + 'Cur_Zumrut.png', j: I + 'Cur_SezonJetonu.png', a: I + 'Cur_Altin.png', s1: I + 'Icon_Sandik.png', s2: O + 'sandik_arakat.webp', s3: O + 'sandik_buyuk.webp'
   };
+  /* Günlük sekmesi (Bekleyen_Sistemler 8.4). Gümüş Paket fiyatı GDD 03 paket tablosu: 20.000 Altın. Dizi Pazar'dan başlar. */
+  var GUNAD = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'], BUGUN = new Date().getUTCDay();
+  function kitap(ad, g, fiyat) { return { ad: ad, g: I + g, alt: 'Günün Teklifi', yazi: ad, satir: [[ad.replace(/^\d+ /, ''), ad.match(/^\d+/)[0]]], not: 'Günde bir kez alınır.', dugme: [['a', fiyat]], gunluk: 1 }; }
+  var ORTA = kitap('5 Orta Tecrübe Kitabı', 'Item_OrtaKitap.png', '30.000'), KUCUK = kitap('20 Küçük Tecrübe Kitabı', 'Item_KucukKitap.png', '30.000'), BUYUK = kitap('3 Büyük Tecrübe Kitabı', 'Item_BuyukKitap.png', '67.500');
+  var GGUMUS = { ad: 'Gümüş Paket', g: O + 'paket_GumusPaket.webp', alt: 'Günün Teklifi', yazi: 'Gümüş Paket', satir: [['Bronz', '%65'], ['Gümüş', '%35']], not: 'Günde bir kez alınır; Çağrı Otağı’na eklenir.', dugme: [['a', '20.000']], gunluk: 1, stok: 'gumus' };
+  var TEKLIF = [KUCUK, ORTA, GGUMUS, KUCUK, BUYUK, GGUMUS, ORTA];
+  var HEDIYE = Math.floor(Date.now() / 864e5) % 2 ? ['5 Zümrüt', '10.000 Altın'] : ['10.000 Altın', '5 Zümrüt'];
   /* İçerikler GDD 03 Bölüm 7. satir: içerik ya da oran · not · dugme: [tür, yazı] (z Zümrüt, a Altın, j Sezon Jetonu, g gerçek para) */
   var U = {
     normal: { ad: 'Normal Paket', g: P.nor, alt: 'Komutan', satir: [['Gümüş', '%80'], ['Altın', '%18'], ['İmparator', '%2']], not: '10’lu açmada en az 1 Altın veya üstü komutan garanti.', dugme: [['z', '100'], ['z', '900', '10’lu']], paket: 1 },
     gumus: { ad: 'Gümüş Paket', g: P.gum, alt: 'Komutan', satir: [['Bronz', '%65'], ['Gümüş', '%35']], not: '10’lu açmada en az 1 Gümüş komutan garanti.', dugme: [['a', '20.000'], ['a', '180.000', '10’lu']], paket: 1 },
     altinp: { ad: 'Altın Komutan Paketi', g: P.alt, alt: 'Haftada 1', satir: [['Altın', '%100']], not: 'Haftada 1 kez alınır.', dugme: [['z', '150']], paket: 1 },
     elite: { ad: 'Elite İmparator Paketi', g: P.imp, alt: 'Komutan', satir: [['Gümüş', '%52'], ['Altın', '%38'], ['İmparator', '%10']], not: '10’lu açmada en az 1 Altın veya üstü. Art arda 50 çekilişte İmparator garanti.', dugme: [['z', '300'], ['z', '2.700', '10’lu']], paket: 1 },
-    sezon: { ad: 'Sezon Karakter Paketi', g: P.sez, alt: 'Sezon', satir: [['Gümüş', '%45'], ['Altın', '%35'], ['İmparator (genel havuz)', '%13'], ['Sezonun komutanı', '%7']], not: 'Sezon komutanı 5., 15., 25. … çekilişte garanti. 10’lu indirimsizdir.', dugme: [['j', '15'], ['j', '150', '10’lu']], paket: 1 },
-    baslangic: { ad: 'Başlangıç Paketi', g: P.gel, alt: 'Tek seferlik', satir: [['Zümrüt', '600'], ['Altın Komutan Paketi', '1'], ['Altın', '100.000']], not: 'Hesap başına bir kez, ilk 14 gün içinde.', dugme: [['g', '$2,99']] },
+    sezon: { ad: 'Sezon Komutan Paketi', g: P.sez, alt: 'Sezon', satir: [['Gümüş', '%45'], ['Altın', '%35'], ['İmparator (genel havuz)', '%13'], ['Sezonun komutanı', '%7']], not: 'Kilometre taşı: açılan 5., 15., 25. … pakette sezon komutanının 1 kopyası. 10’lu indirimsizdir. Açılmayan paket sezon sonunda 15 Sezon Jetonu olarak iade edilir.', dugme: [['j', '15'], ['j', '150', '10’lu']], paket: 1 },
+    baslangic: { ad: 'Başlangıç Paketi', g: P.gel, alt: 'Tek seferlik', satir: [['Zümrüt', '600'], ['Altın Komutan Paketi', '1'], ['Altın', '100.000']], not: 'Hesap başına bir kez, ilk 14 gün içinde.', dugme: [['g', '$2,99']], verir: 'altinp' },
     aylik: { ad: 'Aylık Kart', g: P.ay, alt: '30 gün', satir: [['Satın alınca anında', '300 Zümrüt'], ['Kart süresince her gün', '50 Zümrüt · 25.000 Altın'], ['30 günün toplamı', '1.800 Zümrüt · 750.000 Altın'], ['Süre', '30 gün · en çok 90 gün birikir']], not: 'Toplanmayan günlük ödül yanar. Otomatik yenilenmez.', dugme: [['g', '$4,99']] },
-    kule50: { ad: 'Kule Kat 50 Paketi', g: P.ozel, alt: '24 saat', satir: [['Zümrüt', '1.000'], ['Altın Komutan Paketi', '1'], ['Büyük Tecrübe Kitabı', '2'], ['Altın', '150.000']], not: 'Kule’de 50. kata ilk ulaşımda 24 saat açılır; bir kez alınır.', dugme: [['g', '$4,99']] },
-    ekipman: { ad: 'Sezon Ekipman Paketi', g: P.ekp, alt: 'Sezon', dugme: [['x', 'İncele']] },
-    gunteklif: { ad: 'Günlük Teklif', g: P.gun, alt: 'Günlük 3 teklif', satir: [['Günlük Hediye (ücretsiz)', '10.000 Altın veya 5 Zümrüt'], ['Altın Kesesi · 50 Zümrüt', '60.000 Altın'], ['Dönen teklif', 'Komutan XP veya Gümüş Paket']], not: 'Her gün gece yarısı yenilenir; her biri günde bir kez.', dugme: [['x', 'İncele']] },
-    hediye: { ad: 'Günlük Hediye', g: P.gun, alt: 'Günde 1', satir: [['Gün aşırı dönüşümlü', '10.000 Altın veya 5 Zümrüt']], not: 'Günde bir kez alınır.', dugme: [['f', 'Ücretsiz']] },
-    kese: { ad: 'Altın Kesesi', g: P.a, alt: '60.000 Altın', satir: [['Altın', '60.000']], not: 'Günlük teklif: günde bir kez.', dugme: [['z', '50']] },
-    donen: { ad: 'Dönen Teklif', g: P.s1, alt: 'Günlük', satir: [['Bugünün ürünü', 'Komutan XP veya Gümüş Paket'], ['Miktar ve fiyat', 'İçerik gerekli']], not: 'Ürün her gün döner.', dugme: [['x', 'İncele']] },
-    kitap: { ad: 'Kitap Rafı', g: I + 'Item_OrtaKitap.png', alt: 'Günlük', dugme: [['z', '40']] },
-    fmat: { ad: 'F-Materyali', g: I + 'Item_FMateryal_Altin.png', alt: 'Günlük', dugme: [['z', '120']] },
-    gjeton: { ad: 'Sezon Jetonu', g: P.j, alt: 'Günlük', dugme: [['z', '80']] },
-    komutanh: { ad: 'Günlük Komutan Hediyesi', g: P.hed, alt: 'Günde 1 · gece yarısı UTC', satir: [['Bronz', '%75'], ['Gümüş', '%25']], not: '1 rastgele komutan; sahip olunan komutan kopya olarak işlenir.', dugme: [['f', 'Ücretsiz Aç']] },
-    haftalik: { ad: 'Haftalık Ücretsiz Paket', g: P.nor, alt: 'Haftada 1 · Pazartesi 00:00 UTC', satir: [['Gümüş', '%80'], ['Altın', '%20']], not: '1 rastgele komutan; sahip olunan komutan kopya olarak işlenir.', dugme: [['f', 'Ücretsiz Aç']] },
+    kule50: { ad: 'Kule Kat 50 Paketi', g: P.ozel, alt: '24 saat', satir: [['Zümrüt', '1.000'], ['Altın Komutan Paketi', '1'], ['Büyük Tecrübe Kitabı', '2'], ['Altın', '150.000']], not: 'Kule’de 50. kata ilk ulaşımda 24 saat açılır; bir kez alınır.', dugme: [['g', '$4,99']], verir: 'altinp' },
+    gunteklif: { ad: 'Günlük Teklifler', g: P.gun, alt: 'Günlük 3 teklif', satir: [['Günlük Hediye (ücretsiz)', '10.000 Altın ya da 5 Zümrüt'], ['Altın Kesesi · 50 Zümrüt', '60.000 Altın'], ['Günün Teklifi (' + GUNAD[BUGUN] + ')', TEKLIF[BUGUN].ad]], not: 'Her gün gece yarısı UTC’de yenilenir; her biri günde bir kez.', dugme: [['x', 'İncele']], git: 'Günlük' },
+    hediye: { ad: 'Günlük Hediye', g: P.gun, alt: 'Günde 1 · gün aşırı dönüşümlü', yazi: HEDIYE[0], satir: [['Bugün', HEDIYE[0]], ['Yarın', HEDIYE[1]]], not: 'Günde bir kez alınır.', dugme: [['f', 'Ücretsiz Al']], gunluk: 1 },
+    kese: { ad: 'Altın Kesesi', g: P.a, alt: '60.000 Altın', yazi: '60.000 Altın', satir: [['Altın', '60.000']], not: 'Günlük teklif: günde bir kez.', dugme: [['z', '50']], gunluk: 1 },
+    teklif: TEKLIF[BUGUN],
+    komutanh: { ad: 'Günlük Komutan Hediyesi', g: P.hed, alt: 'Günde 1 · gece yarısı UTC', satir: [['Bronz', '%75'], ['Gümüş', '%25']], not: '1 rastgele komutan; sahip olunan komutan kopya olarak işlenir.', dugme: [['f', 'Ücretsiz Al']], paket: 1, ucretsiz: 1 },
+    haftalik: { ad: 'Haftalık Ücretsiz Paket', g: P.nor, alt: 'Haftada 1 · Pazartesi 00:00 UTC', satir: [['Gümüş', '%80'], ['Altın', '%20']], not: '1 rastgele komutan; sahip olunan komutan kopya olarak işlenir.', dugme: [['f', 'Ücretsiz Al']], paket: 1, ucretsiz: 1 },
     gizemli: { ad: 'Gizemli Paket', g: O + 'icon_gizemlipaket.webp', alt: '10. basamak', satir: [['Gümüş', '%80'], ['Altın', '%18'], ['İmparator', '%2']], not: '1 Normal Paket çekilişi. Merdiven gece yarısı UTC’de sıfırlanır.', dugme: [['x', 'Kapat']] }
   };
   var KART = {
     'Önerilen': ['gelisim', 'aylik', 'baslangic', 'normal', 'gunteklif', 'kule50'],
-    'Özel Teklifler': ['kule50', 'sezon', 'ekipman', 'gumus', 'baslangic', 'aylik'],
+    'Özel Teklifler': ['kule50', 'sezon', 'gumus', 'baslangic', 'aylik'],
     'Kart Paketleri': ['normal', 'gumus', 'altinp', 'elite', 'sezon', 'baslangic'],
-    'Günlük': ['hediye', 'kese', 'donen', 'kitap', 'fmat', 'gjeton']
+    'Günlük': ['hediye', 'kese', 'teklif']
   };
   /* Para Birimleri: Zümrüt ve Sezon Jetonu kademeleri TASLAK (Bekleyen_Sistemler); Altın GDD 03. [miktar, fiyat, bonus, görsel] */
   var PARA = [
@@ -141,16 +149,22 @@
   var bolum = 'genel', sekme = 'Önerilen', alindi = {}, suruk = [];
   var SIM = { z: [P.z, 'Zümrüt'], a: [P.a, 'Altın'], j: [P.j, 'Sezon Jetonu'] };
   function eksik(ad, olcu, cls) { return '<span class="eksik ' + (cls || '') + '"><b>Görsel gerekli</b>' + ad + '<br>' + olcu + '</span>'; }
-  function fiyat(d, ek) {
-    var s = SIM[d[0]];
-    return '<button class="btn ' + (d[0] === 'g' ? 'b-gold' : d[0] === 'x' ? 'b-ghost' : 'b-emer') + '"' + (ek || '') + '>' + (d[2] ? d[2] + ' · ' : '') + (s ? '<img src="' + s[0] + '" alt="' + s[1] + '">' : '') + d[1] + '</button>';
+  function fiyat(d, ek, onek) {
+    var s = SIM[d[0]], on = onek || d[2];
+    return '<button class="btn ' + (d[0] === 'g' ? 'b-gold' : d[0] === 'x' ? 'b-ghost' : 'b-emer') + '"' + (ek || '') + '>' + (on ? on + ' · ' : '') + (s ? '<img src="' + s[0] + '" alt="' + s[1] + '">' : '') + d[1] + '</button>';
   }
   function toplam(t, i) { return WS.grp(GEL[t].sb[i] * (ARALIK[i][1] - ARALIK[i][0] + 1)); }
   function kart(k) {
     if (k === 'gelisim') return '<article class="kt pnl2 uk" data-gel="z0"><h3>Gelişim Paketi</h3><div class="gv">' + eksik('Shop_Gelisim_Zumrut', '170×170', 'bg1') + '</div><div class="al"><span>Seviyeyle ' + toplam('z', 0) + ' Zümrüt</span>' + fiyat(['g', GEL.z.usd[0]]) + '</div></article>';
     var u = U[k];
-    return '<article class="kt pnl2 uk" data-u="' + k + '"><h3>' + u.ad + '</h3><div class="gv"><img src="' + u.g + '" alt=""></div><div class="al"><span>' + u.alt + '</span>' + fiyat(u.dugme[0]) + '</div></article>';
+    if (u.gunluk) {
+      var ust = k === 'teklif' ? '<span class="yarin">Yarın: ' + TEKLIF[(BUGUN + 1) % 7].ad + '</span>' : '';
+      return '<article class="kt pnl2 uk gk" data-u="' + k + '"><h3>' + (k === 'teklif' ? 'Günün Teklifi' : u.ad) + '</h3><div class="gv">' + ust + '<img src="' + u.g + '" alt=""><span>' + u.yazi + '</span>' + otn(u.stok) + '</div><div class="al"><span>' + (k === 'teklif' ? GUNAD[BUGUN] : k === 'hediye' ? 'Yarın: ' + HEDIYE[1] : 'Günde 1') + '</span>' + (alindi[k] ? '<button class="btn b-off">Alındı</button>' : fiyat(u.dugme[0])) + '</div></article>';
+    }
+    return '<article class="kt pnl2 uk" data-u="' + k + '"><h3>' + u.ad + '</h3><div class="gv"><img src="' + u.g + '" alt="">' + otn(u.paket ? k : u.verir) + '</div><div class="al"><span>' + u.alt + '</span>' + fiyat(u.dugme[0]) + '</div></article>';
   }
+  /* "Otağ'da: N" etiketi (N 0 değilse) */
+  function otn(k) { var n = k ? WS_OTAG.stok(k) : 0; return n ? '<span class="otn">Otağ’da: ' + n + '</span>' : ''; }
   function paraSira(s, n) {
     return '<div class="ps"><b>' + s[0] + '</b><div class="yat2" data-y><div>' + s[3].map(function (x, i) {
       var ad = x[3] || s[0], gorsel = x[4] ? '<img src="' + x[4] + '" alt="">' : eksik('Shop_' + (s[1] === 'z' ? 'Zumrut_' : 'Jeton_') + (i + 1), '96×42');
@@ -169,10 +183,10 @@
     else if (bolum === 'genel') h = '<div class="yat" data-y><div>' + KART[sekme].map(kart).join('') + '</div></div>';
     else if (bolum === 'gelisim') h = '<div class="yat" data-y><div>' + ARALIK.map(function (_, i) { return gelKart(sekme === 'Zümrüt Paketleri' ? 'z' : 'j', i); }).join('') + '</div></div>';
     else if (sekme === 'Ücretsiz Paketler') {
-      h = '<div class="iki">' + ['komutanh', 'haftalik'].map(function (k) { var u = U[k]; return '<div class="uc pnl2" data-u="' + k + '"><img src="' + u.g + '" alt=""><div><b>' + u.ad + '</b>' + u.alt + '</div><button class="btn ' + (alindi[k] ? 'b-off' : 'b-emer') + '" data-al="' + k + '">' + (alindi[k] ? 'Alındı' : 'Ücretsiz Aç') + '</button></div>'; }).join('') + '</div>';
+      h = '<div class="iki">' + ['komutanh', 'haftalik'].map(function (k) { var u = U[k]; return '<div class="uc pnl2" data-u="' + k + '"><img src="' + u.g + '" alt=""><div><b>' + u.ad + '</b>' + u.alt + '</div>' + otn(k) + '<button class="btn ' + (alindi[k] ? 'b-off' : 'b-emer') + '" data-al="' + k + '">' + (alindi[k] ? 'Alındı' : 'Ücretsiz Al') + '</button></div>'; }).join('') + '</div>';
     } else {
       var n = 0; while (alindi['Basamak ' + (n + 1)]) n++;
-      h = '<div class="yat" data-y><div>' + Array.apply(null, Array(10)).map(function (_, i) { var son = i === 9, ad = 'Basamak ' + (i + 1), od = son ? 'Gizemli Paket' : (i < 4 ? '5' : i < 6 ? '5–10' : '5–15') + ' Zümrüt'; return '<article class="kt pnl2 gp"' + (son ? ' data-u="gizemli"' : '') + '><h3>' + (i + 1) + '. Basamak</h3><div class="gv"><img src="' + (son ? O + 'icon_gizemlipaket.webp' : P.z) + '" alt=""><b>' + od + '</b></div><div class="al"><button class="btn ' + (alindi[ad] ? 'b-off' : i === n ? 'b-emer' : 'b-ghost') + '" data-al="' + ad + '" data-n="' + i + '">' + (alindi[ad] ? '✓' : 'İzle') + '</button></div></article>'; }).join('') + '</div></div>';
+      h = '<div class="yat" data-y><div>' + Array.apply(null, Array(10)).map(function (_, i) { var son = i === 9, ad = 'Basamak ' + (i + 1), od = son ? 'Gizemli Paket' : (i < 4 ? '5' : i < 6 ? '5–10' : '5–15') + ' Zümrüt'; return '<article class="kt pnl2 gp"' + (son ? ' data-u="gizemli"' : '') + '><h3>' + (i + 1) + '. Basamak</h3><div class="gv"><img src="' + (son ? O + 'icon_gizemlipaket.webp' : P.z) + '" alt=""><b>' + od + '</b>' + (son ? otn('gizemli') : '') + '</div><div class="al"><button class="btn ' + (alindi[ad] ? 'b-off' : i === n ? 'b-emer' : 'b-ghost') + '" data-al="' + ad + '" data-n="' + i + '">' + (alindi[ad] ? '✓' : 'İzle') + '</button></div></article>'; }).join('') + '</div></div>';
     }
     $('ic').innerHTML = h;
     suruk = [].map.call($('ic').querySelectorAll('[data-y]'), function (el) { return WS.surukle(el, 'x'); });
@@ -182,10 +196,13 @@
     WS.pencere(ad, '<div class="dt">' + g + '<div class="dg">' + govde + (not ? '<div class="not">' + not + '</div>' : '') + '</div></div><div class="sir" style="margin-top:10px">' + dugmeler + '</div>', 600);
   }
   function urun(k) {
-    var u = U[k];
-    var govde = u.satir ? (u.paket || /komutanh|haftalik|gizemli/.test(k) ? '<div class="bsk">Olası sonuçlar ve oranlar</div>' : '') + liste(u.satir) : '<div class="gerek"><b>İçerik gerekli</b>Bu ürünün içeriği GDD 03’te yok.</div>';
-    var dg = u.satir ? u.dugme.map(function (d) { return fiyat(d, u.paket ? ' data-paket="1"' : d[0] === 'f' ? ' data-al="' + k + '"' : ' data-satin="' + d[0] + '"'); }).join('') : '';
-    detay(u.ad, '<img src="' + u.g + '" alt="">', govde, u.satir ? u.not : '', dg);
+    var u = U[k], n = u.paket ? WS_OTAG.stok(k) : u.stok ? WS_OTAG.stok(u.stok) : 0, dg;
+    var govde = (u.paket || u.stok || k === 'gizemli' ? '<div class="bsk">Olası sonuçlar ve oranlar' + (n ? ' · Otağ’da: ' + n : '') + '</div>' : '') + liste(u.satir);
+    if (u.ucretsiz) dg = '<button class="btn ' + (alindi[k] ? 'b-off' : 'b-emer') + '" data-al="' + k + '">' + (alindi[k] ? 'Alındı' : 'Ücretsiz Al') + '</button>';
+    else if (u.gunluk) dg = alindi[k] ? '<button class="btn b-off">Alındı</button>' : u.dugme[0][0] === 'f' ? '<button class="btn b-emer" data-gunluk="' + k + '">Ücretsiz Al</button>' : fiyat(u.dugme[0], ' data-gunluk="' + k + '"', 'Satın Al');
+    else if (u.paket) dg = u.dugme.map(function (d) { var on = d[2] === '10’lu'; return fiyat([d[0], d[1]], ' data-paket="' + k + '" data-n="' + (on ? 10 : 1) + '"', (u.dugme.length > 1 ? (on ? '10’lu ' : '1’li ') : '') + 'Satın Al'); }).join('');
+    else dg = u.dugme.map(function (d) { return fiyat(d, u.git ? ' data-git="' + u.git + '"' : k === 'gizemli' ? ' data-kapa="1"' : ' data-satin="' + k + '"'); }).join('');
+    detay(u.ad, '<img src="' + u.g + '" alt="">', govde, u.not, dg);
   }
   function gelisimDetay(t, i) {
     var g = GEL[t], r = ARALIK[i], l = [];
@@ -199,9 +216,12 @@
     var b = e.target.closest('button'), c = e.target.closest('[data-u],[data-gel],[data-pa]');
     if (b && b.dataset.b) { bolum = b.dataset.b; sekme = SEKME[bolum][0]; ciz(); }
     else if (b && b.dataset.s) { sekme = b.dataset.s; ciz(); }
-    else if (b && b.dataset.al) { var k = b.dataset.al; if (alindi[k]) return; if (b.dataset.n && !b.classList.contains('b-emer')) return WS.toast('Önce önceki basamak'); alindi[k] = true; WS.kapa(); ciz(); WS.toast('Örnek ödül alındı'); }
-    else if (b && b.dataset.paket) location.href = '../paket-acma/';
-    else if (b && b.dataset.satin) { WS.kapa(); WS.toast('Satın alma örnek akışıdır'); }
+    else if (b && b.dataset.al) { var k = b.dataset.al; if (alindi[k]) return; if (b.dataset.n && !b.classList.contains('b-emer')) return WS.toast('Önce önceki basamak'); alindi[k] = true; WS.kapa(); var p = k === 'Basamak 10' ? 'gizemli' : U[k] ? k : null; if (p) WS_OTAG.ekle(p, 1); else WS.toast('Örnek ödül alındı'); ciz(); }
+    else if (b && b.dataset.paket) { WS.kapa(); WS_OTAG.ekle(b.dataset.paket, +b.dataset.n); ciz(); }
+    else if (b && b.dataset.gunluk) { var g = U[b.dataset.gunluk]; alindi[b.dataset.gunluk] = true; WS.kapa(); if (g.stok) WS_OTAG.ekle(g.stok, 1); else WS.toast('Alındı: ' + g.yazi); ciz(); }
+    else if (b && b.dataset.git) { WS.kapa(); sekme = b.dataset.git; ciz(); }
+    else if (b && b.dataset.kapa) WS.kapa();
+    else if (b && b.dataset.satin) { WS.kapa(); var v = U[b.dataset.satin] && U[b.dataset.satin].verir; if (v) { WS_OTAG.ekle(v, 1); ciz(); } else WS.toast('Satın alma örnek akışıdır'); }
     else if (c && c.dataset.u) urun(c.dataset.u);
     else if (c && c.dataset.gel) gelisimDetay(c.dataset.gel[0], +c.dataset.gel.slice(1));
     else if (c && c.dataset.pa) {
