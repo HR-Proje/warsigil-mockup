@@ -38,6 +38,8 @@
 .otn{position:absolute;right:6px;top:6px;padding:2px 8px;border-radius:999px;background:rgba(6,10,22,.9);box-shadow:inset 0 0 0 1px #C9A04E;font-size:11px;font-weight:800;color:#F6D88E;white-space:nowrap}
 .yarin{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:11px;font-weight:600;color:#A9B4D0}
 .gk .gv{flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:#F4ECD8;text-align:center}
+.gk .gv small{display:block;font-size:11px;color:#FFB547}
+.gk .otn{top:24px}
 .uc .otn{position:static}
 .gp{width:150px;height:294px}
 .gp h3{font-size:11.5px}
@@ -103,11 +105,11 @@
     ay: I + 'Icon_AylikKart.png', gun: I + 'Icon_GunlukGiris.png', ozel: I + 'Icon_SinirliTeklif.png', hed: I + 'Icon_YeniKomutan.png',
     z: I + 'Cur_Zumrut.png', j: I + 'Cur_SezonJetonu.png', a: I + 'Cur_Altin.png', s1: I + 'Icon_Sandik.png', s2: O + 'sandik_arakat.webp', s3: O + 'sandik_buyuk.webp'
   };
-  /* Günlük sekmesi (Bekleyen_Sistemler 8.4). Gümüş Paket fiyatı GDD 03 paket tablosu: 20.000 Altın. Dizi Pazar'dan başlar. */
+  /* Günlük sekmesi (Bekleyen_Sistemler 8.4). Günün Teklifi’nde Gümüş Paket 15.000 Altın (GDD 03: 20.000, −%25); Zümrüt fiyatı yok. Dizi Pazar'dan başlar. */
   var GUNAD = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'], BUGUN = new Date().getUTCDay();
   function kitap(ad, g, fiyat) { return { ad: ad, g: I + g, alt: 'Günün Teklifi', yazi: ad, satir: [[ad.replace(/^\d+ /, ''), ad.match(/^\d+/)[0]]], not: 'Günde bir kez alınır.', dugme: [['a', fiyat]], gunluk: 1 }; }
   var ORTA = kitap('5 Orta Tecrübe Kitabı', 'Item_OrtaKitap.png', '30.000'), KUCUK = kitap('20 Küçük Tecrübe Kitabı', 'Item_KucukKitap.png', '30.000'), BUYUK = kitap('3 Büyük Tecrübe Kitabı', 'Item_BuyukKitap.png', '67.500');
-  var GGUMUS = { ad: 'Gümüş Paket', g: O + 'paket_GumusPaket.webp', alt: 'Günün Teklifi', yazi: 'Gümüş Paket', satir: [['Bronz', '%65'], ['Gümüş', '%35']], not: 'Günde bir kez alınır; Çağrı Otağı’na eklenir.', dugme: [['a', '20.000']], gunluk: 1, stok: 'gumus' };
+  var GGUMUS = { ad: 'Gümüş Paket', g: O + 'paket_GumusPaket.webp', alt: 'Günün Teklifi', tam: 'Gümüş Paket · 15.000 Altın', yazi: 'Gümüş Paket · 15.000 Altın<br><small>20.000 Altın yerine · −25%</small>', satir: [['Bronz', '%65'], ['Gümüş', '%35']], not: '20.000 Altın yerine 15.000 Altın (−25%). Günde bir kez alınır; Çağrı Otağı’na eklenir.', dugme: [['a', '15.000']], gunluk: 1, stok: 'gumus' };
   var TEKLIF = [KUCUK, ORTA, GGUMUS, KUCUK, BUYUK, GGUMUS, ORTA];
   var HEDIYE = Math.floor(Date.now() / 864e5) % 2 ? ['5 Zümrüt', '10.000 Altın'] : ['10.000 Altın', '5 Zümrüt'];
   /* İçerikler GDD 03 Bölüm 7. satir: içerik ya da oran · not · dugme: [tür, yazı] (z Zümrüt, a Altın, j Sezon Jetonu, g gerçek para) */
@@ -120,7 +122,7 @@
     baslangic: { ad: 'Başlangıç Paketi', g: P.gel, alt: 'Tek seferlik', satir: [['Zümrüt', '600'], ['Altın Komutan Paketi', '1'], ['Altın', '100.000']], not: 'Hesap başına bir kez, ilk 14 gün içinde.', dugme: [['g', '$2,99']], verir: 'altinp' },
     aylik: { ad: 'Aylık Kart', g: P.ay, alt: '30 gün', satir: [['Satın alınca anında', '300 Zümrüt'], ['Kart süresince her gün', '50 Zümrüt · 25.000 Altın'], ['30 günün toplamı', '1.800 Zümrüt · 750.000 Altın'], ['Süre', '30 gün · en çok 90 gün birikir']], not: 'Toplanmayan günlük ödül yanar. Otomatik yenilenmez.', dugme: [['g', '$4,99']] },
     kule50: { ad: 'Kule Kat 50 Paketi', g: P.ozel, alt: '24 saat', satir: [['Zümrüt', '1.000'], ['Altın Komutan Paketi', '1'], ['Büyük Tecrübe Kitabı', '2'], ['Altın', '150.000']], not: 'Kule’de 50. kata ilk ulaşımda 24 saat açılır; bir kez alınır.', dugme: [['g', '$4,99']], verir: 'altinp' },
-    gunteklif: { ad: 'Günlük Teklifler', g: P.gun, alt: 'Günlük 3 teklif', satir: [['Günlük Hediye (ücretsiz)', '10.000 Altın ya da 5 Zümrüt'], ['Altın Kesesi · 50 Zümrüt', '60.000 Altın'], ['Günün Teklifi (' + GUNAD[BUGUN] + ')', TEKLIF[BUGUN].ad]], not: 'Her gün gece yarısı UTC’de yenilenir; her biri günde bir kez.', dugme: [['x', 'İncele']], git: 'Günlük' },
+    gunteklif: { ad: 'Günlük Teklifler', g: P.gun, alt: 'Günlük 3 teklif', satir: [['Günlük Hediye (ücretsiz)', '10.000 Altın ya da 5 Zümrüt'], ['Altın Kesesi · 50 Zümrüt', '60.000 Altın'], ['Günün Teklifi (' + GUNAD[BUGUN] + ')', TEKLIF[BUGUN].tam || TEKLIF[BUGUN].ad]], not: 'Her gün gece yarısı UTC’de yenilenir; her biri günde bir kez.', dugme: [['x', 'İncele']], git: 'Günlük' },
     hediye: { ad: 'Günlük Hediye', g: P.gun, alt: 'Günde 1 · gün aşırı dönüşümlü', yazi: HEDIYE[0], satir: [['Bugün', HEDIYE[0]], ['Yarın', HEDIYE[1]]], not: 'Günde bir kez alınır.', dugme: [['f', 'Ücretsiz Al']], gunluk: 1 },
     kese: { ad: 'Altın Kesesi', g: P.a, alt: '60.000 Altın', yazi: '60.000 Altın', satir: [['Altın', '60.000']], not: 'Günlük teklif: günde bir kez.', dugme: [['z', '50']], gunluk: 1 },
     teklif: TEKLIF[BUGUN],
@@ -158,7 +160,7 @@
     if (k === 'gelisim') return '<article class="kt pnl2 uk" data-gel="z0"><h3>Gelişim Paketi</h3><div class="gv">' + eksik('Shop_Gelisim_Zumrut', '170×170', 'bg1') + '</div><div class="al"><span>Seviyeyle ' + toplam('z', 0) + ' Zümrüt</span>' + fiyat(['g', GEL.z.usd[0]]) + '</div></article>';
     var u = U[k];
     if (u.gunluk) {
-      var ust = k === 'teklif' ? '<span class="yarin">Yarın: ' + TEKLIF[(BUGUN + 1) % 7].ad + '</span>' : '';
+      var ust = k === 'teklif' ? '<span class="yarin">Yarın: ' + (TEKLIF[(BUGUN + 1) % 7].tam || TEKLIF[(BUGUN + 1) % 7].ad) + '</span>' : '';
       return '<article class="kt pnl2 uk gk" data-u="' + k + '"><h3>' + (k === 'teklif' ? 'Günün Teklifi' : u.ad) + '</h3><div class="gv">' + ust + '<img src="' + u.g + '" alt=""><span>' + u.yazi + '</span>' + otn(u.stok) + '</div><div class="al"><span>' + (k === 'teklif' ? GUNAD[BUGUN] : k === 'hediye' ? 'Yarın: ' + HEDIYE[1] : 'Günde 1') + '</span>' + (alindi[k] ? '<button class="btn b-off">Alındı</button>' : fiyat(u.dugme[0])) + '</div></article>';
     }
     return '<article class="kt pnl2 uk" data-u="' + k + '"><h3>' + u.ad + '</h3><div class="gv"><img src="' + u.g + '" alt="">' + otn(u.paket ? k : u.verir) + '</div><div class="al"><span>' + u.alt + '</span>' + fiyat(u.dugme[0]) + '</div></article>';
