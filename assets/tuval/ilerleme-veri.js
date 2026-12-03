@@ -18,7 +18,7 @@ window.WS_ILERLEME = {
 "san": ["Sancak Salonu",null,"Icon_Aile_Sancak","../sancak-salonu/"]
 },
 "kademeler": [
-{"ad": "Yiğit Vazifeleri", "kisimlar": [76,75,75,60], "buyuk": [["Z",300],["AF",1],["BK",3],["SEC",""]], "gorevler": [
+{"ad": "Yiğit Vazifeleri", "kisimlar": [76,75,75,60], "buyuk": [["Z",300],["AF",1],["BK",3],["SEC",1]], "gorevler": [
 ["ali","Oyuna giriş yap",1,[["A",1000]]],
 ["hik","Hikâye’de 1 sahne kazan",1,[["A",1000],["TD",1]]],
 ["tec","Kışla’da 1 Tecrübe Kitabı kullan",1,[["A",1000],["KK",1]]],
@@ -56,7 +56,7 @@ window.WS_ILERLEME = {
 ["hik","Hikâye’de 6 yıldız topla",6,[["A",1000]]],
 ["ali","Posta’dan 3 ödül topla",3,[["A",1000]]],
 ["hik","Hikâye’de 3 sahne kazan",3,[["A",1000],["OK",1]]],
-["ali","3 gün oyuna giriş yap",3,[["A",1000],["BP",1]]],
+["ali","3 gün oyuna giriş yap",3,[["A",1000],["GP",1]]],
 ["tec","Kışla’da 2 Tecrübe Kitabı kullan",2,[["A",1000]]],
 ["kul","Medeniyet Kulesi’nde 2 kat geç",2,[["A",1000],["KK",1]]],
 ["gm","Görev Modu’nda 3 görev topla",3,[["A",1000]]],
@@ -94,7 +94,7 @@ window.WS_ILERLEME = {
 ["gm","Görev Modu’nda 3 görev topla",3,[["A",1000]]],
 ["san","Medeniyet Kartı’nı 1 kez geliştir",1,[["A",1000]]],
 ["hik","Hikâye’de 9 yıldız topla",9,[["A",1000],["KK",1]]],
-["ali","7 gün oyuna giriş yap",7,[["A",1000],["BP",1]]],
+["ali","7 gün oyuna giriş yap",7,[["A",1000],["GP",1]]],
 ["hik","Hikâye’de 5 sahne kazan",5,[["A",1500],["Z",10]]],
 ["kul","Medeniyet Kulesi’nde 3 kat geç",3,[["A",1500]]],
 ["gm","Görev Modu’nda 3 görev topla",3,[["A",1500]]],
@@ -169,7 +169,7 @@ window.WS_ILERLEME = {
 ["tec","Kışla’da 5 Tecrübe Kitabı kullan",5,[["A",1500],["Z",10]]],
 ["kul","Medeniyet Kulesi’nde 5 kat geç",5,[["A",1500]]],
 ["gm","Görev Modu’nda 5 görev topla",5,[["A",1500],["OK",1]]],
-["hik","Hikâye’de 18 yıldız topla",18,[["A",1500],["BP",1]]],
+["hik","Hikâye’de 18 yıldız topla",18,[["A",1500],["GP",1]]],
 ["gm","Görev Modu’nda 5 görev topla",5,[["A",2000]]],
 ["hik","Hikâye’de 10 sahne kazan",10,[["A",2000],["KK",1]]],
 ["are","Arena’da 5 savaş kazan",5,[["A",2000]]],
@@ -306,25 +306,25 @@ window.WS_ILERLEME = {
 ["kus","Kuşatma’da 10 hak kullan",10,[["A",2700],["Z",10]]],
 ["are","Zafer Zinciri’ni 3 kez bitir",3,[["A",2700]]]
 ]},
-{"ad": "Bahadır Vazifeleri", "kisimlar": [50,50,50,50], "buyuk": [["Z",500],["AF",2],["BK",5],["SEC",""]], "gorevler": [
-["sev","Bir komutanı 30. seviyeye çıkar",1,[["A",""]]],
-["fy","Bir komutanı F3 yap",1,[["A",""]]],
-["eki","Mavi ekipman setini tamamla",1,[["A",""]]],
-["kul","Medeniyet Kulesi’nde 50. kata ulaş",1,[["A",""]]],
-["are","Arena’da Teğmen ligine ulaş",1,[["A",""]]],
-["kus","Kuşatma’da Zorlu seviyeyi geç",1,[["A",""]]],
-["hik","Hikâye’nin ikinci zorluğunda 1 bölüm bitir",1,[["A",""]]],
-["paz","Pazar’da büyük bir alışveriş yap",1,[["A",""]]]
+{"ad": "Bahadır Vazifeleri", "kisimlar": [50,50,50,50], "buyuk": [["Z",500],["AF",2],["BK",5],["SEC",1]], "gorevler": [
+["sev","Bir komutanı 30. seviyeye çıkar",1,[["A",5000]]],
+["fy","Bir komutanı F3 yap",1,[["A",5000]]],
+["eki","Mavi ekipman setini tamamla",1,[["A",5000]]],
+["kul","Medeniyet Kulesi’nde 50. kata ulaş",1,[["A",5000]]],
+["are","Arena’da Teğmen ligine ulaş",1,[["A",5000]]],
+["kus","Kuşatma’da Zorlu seviyeyi geç",1,[["A",5000]]],
+["hik","Hikâye’nin ikinci zorluğunda 1 bölüm bitir",1,[["A",5000]]],
+["paz","Pazar’da büyük bir alışveriş yap",1,[["A",5000]]]
 ]},
-{"ad": "Hakan Vazifeleri", "kisimlar": [50,50,50,50], "buyuk": [["Z",800],["AF",3],["BK",""],["SEC",""]], "gorevler": [
-["sev","Bir komutanı 60. seviyeye çıkar",1,[["A",""]]],
-["fy","Bir komutanı F10 yap",1,[["A",""]]],
-["eki","Turuncu ekipman setini tamamla",1,[["A",""]]],
-["kul","Medeniyet Kulesi’nde 150. kata ulaş",1,[["A",""]]],
-["are","Arena’da Binbaşı ligine ulaş",1,[["A",""]]],
-["kus","Kuşatma’da Efsane seviyeyi geç",1,[["A",""]]],
-["hik","Hikâye’yi üç zorlukta tamamla",1,[["A",""]]],
-["san","Bir Medeniyet Kartı’nı en üst seviyeye çıkar",1,[["A",""]]]
+{"ad": "Hakan Vazifeleri", "kisimlar": [50,50,50,50], "buyuk": [["Z",800],["AF",3],["BK",8],["SEC",1]], "gorevler": [
+["sev","Bir komutanı 60. seviyeye çıkar",1,[["A",10000]]],
+["fy","Bir komutanı F10 yap",1,[["A",10000]]],
+["eki","Turuncu ekipman setini tamamla",1,[["A",10000]]],
+["kul","Medeniyet Kulesi’nde 150. kata ulaş",1,[["A",10000]]],
+["are","Arena’da Binbaşı ligine ulaş",1,[["A",10000]]],
+["kus","Kuşatma’da Efsane seviyeyi geç",1,[["A",10000]]],
+["hik","Hikâye’yi üç zorlukta tamamla",1,[["A",10000]]],
+["san","Bir Medeniyet Kartı’nı en üst seviyeye çıkar",1,[["A",10000]]]
 ]}
 ]
 };
