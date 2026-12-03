@@ -21,7 +21,9 @@ window.WS_ORNEK = {
   bostaVar: function () { return this.birikim().saat >= 1; },
   /* Çağrı Otağı'nda açılmayı bekleyen paketler (örnek) ve Sezon Komutan Paketi'nin açılış sayacı (Kilometre Taşı Görevi) */
   otag: { normal: 3, altinp: 1, gumus: 12 },
-  kilometre: 7
+  kilometre: 7,
+  /* Sezon Bileti (örnek) */
+  bilet: { sv: 18, puan: 3200, toplam: 5000, gun: 12 }
 };
 
 /* Çağrı Otağı stoğu (Bekleyen_Sistemler Bölüm 2): alınan paket açılmaz, stoğa girer; kısa bildirim + "Otağa Git". Yalnız bu tarayıcıda saklanır. */

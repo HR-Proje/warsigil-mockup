@@ -223,7 +223,7 @@
       return sleep(1000).then(function () { c.focus('kisla', false); return waitIdle(c); });
     },
     'zumrut-ocagi': function (c) { c.tap('ocak'); return waitIdle(c).then(function () { return sleep(250); }); },
-    'pazar': function (c) { c.tap('pazar'); return waitIdle(c).then(function () { return sleep(250); }); },
+    'pazar': function (c) { c.tap('pazar'); return waitIdle(c).then(function () { var t = new URLSearchParams(location.search).get('sekme'); if (t) c.ddPazar(t); return sleep(250); }); },
     'haklar-listesi': function (c) { c.h.toggleDD(); return sleep(200); },
     'sol-cekmece': function (c) { c.h.openDrawer(); return sleep(350); },
     'kilitli-yapi': function (c) {

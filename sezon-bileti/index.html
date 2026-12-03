@@ -48,10 +48,13 @@
 .sv:before{content:"";position:absolute;left:-6px;right:0;top:121px;height:6px;background:rgba(0,0,0,.6)}
 .sv.ok:before,.sv.ok .no{background:linear-gradient(180deg,#FFE9AE,#B98222);color:#2A1D06}
 .sv.bn .no{background:#4A1F2A;color:#FFB547}
-.alt{position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;gap:8px}
+.alt{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;gap:8px}
 .alt .ok1{width:38px;height:38px;border-radius:50%;font-size:14px}
-.alt .gn{margin-left:auto;width:170px;height:38px;font-size:13px;font-weight:800}
-.alt small{font-size:11px;font-weight:600;color:#A9B4D0}
+.kyn{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:#C9D1E6}
+.kyn b{font-size:11px;color:#F6D88E}
+.kyn div{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.kyn .btn{height:26px;padding:0 11px;font-size:12px;font-weight:800}
+.kyn .btn:after{content:"";position:absolute;left:0;right:0;top:-9px;bottom:-9px}
 .lst2{text-align:left}
 .lst2 div{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;margin-bottom:5px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:12px;font-weight:600}
 .lst2 b{color:#F6D88E}
@@ -78,7 +81,7 @@
   <section class="sag">
     <div class="bsl"><button class="btn b-emer" id="hepsi">Hepsini Topla</button><span>Seviye <b>18</b> / 50 · Bonus 0 / 10</span></div>
     <div class="yol"><div class="et"><div class="fr cz">Free</div><div class="pr cz">Premium<small id="prd">Kilitli</small></div></div><div class="kay" id="kay"><div class="sut" id="sut"></div></div></div>
-    <div class="alt"><button class="btn b-ghost ok1" id="geri" aria-label="Önceki seviyeler">◀</button><button class="btn b-ghost ok1" id="ileri" aria-label="Sonraki seviyeler">▶</button><small>Ödüller örnektir.</small><button class="btn b-gold gn" data-p="puan">Sezon puanı kazan</button></div>
+    <div class="alt"><button class="btn b-ghost ok1" id="geri" aria-label="Önceki seviyeler">◀</button><button class="btn b-ghost ok1" id="ileri" aria-label="Sonraki seviyeler">▶</button><div class="kyn"><b>Sezon Puanı kaynakları</b><div>Savaşlar ·<a class="btn b-ghost" href="../gorevler/?sekme=gunluk" style="text-decoration:none">Günlük görevler</a>· Görev Modu ·<a class="btn b-gold" href="../gorevler/?sekme=sezon" style="text-decoration:none">Sezon Görevleri</a></div></div></div>
   </section>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
 <script src="../assets/tuval/kabuk.js"></script>
@@ -122,8 +125,7 @@
   function pencere(p) {
     if (p === 'premium') WS.pencere('Premium Sezon Bileti', satir([['Premium yolu', 'Açılır'], ['Geçilen seviyelerin ödülleri', 'Geriye dönük'], ['Fiyat', '$9,99']]) + '<button class="btn b-emer ana" id="satin">Satın Al</button>', 420);
     else if (p === 'ayricalik') WS.pencere('Sezon Ayrıcalığı', satir([['Savaş tecrübesi', 'Ek kazanım'], ['Altın kazanımı', 'Ek kazanım'], ['Atlama', 'Günün ücretsiz hakkı']]) + '<div class="not">Premium ile etkinleşir.</div><button class="btn b-gold ana" id="pr2">Premium Aç</button>', 420);
-    else if (p === 'seviye') WS.pencere('Seviye Atla', satir([['Bedel', 'Seviye başına 150 Zümrüt'], ['Sınır', '50. seviyeye kadar'], ['Bonus seviyeleri', 'Atlanamaz']]) + '<button class="btn b-emer ana" id="atla">150 Zümrüt · Atla</button>', 420);
-    else WS.pencere('Sezon puanı kazan', satir([['Günlük görevler', '<a href="../gorevler/?sekme=gunluk" style="color:#F6D88E">Git</a>'], ['Hikâye savaşları', '<a href="../hikaye/" style="color:#F6D88E">Git</a>'], ['Arena savaşları', '<a href="../arena/" style="color:#F6D88E">Git</a>']]), 420);
+    else WS.pencere('Seviye Atla', satir([['Bedel', 'Seviye başına 150 Zümrüt'], ['Sınır', '50. seviyeye kadar'], ['Bonus seviyeleri', 'Atlanamaz']]) + '<button class="btn b-emer ana" id="atla">150 Zümrüt · Atla</button>', 420);
   }
   document.getElementById('oyun').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
