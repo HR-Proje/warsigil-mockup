@@ -17,7 +17,7 @@
 .sol>.eksik{width:152px;height:116px;flex:none}
 .sol h3{margin:0;font-size:14px;color:#F6D88E}
 .sol .sr{font-size:11px;font-weight:700;color:#FFB547}
-.sol .pu{width:100%;display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#C9D1E6}
+.sol .pu{width:100%;font-size:11px;font-weight:700;color:#C9D1E6;white-space:nowrap}
 .mb{width:100%;height:9px;border-radius:999px;background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px #6B4E1C;overflow:hidden}
 .mb i{display:block;height:100%;background:linear-gradient(180deg,#FFE9AE,#B98222)}
 .sol .btn{width:148px;height:32px;font-size:12.5px;font-weight:800;flex:none}
@@ -73,13 +73,13 @@
   <aside class="sol pnl2">
     <span class="eksik"><b>Görsel gerekli</b>Kart_Sezon1<br>152×116</span>
     <h3 class="cz">Sezon I</h3><div class="sr">Sezon sonuna 12 gün</div>
-    <div class="pu"><span>Sezon puanı</span><b>3.200 / 5.000</b></div><div class="mb"><i style="width:64%"></i></div>
+    <div class="pu" id="pu"></div><div class="mb"><i id="pc"></i></div>
     <button class="btn b-ghost b1" data-p="seviye">Seviye Atla</button>
     <button class="btn b-emer" data-p="premium" id="prb">Premium Aç</button>
     <button class="btn b-ghost" data-p="ayricalik">Sezon Ayrıcalığı</button>
   </aside>
   <section class="sag">
-    <div class="bsl"><button class="btn b-emer" id="hepsi">Hepsini Topla</button><span>Seviye <b>18</b> / 50 · Bonus 0 / 10</span></div>
+    <div class="bsl"><button class="btn b-emer" id="hepsi">Hepsini Topla</button><span id="bns"></span></div>
     <div class="yol"><div class="et"><div class="fr cz">Free</div><div class="pr cz">Premium<small id="prd">Kilitli</small></div></div><div class="kay" id="kay"><div class="sut" id="sut"></div></div></div>
     <div class="alt"><button class="btn b-ghost ok1" id="geri" aria-label="Önceki seviyeler">◀</button><button class="btn b-ghost ok1" id="ileri" aria-label="Sonraki seviyeler">▶</button><div class="kyn"><b>Sezon Puanı kaynakları</b><div>Savaşlar ·<a class="btn b-ghost" href="../gorevler/?sekme=gunluk" style="text-decoration:none">Günlük görevler</a>· Görev Modu ·<a class="btn b-gold" href="../gorevler/?sekme=sezon" style="text-decoration:none">Sezon Görevleri</a></div></div></div>
   </section>
@@ -89,10 +89,10 @@
 <script src="../assets/tuval/yardimci.js"></script>
 <script>
 (function () {
-  var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', SV = 18, premium = false, alindi = {};
+  var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', BILET = WS_ORNEK.bilet, SV = BILET.sv, premium = false, alindi = {};
   var FR = [[I + 'Cur_Altin.png', '10.000'], [I + 'Item_KucukKitap.png', '×3'], [I + 'Cur_Zumrut.png', '20'], [I + 'Item_OrtaKitap.png', '×1'], [O + 'paket_NormalPaket.webp', '×1']];
   var PR = [[I + 'Cur_Zumrut.png', '50'], [I + 'Cur_SezonJetonu.png', '2'], [I + 'Item_BuyukKitap.png', '×1'], [I + 'Item_FMateryal_Altin.png', '×2'], [O + 'paket_GumusPaket.webp', '×1']];
-  for (var i = 1; i <= 12; i++) alindi['fr' + i] = true;
+  for (var i = 1; i <= SV - 6; i++) alindi['fr' + i] = true;
   function odul(n, iz) {
     if (n > 50) return iz === 'fr' ? null : [I + 'Cur_SezonJetonu.png', '1'];
     if (n % 10 === 0) return iz === 'fr' ? [O + 'paket_GumusPaket.webp', '×1'] : [O + 'paket_SezonKarakterPaketi.webp', '×1'];
@@ -110,6 +110,9 @@
       h += '</div>';
     }
     $('sut').innerHTML = h;
+    /* çubuk yalnız bir sonraki seviyeyi gösterir (Bekleyen_Sistemler 10.2) */
+    $('pu').textContent = 'Seviye ' + SV + ' · ' + BILET.puan + '/100 Sezon Puanı'; $('pc').style.width = BILET.puan + '%';
+    $('bns').innerHTML = SV < 50 ? '' : 'Bonus <b>0</b>/10';
     $('hepsi').className = 'btn ' + (bekleyen().length ? 'b-emer' : 'b-off');
   }
   /* alınabilir bütün ödüller: geçilen seviyeler; Premium hattı yalnız açıksa */
@@ -133,13 +136,13 @@
     else if (b.id === 'hepsi') { var l = bekleyen(); l.forEach(function (k) { alindi[k] = true; }); ciz(); WS.toast(l.length ? l.length + ' ödül alındı' : 'Alınabilir ödül yok'); }
     else if (b.id === 'satin') { premium = true; $('prb').textContent = 'Premium Açık'; $('prd').textContent = 'Açık'; WS.kapa(); ciz(); WS.toast('Premium açıldı (örnek)'); }
     else if (b.id === 'pr2') pencere('premium');
-    else if (b.id === 'atla') { if (SV < 50) SV++; WS.kapa(); ciz(); WS.toast('Seviye ' + SV + ' (örnek)'); document.querySelector('.bsl span b').textContent = SV; }
+    else if (b.id === 'atla') { if (SV < 50) SV++; WS.kapa(); ciz(); WS.toast('Seviye ' + SV + ' (örnek)'); }
   });
   $('geri').addEventListener('click', function () { kay.scrollLeft -= 420; });
   $('ileri').addEventListener('click', function () { kay.scrollLeft += 420; });
   $('kapat').addEventListener('click', function () { location.href = wsDon(); });
   $('jt').textContent = WS_ORNEK.sezon;
-  ciz(); kay.scrollLeft = 11 * 84;
+  ciz(); kay.scrollLeft = (SV - 7) * 84;
 })();
 </script>
 </body>

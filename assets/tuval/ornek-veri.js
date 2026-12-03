@@ -23,7 +23,7 @@ window.WS_ORNEK = {
   otag: { normal: 3, altinp: 1, gumus: 12 },
   kilometre: 7,
   /* Sezon Bileti (örnek) */
-  bilet: { sv: 18, puan: 3200, toplam: 5000, gun: 12 }
+  bilet: { sv: 42, puan: 37, gun: 12 }
 };
 
 /* Çağrı Otağı stoğu (Bekleyen_Sistemler Bölüm 2): alınan paket açılmaz, stoğa girer; kısa bildirim + "Otağa Git". Yalnız bu tarayıcıda saklanır. */
