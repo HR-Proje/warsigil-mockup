@@ -51,9 +51,14 @@
 .ks .m{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .ks .il{font-size:10.5px;color:#A9B4D0}
 .ks .ag{flex:none;width:32px;text-align:right;font-weight:800;color:#F4ECD8}
-.sans{position:relative;height:19px;margin:3px 0 5px;border-radius:999px;background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px #6B4E1C;overflow:hidden;font-size:11.5px;font-weight:800;line-height:19px;text-align:center}
-.sans i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#43DDA0,#0A4A32)}
-.sans span{position:relative}
+.sans{display:flex;align-items:center;gap:6px;height:19px;margin:3px 0 5px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.dilim{flex:1;display:flex;gap:2px;height:19px;min-width:0}
+.dilim i{flex:1 1 0;min-width:0;overflow:hidden;border-radius:4px;background:rgba(0,0,0,.6);font-style:normal;font-size:10px;line-height:19px;text-align:center}
+.dilim .dolu{background:linear-gradient(180deg,#43DDA0,#0A4A32)}
+.dilim .bos{flex:0 0 18px;border:1px dashed #C9A04E;line-height:17px;color:#A9B4D0}
+.dilim .kal{box-shadow:inset 0 0 0 1px #6B4E1C}
+.yv1{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:800;line-height:12px;color:#8FE3BB}
+.yv1.sifir{color:#A9B4D0}
 .odl{display:flex;gap:5px}
 .odl>div{flex:1;padding:3px 2px 2px;border-radius:7px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.5);text-align:center;font-size:10.5px;font-weight:600;line-height:13px;color:#A9B4D0}
 .odl img{display:block;width:24px;height:22px;object-fit:contain;margin:0 auto}
@@ -96,7 +101,7 @@
 (function () {
   var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/';
   /* GDD 03 Bölüm 3. Mühürler örnekte Sv 1: Yol süre -%10, Ganimet şansı ×1,10, Kervan sabit ödül +%5. */
-  var MUHUR = [['yol', 'Yol', 'Görev süresi kısalır', 'süre -%10'], ['ganimet', 'Ganimet', 'Ganimet şansı artar', 'şans ×1,10'], ['kervan', 'Kervan', 'Sabit ödül artar', 'ödül +%5']];
+  var MUHUR = [['yol', 'Yol', 'Görev süresi kısalır', 'süre -%10'], ['ganimet', 'Ganimet', 'F-Materyali ganimet şansı artar', 'F-Mat. ×1,10'], ['kervan', 'Kervan', 'Sabit ödül artar', 'ödül +%5']];
   var YOL = 0.10, GANIMET = 1.10, KERVAN = 0.05, TABAN = 0.40;
   var SURE = {
     1: { kat: 'Kısa', muhur: 2, gan: 0, odul: [['Cur_Altin', 'Altın', 8000], ['Item_KucukKitap', 'Küçük Kitap', 1]] },
@@ -147,22 +152,28 @@
     var u = s.reduce(function (t, r) { return t + r.p; }, 0);
     return { satir: s, uyum: u, oran: TABAN + (1 - TABAN) * u / 100 };
   }
+  /* Komutan dilimi: sağlanan her koşulun puanı o koşula uyan komutanlara eşit bölünür; dilimlerin toplamı Uyum Oranı'dır. */
+  function katki(g, ek) {
+    var s = hesap(g, ek).satir;
+    return ek.map(function (c) { return g.k.reduce(function (t, k, i) { return uyar(k, c) && s[i].p ? t + s[i].p / ek.filter(function (x) { return uyar(k, x); }).length : t; }, 0); });
+  }
+  /* Ödül yuvarlama: Altın en yakın 10, diğerleri en yakın tam sayı; hiçbir ödül 1'in altına inmez. */
+  function yuvarla(ikon, v) { return Math.max(1, ikon === 'Cur_Altin' ? Math.round(v / 10) * 10 : Math.round(v)); }
   function sureYazi(dk) { var s = Math.floor(dk / 60), d = Math.round(dk % 60); return (s ? s + ' sa' : '') + (s && d ? ' ' : '') + (d ? d + ' dk' : ''); }
-  function miktar(v) { return v >= 100 ? WS.grp(v) : ondalik(v); }
 
   /* Görev kartının ve atama ekranının ortak bölümü: süre, koşullar, uyum, ödül önizlemesi, şanslar. */
   function bilgi(g, ek) {
     var h = hesap(g, ek), s = SURE[g.saat];
     return '<div class="sure"><span>Süre</span><s>' + g.saat + ' sa</s><b>' + sureYazi(g.saat * 60 * (1 - YOL)) + '</b><em>Yol Mührü -%' + YOL * 100 + '</em></div>' +
       h.satir.map(function (r) { return '<div class="ks ' + r.d + '"><i class="is"></i><span class="tur">' + r.tur + '</span><span class="m">' + r.m + '</span><span class="il">' + r.il + '</span><span class="ag">%' + r.w + '</span></div>'; }).join('') +
-      '<div class="sans"><i style="width:' + h.uyum + '%"></i><span>Uyum Oranı %' + h.uyum + '</span></div>' +
-      '<div class="odl">' + s.odul.map(function (o) { var tam = o[2] * (1 + KERVAN); return '<div><img src="' + I + o[0] + '.png" alt=""><b>' + miktar(tam * h.oran) + '</b>' + o[1] + '<br>tam ' + miktar(tam) + '</div>'; }).join('') + '</div>' +
+      '<div class="sans"><span>Uyum Oranı %' + h.uyum + '</span><div class="dilim">' + katki(g, ek).map(function (v) { return v ? '<i class="dolu" style="flex-grow:' + v + '">+' + ondalik(v) + '</i>' : '<i class="bos">0</i>'; }).join('') + (h.uyum < 100 ? '<i class="kal" style="flex-grow:' + (100 - h.uyum) + '"></i>' : '') + '</div></div>' +
+      '<div class="odl">' + s.odul.map(function (o) { var tam = o[2] * (1 + KERVAN); return '<div><img src="' + I + o[0] + '.png" alt=""><b>' + WS.grp(yuvarla(o[0], tam * h.oran)) + '</b>' + o[1] + '<br>tam ' + WS.grp(yuvarla(o[0], tam)) + '</div>'; }).join('') + '</div>' +
       '<div class="frm">Tam ödül × %' + Math.round(h.oran * 100) + ' (taban %40 + %60 × uyum %' + h.uyum + ') · Kervan Mührü +%' + KERVAN * 100 + '</div>' +
       '<div class="sns"><span>' + (s.gan ? 'Ganimet: Altın F-Materyali %' + ondalik(s.gan * h.uyum / 100 * GANIMET) : 'Ganimet: yalnız 24 saatlik görevde') + '</span><span>Sefer Mührü %' + ondalik(s.muhur * h.uyum / 100) + '</span></div>';
   }
-  function yuvalar(ek) {
-    var h = '<div class="yuva">';
-    for (var i = 0; i < 5; i++) h += ek[i] ? WS.kart(ek[i]) : '<span class="bs">+</span>';
+  function yuvalar(g, ek) {
+    var h = '<div class="yuva">', v = katki(g, ek);
+    for (var i = 0; i < 5; i++) h += ek[i] ? '<span class="yv1' + (v[i] ? '' : ' sifir') + '">' + WS.kart(ek[i]) + (v[i] ? '+%' + ondalik(v[i]) : '%0') + '</span>' : '<span class="bs">+</span>';
     return h + '</div>';
   }
   function kisiler(s) { return s.map(WS.komutan); }
@@ -188,7 +199,7 @@
       g.d === 'yolda' ? '<button class="btn b-off" style="width:100%">Kalan ' + g.kalan + '</button>' :
       bosSlot() < 0 ? '<button class="btn b-off" id="dolu" style="width:100%">Slot dolu</button>' : '<button class="btn b-emer" id="komutan" style="width:100%">Komutan Seç</button>';
     WS.pencere(g.ad + ' · ' + g.saat + ' sa', '<div class="gd"><div class="s"><div class="alt">' + g.alt + '</div>' + bilgi(g, kisiler(g.takim)) + '</div>' +
-      '<div class="y" style="width:170px"><div style="margin-bottom:5px">Komutanlar · 1–5</div>' + yuvalar(kisiler(g.takim)) + '<div style="margin:7px 0">Seferdeki komutan ödül toplanana kadar kullanılamaz.</div>' + dugme + '</div></div>', 660);
+      '<div class="y" style="width:170px"><div style="margin-bottom:5px">Komutanlar · 1–5</div>' + yuvalar(g, kisiler(g.takim)) + '<div style="margin:7px 0">Seferdeki komutan ödül toplanana kadar kullanılamaz.</div>' + dugme + '</div></div>', 660);
   }
   function ata() {
     var g = GOREV[sec], gorevde = [].concat.apply([], aktif().map(function (a) { return a.takim; }));
@@ -196,7 +207,7 @@
     var kadro = (window.WS_KOMUTAN || []).slice().sort(function (a, b) { return puan(b) - puan(a); });
     var eski = $('kad') ? $('kad').scrollLeft : 0;
     WS.pencere(g.ad + ' · ' + g.saat + ' sa', '<div class="gd"><div class="s">' + bilgi(g, kisiler(takim)) + '</div>' +
-      '<div class="y" style="width:320px"><div style="margin-bottom:5px">Komutanlar ' + takim.length + '/5 · en az 1</div>' + yuvalar(kisiler(takim)) +
+      '<div class="y" style="width:320px"><div style="margin-bottom:5px">Komutanlar ' + takim.length + '/5 · en az 1</div>' + yuvalar(g, kisiler(takim)) +
       '<div class="fl"><span>Filtre: Tümü</span><span>Sırala: Görev uyumu</span></div><div class="kad" id="kad"><div>' +
       kadro.map(function (c) { var h = WS.kart(c, { sec: takim.indexOf(c.s) >= 0 }); return gorevde.indexOf(c.s) >= 0 ? h.replace('class="kk', 'class="kk gorevde') : h; }).join('') +
       '</div></div><button class="btn ' + (takim.length ? 'b-gold' : 'b-off') + ' ana" id="basla" style="width:180px;margin-top:10px">Seferi Başlat</button></div></div>', 790);
@@ -230,7 +241,7 @@
     }
   });
   $('kapat').addEventListener('click', function () { location.href = wsDon(); });
-  WS.sefer = { gorev: GOREV, hesap: hesap, acik: ACIK };
+  WS.sefer = { gorev: GOREV, hesap: hesap, katki: katki, yuvarla: yuvarla, acik: ACIK };
   ciz(); alan.scrollTop = 90;
 })();
 </script>

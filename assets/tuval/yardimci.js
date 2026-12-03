@@ -11,8 +11,8 @@
     toast: function (m) { var t = $('toast'); t.textContent = m; t.classList.add('a'); clearTimeout(W.th); W.th = setTimeout(function () { t.classList.remove('a'); }, 2000); },
     pencere: function (baslik, govde, en) { $('moT').textContent = baslik; $('moB').innerHTML = govde; $('dlg').style.width = (en || 400) + 'px'; $('mo').classList.add('a'); },
     kapa: function () { $('mo').classList.remove('a'); },
-    /* ?sv= ana ekrandan gelen Komutan Seviyesi; yoksa örnek seviye 11 */
-    sv: +(new URLSearchParams(location.search).get('sv')) || 11,
+    /* Komutan Seviyesi: ?sv=, yoksa ana ekranda seçilen (ws_sv), o da yoksa örnek seviye 11 */
+    sv: +(new URLSearchParams(location.search).get('sv')) || (function () { try { return +localStorage.getItem('ws_sv'); } catch (e) { return 0; } })() || 11,
     surukle: function (el, eksen) {
       var d0 = null, st = { moved: false }, k = eksen === 'x' ? 'scrollLeft' : 'scrollTop';
       el.style.overflow = 'hidden'; el.style.touchAction = 'none';

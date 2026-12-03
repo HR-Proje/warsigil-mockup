@@ -58,17 +58,19 @@
 var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
 $('kapat').addEventListener('click', function () { location.href = wsDon(); });
 var M = [
-  { b: 'Sezon sonu ödülleri', t: 'Ödül', o: ['Cur_SezonJetonu', 'Cur_Altin'], g: 29, m: 'Sezon sonunda toplanmamış ödüller posta kutusuna gönderildi.' },
-  { b: 'Haftalık Arena lig ödülü', t: 'Ödül', o: ['Cur_ArenaJetonu', 'Cur_Altin'], g: 27, m: 'Haftalık Arena lig ödülün hazır.' },
-  { b: 'Bakım ve kutlama hediyesi', t: 'Duyuru', o: ['Cur_Zumrut'], g: 21, m: 'Bakım ve kutlama hediyesi posta kutuna ulaştı.' },
+  { b: 'Sezon sonu ödülleri', t: 'Ödül', o: [['Cur_SezonJetonu', 6], ['Cur_Altin', 10000]], g: 29, m: 'Sezon sonunda toplanmamış ödüller posta kutusuna gönderildi.' },
+  { b: 'Haftalık Arena lig ödülü', t: 'Ödül', o: [['Cur_ArenaJetonu', 250], ['Cur_Altin', 500]], g: 27, m: 'Haftalık Arena lig ödülün hazır.' },
+  { b: 'Bakım ve kutlama hediyesi', t: 'Duyuru', o: [['Cur_Zumrut', 20]], g: 21, m: 'Bakım ve kutlama hediyesi posta kutuna ulaştı.' },
   { b: 'Savaş alanından haberler', t: 'Duyuru', o: [], g: 14, m: 'Yeni duyuruları burada görüntüleyebilirsin.' },
-  { b: 'Kule ödülü', t: 'Ödül', o: ['Item_OrtaKitap'], g: 9, m: 'Medeniyet Kulesi ödülün burada.' }];
+  { b: 'Kule ödülü', t: 'Ödül', o: [['Item_OrtaKitap', 1]], g: 9, m: 'Medeniyet Kulesi ödülün burada.' }];
+var AD = { Cur_SezonJetonu: 'Sezon Jetonu', Cur_Altin: 'Altın', Cur_ArenaJetonu: 'Arena Jetonu', Cur_Zumrut: 'Zümrüt', Item_OrtaKitap: 'Orta Kitap' };
+function alindi(l) { var t = {}; l.forEach(function (m) { m.o.forEach(function (o) { t[o[0]] = (t[o[0]] || 0) + o[1]; }); }); return 'Alındı: ' + Object.keys(t).map(function (k) { return WS.grp(t[k]) + ' ' + AD[k]; }).join(' · '); }
 var F = ['Tümü', 'Ödüllü', 'Duyuru'], f = 'Tümü', sira = 'Tarihe Göre', yon = 1;
 function ciz() {
   $('us').innerHTML = F.map(function (x) { return '<button class="btn ' + (f === x ? 'b-gold' : 'b-ghost') + '" data-f="' + x + '">' + x + '</button>'; }).join('') + '<button class="btn b-ghost" data-sira="1" style="margin-left:14px">' + sira + '</button><button class="btn b-ghost" data-yon="1" aria-label="Sıralama yönü">' + (yon > 0 ? '↓' : '↑') + '</button><span class="soluk">Kapasite: ' + M.length + ' / 100</span>';
   var l = M.filter(function (m) { return f === 'Tümü' || (f === 'Ödüllü' ? m.o.length : m.t === 'Duyuru'); });
   l.sort(function (a, b) { return (sira === 'Tarihe Göre' ? b.g - a.g : a.g - b.g) * yon; });
-  $('lst').innerHTML = l.map(function (m) { var i = M.indexOf(m); return '<article class="pm pnl2" data-ac="' + i + '"><img src="' + I + 'Icon_Posta.png" alt=""><div class="ad">' + m.b + '<span>' + m.t + '</span></div><div class="od2">' + m.o.map(function (o) { return '<img src="' + I + o + '.png" alt="">'; }).join('') + '</div><div class="sr">' + m.g + ' gün</div><button class="btn kb ' + (m.o.length ? 'b-emer' : 'b-ghost') + '" ' + (m.o.length ? 'data-al' : 'data-ac') + '="' + i + '">' + (m.o.length ? 'Topla' : 'Aç') + '</button></article>'; }).join('') || '<div class="bos">Posta bulunmuyor</div>';
+  $('lst').innerHTML = l.map(function (m) { var i = M.indexOf(m); return '<article class="pm pnl2" data-ac="' + i + '"><img src="' + I + 'Icon_Posta.png" alt=""><div class="ad">' + m.b + '<span>' + m.t + '</span></div><div class="od2">' + m.o.map(function (o) { return '<img src="' + I + o[0] + '.png" alt="">'; }).join('') + '</div><div class="sr">' + m.g + ' gün</div><button class="btn kb ' + (m.o.length ? 'b-emer' : 'b-ghost') + '" ' + (m.o.length ? 'data-al' : 'data-ac') + '="' + i + '">' + (m.o.length ? 'Topla' : 'Aç') + '</button></article>'; }).join('') || '<div class="bos">Posta bulunmuyor</div>';
 }
 var s = WS.surukle($('lst'), 'y');
 oyun.addEventListener('click', function (e) {
@@ -77,9 +79,9 @@ oyun.addEventListener('click', function (e) {
   if (d.f) f = d.f;
   else if (d.sira) sira = sira === 'Tarihe Göre' ? 'Süreye Göre' : 'Tarihe Göre';
   else if (d.yon) yon = -yon;
-  else if (d.al) { M.splice(+d.al, 1); WS.toast('Ödül toplandı'); }
+  else if (d.al) { WS.toast(alindi(M.splice(+d.al, 1))); }
   else if (d.ac) { var m = M[+d.ac]; return WS.pencere(m.b, '<div class="not" style="font-size:13px">' + m.m + '</div>'); }
-  else { var n = M.length; M = M.filter(function (m) { return !m.o.length; }); WS.toast(n === M.length ? 'Toplanacak ödül yok' : 'Ödüller toplandı'); }
+  else { var odullu = M.filter(function (m) { return m.o.length; }); M = M.filter(function (m) { return !m.o.length; }); WS.toast(odullu.length ? alindi(odullu) : 'Toplanacak ödül yok'); }
   ciz();
 });
 ciz();

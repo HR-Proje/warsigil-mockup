@@ -21,20 +21,21 @@
 .mk.sec .art{left:3px;top:29px}
 .art>img.g{position:absolute;inset:0;width:100%;height:100%;display:block}
 .art .eksik{position:absolute;inset:0}
-.amb{position:absolute;left:50%;top:158px;width:62px;height:62px;margin-left:-31px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 50% 18%,#33467A 0%,#18223F 55%,#0A1022 100%);box-shadow:inset 0 0 0 1.5px #EAD29A,0 3px 10px rgba(0,0,0,.7)}
+.amb{position:absolute;left:50%;top:130px;width:62px;height:62px;margin-left:-31px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 50% 18%,#33467A 0%,#18223F 55%,#0A1022 100%);box-shadow:inset 0 0 0 1.5px #EAD29A,0 3px 10px rgba(0,0,0,.7)}
 .amb img{width:42px;height:42px;object-fit:contain}
 .rut{position:absolute;left:0;right:0;top:20px;text-align:center}
 .rut img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 4px 8px #000)}
 .rut b{display:block;font-size:15px;font-weight:900;color:#F6D88E}
-.alt{position:absolute;left:6px;right:6px;top:140px;display:flex;flex-direction:column;gap:5px}
+.alt{position:absolute;left:6px;right:6px;top:139px;display:flex;flex-direction:column;gap:5px}
 .alt span{height:24px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(6,10,22,.85);box-shadow:inset 0 0 0 1px #C9A04E;font-size:11px;font-weight:700}
-.olay{position:absolute;left:4px;right:4px;bottom:4px;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:7px;background:linear-gradient(180deg,#C8762F,#7A3A12);font-size:11px;font-weight:800;line-height:1.2;color:#FFF3E0}
+.durum{position:absolute;left:4px;right:4px;top:200px;height:34px}
+.olay{height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:7px;background:linear-gradient(180deg,#C8762F,#7A3A12);font-size:11px;font-weight:800;line-height:1.2;color:#FFF3E0}
 .bilgi{position:absolute;left:6px;right:6px;top:272px;bottom:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-top:1px solid rgba(201,160,78,.35);font-size:11px;font-weight:600;color:#C9D1E6;line-height:1.15}
 .bilgi b{color:#FFB547;font-size:11.5px}
 .bilgi .dy{color:#F6D88E;font-size:11.5px;font-weight:700}
 .mk.lk .art>img.g,.mk.lk .amb{filter:grayscale(1) brightness(.5)}
 .mk.lk h3{color:#8C96B4}
-.kil{position:absolute;left:0;right:0;top:70px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#F4ECD8}
+.kil{position:absolute;left:0;right:0;top:44px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#F4ECD8}
 .kil i{position:relative;width:46px;height:46px;border-radius:50%;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E}
 .kil i:before{content:"";position:absolute;left:15px;top:10px;width:12px;height:12px;border:2.5px solid #F6D88E;border-bottom:0;border-radius:8px 8px 0 0}
 .kil i:after{content:"";position:absolute;left:12px;top:21px;width:22px;height:15px;border-radius:3px;background:#F6D88E}
@@ -73,7 +74,7 @@
     { ad: 'Arena', art: 'mod_arena', href: '../arena/' + SV, sv: 8, nok: arena < 5, arena: true, alt: '<b>Zafer Puanı 1.240</b><span>Lig sonu ' + ligKalan() + '</span>', bilgi: 'Zafer Zinciri ve Sıralama Arenası; haftalık lig ödülü Arena Jetonu ve Madalya.' },
     { ad: 'Kuşatma', art: 'mod_kusatma', amb: 'Icon_Kusatma', href: '../kusatma/' + SV, sv: 6, olay: 'Fetih Yarışı · 2g 14sa ›', alt: '<span>Boss saldırıları</span>', bilgi: 'Boss’a haftalık saldırılar; geçilen hasar eşikleri sandık verir.' },
     { ad: 'Medeniyet Kulesi', art: 'mod_kule', amb: 'Icon_Kule', href: '../medeniyet-kulesi/', bilgi: 'Kat kat ilerlenen kule; boss katları ve kat ödülleri.' },
-    { ad: 'Görev Modu', art: 'mod_gorev', amb: 'Icon_Sefer', href: '../gorev-modu/', olay: 'Görev Modu Yarışı ›', bilgi: '1, 4, 8 ve 24 saatlik görevler; dönüşte ödül toplanır.' }
+    { ad: 'Görev Modu', art: 'mod_gorev', amb: 'Icon_Sefer', href: '../gorev-modu/' + SV, olay: 'Görev Modu Yarışı ›', bilgi: '1, 4, 8 ve 24 saatlik görevler; dönüşte ödül toplanır.' }
   ];
   $('in').innerHTML = K.map(function (k, i) {
     var kilit = k.sv && sv < k.sv, h = '<article class="mk' + (k.sec ? ' sec' : '') + (kilit ? ' lk' : '') + '" data-i="' + i + '">';
@@ -81,7 +82,7 @@
     if (kilit) h += '<div class="kil"><i></i><span>Seviye ' + k.sv + '</span></div>';
     else if (k.arena) h += '<div class="rut"><img src="../assets/oyun/rutbe_05.webp" alt=""><b class="cz">Yüzbaşı II</b></div><div class="alt"><span>Zafer Zinciri</span><span>Sıralama Arenası</span></div>';
     if (k.amb && !k.arena) h += '<div class="amb"><img src="../assets/ikon/' + k.amb + '.png" alt=""></div>';
-    if (k.olay && !kilit) h += '<div class="olay">' + k.olay + '</div>';
+    h += '<div class="durum">' + (k.olay && !kilit ? '<div class="olay">' + k.olay + '</div>' : '') + '</div>';
     h += '</div>' + (k.nok && !kilit ? '<span class="nok" aria-label="Bekleyen iş"></span>' : '');
     h += '<div class="bilgi">' + (!kilit && k.alt ? k.alt : '<span class="dy">ⓘ Detaylar</span>') + '</div></article>';
     return h;

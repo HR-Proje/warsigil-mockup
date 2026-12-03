@@ -19,37 +19,58 @@
 .ic{position:absolute;left:164px;right:8px;top:52px;height:330px}
 .sk{display:flex;gap:6px;height:30px;margin-bottom:6px}
 .sk .btn{flex:1;height:30px;font-size:12px;font-weight:800}
-.gr{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,144px);gap:6px}
 .kt{position:relative;display:flex;flex-direction:column;overflow:hidden}
 .kt.pnl2{position:relative}
 .kt h3{margin:0;height:25px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:#F6D88E;background:rgba(6,10,22,.55);border-bottom:1px solid #6B4E1C;border-radius:9px 9px 0 0;white-space:nowrap}
+.kt{cursor:pointer;flex:none}
 .kt .gv{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:6px;background:radial-gradient(ellipse at 50% 60%,rgba(255,200,100,.2),rgba(255,200,100,0) 65%)}
-.kt .gv img{width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
-.kt .al{height:38px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px;border-top:1px solid rgba(201,160,78,.35);font-size:11.5px;font-weight:700;color:#C9D1E6}
-.kt .al .btn{height:28px;min-width:84px;padding:0 12px;font-size:12px;font-weight:800;gap:4px;white-space:nowrap}
-.kt .al .btn img{width:15px;height:15px;object-fit:contain}
+.kt .gv img{width:130px;height:130px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.kt .al{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;border-top:1px solid rgba(201,160,78,.35);font-size:11.5px;font-weight:700;color:#C9D1E6;text-align:center}
+.btn img{width:15px;height:15px;object-fit:contain;margin-right:3px}
+.kt .al .btn{height:28px;min-width:96px;padding:0 12px;font-size:12px;font-weight:800;white-space:nowrap;flex:none}
 .yat{height:294px;cursor:grab}
 .yat>div{display:flex;gap:6px;width:max-content;height:100%}
-.gp{width:132px;height:294px}
-.gp .gv{flex-direction:column;gap:8px}
-.gp .gv b{font-size:13px;color:#F4ECD8}
-.gp .al{height:44px;justify-content:center}
+.uk{width:188px;height:294px}
+.uk .eksik.bg1{width:170px;height:170px}
+.gp{width:150px;height:294px}
+.gp h3{font-size:11.5px}
+.gp .gv{flex-direction:column;gap:5px;font-size:11px;font-weight:600;color:#C9D1E6}
+.gp .gv img{width:74px;height:74px}
+.gp .gv b{font-size:12.5px;color:#F4ECD8}
+.gp .gv small{font-size:10.5px;color:#FFB547}
+.gp .eksik.bg2{width:110px;height:90px;font-size:9px}
+.gp.kl{filter:grayscale(.85) brightness(.75)}
+.ps{display:flex;gap:6px;height:94px;margin-bottom:6px}
+.ps>b{flex:none;width:58px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#F6D88E;line-height:1.2}
+.yat2{flex:1;min-width:0;height:94px;cursor:grab}
+.yat2>div{display:flex;gap:6px;width:max-content;height:100%}
+.pk{width:116px;height:94px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 4px 4px;cursor:pointer}
+.pk.pnl2{position:relative}
+.pk h4{margin:0;height:17px;display:flex;align-items:center;gap:3px;font-size:13px;font-weight:800}
+.pk h4 img{width:15px;height:15px;object-fit:contain}
+.pg{position:relative;height:42px;width:96px;display:flex;align-items:center;justify-content:center}
+.pg>img{width:42px;height:42px;object-fit:contain}
+.pg .eksik{width:96px;height:42px;gap:0;font-size:8.5px;line-height:1.2}.pg .eksik b{font-size:8.5px}
+.pg em{position:absolute;right:-8px;top:-4px;padding:1px 5px;border-radius:999px;background:linear-gradient(180deg,#EE5263,#6A0E1B);box-shadow:inset 0 0 0 1px #EAD29A;font-style:normal;font-size:9.5px;font-weight:800;white-space:nowrap}
+.pk>.btn{height:24px;width:100px;font-size:12px;font-weight:800;flex:none}
 .iki{display:flex;flex-direction:column;gap:8px}
-.uc{position:relative;height:143px;display:flex;align-items:center;gap:18px;padding:0 20px}
+.uc{position:relative;height:143px;display:flex;align-items:center;gap:18px;padding:0 20px;cursor:pointer}
 .uc.pnl2{position:relative}
 .uc img{width:104px;height:104px;object-fit:contain}
 .uc>div{flex:1;font-size:12px;font-weight:600;color:#C9D1E6}
 .uc>div b{display:block;font-size:15px;color:#F6D88E;margin-bottom:4px}
 .uc .btn{width:120px;height:36px;font-size:13px;font-weight:800}
-.bs{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,144px);gap:6px}
-.bs .kt .gv img{width:52px;height:52px}
-.bs .al{justify-content:center}
-.bs .al .btn{min-width:90px}
-.bs .eksik{width:62px;height:56px;font-size:8.5px;line-height:1.15}
-.dt{display:flex;gap:16px;align-items:center;text-align:left}
-.dt>img{width:132px;height:132px;object-fit:contain;flex:none}
-.dt .od{justify-content:flex-start;gap:6px}
-.dt .od>div{width:74px}
+.dt{display:flex;gap:14px;align-items:center;text-align:left}
+.dt>img{width:120px;height:120px;object-fit:contain;flex:none}
+.dt>.eksik{width:120px;height:120px;flex:none}
+.dg{flex:1;min-width:0}
+.bsk{margin-bottom:5px;font-size:11.5px;font-weight:700;color:#F6D88E}
+.lst2 div{display:flex;justify-content:space-between;gap:10px;padding:5px 10px;margin-bottom:4px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:12px;font-weight:600}
+.lst2 b{color:#F6D88E;white-space:nowrap}
+.sd{height:190px;cursor:grab}
+.gerek{padding:26px 12px;border:1px dashed #C9A04E;border-radius:8px;text-align:center;font-size:12px;font-weight:600;color:#C9D1E6}
+.gerek b{display:block;font-size:14px;color:#F6D88E;margin-bottom:4px}
+.dlg .sir .btn{height:34px;min-width:130px;padding:0 16px;font-size:13px;font-weight:800}
 </style>
 </head>
 <body>
@@ -76,49 +97,116 @@
     ay: I + 'Icon_AylikKart.png', gun: I + 'Icon_GunlukGiris.png', ozel: I + 'Icon_SinirliTeklif.png', hed: I + 'Icon_YeniKomutan.png',
     z: I + 'Cur_Zumrut.png', j: I + 'Cur_SezonJetonu.png', a: I + 'Cur_Altin.png', s1: I + 'Icon_Sandik.png', s2: O + 'sandik_arakat.webp', s3: O + 'sandik_buyuk.webp'
   };
-  /* [ad, görsel, alt yazı, düğme, düğme türü] */
-  var KART = {
-    'Önerilen': [['Gelişim Paketi', P.gel, 'Tek seferlik', 'Aç', 'b-gold'], ['Aylık Kart', P.ay, '30 gün', 'Satın Al', 'b-gold'], ['Başlangıç Paketi', P.gel, 'Tek seferlik', '$2.99', 'b-gold'], ['Normal Paket', P.nor, 'Komutan', '100', 'z'], ['Günlük Teklif', P.gun, 'Günlük', 'Aç', 'b-ghost'], ['Özel Teklif', P.ozel, 'Süreli', 'Aç', 'b-ghost']],
-    'Özel Teklifler': [['Özel Teklif', P.ozel, 'Süreli', 'Aç', 'b-gold'], ['Sezon Karakter Paketi', P.sez, 'Sezon', 'Aç', 'b-ghost'], ['Sezon Ekipman Paketi', P.ekp, 'Sezon', 'Aç', 'b-ghost'], ['Gümüş Paket', P.gum, 'Komutan', 'Aç', 'b-ghost'], ['Başlangıç Paketi', P.gel, 'Tek seferlik', '$2.99', 'b-gold'], ['Aylık Kart', P.ay, '30 gün', 'Satın Al', 'b-gold']],
-    'Kart Paketleri': [['Normal Paket', P.nor, 'Komutan', '100', 'z'], ['Gümüş Paket', P.gum, 'Komutan', 'Aç', 'b-ghost'], ['Altın Komutan Paketi', P.alt, 'Komutan', 'Aç', 'b-ghost'], ['Elite İmparator Paketi', P.imp, 'Komutan', 'Aç', 'b-ghost'], ['Sezon Karakter Paketi', P.sez, 'Sezon', 'Aç', 'b-ghost'], ['Başlangıç Paketi', P.gel, 'Tek seferlik', '$2.99', 'b-gold']],
-    'Para Birimleri': [['Zümrüt', P.z, 'Paket', 'Satın Al', 'b-gold'], ['Sezon Jetonu', P.j, 'Paket', 'Satın Al', 'b-gold'], ['Zümrüt Sandığı', P.z, 'Paket', 'Satın Al', 'b-gold'], ['Altın Kesesi', P.a, '30.000 Altın', '60', 'z'], ['Altın Sandığı', P.s2, '160.000 Altın', '300', 'z'], ['Hazine Sandığı', P.s3, '1.100.000 Altın', '2.000', 'z']],
-    'Günlük': [['Günlük Hediye', P.gun, 'Günlük', 'Ücretsiz', 'b-emer'], ['Altın Kesesi', P.a, '30.000 Altın', '50', 'z'], ['Dönen Teklif', P.s1, 'Günlük', 'Aç', 'b-ghost'], ['Kitap Rafı', I + 'Item_OrtaKitap.png', 'Günlük', '40', 'z'], ['F-Materyali', I + 'Item_FMateryal_Altin.png', 'Günlük', '120', 'z'], ['Sezon Jetonu', P.j, 'Günlük', '80', 'z']]
+  /* İçerikler GDD 03 Bölüm 7. satir: içerik ya da oran · not · dugme: [tür, yazı] (z Zümrüt, a Altın, j Sezon Jetonu, g gerçek para) */
+  var U = {
+    normal: { ad: 'Normal Paket', g: P.nor, alt: 'Komutan', satir: [['Gümüş', '%80'], ['Altın', '%18'], ['İmparator', '%2']], not: '10’lu açmada en az 1 Altın veya üstü komutan garanti.', dugme: [['z', '100'], ['z', '900', '10’lu']], paket: 1 },
+    gumus: { ad: 'Gümüş Paket', g: P.gum, alt: 'Komutan', satir: [['Bronz', '%65'], ['Gümüş', '%35']], not: '10’lu açmada en az 1 Gümüş komutan garanti.', dugme: [['a', '20.000'], ['a', '180.000', '10’lu']], paket: 1 },
+    altinp: { ad: 'Altın Komutan Paketi', g: P.alt, alt: 'Haftada 1', satir: [['Altın', '%100']], not: 'Haftada 1 kez alınır.', dugme: [['z', '150']], paket: 1 },
+    elite: { ad: 'Elite İmparator Paketi', g: P.imp, alt: 'Komutan', satir: [['Gümüş', '%52'], ['Altın', '%38'], ['İmparator', '%10']], not: '10’lu açmada en az 1 Altın veya üstü. Art arda 50 çekilişte İmparator garanti.', dugme: [['z', '300'], ['z', '2.700', '10’lu']], paket: 1 },
+    sezon: { ad: 'Sezon Karakter Paketi', g: P.sez, alt: 'Sezon', satir: [['Gümüş', '%45'], ['Altın', '%35'], ['İmparator (genel havuz)', '%13'], ['Sezonun komutanı', '%7']], not: 'Sezon komutanı 5., 15., 25. … çekilişte garanti. 10’lu indirimsizdir.', dugme: [['j', '15'], ['j', '150', '10’lu']], paket: 1 },
+    baslangic: { ad: 'Başlangıç Paketi', g: P.gel, alt: 'Tek seferlik', satir: [['Zümrüt', '600'], ['Altın Komutan Paketi', '1'], ['Altın', '100.000']], not: 'Hesap başına bir kez, ilk 14 gün içinde.', dugme: [['g', '$2,99']] },
+    aylik: { ad: 'Aylık Kart', g: P.ay, alt: '30 gün', satir: [['Satın alınca anında', '300 Zümrüt'], ['Kart süresince her gün', '50 Zümrüt · 25.000 Altın'], ['30 günün toplamı', '1.800 Zümrüt · 750.000 Altın'], ['Süre', '30 gün · en çok 90 gün birikir']], not: 'Toplanmayan günlük ödül yanar. Otomatik yenilenmez.', dugme: [['g', '$4,99']] },
+    kule50: { ad: 'Kule Kat 50 Paketi', g: P.ozel, alt: '24 saat', satir: [['Zümrüt', '1.000'], ['Altın Komutan Paketi', '1'], ['Büyük Tecrübe Kitabı', '2'], ['Altın', '150.000']], not: 'Kule’de 50. kata ilk ulaşımda 24 saat açılır; bir kez alınır.', dugme: [['g', '$4,99']] },
+    ekipman: { ad: 'Sezon Ekipman Paketi', g: P.ekp, alt: 'Sezon', dugme: [['x', 'İncele']] },
+    gunteklif: { ad: 'Günlük Teklif', g: P.gun, alt: 'Günlük 3 teklif', satir: [['Günlük Hediye (ücretsiz)', '10.000 Altın veya 5 Zümrüt'], ['Altın Kesesi · 50 Zümrüt', '60.000 Altın'], ['Dönen teklif', 'Komutan XP veya Gümüş Paket']], not: 'Her gün gece yarısı yenilenir; her biri günde bir kez.', dugme: [['x', 'İncele']] },
+    hediye: { ad: 'Günlük Hediye', g: P.gun, alt: 'Günde 1', satir: [['Gün aşırı dönüşümlü', '10.000 Altın veya 5 Zümrüt']], not: 'Günde bir kez alınır.', dugme: [['f', 'Ücretsiz']] },
+    kese: { ad: 'Altın Kesesi', g: P.a, alt: '60.000 Altın', satir: [['Altın', '60.000']], not: 'Günlük teklif: günde bir kez.', dugme: [['z', '50']] },
+    donen: { ad: 'Dönen Teklif', g: P.s1, alt: 'Günlük', satir: [['Bugünün ürünü', 'Komutan XP veya Gümüş Paket'], ['Miktar ve fiyat', 'İçerik gerekli']], not: 'Ürün her gün döner.', dugme: [['x', 'İncele']] },
+    kitap: { ad: 'Kitap Rafı', g: I + 'Item_OrtaKitap.png', alt: 'Günlük', dugme: [['z', '40']] },
+    fmat: { ad: 'F-Materyali', g: I + 'Item_FMateryal_Altin.png', alt: 'Günlük', dugme: [['z', '120']] },
+    gjeton: { ad: 'Sezon Jetonu', g: P.j, alt: 'Günlük', dugme: [['z', '80']] },
+    komutanh: { ad: 'Günlük Komutan Hediyesi', g: P.hed, alt: 'Günde 1 · gece yarısı UTC', satir: [['Bronz', '%75'], ['Gümüş', '%25']], not: '1 rastgele komutan; sahip olunan komutan kopya olarak işlenir.', dugme: [['f', 'Ücretsiz Aç']] },
+    haftalik: { ad: 'Haftalık Ücretsiz Paket', g: P.nor, alt: 'Haftada 1 · Pazartesi 00:00 UTC', satir: [['Gümüş', '%80'], ['Altın', '%20']], not: '1 rastgele komutan; sahip olunan komutan kopya olarak işlenir.', dugme: [['f', 'Ücretsiz Aç']] },
+    gizemli: { ad: 'Gizemli Paket', g: O + 'icon_gizemlipaket.webp', alt: '10. basamak', satir: [['Gümüş', '%80'], ['Altın', '%18'], ['İmparator', '%2']], not: '1 Normal Paket çekilişi. Merdiven gece yarısı UTC’de sıfırlanır.', dugme: [['x', 'Kapat']] }
   };
-  var bolum = 'genel', sekme = 'Önerilen', alindi = {};
-  function dugme(k) {
-    var z = k[4] === 'z';
-    return '<button class="btn ' + (z ? 'b-emer' : k[4]) + '" data-ac="' + k[0] + '" data-g="' + k[1] + '">' + (z ? '<img src="' + P.z + '" alt="Zümrüt">' : '') + k[3] + '</button>';
+  var KART = {
+    'Önerilen': ['gelisim', 'aylik', 'baslangic', 'normal', 'gunteklif', 'kule50'],
+    'Özel Teklifler': ['kule50', 'sezon', 'ekipman', 'gumus', 'baslangic', 'aylik'],
+    'Kart Paketleri': ['normal', 'gumus', 'altinp', 'elite', 'sezon', 'baslangic'],
+    'Günlük': ['hediye', 'kese', 'donen', 'kitap', 'fmat', 'gjeton']
+  };
+  /* Para Birimleri: Zümrüt ve Sezon Jetonu kademeleri TASLAK (Bekleyen_Sistemler); Altın GDD 03. [miktar, fiyat, bonus, görsel] */
+  var PARA = [
+    ['Zümrüt', 'z', 'g', [['130', '$0,99'], ['275', '$1,99'], ['720', '$4,99'], ['1.500', '$9,99'], ['3.900', '$24,99'], ['8.000', '$49,99'], ['17.000', '$99,99']]],
+    ['Sezon Jetonu', 'j', 'g', [['20', '$1,99'], ['50', '$4,99'], ['100', '$9,99', 5], ['250', '$24,99', 20], ['500', '$49,99', 60]]],
+    ['Altın', 'a', 'z', [['30.000', '60', 0, 'Altın Kesesi', P.a], ['160.000', '300', 0, 'Altın Sandığı', P.s2], ['1.100.000', '2.000', 0, 'Hazine Sandığı', P.s3]]]
+  ];
+  /* Gelişim Paketleri (GDD 03) */
+  var ARALIK = [[1, 10], [11, 20], [21, 30], [31, 35], [36, 40], [41, 45], [46, 50], [51, 55], [56, 60]];
+  var GEL = {
+    z: { ad: 'Zümrüt', sb: [150, 300, 500, 1050, 1100, 1150, 1200, 1250, 1300], usd: ['$1,99', '$3,99', '$5,99', '$5,99', '$5,99', '$5,99', '$5,99', '$5,99', '$5,99'] },
+    j: { ad: 'Sezon Jetonu', sb: [12, 25, 40, 84, 88, 92, 96, 100, 110], usd: ['$4,99', '$9,99', '$14,99', '$14,99', '$14,99', '$14,99', '$14,99', '$14,99', '$14,99'], zf: ['750', '1.500', '2.250', '2.250', '2.250', '2.250', '2.250', '2.250', '2.250'] }
+  };
+  var bolum = 'genel', sekme = 'Önerilen', alindi = {}, suruk = [];
+  var SIM = { z: [P.z, 'Zümrüt'], a: [P.a, 'Altın'], j: [P.j, 'Sezon Jetonu'] };
+  function eksik(ad, olcu, cls) { return '<span class="eksik ' + (cls || '') + '"><b>Görsel gerekli</b>' + ad + '<br>' + olcu + '</span>'; }
+  function fiyat(d, ek) {
+    var s = SIM[d[0]];
+    return '<button class="btn ' + (d[0] === 'g' ? 'b-gold' : d[0] === 'x' ? 'b-ghost' : 'b-emer') + '"' + (ek || '') + '>' + (d[2] ? d[2] + ' · ' : '') + (s ? '<img src="' + s[0] + '" alt="' + s[1] + '">' : '') + d[1] + '</button>';
   }
-  function kart(k) { return '<article class="kt pnl2"><h3>' + k[0] + '</h3><div class="gv"><img src="' + k[1] + '" alt=""></div><div class="al"><span>' + k[2] + '</span>' + dugme(k) + '</div></article>'; }
+  function toplam(t, i) { return WS.grp(GEL[t].sb[i] * (ARALIK[i][1] - ARALIK[i][0] + 1)); }
+  function kart(k) {
+    if (k === 'gelisim') return '<article class="kt pnl2 uk" data-gel="z0"><h3>Gelişim Paketi</h3><div class="gv">' + eksik('Shop_Gelisim_Zumrut', '170×170', 'bg1') + '</div><div class="al"><span>Seviyeyle ' + toplam('z', 0) + ' Zümrüt</span>' + fiyat(['g', GEL.z.usd[0]]) + '</div></article>';
+    var u = U[k];
+    return '<article class="kt pnl2 uk" data-u="' + k + '"><h3>' + u.ad + '</h3><div class="gv"><img src="' + u.g + '" alt=""></div><div class="al"><span>' + u.alt + '</span>' + fiyat(u.dugme[0]) + '</div></article>';
+  }
+  function paraSira(s, n) {
+    return '<div class="ps"><b>' + s[0] + '</b><div class="yat2" data-y><div>' + s[3].map(function (x, i) {
+      var ad = x[3] || s[0], gorsel = x[4] ? '<img src="' + x[4] + '" alt="">' : eksik('Shop_' + (s[1] === 'z' ? 'Zumrut_' : 'Jeton_') + (i + 1), '96×42');
+      return '<article class="pk pnl2" data-pa="' + n + '_' + i + '"><h4><img src="' + SIM[s[1]][0] + '" alt="' + s[0] + '">' + x[0] + '</h4><div class="pg">' + gorsel + (x[2] ? '<em>+' + x[2] + ' Bonus</em>' : '') + '</div>' + fiyat([s[2], x[1]]) + '</article>';
+    }).join('') + '</div></div></div>';
+  }
+  function gelKart(t, i) {
+    var g = GEL[t], r = ARALIK[i], kilit = i > 0;
+    return '<article class="kt pnl2 gp' + (kilit ? ' kl' : '') + '" data-gel="' + t + i + '"><h3>' + toplam(t, i) + ' ' + g.ad + '</h3><div class="gv">' + eksik('Shop_Gelisim_' + (t === 'z' ? 'Zumrut' : 'Jeton'), '110×90', 'bg2') + '<b>Paket ' + (i + 1) + ' · Sv ' + r[0] + '–' + r[1] + '</b><span>Seviye başına ' + WS.grp(g.sb[i]) + '</span>' + (kilit ? '<small>Önce Paket ' + i + ' alınmalı</small>' : '') + '</div><div class="al">' + fiyat(['g', g.usd[i]]) + (g.zf ? fiyat(['z', g.zf[i]]) : '') + '</div></article>';
+  }
   function ciz() {
     $('ray').innerHTML = BOLUM.map(function (b) { return '<button class="btn ' + (bolum === b[0] ? 'b-gold' : 'b-ghost') + '" data-b="' + b[0] + '">' + b[1] + (b[0] === 'ucretsiz' ? '<i></i>' : '') + '</button>'; }).join('');
     $('sk').innerHTML = SEKME[bolum].map(function (s) { return '<button class="btn ' + (sekme === s ? 'b-gold' : 'b-ghost') + '" data-s="' + s + '">' + s + '</button>'; }).join('');
     var h = '';
-    if (bolum === 'genel') h = '<div class="gr">' + KART[sekme].map(kart).join('') + '</div>';
-    else if (bolum === 'gelisim') {
-      var z = sekme === 'Zümrüt Paketleri', ar = ['1–10', '11–20', '21–30', '31–35', '36–40', '41–45', '46–50', '51–55', '56–60'], f = z ? ['$1.99', '$3.99', '$5.99', '$5.99', '$5.99', '$5.99', '$5.99', '$5.99', '$5.99'] : ['$4.99', '$9.99', '$14.99', '$14.99', '$14.99', '$14.99', '$14.99', '$14.99', '$14.99'];
-      h = '<div class="yat" id="yat"><div>' + ar.map(function (r, i) { return '<article class="kt pnl2 gp"><h3>Paket ' + (i + 1) + '</h3><div class="gv"><img src="' + (z ? P.z : P.j) + '" alt=""><b>Seviye ' + r + '</b></div><div class="al"><button class="btn b-gold" data-ac="Gelişim Paketi ' + (i + 1) + '" data-g="' + (z ? P.z : P.j) + '">' + f[i] + '</button></div></article>'; }).join('') + '</div></div>';
-    } else if (sekme === 'Ücretsiz Paketler') {
-      h = '<div class="iki">' + [['Günlük Komutan Hediyesi', P.hed, 'Her gün bir kez'], ['Haftalık Ücretsiz Paket', P.nor, 'Haftada bir kez']].map(function (x) { return '<div class="uc pnl2"><img src="' + x[1] + '" alt=""><div><b>' + x[0] + '</b>' + x[2] + '</div><button class="btn ' + (alindi[x[0]] ? 'b-off' : 'b-emer') + '" data-al="' + x[0] + '">' + (alindi[x[0]] ? 'Alındı' : 'Ücretsiz Aç') + '</button></div>'; }).join('') + '</div>';
+    if (sekme === 'Para Birimleri') h = PARA.map(paraSira).join('');
+    else if (bolum === 'genel') h = '<div class="yat" data-y><div>' + KART[sekme].map(kart).join('') + '</div></div>';
+    else if (bolum === 'gelisim') h = '<div class="yat" data-y><div>' + ARALIK.map(function (_, i) { return gelKart(sekme === 'Zümrüt Paketleri' ? 'z' : 'j', i); }).join('') + '</div></div>';
+    else if (sekme === 'Ücretsiz Paketler') {
+      h = '<div class="iki">' + ['komutanh', 'haftalik'].map(function (k) { var u = U[k]; return '<div class="uc pnl2" data-u="' + k + '"><img src="' + u.g + '" alt=""><div><b>' + u.ad + '</b>' + u.alt + '</div><button class="btn ' + (alindi[k] ? 'b-off' : 'b-emer') + '" data-al="' + k + '">' + (alindi[k] ? 'Alındı' : 'Ücretsiz Aç') + '</button></div>'; }).join('') + '</div>';
     } else {
       var n = 0; while (alindi['Basamak ' + (n + 1)]) n++;
-      h = '<div class="bs">' + Array.apply(null, Array(10)).map(function (_, i) { var son = i === 9, ad = 'Basamak ' + (i + 1); return '<article class="kt pnl2"><h3>' + (i + 1) + '. Basamak</h3><div class="gv">' + (son ? '<img src="../assets/oyun/icon_gizemlipaket.webp" alt="Gizemli Paket">' : '<img src="' + (i % 3 === 2 ? P.a : P.z) + '" alt="">') + '</div><div class="al"><button class="btn ' + (alindi[ad] ? 'b-off' : i === n ? 'b-emer' : 'b-ghost') + '" data-al="' + ad + '" data-n="' + i + '">' + (alindi[ad] ? '✓' : 'İzle') + '</button></div></article>'; }).join('') + '</div>';
+      h = '<div class="yat" data-y><div>' + Array.apply(null, Array(10)).map(function (_, i) { var son = i === 9, ad = 'Basamak ' + (i + 1), od = son ? 'Gizemli Paket' : (i < 4 ? '5' : i < 6 ? '5–10' : '5–15') + ' Zümrüt'; return '<article class="kt pnl2 gp"' + (son ? ' data-u="gizemli"' : '') + '><h3>' + (i + 1) + '. Basamak</h3><div class="gv"><img src="' + (son ? O + 'icon_gizemlipaket.webp' : P.z) + '" alt=""><b>' + od + '</b></div><div class="al"><button class="btn ' + (alindi[ad] ? 'b-off' : i === n ? 'b-emer' : 'b-ghost') + '" data-al="' + ad + '" data-n="' + i + '">' + (alindi[ad] ? '✓' : 'İzle') + '</button></div></article>'; }).join('') + '</div></div>';
     }
     $('ic').innerHTML = h;
-    var y = $('yat'); if (y) yatSurukle = WS.surukle(y, 'x');
+    suruk = [].map.call($('ic').querySelectorAll('[data-y]'), function (el) { return WS.surukle(el, 'x'); });
   }
-  var yatSurukle = null;
-  function detay(ad, g) {
-    var icerik = [[P.a, 'Altın'], [P.z, 'Zümrüt'], [I + 'Item_OrtaKitap.png', 'Kitap'], [I + 'Item_FMateryal_Altin.png', 'F-Materyali']];
-    WS.pencere(ad, '<div class="dt"><img src="' + g + '" alt=""><div><div class="od">' + icerik.map(function (x) { return '<div><img src="' + x[0] + '" alt="">' + x[1] + '</div>'; }).join('') + '</div><div class="not">İçerik örnektir.</div></div></div><div class="sir" style="margin-top:12px"><a class="btn b-ghost ana" href="../paket-acma/" style="margin:0;text-decoration:none">Paket Aç</a><button class="btn b-gold ana" id="satin" style="margin:0">Satın Al</button></div>', 500);
+  function liste(satir) { return '<div class="lst2">' + satir.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') + '</div>'; }
+  function detay(ad, g, govde, not, dugmeler) {
+    WS.pencere(ad, '<div class="dt">' + g + '<div class="dg">' + govde + (not ? '<div class="not">' + not + '</div>' : '') + '</div></div><div class="sir" style="margin-top:10px">' + dugmeler + '</div>', 600);
+  }
+  function urun(k) {
+    var u = U[k];
+    var govde = u.satir ? (u.paket || /komutanh|haftalik|gizemli/.test(k) ? '<div class="bsk">Olası sonuçlar ve oranlar</div>' : '') + liste(u.satir) : '<div class="gerek"><b>İçerik gerekli</b>Bu ürünün içeriği GDD 03’te yok.</div>';
+    var dg = u.satir ? u.dugme.map(function (d) { return fiyat(d, u.paket ? ' data-paket="1"' : d[0] === 'f' ? ' data-al="' + k + '"' : ' data-satin="' + d[0] + '"'); }).join('') : '';
+    detay(u.ad, '<img src="' + u.g + '" alt="">', govde, u.satir ? u.not : '', dg);
+  }
+  function gelisimDetay(t, i) {
+    var g = GEL[t], r = ARALIK[i], l = [];
+    for (var s = r[0]; s <= r[1]; s++) l.push(['Seviye ' + s + (s <= WS.sv ? ' · geçildi' : ''), WS.grp(g.sb[i]) + ' ' + g.ad]);
+    var dg = i > 0 ? '<button class="btn b-off">Önce Paket ' + i + ' alınmalı</button>' : fiyat(['g', g.usd[i]], ' data-satin="g"') + (g.zf ? fiyat(['z', g.zf[i]], ' data-satin="z"') : '');
+    detay(g.ad + ' Gelişim Paketi ' + (i + 1), eksik('Shop_Gelisim_' + (t === 'z' ? 'Zumrut' : 'Jeton'), '120×120', 'bg3'), '<div class="bsk">Toplam ' + toplam(t, i) + ' ' + g.ad + ' · geçilen seviyeler hemen toplanır</div><div class="sd" id="sd">' + liste(l) + '</div>', '', dg);
+    WS.surukle($('sd'), 'y');
   }
   document.getElementById('oyun').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.b) { bolum = b.dataset.b; sekme = SEKME[bolum][0]; ciz(); }
-    else if (b.dataset.s) { sekme = b.dataset.s; ciz(); }
-    else if (b.dataset.ac) { if (yatSurukle && yatSurukle.moved && bolum === 'gelisim') return; detay(b.dataset.ac, b.dataset.g); }
-    else if (b.dataset.al) { if (alindi[b.dataset.al]) return; if (b.dataset.n && !b.classList.contains('b-emer')) { WS.toast('Önce önceki basamak'); return; } alindi[b.dataset.al] = true; ciz(); WS.toast('Örnek ödül alındı'); }
-    else if (b.id === 'satin') { WS.kapa(); WS.toast('Satın alma örnek akışıdır'); }
+    if (suruk.some(function (s) { return s.moved; }) && e.target.closest('#ic')) return;
+    var b = e.target.closest('button'), c = e.target.closest('[data-u],[data-gel],[data-pa]');
+    if (b && b.dataset.b) { bolum = b.dataset.b; sekme = SEKME[bolum][0]; ciz(); }
+    else if (b && b.dataset.s) { sekme = b.dataset.s; ciz(); }
+    else if (b && b.dataset.al) { var k = b.dataset.al; if (alindi[k]) return; if (b.dataset.n && !b.classList.contains('b-emer')) return WS.toast('Önce önceki basamak'); alindi[k] = true; WS.kapa(); ciz(); WS.toast('Örnek ödül alındı'); }
+    else if (b && b.dataset.paket) location.href = '../paket-acma/';
+    else if (b && b.dataset.satin) { WS.kapa(); WS.toast('Satın alma örnek akışıdır'); }
+    else if (c && c.dataset.u) urun(c.dataset.u);
+    else if (c && c.dataset.gel) gelisimDetay(c.dataset.gel[0], +c.dataset.gel.slice(1));
+    else if (c && c.dataset.pa) {
+      var q = c.dataset.pa.split('_'), s = PARA[+q[0]], x = s[3][+q[1]];
+      detay(x[3] || s[0] + ' Paketi', x[4] ? '<img src="' + x[4] + '" alt="">' : eksik('Shop_' + (s[1] === 'z' ? 'Zumrut_' : 'Jeton_') + (+q[1] + 1), '120×120', 'bg3'), liste([[s[0], x[0]]].concat(x[2] ? [['Bonus', '+' + x[2] + ' ' + s[0]]] : [])), '', fiyat([s[2], x[1]], ' data-satin="1"'));
+    }
   });
   $('kapat').addEventListener('click', function () { location.href = wsDon(); });
   ciz();

@@ -14,7 +14,8 @@
 .bg{position:absolute;inset:0;background:radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
 .ray{position:absolute;left:8px;top:52px;width:148px;height:330px;display:flex;flex-direction:column;gap:7px;padding:8px}
 .ray .btn{height:46px;flex:none;font-size:13px;font-weight:800;line-height:1.15;text-align:center;padding:0 8px}
-.ray .btn i{position:absolute;right:4px;top:3px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.ray .btn i,.sk .btn i,.gs>i{position:absolute;right:4px;top:3px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.gs>i{right:-2px;top:-2px}
 .ic{position:absolute;left:164px;right:8px;top:52px;height:330px}
 .sk{display:flex;gap:6px;height:32px}
 .sk .btn{flex:1;height:32px;font-size:12px;font-weight:800;white-space:nowrap}
@@ -69,15 +70,22 @@ var B = {
   'Ekonomi': ['Toplam Altın harcamasında yeni kilometre taşına ulaş', 'Sezon Bileti’ni tamamla'],
   'Ustalık': ['Üç sınıftan komutanları F10 yap', 'Üç formasyon şablonunu kullan', 'Üç formasyon türüyle savaş kazan']
 };
+/* örnek veri: koşulu tamamlanmış, ödülü alınmamış başarımlar */
+var HAZIR = { 'İlk Altın komutanını edin': 1, 'Medeniyet Kulesi’nde yeni bir kata ulaş': 1, 'İlk Arena zaferini kazan': 1 };
+function bekler(t) { return HAZIR[t] && !durum['b' + t]; }
 function yv(a) { return '<span class="yv"><img src="' + I + IC[a] + '.png" alt="">' + a + '</span>'; }
 function dugme(k, yazi, tur) { return '<button class="btn kb ' + tur + '" data-k="' + k + '" data-y="' + yazi + '">' + yazi + '</button>'; }
 function satir(ad, alt, oran, od, d) { return '<article class="gs pnl2"><div class="ad">' + ad + (oran < 0 ? '' : '<b class="cb"><u style="width:' + oran * 100 + '%"></u></b>') + '<span>' + alt + '</span></div>' + od.map(yv).join('') + d + '</article>'; }
 function ciz() {
-  $('sk').innerHTML = S.map(function (x) { return '<button class="btn ' + (sec === x[0] ? 'b-gold' : 'b-ghost') + '" data-s="' + x[0] + '">' + x[1] + '</button>'; }).join('');
+  $('sk').innerHTML = S.map(function (x) { return '<button class="btn ' + (sec === x[0] ? 'b-gold' : 'b-ghost') + '" data-s="' + x[0] + '">' + x[1] + (x[0] === 'b' && Object.keys(HAZIR).some(bekler) ? '<i></i>' : '') + '</button>'; }).join('');
   $('alt').style.display = sec === 'b' ? 'none' : '';
   if (sec === 'b') {
-    $('ara').innerHTML = '<div class="sk">' + Object.keys(B).map(function (k) { return '<button class="btn ' + (k === kat ? 'b-emer' : 'b-ghost') + '" data-kat="' + k + '">' + k + '</button>'; }).join('') + '</div>';
-    $('lst').innerHTML = B[kat].map(function (t) { return satir(t, 'Tek seferlik', -1, ['Zümrüt'], dugme('b' + t, durum['b' + t] ? 'Takipte' : 'İncele', durum['b' + t] ? 'b-off' : 'b-gold')); }).join('');
+    $('ara').innerHTML = '<div class="sk">' + Object.keys(B).map(function (k) { return '<button class="btn ' + (k === kat ? 'b-emer' : 'b-ghost') + '" data-kat="' + k + '">' + k + (B[k].some(bekler) ? '<i></i>' : '') + '</button>'; }).join('') + '</div>';
+    $('lst').innerHTML = B[kat].map(function (t) {
+      var al = HAZIR[t], k = 'b' + t;
+      var h = satir(t, al ? 'Tamamlandı · tek seferlik' : 'Tek seferlik', -1, ['Zümrüt'], al ? dugme(k, durum[k] ? 'Alındı' : 'Al', durum[k] ? 'b-off' : 'b-emer') : dugme(k, durum[k] ? 'Takipte' : 'İncele', durum[k] ? 'b-off' : 'b-gold'));
+      return bekler(t) ? h.replace('</article>', '<i></i></article>') : h;
+    }).join('');
     return;
   }
   var d = D[sec], l = d[2];
