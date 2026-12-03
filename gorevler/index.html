@@ -8,33 +8,49 @@
 <link rel="icon" href="data:,">
 <title>Warsigil · Görevler</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
 .bg{position:absolute;inset:0;background:radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
-.ray{position:absolute;left:8px;top:52px;width:148px;height:330px;display:flex;flex-direction:column;gap:7px;padding:8px}
-.ray .btn{height:46px;flex:none;font-size:13px;font-weight:800;line-height:1.15;text-align:center;padding:0 8px}
-.ray .btn i{position:absolute;right:4px;top:3px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
-.ic{position:absolute;left:164px;right:8px;top:52px;height:330px}
-.sk{display:flex;gap:6px;height:32px}
-.sk .btn{flex:1;height:32px;font-size:12px;font-weight:800;white-space:nowrap}
-.sat{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;border-bottom:1px solid rgba(201,160,78,.3);font-size:13px;font-weight:600}
-.kb{height:30px;min-width:86px;padding:0 14px;font-size:12px;font-weight:800;gap:4px;white-space:nowrap;flex:none}
-.soluk{color:#A9B4D0;font-size:11.5px;font-weight:600}
-.oz{position:relative;height:66px;display:flex;align-items:center;gap:12px;padding:0 10px}
-.oz.pnl2{position:relative}
-.oz>img{width:48px;height:48px;object-fit:contain}
-.oz .ad,.gs .ad{flex:1;min-width:0;font-size:13.5px;font-weight:800}
-.oz .ad span,.gs .ad span{display:block;font-size:11px;font-weight:600;color:#A9B4D0}
-.cb{display:block;height:7px;margin:4px 0;border-radius:4px;background:#0A1022;box-shadow:inset 0 0 0 1px #8A6420;overflow:hidden}
-.cb u{display:block;height:100%;background:linear-gradient(180deg,#43DDA0,#14925F)}
-.yv{width:42px;height:46px;flex:none;border-radius:7px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;font-weight:800}
-.yv img{width:28px;height:28px;object-fit:contain}
-.lst{height:212px;overflow:hidden;margin-top:6px;display:flex;flex-direction:column;gap:6px}
-.gs{flex:none;height:56px;display:flex;align-items:center;gap:10px;padding:0 10px}
+.ray{position:absolute;left:0;top:44px;width:169px;height:346px;border-right:1px solid #C9A04E;background:rgba(6,10,22,.45)}
+.sek{position:absolute;left:10px;width:152px;height:76px;justify-content:flex-start;gap:10px;padding:0 18px 0 8px;border-radius:8px;background:linear-gradient(180deg,#22345E,#121B33);box-shadow:inset 0 0 0 1px rgba(201,160,78,.55);font-size:15px;font-weight:800;color:#C9D1E6}
+.sek.sec{width:159px;border-radius:8px 0 0 8px;background:linear-gradient(180deg,#32589A,#1B3566);box-shadow:inset 0 0 0 1px #FFE7A3;color:#F4ECD8}
+.sek.sec:after{content:"";position:absolute;right:7px;top:31px;border-left:9px solid #F6D88E;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.sek .eksik{width:44px;height:44px;flex:none;font-size:9.5px;line-height:1.15;border-radius:7px}
+.nokta{position:absolute;left:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.ic{position:absolute;left:169px;right:0;top:44px;bottom:0}
+.oz{position:absolute;left:0;right:0;top:0;height:82px;border-bottom:1px solid #C9A04E;background:linear-gradient(180deg,#2C4C86,#1C325E)}
+.oz .eksik{position:absolute;left:8px;top:8px;width:66px;height:66px}
+.oz h3{position:absolute;left:84px;top:9px;margin:0;width:216px;font-size:14px;line-height:18px;font-weight:800;white-space:nowrap}
+.oz .cb{position:absolute;left:84px;top:33px;width:200px}
+.oz .sure{position:absolute;left:84px;top:56px;font-size:12px;line-height:16px;font-weight:700;color:#FFB547;text-shadow:0 1px 0 #000}
+.oz .odl{position:absolute;left:302px;width:184px;top:10px;justify-content:center}
+.oz .yv{width:56px;height:62px}
+.oz .kb{position:absolute;right:12px;top:18px;width:150px;height:46px;font-size:16px}
+.cb{position:relative;display:block;width:190px;height:16px;border-radius:8px;background:#0A1022;box-shadow:inset 0 0 0 1px #8A6420;overflow:hidden}
+.cb u{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#43DDA0,#14925F)}
+.cb span{position:absolute;left:9px;top:0;font-size:12px;line-height:16px;font-weight:700;text-shadow:0 1px 0 #000,0 0 3px #000}
+.kat{position:absolute;left:8px;right:8px;top:6px;height:36px;display:flex;gap:6px}
+.kat .btn{flex:1;height:36px;font-size:13px;font-weight:800}
+.kat .btn i{position:absolute;right:6px;top:2px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.lst{position:absolute;left:8px;right:8px;top:88px;bottom:0;display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
+.ic.basarim .lst{top:48px}
+.ic.hepsi .lst{padding-bottom:48px}
+.gs{flex:none;height:66px;display:flex;align-items:center;gap:10px;padding:0 10px 0 12px}
 .gs.pnl2{position:relative}
-.alt{height:40px;margin-top:6px;display:flex;justify-content:center;align-items:center}
-.alt .btn{height:36px;width:200px;font-size:13.5px;font-weight:800}
+.gs .ad{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:16px;font-weight:700}
+.gs.al{border-color:#FFE7A3}
+.gs.alindi>*{opacity:.5}
+.odl{display:flex;gap:6px;flex:none}
+.yv{position:relative;width:52px;height:54px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:7px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.5);font-size:12px;line-height:13px;font-weight:800;white-space:nowrap}
+.yv img{width:30px;height:30px;object-fit:contain}
+.yv.yok{border:1px dashed #C9A04E;box-shadow:none;color:#F4ECD8}
+.yv.yok small{font-size:11px;line-height:12px;font-weight:700;color:#F6D88E;text-align:center}
+.yv.yok small.xp{font:900 16px/20px 'Cinzel',Georgia,serif}
+.kb{height:44px;width:128px;flex:none;font-size:15px;font-weight:800;white-space:nowrap}
+.alt{position:absolute;left:0;right:0;bottom:0;height:46px;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(8,13,27,0),rgba(8,13,27,.96) 40%);pointer-events:none}
+.ic.hepsi .alt{display:flex}
+.alt .btn{width:200px;height:36px;font-size:14px;font-weight:800;pointer-events:auto}
 </style>
 </head>
 <body>
@@ -42,49 +58,151 @@
 <div class="bg"></div><div class="ust"></div>
 <div class="cz bas1">Görevler</div>
 <a id="liste" href="../">← Liste</a>
-<div class="hap" style="left:590px"><i>+</i><img src="../assets/ikon/Cur_Altin.png" alt="Altın">4,95M</div>
-<div class="hap" style="left:690px"><i>+</i><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt">1.260</div>
+<div class="hap" style="left:590px"><i>+</i><img src="../assets/ikon/Cur_Altin.png" alt="Altın"><span id="hA">4,95M</span></div>
+<div class="hap" style="left:690px"><i>+</i><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt"><span id="hZ">1.260</span></div>
 <button class="ws-x" id="kapat" aria-label="Kapat"></button>
-<nav class="ray pnl2" id="ray"></nav>
-<section class="ic"><div class="oz pnl2" id="oz"></div><div class="lst" id="lst"></div><div class="alt"><button class="btn b-emer" id="hepsi">Hepsini Al</button></div></section>
+<nav class="ray" id="ray"></nav>
+<section class="ic" id="ic"><div id="ust"></div><div class="lst" id="lst"></div><div class="alt"><button class="btn b-emer" id="hepsi">Hepsini Al</button></div></section>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
 <script src="../assets/tuval/kabuk.js"></script>
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script>
 (function () {
-var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
+var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun'), Q = new URLSearchParams(location.search);
 $('kapat').addEventListener('click', function () { location.href = wsDon(); });
-var S = [['g', 'Günlük'], ['h', 'Haftalık'], ['i', 'İlerleme'], ['b', 'Başarımlar']];
-var sec = new URLSearchParams(location.search).get('sekme') === 'haftalik' ? 'h' : 'g';
-/* İlerleme ve Başarımlar vazifeler sayfasındadır; kırmızı nokta alınabilir başarım olduğunu gösterir. */
-var DIGER = { i: 'ilerleme', b: 'basarimlar' }, NOKTA = { b: true };
-var A = 'Cur_Altin', Z = 'Cur_Zumrut';
-/* [ad, alt yazı, yapılan, hedef, 2. ödül] */
-var D = {
-  g: { b: 'Tüm günlük görevleri tamamla', a: 'Günlük görevler · UTC gece yarısı yenilenir', s: 'Icon_Gorevler', k: 'Item_KucukKitap', l: [['3 Kule savaşı kazan', 'Kule', 1, 3], ['Arena saldırısı yap', 'Arena', 1, 1], ['Görev ödülünü topla', 'Görev Modu', 0, 1], ['Bir komutanın yeteneğini geliştir', 'Kışla', 0, 1]] },
-  h: { b: 'Tüm haftalık görevleri tamamla', a: 'Haftalık görevler · Pazartesi sıfırlanır', s: 'Icon_Takvim', k: 'Item_OrtaKitap', l: [['Kuşatma hakkı kullan', 'Kuşatma', 2, 3], ['Kule’de 10 kat geç', 'Kule', 10, 10], ['Pazar’dan alışveriş yap', 'Pazar', 0, 3], ['Fetih Yarışı puanı kazan', 'Etkinlik', 120, 500]] }
+
+/* sekme kimliği (?sekme=), ad, sekme simgesi dosyası */
+var S = [['gunluk', 'Günlük', 'Icon_Gorev_Sekme_Gunluk'], ['haftalik', 'Haftalık', 'Icon_Gorev_Sekme_Haftalik'], ['aylik', 'Aylık', 'Icon_Gorev_Sekme_Aylik'], ['basarimlar', 'Başarımlar', 'Icon_Gorev_Sekme_Basarim']];
+/* ödül: [ad, görsel]; görseli olmayanlar kesik çizgili yuvada yazıyla */
+var OD = {
+  A: ['Altın', I + 'Cur_Altin.png'], Z: ['Zümrüt', I + 'Cur_Zumrut.png'], M: ['Madalya', I + 'Cur_Madalya_Kucuk.png'], AJ: ['Arena Jetonu', I + 'Cur_ArenaJetonu.png'],
+  OK: ['Orta Tecrübe Kitabı', I + 'Item_OrtaKitap.png'], AF: ['Altın Tier F-Materyali', I + 'Item_FMateryal_Altin.png'], GP: ['Gümüş Paket', O + 'paket_GumusPaket.webp'],
+  XP: ['Hesap XP', null, '<small class="xp">XP</small>', 'Icon_HesapXP'], SP: ['Sezon Puanı', null, '<small>Sezon<br>Puanı</small>', 'Icon_SezonPuani'], U: ['Destekçi unvanı', null, '<small>Unvan</small>', 'Icon_Unvan']
 };
-var alindi = {};
-function yv(i, n) { return '<span class="yv"><img src="' + I + i + '.png" alt="">' + n + '</span>'; }
-function hazir(x, i) { return x[2] >= x[3] && !alindi[sec + i]; }
+var KULE = '../medeniyet-kulesi/', ARENA = '../arena/', HIK = '../hikaye/', GM = '../gorev-modu/', KISLA = '../kisla/';
+/* görev: [ad, yapılan, hedef, ödüller, Git adresi, gereken Komutan Seviyesi, kilitliyse yerine gelen [ad, hedef, adres]] */
+function gunluk(ad, n, m, od, git, sv, yerine) { return [ad, n, m, od.concat([['SP', 10], ['XP', 10]]), git, sv, yerine]; }
+var D = {
+  gunluk: { b: 'Günlük', ikon: 'Icon_Gorev_Ozet_Gunluk', ozet: [['M', 20]], l: [
+    gunluk('3 Kule savaşı kazan', 3, 3, [['Z', 5]], KULE),
+    gunluk('3 Arena savaşı yap', 1, 3, [['AJ', 40]], ARENA, 8, ['3 Hikâye sahnesi kazan', 3, HIK]),
+    gunluk('1 görev topla', 1, 1, [['A', 5000]], GM),
+    gunluk('5 savaş kazan', 5, 5, [['Z', 5]], '../mod-haritasi/'),
+    gunluk('Bir komutanın skill’ini geliştir', 0, 1, [['Z', 5]], KISLA + '?t=yet'),
+    gunluk('Bir ekipman parçasını yükselt', 0, 1, [['Z', 5]], '../techizat-depo/'),
+    gunluk('Mağazadan 1 paket aç', 0, 1, [['A', 5000]], '../dukkan/'),
+    gunluk('Hikaye Modu’nda 2 sahne tamamla', 1, 2, [['A', 5000]], HIK),
+    gunluk('Meydan Okuma’da 1 savaş yap', 0, 1, [['Z', 5]], '../meydan-okuma/'),
+    gunluk('Günlük ödülü topla', 1, 1, [['A', 5000]], '../gunluk-giris-oduller/?sekme=gunluk'),
+    gunluk('Kadroyu kaydet', 1, 1, [['Z', 5]], '../kadro-hazirlik/'),
+    gunluk('Bir komutana Tecrübe Kitabı kullan', 0, 1, [['A', 5000]], KISLA + '?t=sev'),
+    gunluk('Bir Medeniyet Kartını geliştir', 0, 1, [['Z', 5]], '../sancak-salonu/', 10, ['5 Kule savaşı yap', 5, KULE]),
+    gunluk('5 Arena savaşı yap', 1, 5, [['AJ', 60], ['M', 10]], ARENA, 8, ['5 Hikâye sahnesi kazan', 5, HIK]),
+    gunluk('10 Kule savaşı yap', 3, 10, [['Z', 5]], KULE),
+    gunluk('Görev Modu’na 2 komutan gönder', 0, 2, [['Z', 5]], GM),
+    gunluk('Sezon Dükkânı’ndan 1 paket aç', 0, 1, [['A', 5000]], '../pazar/'),
+    gunluk('Sezon Bileti’nden bir ödül topla', 0, 1, [['Z', 5]], '../sezon-bileti/'),
+    gunluk('Posta kutusundan bir ek topla', 1, 1, [['Z', 5]], '../posta/'),
+    gunluk('Profilini görüntüle', 1, 1, [['Z', 5]], '../profil/')
+  ] },
+  haftalik: { b: 'Haftalık', ikon: 'Icon_Gorev_Ozet_Haftalik', ozet: [['Z', 30], ['GP', 1], ['XP', 300]], l: [
+    ['Günlük görevi 5 kez tamamla', 2, 5, [['OK', 2], ['XP', 100]], '#gunluk'],
+    ['8 komutan çağır (ücretsiz paketler dahil)', 8, 8, [['A', 25000], ['XP', 100]], '../cagri-otagi/'],
+    ['Ekipman parçasına 5 yükseltme denemesi yap', 5, 5, [['A', 20000], ['XP', 100]], '../techizat-depo/'],
+    ['Arena’da 25 savaş yap', 9, 25, [['AJ', 1000], ['XP', 100]], ARENA, 8, ['Hikâye’de 25 sahne kazan', 25, HIK]],
+    ['Kule’de 20 savaş kazan', 11, 20, [['Z', 10], ['XP', 100]], KULE],
+    ['Görev Modu’nda 10 görev topla', 4, 10, [['Z', 20], ['XP', 100]], GM]
+  ] },
+  aylik: { b: 'Aylık', ikon: 'Icon_Gorev_Ozet_Aylik', ozet: [['Z', 100], ['AF', 1], ['XP', 1000]], l: [
+    ['Günlük görevi 20 kez tamamla', 9, 20, [['OK', 3], ['XP', 300]], '#gunluk'],
+    ['1 komutanı F+1 yükselt', 1, 1, [['Z', 50], ['XP', 300]], KISLA + '?t=f'],
+    ['Medeniyet Kartı’nı 1 seviye geliştir', 0, 1, [['A', 50000], ['XP', 300]], '../sancak-salonu/', 10, ['Görev Modu’nda 20 görev topla', 20, GM]],
+    ['Arena’da 100 savaş yap', 34, 100, [['AJ', 3000], ['XP', 300]], ARENA, 8, ['Hikâye’de 100 sahne kazan', 100, HIK]],
+    ['Kuşatma’da 40 hak kullan', 12, 40, [['M', 50], ['XP', 300]], '../kusatma/', 6, ['Kule’de 40 savaş kazan', 40, KULE]]
+  ] }
+};
+/* başarım: [ad, yapılan, hedef, Zümrüt (0: unvan, null: miktar yazılmadı), Git adresi, alındı] — sayılar MockData/account.json */
+var DIZ = '../komutan-dizini/';
+var B = {
+  'Koleksiyon': [['İlk Gümüş komutanını edin', 1, 1, 20, DIZ, 1], ['İlk Altın komutanını edin', 1, 1, 30, DIZ, 1], ['İlk İmparator komutanını edin', 1, 1, 50, DIZ, 1], ['Her medeniyetten en az 1 komutan topla', 9, 12, 100, DIZ], ['Türk medeniyetinin tüm komutanlarını topla', 6, 10, 100, DIZ], ['Bir komutanı F10’a yükselt', 1, 1, 100, KISLA + '?t=f'], ['İlk Turuncu seti tamamla (4 parça)', 0, 1, 100, '../techizat-depo/']],
+  'İlerleme': [['Medeniyet Kulesi’nde 25. kata ulaş', 25, 25, 30, KULE, 1], ['Medeniyet Kulesi’nde 50. kata ulaş', 50, 50, 50, KULE], ['Medeniyet Kulesi’nde 100. kata ulaş', 64, 100, 100, KULE], ['Hikaye Modu’nda bir medeniyet bölümünü bitir', 1, 1, 50, HIK, 1], ['Hikaye Modu’nda 12 medeniyetin tümünü bitir', 2, 12, 300, HIK]],
+  'Savaş': [['Arena’da ilk zaferini kazan', 1, 1, 30, ARENA, 1], ['Arena’da Yüzbaşı ligine ulaş', 0, 1, 100, ARENA], ['Meydan Okuma’da ilk Kadim tamamla', 0, 1, 150, '../meydan-okuma/'], ['Toplam 100 savaş kazan', 100, 100, 50, '../mod-haritasi/'], ['Toplam 1.000 savaş kazan', 412, 1000, 150, '../mod-haritasi/']],
+  'Ekonomi': [['Toplam 1.000.000 Altın harca', 640000, 1000000, 50, '../pazar/'], ['İlk gerçek para satın alımını yap', 0, 1, 0, '../dukkan/'], ['Sezon Bileti’ni ilk kez tamamla', 0, 1, 100, '../sezon-bileti/']],
+  'Ustalık': [['Piyade, Okçu ve Süvari’den birer komutanı F10 yap', 1, 3, 200, KISLA + '?t=f'], ['Üç formasyon şablonunu da en az bir kez kullan', 2, 3, 50, '../kadro-hazirlik/'], ['Bir savaşı üç formasyon türüyle de kazan', 0, 1, null, '../kadro-hazirlik/']]
+};
+
+/* kilitli modun görevi listede görünmez; yerine aynı ödüllü başka görev gelir */
+Object.keys(D).forEach(function (k) {
+  D[k].l = D[k].l.map(function (g) { return g[5] && WS.sv < g[5] ? [g[6][0], 0, g[6][1], g[3], g[6][2]] : g; })
+    .map(function (g, i) { return { k: k + i, ad: g[0], n: Q.has('tamam') ? g[2] : g[1], m: g[2], od: g[3], git: g[4], alindi: false }; });
+});
+/* örnek veride alınmış ödüller */
+['1 görev topla', 'Günlük ödülü topla', 'Kadroyu kaydet', 'Posta kutusundan bir ek topla', 'Profilini görüntüle'].forEach(function (a) { D.gunluk.l.forEach(function (g) { if (g.ad === a) g.alindi = true; }); });
+D.haftalik.l[2].alindi = true;
+Object.keys(B).forEach(function (kat) {
+  B[kat] = B[kat].map(function (g, i) { return { k: kat + i, ad: g[0], n: g[1], m: g[2], od: [g[3] === 0 ? ['U', ''] : ['Z', g[3] === null ? '' : g[3]]], git: g[4], alindi: !!g[5] }; });
+  /* alınabilir üstte, alınmış altta; sıra yalnız açılışta kurulur, Al'a basınca satır yerinde kalır */
+  B[kat].sort(function (a, b) { return sira(a) - sira(b); });
+});
+
+var sec = S.some(function (x) { return x[0] === Q.get('sekme'); }) ? Q.get('sekme') : 'gunluk', kat = 'Koleksiyon', ozetAlindi = {}, bakiye = { A: 4950000, Z: 1260 };
+function sira(g) { return g.alindi ? 2 : hazir(g) ? 0 : 1; }
+function hazir(g) { return g.n >= g.m && !g.alindi; }
+function tamam(k) { return D[k].l.filter(function (g) { return g.n >= g.m; }).length; }
+function ozetHazir(k) { return tamam(k) === D[k].l.length && !ozetAlindi[k]; }
+function nokta(k) { return k === 'basarimlar' ? Object.keys(B).some(function (x) { return B[x].some(hazir); }) : D[k].l.some(hazir) || ozetHazir(k); }
+function liste() { return sec === 'basarimlar' ? B[kat] : D[sec].l; }
+function yv(o) {
+  var d = OD[o[0]], n = o[1] === '' ? '' : WS.grp(o[1]);
+  if (d[1]) return '<span class="yv" title="' + d[0] + '"><img src="' + d[1] + '" alt="' + d[0] + '">' + n + '</span>';
+  return '<span class="yv yok" title="Görsel gerekli: ' + d[3] + '.png (' + d[0] + ')">' + d[2] + n + '</span>';
+}
+function cubuk(n, m) { return '<b class="cb"><u style="width:' + Math.min(100, n / m * 100) + '%"></u><span>' + WS.grp(n) + '/' + WS.grp(m) + '</span></b>'; }
+function kalan() { var s = new Date(), dk = Math.ceil((Date.UTC(s.getUTCFullYear(), s.getUTCMonth(), s.getUTCDate() + 1) - s) / 60000); return Math.floor(dk / 60) + 'sa ' + (dk % 60) + 'dk kaldı'; }
+function satir(g) {
+  var d = g.alindi ? ['Alındı', 'b-off'] : hazir(g) ? ['Al', 'b-emer'] : ['Git', 'b-gold'];
+  return '<article class="gs pnl2' + (g.alindi ? ' alindi' : hazir(g) ? ' al' : '') + '"><div class="ad">' + g.ad + cubuk(g.n, g.m) + '</div><div class="odl">' + g.od.map(yv).join('') + '</div><button class="btn kb ' + d[1] + '" data-k="' + g.k + '">' + d[0] + '</button></article>';
+}
+function ozet() {
+  var d = D[sec], n = tamam(sec), m = d.l.length, h = ozetHazir(sec);
+  return '<div class="oz"><div class="eksik" title="' + d.ikon + '.png"><b>Görsel<br>gerekli</b>66×66</div><h3>Tüm ' + d.b + ' Görevleri Tamamla</h3>' + cubuk(n, m) +
+    (sec === 'gunluk' ? '<span class="sure">◷ ' + kalan() + '</span>' : '') + '<div class="odl">' + d.ozet.map(yv).join('') + '</div><button class="btn kb ' + (h ? 'b-emer' : 'b-off') + '" id="ozetAl">' + (ozetAlindi[sec] ? 'Alındı' : 'Al') + '</button></div>';
+}
 function ciz() {
-  var d = D[sec], bitti = d.l.filter(function (x) { return x[2] >= x[3]; }).length;
-  $('ray').innerHTML = S.map(function (x) { return '<button class="btn ' + (sec === x[0] ? 'b-gold' : 'b-ghost') + '" data-s="' + x[0] + '">' + x[1] + ((D[x[0]] ? D[x[0]].l.some(function (y, i) { return y[2] >= y[3] && !alindi[x[0] + i]; }) : NOKTA[x[0]]) ? '<i></i>' : '') + '</button>'; }).join('');
-  $('oz').innerHTML = '<img src="' + I + d.s + '.png" alt=""><div class="ad">' + d.b + '<b class="cb"><u style="width:' + bitti / d.l.length * 100 + '%"></u></b><span>' + d.a + ' · ' + bitti + '/' + d.l.length + '</span></div>' + yv(A, '20.000') + yv(Z, '30') + '<button class="btn b-off kb">Al</button>';
-  $('lst').innerHTML = d.l.map(function (x, i) { var h = hazir(x, i); return '<article class="gs pnl2"><div class="ad">' + x[0] + '<b class="cb"><u style="width:' + Math.min(100, x[2] / x[3] * 100) + '%"></u></b><span>' + x[1] + ' · ' + x[2] + '/' + x[3] + '</span></div>' + yv(A, '5.000') + yv(d.k, '1') + '<button class="btn kb ' + (h ? 'b-emer' : alindi[sec + i] ? 'b-off' : 'b-gold') + '" data-i="' + i + '">' + (h ? 'Al' : alindi[sec + i] ? 'Alındı' : 'Git') + '</button></article>'; }).join('');
+  $('ray').innerHTML = S.map(function (x, i) { return '<button class="btn sek' + (sec === x[0] ? ' sec' : '') + '" data-s="' + x[0] + '" style="top:' + (9 + i * 84) + 'px"><span class="eksik" title="Görsel gerekli: ' + x[2] + '.png">Görsel<br>gerekli</span>' + x[1] + (nokta(x[0]) ? '<i class="nokta"></i>' : '') + '</button>'; }).join('');
+  var b = sec === 'basarimlar';
+  $('ust').innerHTML = b ? '<div class="kat">' + Object.keys(B).map(function (k) { return '<button class="btn ' + (k === kat ? 'b-emer' : 'b-ghost') + '" data-kat="' + k + '">' + k + (B[k].some(hazir) ? '<i></i>' : '') + '</button>'; }).join('') + '</div>' : ozet();
+  $('ic').className = 'ic' + (b ? ' basarim' : '') + (liste().some(hazir) ? ' hepsi' : '');
+  $('lst').innerHTML = liste().map(satir).join('');
+}
+/* ödüller doğrudan hesaba işlenir; alınanlar tek satırda yazılır (Posta D kuralı) */
+function ver(odl) {
+  var top = {}, sirali = [];
+  odl.forEach(function (o) { if (!(o[0] in top)) { top[o[0]] = 0; sirali.push(o[0]); } top[o[0]] += +o[1] || 0; if (o[0] in bakiye) bakiye[o[0]] += +o[1] || 0; });
+  $('hZ').textContent = WS.grp(bakiye.Z);
+  $('hA').textContent = (bakiye.A / 1e6).toFixed(2).replace('.', ',') + 'M';
+  WS.toast('Alındı: ' + sirali.map(function (k) { return (top[k] ? WS.grp(top[k]) + ' ' : '') + OD[k][0]; }).join(' · '));
 }
 var sr = WS.surukle($('lst'), 'y');
 oyun.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b || sr.moved) return;
-  if (b.dataset.s) { if (DIGER[b.dataset.s]) return location.replace('../vazifeler-basarimlar/?sekme=' + DIGER[b.dataset.s]); sec = b.dataset.s; $('lst').scrollTop = 0; }
-  else if (b.dataset.i) { var i = +b.dataset.i, x = D[sec].l[i]; if (hazir(x, i)) { alindi[sec + i] = 1; WS.toast('Ödül alındı'); } else WS.toast(alindi[sec + i] ? 'Alındı' : 'İlgili ekran açılır: ' + x[1]); }
-  else if (b.id === 'hepsi') { var n = 0; D[sec].l.forEach(function (x, i) { if (hazir(x, i)) { alindi[sec + i] = 1; n++; } }); WS.toast(n ? n + ' ödül alındı' : 'Alınabilir ödül yok'); }
-  else if (b.closest('#oz')) WS.toast('Tümü tamamlanınca alınır');
+  if (b.dataset.s) { sec = b.dataset.s; $('lst').scrollTop = 0; }
+  else if (b.dataset.kat) { kat = b.dataset.kat; $('lst').scrollTop = 0; }
+  else if (b.dataset.k) {
+    var g = liste().filter(function (x) { return x.k === b.dataset.k; })[0];
+    if (g.alindi) return;
+    if (hazir(g)) { g.alindi = true; ver(g.od); }
+    else if (g.git === '#gunluk') { sec = 'gunluk'; $('lst').scrollTop = 0; }
+    else { location.href = g.git; return; }
+  }
+  else if (b.id === 'ozetAl') { if (ozetHazir(sec)) { ozetAlindi[sec] = true; ver(D[sec].ozet); } else if (!ozetAlindi[sec]) WS.toast('Tüm görevler bitince alınır'); }
+  else if (b.id === 'hepsi') { var al = liste().filter(hazir), odl = []; al.forEach(function (g) { g.alindi = true; odl = odl.concat(g.od); }); if (al.length) ver(odl); }
   else return;
   ciz();
 });
 ciz();
+setInterval(function () { var s = document.querySelector('.sure'); if (s) s.textContent = '◷ ' + kalan(); }, 30000);
 })();
 </script>
 </body>
