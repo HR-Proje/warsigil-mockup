@@ -14,7 +14,7 @@
 .bg{position:absolute;inset:0;background:radial-gradient(90% 100% at 60% 10%,#3A2F5E 0%,#17213F 50%,#080D1B 100%)}
 .bgyok{position:absolute;left:8px;bottom:0;height:8px;font-size:8px;line-height:8px;font-weight:700;color:#F6D88E;opacity:.8;z-index:1}
 .sol{position:absolute;left:8px;top:52px;width:172px;height:330px;display:flex;flex-direction:column;align-items:center;padding:8px 10px;gap:5px;text-align:center}
-.sol>img{width:140px;height:116px}
+.sol>.eksik{width:152px;height:116px;flex:none}
 .sol h3{margin:0;font-size:14px;color:#F6D88E}
 .sol .sr{font-size:11px;font-weight:700;color:#FFB547}
 .sol .pu{width:100%;display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#C9D1E6}
@@ -24,15 +24,16 @@
 .sol .b1{margin-top:auto}
 .sag{position:absolute;left:188px;right:8px;top:52px;height:330px}
 .bsl{display:flex;align-items:center;gap:6px;height:30px}
-.bsl .btn{width:88px;height:28px;font-size:12px;font-weight:800}
+.bsl .btn{width:150px;height:30px;font-size:12.5px;font-weight:800}
 .bsl span{margin-left:auto;font-size:12px;font-weight:700;color:#C9D1E6}
 .bsl span b{font-size:16px;color:#F6D88E}
 .yol{position:absolute;left:0;right:0;top:36px;height:248px;overflow:hidden}
-.et{position:absolute;left:0;top:0;width:52px;height:248px;z-index:2}
-.et div{position:absolute;left:0;width:52px;height:104px;display:flex;align-items:center;justify-content:center;border-radius:9px;font-size:11px;font-weight:800;writing-mode:vertical-rl;transform:rotate(180deg);border:1px solid #C9A04E}
+.et{position:absolute;left:0;top:0;width:66px;height:248px;z-index:2}
+.et div{position:absolute;left:0;width:66px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:9px;font-size:10.5px;font-weight:900;letter-spacing:0;border:1px solid #C9A04E}
+.et small{font-size:10.5px;font-weight:700;color:#A9B4D0}
 .et .fr{top:0;background:linear-gradient(180deg,#26355F,#121B33);color:#F4ECD8}
 .et .pr{top:144px;background:linear-gradient(180deg,#7A5A18,#33230A);color:#F6D88E}
-.kay{position:absolute;left:58px;right:0;top:0;height:248px;cursor:grab}
+.kay{position:absolute;left:72px;right:0;top:0;height:248px;cursor:grab}
 .sut{display:flex;gap:6px;width:max-content;height:100%}
 .sv{position:relative;width:78px;flex:none;height:248px}
 .od1{position:absolute;left:0;width:78px;height:104px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #6B4E1C;border-radius:9px;background:linear-gradient(180deg,rgba(30,44,80,.95),rgba(10,16,32,.95));color:#F4ECD8;font-size:11.5px;font-weight:800;cursor:pointer}
@@ -67,16 +68,16 @@
   <div class="hap" style="left:690px"><i>+</i><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt">1.260</div>
   <button class="ws-x" id="kapat" aria-label="Kapat"></button>
   <aside class="sol pnl2">
-    <img src="../assets/oyun/kart_sezonbileti.webp" alt="">
+    <span class="eksik"><b>Görsel gerekli</b>Kart_Sezon1<br>152×116</span>
     <h3 class="cz">Sezon I</h3><div class="sr">Sezon sonuna 12 gün</div>
     <div class="pu"><span>Sezon puanı</span><b>3.200 / 5.000</b></div><div class="mb"><i style="width:64%"></i></div>
     <button class="btn b-ghost b1" data-p="seviye">Seviye Atla</button>
-    <button class="btn b-emer" data-p="premium" id="prb">Premium Al</button>
+    <button class="btn b-emer" data-p="premium" id="prb">Premium Aç</button>
     <button class="btn b-ghost" data-p="ayricalik">Sezon Ayrıcalığı</button>
   </aside>
   <section class="sag">
-    <div class="bsl"><button class="btn b-gold" data-iz="fr">Free</button><button class="btn b-ghost" data-iz="pr">Premium</button><span>Seviye <b>18</b> / 50 · Bonus 0 / 10</span></div>
-    <div class="yol"><div class="et"><div class="fr">Free</div><div class="pr">Premium</div></div><div class="kay" id="kay"><div class="sut" id="sut"></div></div></div>
+    <div class="bsl"><button class="btn b-emer" id="hepsi">Hepsini Topla</button><span>Seviye <b>18</b> / 50 · Bonus 0 / 10</span></div>
+    <div class="yol"><div class="et"><div class="fr cz">Free</div><div class="pr cz">Premium<small id="prd">Kilitli</small></div></div><div class="kay" id="kay"><div class="sut" id="sut"></div></div></div>
     <div class="alt"><button class="btn b-ghost ok1" id="geri" aria-label="Önceki seviyeler">◀</button><button class="btn b-ghost ok1" id="ileri" aria-label="Sonraki seviyeler">▶</button><small>Ödüller örnektir.</small><button class="btn b-gold gn" data-p="puan">Sezon puanı kazan</button></div>
   </section>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
@@ -106,7 +107,10 @@
       h += '</div>';
     }
     $('sut').innerHTML = h;
+    $('hepsi').className = 'btn ' + (bekleyen().length ? 'b-emer' : 'b-off');
   }
+  /* alınabilir bütün ödüller: geçilen seviyeler; Premium hattı yalnız açıksa */
+  function bekleyen() { var l = []; for (var n = 1; n <= SV; n++) ['fr', 'pr'].forEach(function (iz) { if (odul(n, iz) && !alindi[iz + n] && (iz === 'fr' || premium)) l.push(iz + n); }); return l; }
   var kay = $('kay'), st = WS.surukle(kay, 'x');
   $('sut').addEventListener('click', function (e) {
     if (st.moved) return; var b = e.target.closest('.od1'); if (!b) return; var k = b.dataset.o;
@@ -117,15 +121,15 @@
   function satir(a) { return '<div class="lst2">' + a.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') + '</div>'; }
   function pencere(p) {
     if (p === 'premium') WS.pencere('Premium Sezon Bileti', satir([['Premium yolu', 'Açılır'], ['Geçilen seviyelerin ödülleri', 'Geriye dönük'], ['Fiyat', '$9,99']]) + '<button class="btn b-emer ana" id="satin">Satın Al</button>', 420);
-    else if (p === 'ayricalik') WS.pencere('Sezon Ayrıcalığı', satir([['Savaş tecrübesi', 'Ek kazanım'], ['Altın kazanımı', 'Ek kazanım'], ['Atlama', 'Günün ücretsiz hakkı']]) + '<div class="not">Premium ile etkinleşir.</div><button class="btn b-gold ana" id="pr2">Premium Al</button>', 420);
+    else if (p === 'ayricalik') WS.pencere('Sezon Ayrıcalığı', satir([['Savaş tecrübesi', 'Ek kazanım'], ['Altın kazanımı', 'Ek kazanım'], ['Atlama', 'Günün ücretsiz hakkı']]) + '<div class="not">Premium ile etkinleşir.</div><button class="btn b-gold ana" id="pr2">Premium Aç</button>', 420);
     else if (p === 'seviye') WS.pencere('Seviye Atla', satir([['Bedel', 'Seviye başına 150 Zümrüt'], ['Sınır', '50. seviyeye kadar'], ['Bonus seviyeleri', 'Atlanamaz']]) + '<button class="btn b-emer ana" id="atla">150 Zümrüt · Atla</button>', 420);
-    else WS.pencere('Sezon puanı kazan', satir([['Günlük görevler', '<a href="../vazifeler-basarimlar/" style="color:#F6D88E">Git</a>'], ['Hikâye savaşları', '<a href="../hikaye/" style="color:#F6D88E">Git</a>'], ['Arena savaşları', '<a href="../arena/" style="color:#F6D88E">Git</a>']]), 420);
+    else WS.pencere('Sezon puanı kazan', satir([['Günlük görevler', '<a href="../gorevler/?sekme=gunluk" style="color:#F6D88E">Git</a>'], ['Hikâye savaşları', '<a href="../hikaye/" style="color:#F6D88E">Git</a>'], ['Arena savaşları', '<a href="../arena/" style="color:#F6D88E">Git</a>']]), 420);
   }
   document.getElementById('oyun').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.p) pencere(b.dataset.p);
-    else if (b.dataset.iz) { document.querySelectorAll('[data-iz]').forEach(function (x) { x.className = 'btn ' + (x === b ? 'b-gold' : 'b-ghost'); }); document.querySelector('.od1.' + b.dataset.iz + '.hz') ? kay.scrollLeft = Math.max(0, (+document.querySelector('.od1.' + b.dataset.iz + '.hz').dataset.o.slice(2) - 3) * 84) : WS.toast(b.dataset.iz === 'pr' && !premium ? 'Premium yolu kilitli' : 'Alınacak ödül yok'); }
-    else if (b.id === 'satin') { premium = true; $('prb').textContent = 'Premium Açık'; WS.kapa(); ciz(); WS.toast('Premium açıldı (örnek)'); }
+    else if (b.id === 'hepsi') { var l = bekleyen(); l.forEach(function (k) { alindi[k] = true; }); ciz(); WS.toast(l.length ? l.length + ' ödül alındı' : 'Alınabilir ödül yok'); }
+    else if (b.id === 'satin') { premium = true; $('prb').textContent = 'Premium Açık'; $('prd').textContent = 'Açık'; WS.kapa(); ciz(); WS.toast('Premium açıldı (örnek)'); }
     else if (b.id === 'pr2') pencere('premium');
     else if (b.id === 'atla') { if (SV < 50) SV++; WS.kapa(); ciz(); WS.toast('Seviye ' + SV + ' (örnek)'); document.querySelector('.bsl span b').textContent = SV; }
   });
