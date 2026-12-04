@@ -12,34 +12,38 @@
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
 .bg{position:absolute;inset:0;background:radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
-.ray{position:absolute;left:8px;top:52px;width:148px;height:330px;display:flex;flex-direction:column;gap:7px;padding:8px}
-.ray .btn{height:46px;flex:none;font-size:13px;font-weight:800;line-height:1.15;text-align:center;padding:0 8px}
-.ray .btn i{position:absolute;right:4px;top:3px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
-.ic{position:absolute;left:164px;right:8px;top:52px;height:330px}
-.sk{display:flex;gap:6px;height:32px}
-.sk .btn{flex:1;height:32px;font-size:12px;font-weight:800;white-space:nowrap}
-.sat{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;border-bottom:1px solid rgba(201,160,78,.3);font-size:13px;font-weight:600}
-.kb{height:30px;min-width:86px;padding:0 14px;font-size:12px;font-weight:800;gap:4px;white-space:nowrap;flex:none}
-.soluk{color:#A9B4D0;font-size:11.5px;font-weight:600}
-.ust2{position:absolute;left:8px;right:8px;top:52px;height:32px}
-.ust2 .btn{flex:none;width:170px}
-.pn{position:absolute;left:8px;right:8px;top:90px;height:292px;padding:8px 10px}
+.ray{position:absolute;left:8px;top:52px;width:104px;height:330px}
+.ray .btn{width:100%;height:44px;font-size:12px;font-weight:800;line-height:1.15;text-align:center;padding:0 8px}
+.pn{position:absolute;left:118px;right:8px;top:50px;height:334px;padding:5px 8px}
 .pn.pnl2{position:absolute}
-.pu{display:flex;align-items:center;gap:12px;height:34px;font-size:13px;font-weight:800}
-.cb{width:220px;height:10px;border-radius:5px;background:#0A1022;box-shadow:inset 0 0 0 1px #8A6420;overflow:hidden}
-.cb u{display:block;height:100%;width:32%;background:linear-gradient(180deg,#43DDA0,#14925F)}
-.tbl{display:grid;grid-template-columns:150px 46px 52px repeat(5,1fr) 80px;gap:4px}
-.h{height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#F6D88E;border-bottom:1px solid #6B4E1C}
-.c{height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:7px;background:rgba(6,10,22,.55);box-shadow:inset 0 0 0 1px rgba(201,160,78,.35);font-size:12px;font-weight:800}
-button.c{border:0;color:inherit;cursor:pointer}
-button.c img{width:30px;height:30px;object-fit:contain}
+.pu{display:flex;align-items:flex-start;gap:10px;height:46px;font-size:12px;font-weight:800;white-space:nowrap}
+.pu>div:first-child{line-height:15px;width:150px}
+.soluk{color:#A9B4D0;font-size:10px;font-weight:600}
+.cb{position:relative;flex:1;height:46px;margin-right:14px}
+.cb>s{position:absolute;left:0;right:0;top:9px;height:8px;border-radius:4px;background:#0A1022;box-shadow:inset 0 0 0 1px #8A6420;overflow:hidden;text-decoration:none}
+.cb>s u{display:block;height:100%;background:linear-gradient(180deg,#43DDA0,#14925F)}
+.es{position:absolute;top:0;width:44px;margin-left:-22px;display:flex;flex-direction:column;align-items:center;border:0;padding:0;background:none;color:inherit;cursor:pointer;font:700 10px/12px "Barlow Semi Condensed",system-ui,sans-serif}
+.es i{width:28px;height:28px;border-radius:50%;background:#0A1022;box-shadow:inset 0 0 0 1px #8A6420;display:flex;align-items:center;justify-content:center;font-style:normal}
+.es img{width:21px;height:21px;object-fit:contain}
+.es .unv{font-size:13px;color:#F6D88E}
+.tbl{display:grid;grid-template-columns:132px 40px 46px repeat(5,1fr) 84px;gap:3px 4px}
+.h{height:17px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#F6D88E;border-bottom:1px solid #6B4E1C}
+.c{height:41px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:7px;background:rgba(6,10,22,.55);box-shadow:inset 0 0 0 1px rgba(201,160,78,.35);font-size:12px;font-weight:800}
+button.c{flex-direction:row;gap:4px;border:0;padding:0;color:inherit;cursor:pointer;font-family:inherit}
+button.c img{width:26px;height:26px;object-fit:contain}
+button.c span{display:flex;flex-direction:column;align-items:flex-start;font-size:11px;line-height:12px}
 button.c small{font-size:9px;color:#A9B4D0}
 button.c.al{box-shadow:inset 0 0 0 2px #43DDA0}
-.ar{flex-direction:row;justify-content:flex-start;gap:6px;padding:0 6px;font-size:11.5px}
-.ar img{width:32px;height:32px;border-radius:50%}
-.bos .btn{width:138px;height:30px;font-size:11px;font-weight:800}
-.alt{display:flex;justify-content:space-between;align-items:center;height:42px;margin-top:6px}
-.alt .btn{height:34px;width:200px;font-size:13px;font-weight:800}
+.ar{flex-direction:row;justify-content:flex-start;gap:6px;padding:0 6px;font-size:11.5px;white-space:nowrap}
+.ar img{width:28px;height:28px;border-radius:50%}
+.gv{width:20px;height:20px;border-radius:50%;background:linear-gradient(180deg,#43DDA0,#14925F);color:#06231A;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
+.bos .btn{width:170px;height:30px;font-size:11.5px;font-weight:800;border-radius:999px}
+button.c.bn{grid-column:9;flex-direction:column;gap:3px;height:auto;grid-row:span 3}
+.bn b{font-size:11px;color:#F6D88E}
+.kl{height:25px;flex-direction:row;gap:8px;font-size:11px;color:#A9B4D0;font-weight:600}
+.kl b{color:#F6D88E;font-weight:800}
+button.c.kb2{height:25px;grid-column:9}
+button.c.kb2 img{width:19px;height:19px}
 </style>
 </head>
 <body>
@@ -49,7 +53,7 @@ button.c.al{box-shadow:inset 0 0 0 2px #43DDA0}
 <a id="liste" href="../">← Liste</a>
 
 <button class="ws-x" id="kapat" aria-label="Kapat"></button>
-<div class="ust2 sk" id="sk"></div>
+<nav class="ray"><button class="btn b-gold">Davet Programı</button></nav>
 <section class="pn pnl2" id="pn"></section>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
 <script src="../assets/tuval/kabuk.js"></script>
@@ -57,28 +61,36 @@ button.c.al{box-shadow:inset 0 0 0 2px #43DDA0}
 <script src="../assets/tuval/yardimci.js"></script>
 <script>
 (function () {
-var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
+var $ = WS.$, I = '../assets/ikon/', oyun = $('oyun');
 $('kapat').addEventListener('click', function () { location.href = wsDon(); });
-var sek = 'Davet Programı', alinan = {};
-var KOL = ['Arkadaş', 'Güven', 'Seviye', '10', '20', '30', '40', '50', 'Bonus'];
-var R = ['Icon_KomutanPaketi', 'Cur_Zumrut', 'Item_OrtaKitap', 'Icon_KomutanPaketi', 'Item_FMateryal_Altin'];
-var A = [['Davetli 1', 'Yüksek', 32, 'yeni'], ['Davetli 2', 'Orta', 14, ''], null];
+var alinan = {}, PUAN = 8;
+var KOL = ['Oyuncu', 'Güven', 'Seviye', '10', '20', '30', '40', '50', 'Bonus'];
+/* ödüller: GDD 03 Davet Programı tabloları */
+var R = [['Icon_KomutanPaketi', '×1', 'Gümüş Paket'], ['Cur_Zumrut', '100', 'Zümrüt'], ['Item_OrtaKitap', '×2', '2 Orta Tecrübe Kitabı ve 10 Sezon Jetonu'], ['Icon_KomutanPaketi', '×1', 'Altın Komutan Paketi'], ['Item_FMateryal_Altin', '×1', 'Altın Tier F-Materyali']];
+var ESIK = [[25, 'Cur_Zumrut', '100 Zümrüt'], [200, 'Icon_KomutanPaketi', 'Altın Komutan Paketi'], [400, 'Cur_Zumrut', '300 Zümrüt'], [600, 'Item_FMateryal_Altin', 'Altın Tier F-Materyali'], [800, '', '“Sancaktar” unvanı ve avatar çerçevesi']];
+var A = [['Davetli 1', 1, 32], ['Davetli 2', 1, 14], null];
+/* eşikler eşit aralıklı; dolgu iki eşik arasında puana göre */
+function dolu() { var o = 0; for (var i = 0; i < 5; i++) { if (PUAN < ESIK[i][0]) return (i + (PUAN - o) / (ESIK[i][0] - o)) * 20; o = ESIK[i][0]; } return 100; }
+function img(r) { return '<img src="' + I + r + '.png" alt="">'; }
 function ciz() {
-  $('sk').innerHTML = ['Davet Programı'].map(function (s) { return '<button class="btn ' + (sek === s ? 'b-gold' : 'b-ghost') + '" data-s="' + s + '">' + s + '</button>'; }).join('');
-  var h = '<div class="pu">Davet Puanı<span class="cb"><u></u></span>8 / 25<span class="soluk" style="margin-left:auto">Sv 50 arkadaşların günlük görevleri</span></div><div class="tbl">' + KOL.map(function (k) { return '<div class="h">' + k + '</div>'; }).join('');
+  var h = '<div class="pu"><div>Davet Puanı ' + PUAN + ' / 25<div class="soluk">Sv 50 arkadaşın günlük görevleri</div></div><div class="cb"><s><u style="width:' + dolu() + '%"></u></s>' + ESIK.map(function (e, i) { return '<button class="es" style="left:' + (i + 1) * 20 + '%" data-m="' + e[2] + '"><i>' + (e[1] ? img(e[1]) : '<span class="unv">★</span>') + '</i>' + e[0] + '</button>'; }).join('') + '</div></div>';
+  h += '<div class="tbl">' + KOL.map(function (k) { return '<div class="h">' + k + '</div>'; }).join('');
   A.forEach(function (a, s) {
-    if (!a) { h += '<div class="c bos" style="grid-column:1/-1"><button class="btn b-ghost" data-pay="1">Davet Bağlantısı Al</button></div>'; return; }
-    h += '<div class="c ar"><img src="' + I + 'A0_Emblem_Warsigil.png" alt="">' + a[0] + '</div><div class="c">' + a[1] + '</div><div class="c">' + a[2] + '</div>' + R.map(function (r, i) { var k = s + '_' + i, hak = a[2] >= (i + 1) * 10; return '<button class="c' + (hak && !alinan[k] ? ' al' : '') + '" data-o="' + k + '" data-h="' + (hak ? 1 : 0) + '"><img src="' + I + r + '.png" alt=""><small>' + (alinan[k] ? 'Alındı' : hak ? 'Al' : 'Sv ' + (i + 1) * 10) + '</small></button>'; }).join('') + '<div class="c soluk">Kilitli</div>';
+    if (!a) h += '<div class="c bos" style="grid-column:1/9"><button class="btn b-ghost" data-pay="1">Davet Bağlantısı Al</button></div>';
+    else h += '<div class="c ar"><img src="' + I + 'A0_Emblem_Warsigil.png" alt="">' + a[0] + '</div><div class="c">' + (a[1] ? '<i class="gv">✓</i>' : '') + '</div><div class="c">' + a[2] + '</div>' + R.map(function (r, i) { var k = s + '_' + i, hak = a[2] >= (i + 1) * 10; return '<button class="c' + (hak && !alinan[k] ? ' al' : '') + '" data-o="' + k + '" data-h="' + (hak ? 1 : 0) + '" aria-label="' + r[2] + '">' + img(r[0]) + '<span>' + r[1] + '<small>' + (alinan[k] ? 'Alındı' : hak ? 'Al' : 'Sv ' + (i + 1) * 10) + '</small></span></button>'; }).join('');
+    if (s === 0) h += '<button class="c bn" data-m="Grup bonusu: 1 Altın Tier F-Materyali + 300 Zümrüt (3 arkadaş 50. Sv)">' + img('Item_FMateryal_Altin') + '<b>×1</b>' + img('Cur_Zumrut') + '<b>300</b><small>Kilitli</small></button>';
   });
-  $('pn').innerHTML = h + '</div><div class="alt"><span class="soluk">Grup 1 · Davet edilen arkadaşlar</span><button class="btn b-gold" data-pay="1">Davet Bağlantısı Al</button></div>';
+  for (var g = 2; g <= 5; g++) h += '<div class="c kl" style="grid-column:1/9"><b>Grup ' + g + '</b>3 arkadaş 50. Sv’ye ulaştığında açılır</div><button class="c kb2" data-m="Grup bonusu: 1 Altın Tier F-Materyali + 300 Zümrüt" aria-label="Grup ' + g + ' bonusu">' + img('Item_FMateryal_Altin') + img('Cur_Zumrut') + '</button>';
+  $('pn').innerHTML = h + '</div>';
 }
 oyun.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
   var d = b.dataset;
-  if (d.s) sek = d.s;
-  else if (d.pay) return WS.toast('Davet bağlantısı hazır');
-  else if (d.o) { if (d.h !== '1') return WS.toast('Arkadaşın bu seviyeye gelmeli'); if (!alinan[d.o]) WS.toast('Ödül alındı'); alinan[d.o] = 1; }
-  else return;
+  if (d.m) return WS.toast(d.m);
+  if (d.pay) return WS.toast('Davet bağlantısı hazır');
+  if (!d.o) return;
+  if (d.h !== '1') return WS.toast('Arkadaşın bu seviyeye gelmeli');
+  if (!alinan[d.o]) WS.toast('Ödül alındı'); alinan[d.o] = 1;
   ciz();
 });
 ciz();
