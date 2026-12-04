@@ -8,7 +8,7 @@
     'button.ws-x::after{transform:rotate(-45deg)}';
   document.head.appendChild(st);
   /* Mod haritasından gelindiyse oraya, değilse ana ekrana dönülür. */
-  window.wsDon = function () { return /\/mod-haritasi\//.test(document.referrer) ? '../mod-haritasi/' : '../ana-ekran/'; };
+  window.wsDon = function () { return /\/mod-haritasi\//.test(document.referrer) ? '../mod-haritasi/' : '../ana-ekran/?v=62'; };
 })();
 
 /* Sahneyi (844x390) ekrana oranı koruyarak sığdırır; eski ekranlardaki sigdir ile aynıdır. */
@@ -28,7 +28,7 @@
 /* Sadakat Komutanı (İş 59): yalnız Günlük Giriş'ten gelir. Komutan değişirse yalnız bu tanım değişir. */
 window.WS_SADAKAT = { s: 'ZhugeLiang', n: 'Zhuge Liang', t: 'Altın', c: 'Okçu', v: 'Çin', av: '../assets/avatar/Altin_ZhugeLiang.webp', lv: 1, sk: 1, F: 0, hp: 1070, atk: 195, df: 88 };
 
-/* Takip'ten Komutan Sicili'ne gelindiyse (İş 58): sicil sayfasının dosyası değişmeden komutanın profili açılır;
+/* Takip'ten Medeniyetler'e gelindiyse (İş 58): o sayfanın dosyası değişmeden komutanın profili açılır;
    X ve ‹ Takip penceresine döner. Adres: ?takip=b|y&asama=&komutan=&civ=
    Günlük Giriş'in 30. kutusundan (İş 59): ?gg=<kademe>&ay=&gun=&komutan=&civ=; X ve ‹ aynı kademeye döner. */
 (function () {
@@ -36,8 +36,8 @@ window.WS_SADAKAT = { s: 'ZhugeLiang', n: 'Zhuge Liang', t: 'Altın', c: 'Okçu'
   var q = new URLSearchParams(location.search), iz = q.get('takip');
   var gg = +q.get('gg');
   if (iz !== 'b' && iz !== 'y' && !gg) return;
-  var don = gg ? '../gunluk-giris-oduller/?v=59&ay=' + q.get('ay') + '&gun=' + q.get('gun') + '&bak=' + Math.min(10, gg) + (q.get('tamam') ? '&tamam=1' : '')
-    : '../takip-merkezi/?v=58&ac=' + iz + (q.get('asama') === '2' ? '&asama=2' : '') + (q.get('tamam') ? '&tamam=1' : '');
+  var don = gg ? '../gunluk-giris-oduller/?v=62&ay=' + q.get('ay') + '&gun=' + q.get('gun') + '&bak=' + Math.min(10, gg) + (q.get('tamam') ? '&tamam=1' : '')
+    : '../takip-merkezi/?v=62&ac=' + iz + (q.get('asama') === '2' ? '&asama=2' : '') + (q.get('tamam') ? '&tamam=1' : '');
   window.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#kapat,[data-geri]')) { e.stopImmediatePropagation(); location.href = don; } }, true);
   window.addEventListener('load', function () {
     function bas(secici, uyar) { var b = [].filter.call(document.querySelectorAll(secici), uyar)[0]; if (b) b.click(); }

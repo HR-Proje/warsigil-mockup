@@ -3,7 +3,7 @@
    Kademe 2 ve 3 yalnız örnek kartlardır; aile tabloları sonra yazılacak. Sayılar taslaktır. */
 window.WS_ILERLEME = {
 "aileler": {
-"ali": ["Alışkanlık","Icon_GunlukGiris","","../gunluk-giris-oduller/?sekme=gunluk"],
+"ali": ["Alışkanlık","Icon_GunlukGiris","","../gunluk-giris-oduller/?v=62&sekme=gunluk"],
 "cag": ["Komutan Çağır","Icon_KomutanPaketi","","../cagri-otagi/"],
 "tec": ["Tecrübe","Item_OrtaKitap","","../kisla/?t=sev"],
 "sev": ["Komutan Seviyesi","Icon_SeviyeOdulleri","","../kisla/?t=sev"],

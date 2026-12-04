@@ -194,7 +194,7 @@
     else if (b.dataset.fl) { sinif = b.dataset.fl; WS.kapa(); liste(); }
     else if (b.id === 'bilgi') WS.pencere('Kışla', '<div class="not">Seviye Atlat: Tecrübe Kitapları. F Yükselt: Altın ve İmparator için tier F-Materyali. Yetenek Geliştir: Altın.</div>');
   });
-  $('kapat').addEventListener('click', function () { location.href = '../ana-ekran/'; });
+  $('kapat').addEventListener('click', function () { location.href = '../ana-ekran/?v=62'; });
   var q = new URLSearchParams(location.search); if (q.get('k') && WS.komutan(q.get('k'))) sec = q.get('k'); if (['sev', 'f', 'yet'].indexOf(q.get('t')) >= 0) tab = q.get('t');
   ciz();
 })();

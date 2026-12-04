@@ -284,7 +284,7 @@
   $('moX').addEventListener('click', function () { $('mo').classList.remove('a'); });
   $('mo').addEventListener('click', function (e) { if (e.target === $('mo')) $('mo').classList.remove('a'); });
   $('basla').addEventListener('click', function () { if (!sq.filter(Boolean).length) { toast('Kadroya en az bir komutan koy'); return; } if (MEYDAN && !sartTamam()) { toast('Kadro şartı: ' + SART[MK][0]); return; } location.href = '../savas-hud/'; });
-  $('kapat').addEventListener('click', function () { location.href = MEYDAN ? '../meydan-okuma/?v=60' : '../ana-ekran/'; });
+  $('kapat').addEventListener('click', function () { location.href = MEYDAN ? '../meydan-okuma/?v=60' : '../ana-ekran/?v=62'; });
   drawSquad(); drawEnemy(); drawRoster();
 })();
 </script>

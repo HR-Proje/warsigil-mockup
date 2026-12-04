@@ -59,7 +59,7 @@
       <button class="ws-x" id="kapat" aria-label="Kapat"></button>
       <div class="ser" id="ser"></div>
       <div class="tk" id="tk"></div>
-      <button class="kisa" data-git="../ana-ekran/" style="left:10px"><i><img src="../assets/ikon/A0_Emblem_Warsigil.png" alt=""></i>Şehir</button>
+      <button class="kisa" data-git="../ana-ekran/?v=62" style="left:10px"><i><img src="../assets/ikon/A0_Emblem_Warsigil.png" alt=""></i>Şehir</button>
       <button class="kisa" data-git="harita" style="left:64px"><i><img src="../assets/ikon/Icon_Sefer.png" alt=""></i>Harita</button>
       <button class="kisa" data-git="../komutan-detayi/" style="left:118px"><i><img src="../assets/ikon/Icon_Komutanlar.png" alt=""></i>Komutanlar</button>
       <button class="btn b-ghost demo" id="demo"></button>
@@ -103,7 +103,7 @@
   if (yen) $('sira').style.display = 'none';
   $('demo').textContent = yen ? 'Örnek: zaferi göster' : 'Örnek: yenilgiyi göster';
   $('demo').addEventListener('click', function () { location.replace(sec + (yen ? '' : '&sonuc=yenilgi')); });
-  $('kapat').addEventListener('click', function () { location.href = '../ana-ekran/'; });
+  $('kapat').addEventListener('click', function () { location.href = '../ana-ekran/?v=62'; });
   $('asama').addEventListener('click', function () { location.href = '../hikaye/'; });
   $('tekrar').addEventListener('click', function () { location.href = '../savas-hud/'; });
   $('duzen').addEventListener('click', function () { location.href = '../kadro-hazirlik/' + sec; });
