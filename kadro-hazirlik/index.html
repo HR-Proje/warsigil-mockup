@@ -80,6 +80,18 @@
 .dtx b{color:#F6D88E}
 .toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(4,7,16,.92);box-shadow:inset 0 0 0 1px #C9A04E;font-size:12px;font-weight:700;color:#F4ECD8;white-space:nowrap;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none}
 .toast.a{opacity:1}
+/* Meydan Okuma modu: üstte kadro şartı + Savaş Koşulu şeridi, paneller 28 px aşağıda */
+.serit{position:absolute;left:8px;right:8px;top:49px;height:26px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:rgba(6,10,22,.88);box-shadow:inset 0 0 0 1px #C9A04E;font-size:11.5px;font-weight:700;color:#F4ECD8;white-space:nowrap}
+.serit b{color:#F6D88E}.serit i{width:1px;height:14px;background:rgba(201,160,78,.55)}
+.serit em{font-style:normal;padding:0 7px;border-radius:999px;line-height:16px;background:#14925F}.serit em.yok{background:#B5172E}
+.meydan .pn,.meydan .mid{top:80px;height:222px}
+.meydan .cond{display:none}
+.meydan .aura{top:3px;height:20px}
+.meydan .pn .rl[style*="top:33px"]{top:24px!important}.meydan .pn .rl[style*="top:123px"]{top:112px!important}
+.meydan #onA,.meydan #onE,.meydan #enLdr{top:34px!important}
+.meydan #arkaA,.meydan #arkaE{top:122px!important}
+.meydan .pw{bottom:2px;height:20px}
+.meydan .tool[data-mo="kadro"]{top:26px!important}.meydan .tool[data-mo="filtre"]{top:88px!important}.meydan .tool[data-mo="sirala"]{top:138px!important}
 </style>
 </head>
 <body>
@@ -132,7 +144,7 @@
         <div class="row" id="onE" style="left:10px;top:44px;width:236px"></div>
         <div class="rl" style="left:10px;top:123px">Arka hat</div>
         <div class="row" id="arkaE" style="left:10px;top:134px;width:236px"></div>
-        <div id="enLdr" style="position:absolute;right:8px;top:44px;width:62px;text-align:center"></div>
+        <div id="enLdr" style="position:absolute;right:3px;top:44px;width:72px;text-align:center"></div>
         <div class="pw"><span>ÖNERİLEN GÜÇ</span><b id="onGuc">0</b></div>
       </section>
 
@@ -150,12 +162,17 @@
   </div>
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
-<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/kabuk.js?v=60"></script>
 <script src="../assets/tuval/hikaye-veri.js"></script>
 <script>
 (function () {
   var C = [{"s": "KalkanNobetcisi", "n": "Kalkan Nöbetçisi", "c": "Piyade", "lv": 24, "p": 3834, "av": "../assets/tuval/img/527ca851546d14875f1ae7815002a20e.webp"}, {"s": "SunBin", "n": "Sun Bin", "c": "Okçu", "lv": 50, "p": 8869, "av": "../assets/tuval/img/2a8d463e69b8894c06468a8ef2ca63aa.webp"}, {"s": "Berlichingen", "n": "Berlichingen", "c": "Süvari", "lv": 28, "p": 4872, "av": "../assets/tuval/img/2efe02b209a6a7cb9d01093c8ed1fa2f.webp"}, {"s": "WilliamMarshal", "n": "William Marshal", "c": "Piyade", "lv": 33, "p": 6328, "av": "../assets/tuval/img/ded5b530362884d0547e616e8b9c20c2.webp"}, {"s": "MiyamotoMusashi", "n": "Musashi", "c": "Süvari", "lv": 46, "p": 7397, "av": "../assets/tuval/img/a1922b55460cb9291d3d5cf025971e31.webp"}, {"s": "Leonidas", "n": "Leonidas", "c": "Piyade", "lv": 55, "p": 16012, "av": "../assets/tuval/img/d10dbf40c0e53e2d1283ef630fdc8115.webp"}, {"s": "Surena", "n": "Surena", "c": "Okçu", "lv": 45, "p": 9325, "av": "../assets/tuval/img/d162887dd073aacb311b9c9bf587bd4d.webp"}, {"s": "BjornIronside", "n": "Björn Ironside", "c": "Süvari", "lv": 38, "p": 7713, "av": "../assets/tuval/img/b8eb5b278691fa23e94d0e6706e23199.webp"}, {"s": "JoanOfArc", "n": "Joan of Arc", "c": "Süvari", "lv": 42, "p": 7987, "av": "../assets/tuval/img/8cda246c356292a7bec1749df43d5c3c.webp"}, {"s": "Barbaros", "n": "Barbaros", "c": "Okçu", "lv": 40, "p": 7640, "av": "../assets/tuval/img/775b79858123b176fbdab7fe6130d81b.webp"}, {"s": "Augustus", "n": "Augustus", "c": "Piyade", "lv": 35, "p": 8554, "av": "../assets/tuval/img/bee0342b76d8015f42e2f1aa924086ce.webp"}, {"s": "CengizHan", "n": "Cengiz Han", "c": "Okçu", "lv": 60, "p": 21222, "av": "../assets/tuval/img/e8af4c9e4d55c9a6fa62510106cd0096.webp"}, {"s": "TarikBinZiyad", "n": "Tarık bin Ziyad", "c": "Süvari", "lv": 30, "p": 6864, "av": "../assets/tuval/img/807558f8fe4ce7327d606362bac98810.webp"}], E = [{"s": "Augustus", "n": "Augustus", "c": "Piyade", "lv": 35, "p": 8554, "av": "../assets/tuval/img/bee0342b76d8015f42e2f1aa924086ce.webp"}, {"s": "Sulla", "n": "Sulla", "c": "Piyade", "lv": 33, "p": 3716, "av": "../assets/tuval/img/76d9da9e689e63f42a6300a108448bb0.webp"}, {"s": "Aurelianus", "n": "Aurelianus", "c": "Süvari", "lv": 34, "p": 3496, "av": "../assets/tuval/img/7cb494c50d72cccf869b8ecc957a1645.webp"}, {"s": "MarcusAntonius", "n": "Marcus Antonius", "c": "Süvari", "lv": 31, "p": 2848, "av": "../assets/tuval/img/21be60c7e8782f9eb0820eb331f00282.webp"}, {"s": "Germanicus", "n": "Germanicus", "c": "Piyade", "lv": 32, "p": 2992, "av": "../assets/tuval/img/f577442bb1d91c318f2d1effdf8c93dd.webp"}];
   var BONUS = {"KalkanNobetcisi": null, "SunBin": "Çin", "Berlichingen": "Alman", "WilliamMarshal": "İngiliz", "MiyamotoMusashi": "Japon", "Leonidas": "Yunan", "Surena": "Pers", "BjornIronside": "Viking", "JoanOfArc": "Fransız", "Barbaros": "Türk", "Augustus": "Roma", "CengizHan": "Moğol", "TarikBinZiyad": "Arap"};   // komutan → medeniyet (Bronz medeniyetsiz)
+  // Meydan Okuma'dan gelinen savaş: ?mod=meydan&kule=0..4&zor= (GDD 11 B.4 kadro şartı, B.7A Savaş Koşulu)
+  var MQ = new URLSearchParams(location.search), MEYDAN = MQ.get('mod') === 'meydan', MK = Math.max(0, Math.min(4, +MQ.get('kule') || 0));
+  var MZ = ['Normal', 'Zorlu', 'Kadim'].indexOf(MQ.get('zor')) >= 0 ? MQ.get('zor') : 'Normal';
+  var YUNAN = WS_CIV.filter(function (v) { return v.n === 'Yunan'; })[0].t5;
+  if (MEYDAN) YUNAN.forEach(function (m) { var ek = { 'Epaminondas': [36, 6900], 'Miltiades': [34, 4100], 'Belisarius': [31, 3600] }[m.n]; if (ek) { C.push({ s: m.s, n: m.n, c: m.c, lv: ek[0], p: ek[1], av: m.av }); BONUS[m.s] = 'Yunan'; } });
   var byS = {}; C.forEach(function (c) { byS[c.s] = c; });
   function civOf(ad) { return WS_CIV.filter(function (v) { return v.n === ad; })[0]; }
   function buyuk(s) { return s.toLocaleUpperCase('tr'); }
@@ -172,6 +189,33 @@
   var sq = ['Leonidas', 'WilliamMarshal', 'CengizHan', 'Surena', 'SunBin'];   // sıra: ön 2, arka 3; ilk = Başkomutan
   var saved = [null, null, null];
   var flt = 'Tümü', srt = 'Güç';
+  var UST_TIER = ['Leonidas', 'Surena', 'BjornIronside', 'JoanOfArc', 'Barbaros', 'Epaminondas', 'Augustus', 'CengizHan', 'TarikBinZiyad'];
+  function say(f) { return sq.filter(function (s) { return s && f(byS[s]); }).length; }
+  function okcu() { return ['Okçu 2', say(function (c) { return c.c === 'Okçu'; }), 2]; }
+  function yunan(n) { return ['Yunan ' + n, say(function (c) { return BONUS[c.s] === 'Yunan'; }), n]; }
+  var SART = [
+    ['Yalnız Bronz ve Gümüş Tier', function () { return [['Altın/İmparator yok', say(function (c) { return UST_TIER.indexOf(c.s) >= 0; }), 0]]; }],
+    ['En az 2 Okçu', function () { return [okcu()]; }],
+    ['En az 2 Yunan komutan', function () { return [yunan(2)]; }],
+    ['En az 2 Okçu ve 2 Yunan', function () { return [okcu(), yunan(2)]; }],
+    ['En az 3 Yunan komutan', function () { return [yunan(3)]; }]
+  ];
+  var KOSUL = [null, null, null, ['Çamur', 'Süvari ATK −%20 (iki taraf)'], ['Savaş Narası', 'Rakip ATK +%15']][MK];
+  function sartTamam() { return SART[MK][1]().every(function (x) { return x[2] ? x[1] >= x[2] : !x[1]; }); }
+  function serit() {
+    if (!MEYDAN) return;
+    var d = SART[MK][1]().map(function (x) { return x[2] ? Math.min(x[1], x[2]) + '/' + x[2] : x[1] ? x[1] + ' fazla' : ''; }).filter(Boolean).join(' · ');
+    document.getElementById('serit').innerHTML = '<span>Savaş 1/' + (MK === 4 ? 15 : 12) + '</span><i></i><span><b>Kadro şartı:</b> ' + SART[MK][0] + '</span><em class="' + (sartTamam() ? '' : 'yok') + '">' + (sartTamam() ? '✓' : d) + '</em><i></i><span><b>Savaş Koşulu:</b> ' + (KOSUL ? KOSUL[0] + ' · ' + KOSUL[1] : 'yok') + '</span>';
+  }
+  if (MEYDAN) {
+    sq = [['KalkanNobetcisi', 'WilliamMarshal', 'SunBin', 'MiyamotoMusashi', 'Berlichingen'], ['WilliamMarshal', 'KalkanNobetcisi', 'CengizHan', 'Surena', 'SunBin'], ['Epaminondas', 'Miltiades', 'CengizHan', 'Surena', 'SunBin'], ['Epaminondas', 'Miltiades', 'CengizHan', 'Surena', 'SunBin'], ['Epaminondas', 'Miltiades', 'Belisarius', 'Surena', 'CengizHan']][MK];
+    E = YUNAN.map(function (m, i) { var lv = 30 + MK * 3 + (i === 0 ? 2 : 0); return { s: m.s, n: m.n, c: m.c, lv: lv, p: lv * (m.t === 'İmparator' ? 244 : m.t === 'Altın' ? 110 : 93), av: m.av }; });
+    if (MK === 4) E.unshift(E.splice(1, 1)[0]);
+    $('oyun').classList.add('meydan'); $('oyun').insertAdjacentHTML('beforeend', '<div class="serit" id="serit"></div>');
+    $('oyun').insertBefore($('serit'), $('mo'));
+    $('ttl').textContent = 'Kule ' + ['I', 'II', 'III', 'IV', 'V'][MK] + ' · ' + MZ;
+    $('auraE').innerHTML = '<img src="../assets/ikon/Icon_G_Civ_Greek.png" alt="">' + (MK === 4 ? 'MEYDAN OKUMA KOMUTANI · LEONIDAS' : 'MEYDAN OKUMA · RAKİP KADRO');
+  }
   function $(id) { return document.getElementById(id); }
   function grp(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('a'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('a'); }, 2000); }
@@ -185,7 +229,7 @@
     $('onA').innerHTML = h1; $('arkaA').innerHTML = h2; $('guc').textContent = grp(g);
     var bas = sq[0], cv = bas && BONUS[bas] ? civOf(BONUS[bas]) : null;   // bonus başlığı Başkomutanın medeniyetinden
     $('auraA').innerHTML = cv ? '<img src="../assets/ikon/' + cv.ik + '.png" alt="">' + buyuk(cv.n) + ' · MEDENİYET BONUSU · BAŞKOMUTAN' : (bas ? 'MEDENİYETSİZ BAŞKOMUTAN · BONUS YOK' : 'BAŞKOMUTAN SEÇ · MEDENİYET BONUSU');
-    var n = sq.filter(Boolean).length; $('sayac').textContent = n + ' / 5'; $('kc').textContent = 'Kadro ' + n + '/5';
+    var n = sq.filter(Boolean).length; $('sayac').textContent = n + ' / 5'; $('kc').textContent = 'Kadro ' + n + '/5'; serit();
   }
   function drawEnemy() {
     var h1 = '', h2 = '', g = 0;
@@ -226,7 +270,7 @@
     if (k === 'filtre') h = '<div class="opt">' + ['Tümü', 'Piyade', 'Okçu', 'Süvari'].map(function (x) { return '<button class="btn ' + (x === flt ? 'b-gold' : 'b-ghost') + '" data-f="' + x + '">' + x + '</button>'; }).join('') + '</div>';
     else if (k === 'sirala') h = '<div class="opt">' + ['Güç', 'Seviye', 'Ad'].map(function (x) { return '<button class="btn ' + (x === srt ? 'b-gold' : 'b-ghost') + '" data-r="' + x + '">' + x + '</button>'; }).join('') + '</div>';
     else if (k === 'kadro') h = [0, 1, 2].map(function (i) { var s = saved[i]; return '<div class="kr"><span>Kadro ' + (i + 1) + ' · ' + (s ? s.filter(Boolean).length + ' komutan' : 'Boş') + '</span>' + (s ? '<button class="btn b-ghost" data-y="' + i + '">Yükle</button>' : '') + '<button class="btn b-gold" data-k="' + i + '">Kaydet</button></div>'; }).join('');
-    else h = '<div class="dtx"><b>Sınıf üstünlüğü:</b> Piyade → Süvari → Okçu → Piyade.<br><b>Savaş koşulu:</b> yok.<br><b>Dizilim:</b> 2 ön hat · 3 arka hat.</div>';
+    else h = '<div class="dtx"><b>Sınıf üstünlüğü:</b> Piyade → Süvari → Okçu → Piyade.<br><b>Savaş koşulu:</b> ' + (MEYDAN && KOSUL ? KOSUL[0] + ' · ' + KOSUL[1] : 'yok') + '.<br><b>Dizilim:</b> 2 ön hat · 3 arka hat.</div>';
     $('moT').textContent = T; $('moB').innerHTML = h; $('mo').classList.add('a');
   }
   document.querySelectorAll('[data-mo]').forEach(function (b) { b.addEventListener('click', function () { openMo(b.getAttribute('data-mo')); }); });
@@ -239,8 +283,8 @@
   });
   $('moX').addEventListener('click', function () { $('mo').classList.remove('a'); });
   $('mo').addEventListener('click', function (e) { if (e.target === $('mo')) $('mo').classList.remove('a'); });
-  $('basla').addEventListener('click', function () { if (!sq.filter(Boolean).length) { toast('Kadroya en az bir komutan koy'); return; } location.href = '../savas-hud/'; });
-  $('kapat').addEventListener('click', function () { location.href = '../ana-ekran/'; });
+  $('basla').addEventListener('click', function () { if (!sq.filter(Boolean).length) { toast('Kadroya en az bir komutan koy'); return; } if (MEYDAN && !sartTamam()) { toast('Kadro şartı: ' + SART[MK][0]); return; } location.href = '../savas-hud/'; });
+  $('kapat').addEventListener('click', function () { location.href = MEYDAN ? '../meydan-okuma/?v=60' : '../ana-ekran/'; });
   drawSquad(); drawEnemy(); drawRoster();
 })();
 </script>

@@ -42,6 +42,6 @@ window.WS_SADAKAT = { s: 'ZhugeLiang', n: 'Zhuge Liang', t: 'Altın', c: 'Okçu'
   window.addEventListener('load', function () {
     function bas(secici, uyar) { var b = [].filter.call(document.querySelectorAll(secici), uyar)[0]; if (b) b.click(); }
     bas('[data-civ]', function (x) { return x.getAttribute('data-civ') === q.get('civ'); });
-    bas('[data-k]', function (x) { return x.textContent.indexOf(q.get('komutan')) === 0; });
+    bas('[data-k]', function (x) { return x.getAttribute('data-ad').indexOf(q.get('komutan')) === 0; });
   });
 })();
