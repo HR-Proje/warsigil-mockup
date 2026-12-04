@@ -678,7 +678,7 @@ var EQIMN = {aki:'Akinci', muh:'Muhafiz', vat:'Vatan', sav:'Savasci', koc:'Kocba
 function eqImg(p){ return '../assets/ikon/Eq_'+EQIMN[p.set]+'_'+EQSLN[p.sl]+'.png'; }
 var KDCIV = {'Moğol':'Mongol','Roma':'Roman','Arap':'Arab','Yunan':'Greek','Pers':'Persian','Türk':'Turkish','Çin':'Chinese','Alman':'German','Viking':'Viking','Fransız':'French','İngiliz':'English','Japon':'Japanese'};
 /* Haftalık Sefer Sandığı ve Sezon Hazinesi ortak paket açma ekranıyla açılır (paket-ac.js; ilk kullanımda yüklenir). */
-function wsSandik(k){ if(window.WS_PAKET) return window.WS_PAKET.sandik(k); var l=['komutan-veri.js','paket-ac.js']; (function sira(i){ if(i>=l.length) return window.WS_PAKET.sandik(k); var s=document.createElement('script'); s.src='../assets/tuval/'+l[i]; s.onload=function(){ sira(i+1); }; document.body.appendChild(s); })(0); }
+function wsSandik(k){ if(window.WS_PAKET) return window.WS_PAKET.sandik(k); var l=['komutan-veri.js','paket-ac.js?v=54']; (function sira(i){ if(i>=l.length) return window.WS_PAKET.sandik(k); var s=document.createElement('script'); s.src='../assets/tuval/'+l[i]; s.onload=function(){ sira(i+1); }; document.body.appendChild(s); })(0); }
 class Component extends DCLogic {
   constructor(props){
     super(props);
