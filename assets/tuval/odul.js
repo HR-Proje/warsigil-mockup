@@ -20,8 +20,9 @@
     '.oh .tpl.ust{top:-13px;bottom:auto;height:14px;border-radius:7px 7px 0 0;box-shadow:none}',
     '.oh .tpl.ic{top:0;border-radius:6px 6px 0 0}',
     '.oh .gor{position:absolute;left:1px;right:1px;bottom:1px;height:14px;line-height:14px;text-align:center;font-size:10px;font-weight:800;border-radius:0 0 5px 5px;background:rgba(20,34,70,.92);color:#F6D88E;z-index:2}',
-    '.oh .kop{position:absolute;left:50%;top:-3px;transform:translateX(-50%);font-size:11px;line-height:11px;color:#FF5A5A;letter-spacing:-1px;text-shadow:0 1px 0 #000,0 0 3px #000;z-index:2;white-space:nowrap}',
-    '.oh .gn~.kop{left:auto;right:3px;top:2px;transform:none}',
+    /* F göstergesi komutan kartındakiyle aynı (.kk .f): sol üstte konturlu "F n" */
+    '.oh .fs{position:absolute;left:3px;top:14px;font-size:10px;line-height:11px;font-weight:800;color:#fff;text-shadow:0 1px 0 #000,0 0 3px #000,0 0 4px #000;z-index:2;pointer-events:none}',
+    '.oh .fs.tek{top:1px;left:2px}',
     '.balon{position:absolute;z-index:8;max-width:220px;padding:8px 12px;border:1px solid #C9A04E;border-radius:10px;background:rgba(16,24,46,.97);color:#F4ECD8;font:600 12px/1.35 "Barlow Semi Condensed",sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.6);pointer-events:none;animation:fade .12s ease-out}',
     '.balon b{color:#F6D88E}',
     '.gy{position:absolute;font-size:9px;font-weight:700;color:#F6D88E;opacity:.8;white-space:nowrap;z-index:2}'
@@ -29,14 +30,15 @@
   document.head.appendChild(st);
 
   var O = window.ODUL = {
-    /* o: {x,y,g,yk,gun,img,mk,portre,kopya,al,bu,tpl:'ust'|'ic',gor,renk,veri} */
+    /* o: {x,y,g,yk,gun,img,mk,portre,f,al,bu,tpl:'ust'|'ic',gor,renk,veri} */
     hucre: function (o) {
       var h = '<button class="oh' + (o.al ? ' al' : '') + (o.bu ? ' bu' : '') + '" ' + (o.veri || '') + ' style="left:' + o.x + 'px;top:' + o.y + 'px;width:' + o.g + 'px;height:' + o.yk + 'px' + (o.renk && !o.bu ? ';box-shadow:inset 0 0 0 2px ' + o.renk : '') + '">';
       if (o.bu && o.tpl) h += '<span class="tpl ' + o.tpl + '">Topla</span>';
       if (o.gun && !(o.bu && o.tpl === 'ic')) h += '<span class="gn">' + o.gun + '</span>';
       h += '<img' + (o.portre ? ' class="por"' : '') + ' src="' + o.img + '" alt="">';
-      if (o.kopya) h += '<span class="kop">' + o.kopya + '</span>';
+      if (o.f !== undefined) h += '<span class="fs' + (o.gun ? '' : ' tek') + '">F' + o.f + '</span>';
       if (o.mk) h += '<span class="mk">' + o.mk + '</span>';
+      if (o.ek) h += o.ek;
       if (o.gor) h += '<span class="gor" data-gor="1">Görüntüle</span>';
       return h + '</button>';
     },

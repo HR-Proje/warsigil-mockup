@@ -1,7 +1,8 @@
 /* Ortak seçim penceresi (İş 57): komutan ve rozet seçimi aynı bileşenden gelir.
    Üstte seçili yuvalar (sabit sıra), altta kendi içinde dikey kayan ızgara; pencere sabit kalır.
    yardimci.js ve odul.js'ten sonra yüklenir.
-   WS.secim({ baslik, tur: 'kart'|'rozet', ogeler: [{id, ad, html, kilit}], secili: [id|null, …yuva sayısı kadar], tamam: fn(secili) }) */
+   WS.secim({ baslik, tur: 'kart'|'rozet', ogeler: [{id, ad, html, kilit, bilgi}], secili: [id|null, …yuva sayısı kadar], tamam: fn(secili),
+     isteğe bağlı: bak (yalnız görüntüle), dugme, etiket, durum: fn(secili), zorunlu (boş yuvayla onaylanmaz) }) */
 (function () {
   var st = document.createElement('style');
   st.textContent = [
@@ -44,9 +45,9 @@
     o.ogeler.forEach(function (x) { harita[x.id] = x; });
     var el = document.createElement('div');
     el.className = 'sp ' + o.tur;
-    el.innerHTML = '<section class="op" role="dialog" aria-label="' + o.baslik + '"><div class="ob"><h2 class="cz">' + o.baslik + '</h2></div><button class="ws-x" data-kapa="1" aria-label="Kapat"></button><div class="sy"></div><div class="ss"><span></span><span>' + o.ogeler.length + (o.tur === 'rozet' ? ' rozet' : ' komutan') + '</span></div><div class="sk2" id="sck"><div class="sg">' +
+    el.innerHTML = '<section class="op" role="dialog" aria-label="' + o.baslik + '"><div class="ob"><h2 class="cz">' + o.baslik + '</h2></div><button class="ws-x" data-kapa="1" aria-label="Kapat"></button><div class="sy"></div><div class="ss"><span></span><span>' + (o.etiket || o.ogeler.length + (o.tur === 'rozet' ? ' rozet' : ' komutan')) + '</span></div><div class="sk2" id="sck"><div class="sg">' +
       o.ogeler.map(function (x) { return '<button class="og' + (x.kilit ? ' k" data-kilit="1' : '') + '" data-og="' + x.id + '" aria-label="' + x.ad + '">' + x.html + '</button>'; }).join('') +
-      '</div></div><div class="sc"><u></u></div><button class="btn b-gold ona" data-tamam="1">Onayla</button></section>';
+      '</div></div><div class="sc"><u></u></div><button class="btn ' + (o.bak ? 'b-off' : 'b-gold') + ' ona" data-tamam="1">' + (o.dugme || 'Onayla') + '</button></section>';
     document.getElementById('oyun').appendChild(el);
     var pen = el.firstChild, kay = el.querySelector('.sk2'), cubuk = el.querySelector('.sc'), u = cubuk.firstChild;
     var sur = WS.surukle(kay, 'y');
@@ -58,7 +59,7 @@
     ['scroll', 'pointermove', 'wheel'].forEach(function (a) { kay.addEventListener(a, function () { ODUL.balonSil(); requestAnimationFrame(cubukYer); }); });
     function ciz() {
       el.querySelector('.sy').innerHTML = sec.map(function (id, i) { return '<button class="' + (id === null ? '' : 'dolu') + '" data-yuva="' + i + '" aria-label="Yuva ' + (i + 1) + '">' + (id === null ? i + 1 : harita[id].html) + '</button>'; }).join('');
-      el.querySelector('.ss span').textContent = 'Seçili: ' + sec.filter(function (i) { return i !== null; }).length + ' / ' + n;
+      el.querySelector('.ss span').textContent = o.durum ? o.durum(sec) : 'Seçili: ' + sec.filter(function (i) { return i !== null; }).length + ' / ' + n;
       [].forEach.call(el.querySelectorAll('.og'), function (b) { b.classList.toggle('s', sec.map(String).indexOf(b.dataset.og) > -1); });
     }
     function uyar(m) {
@@ -73,10 +74,11 @@
       var b = e.target.closest('button'); if (!b) return ODUL.balonSil();
       var d = b.dataset;
       if (d.kapa) return kapa();
-      if (d.tamam) { kapa(); return o.tamam(sec); }
+      if (d.tamam) { if (o.bak) return kapa(); if (o.zorunlu && sec.indexOf(null) > -1) return uyar('Önce bir komutan seç'); kapa(); return o.tamam(sec); }
       if (d.yuva) { if (n > 1) { sec[+d.yuva] = null; ciz(); } return; }
       if (sur.moved) return;
       var x = harita[d.og];
+      if (o.bak) return ODUL.balon(pen, b, x.bilgi || x.ad);
       if (x.kilit) return ODUL.balon(pen, b, '<b>' + x.ad + '</b><br>' + x.kilit);
       var i = sec.map(String).indexOf(d.og);
       if (n === 1) sec[0] = x.id;

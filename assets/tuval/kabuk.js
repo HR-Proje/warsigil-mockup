@@ -24,3 +24,18 @@
   window.addEventListener('resize', sigdir);
   window.addEventListener('orientationchange', sigdir);
 })();
+
+/* Takip'ten Komutan Dizini'ne gelindiyse (İş 58): dizin sayfasının dosyası değişmeden komutanın profili açılır;
+   X ve ‹ Takip penceresine döner. Adres: ?takip=b|y&asama=&komutan=&civ= */
+(function () {
+  if (!/\/komutan-dizini\//.test(location.pathname)) return;
+  var q = new URLSearchParams(location.search), iz = q.get('takip');
+  if (iz !== 'b' && iz !== 'y') return;
+  var don = '../takip-merkezi/?v=58&ac=' + iz + (q.get('asama') === '2' ? '&asama=2' : '') + (q.get('tamam') ? '&tamam=1' : '');
+  window.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#kapat,[data-geri]')) { e.stopImmediatePropagation(); location.href = don; } }, true);
+  window.addEventListener('load', function () {
+    function bas(secici, uyar) { var b = [].filter.call(document.querySelectorAll(secici), uyar)[0]; if (b) b.click(); }
+    bas('[data-civ]', function (x) { return x.getAttribute('data-civ') === q.get('civ'); });
+    bas('[data-k]', function (x) { return x.textContent === q.get('komutan'); });
+  });
+})();
