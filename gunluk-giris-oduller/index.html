@@ -16,18 +16,25 @@
 .bl>div{position:relative;height:1094px}
 .bnt{position:absolute;left:4px;width:268px;height:99px;margin:0;padding:0;box-sizing:border-box;border:1px solid #8A6420;border-radius:8px;overflow:hidden;text-align:left;color:inherit;font:inherit;cursor:pointer}
 .bnt.s{border:2px solid #FFD37A;box-shadow:0 0 10px rgba(255,200,90,.65)}
-.bnt.kl>*{opacity:.45;filter:grayscale(.7)}
-.bnt.al::after{content:"✓ Alındı";position:absolute;right:76px;top:6px;height:18px;padding:0 8px;border-radius:999px;background:#14925F;box-shadow:0 0 0 1px #EAD29A;font:800 11px/18px 'Barlow Semi Condensed',sans-serif;color:#F4ECD8}
+.bnt.kl:not(.s)>*{opacity:.5;filter:grayscale(.7)}
+.bnt.al::after,.bnt.sm::after{content:"✓ Alındı";position:absolute;right:70px;top:6px;height:18px;padding:0 8px;border-radius:999px;background:#14925F;box-shadow:0 0 0 1px #EAD29A;font:800 11px/18px 'Barlow Semi Condensed',sans-serif;color:#F4ECD8}
+.bnt.sm::after{content:"Şu an";background:#1F3157}
+.bnt.kl>.klt{position:absolute;right:72px;top:5px;width:19px;height:19px;object-fit:contain;opacity:1;filter:none}
 .bnt .gb{position:absolute;left:0;right:0;top:0;height:30px;line-height:30px;padding-left:9px;font-size:18px;font-weight:700;background:rgba(6,10,22,.45)}
 .bnt.s .gb{background:linear-gradient(90deg,rgba(168,124,40,.9),rgba(168,124,40,.35))}
-.bnt .ov{position:absolute;right:8px;top:8px;height:13px;padding:0 6px;border:1px dashed #C9A04E;border-radius:999px;font-size:9px;font-weight:700;line-height:11px;color:#F6D88E;background:rgba(6,10,22,.6)}
 .bnt .ad{position:absolute;left:9px;top:36px;font-size:17px;font-weight:800;line-height:18px;white-space:nowrap;text-shadow:0 1px 0 #000,0 0 4px #000}
-.bnt .rl{position:absolute;left:9px;top:55px;font-size:12px;font-weight:600;line-height:14px;white-space:nowrap;text-shadow:0 1px 0 #000,0 0 4px #000}
-.bnt .rl.iki{top:69px;font-size:11px;color:#FFD966}
+.bnt .rl{position:absolute;left:9px;top:56px;font-size:12.5px;font-weight:700;line-height:14px;white-space:nowrap;text-shadow:0 1px 0 #000,0 0 4px #000}
+.bnt .rl.iki{top:71px;font-size:10.5px;font-weight:600;line-height:12px;color:#FFD966}
 .bnt .yz{position:absolute;left:9px;bottom:2px;font-size:12px;line-height:13px;color:#FFD23F;letter-spacing:1px;text-shadow:0 1px 0 #000,0 0 3px #000}
-.bnt .md{position:absolute;right:14px;top:33px;width:58px;height:58px;box-sizing:border-box;border:2px solid;border-radius:50%;background:#0A1022;display:flex;align-items:center;justify-content:center}
-.bnt .md img{width:40px;height:40px;object-fit:contain}
-.oh .fm{position:absolute;right:1px;top:13px;width:20px;height:20px;object-fit:contain;transform:none;left:auto;z-index:2;filter:drop-shadow(0 0 2px #000)}
+.bnt .pr{position:absolute;right:7px;top:6px;width:56px;height:84px;box-sizing:content-box;border:1.5px solid #E2B04A;border-radius:6px;object-fit:contain;background:#0A1022}
+/* 30. kutu: sadakat komutanı */
+.oh .kky{position:absolute;left:0;right:0;bottom:15px;font-size:9px;font-weight:800;line-height:9.5px;text-align:center;color:#FFE9AE;text-shadow:0 1px 0 #000,0 0 3px #000,0 0 3px #000,0 0 4px #000;z-index:2;pointer-events:none}
+/* kademe önizlemesi: gelecek kademe soluk ve kilitli, Görüntüle açık kalır */
+.oh img.klt{left:auto;right:1px;top:1px;width:15px;height:15px;transform:none;z-index:3}
+#pen.gl .oh>img:not(.klt),#pen.gl .oh>.mk,#pen.gl .oh>.gn,#pen.gl .oh>.fs,#pen.gl .oh>.kky{opacity:.42;filter:grayscale(.65)}
+.ob .don{position:absolute;left:6px;top:4px;height:29px;padding:0 12px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.ob.onz h2{padding:0 44px 0 158px;font-size:13px;letter-spacing:.03em}
+.ob.onz h2 small{font-size:11px;color:#F4ECD8}
 .bc{position:absolute;left:8px;top:50px;width:3px;height:317px;border-radius:2px;background:rgba(6,10,22,.9)}
 .bc u{position:absolute;left:0;right:0;border-radius:2px;background:#C9A04E}
 /* örnek veri geçişi (yalnız mockup) */
@@ -47,77 +54,70 @@
 <a id="liste" href="../">← Liste</a>
 <section class="op" id="pen" style="left:75px;top:2px;width:693px;height:384px" aria-label="Ödül penceresi"></section>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
-<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/kabuk.js?v=59"></script>
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
 <script src="../assets/tuval/popup.js"></script>
 <script src="../assets/tuval/odul.js"></script>
-<script src="../assets/tuval/secim.js"></script>
-<script src="../assets/tuval/havuz-veri.js"></script>
+<script src="../assets/tuval/paket-ac.js?v=59"></script>
 <script>
 (function () {
 var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', H = ODUL.hucre, pen = $('pen');
 var q = new URLSearchParams(location.search), sec = /^(seviye|oynayis)$/.test(q.get('sekme')) ? q.get('sekme') : 'gunluk';
 /* Sayaç toplam giriş günüdür (ardışık gerekmez, kaçırılan gün sıfırlamaz).
-   Örnek veri: ?ay=N → N. kademe (10 = 271+); ?gun=K → bugün o kademenin K. kutusu (varsayılan 14) */
-var N = Math.max(1, Math.min(10, Math.round(+q.get('ay')) || 1));
+   Örnek veri: ?ay=N → oyuncunun N. kademesi (10 ve üstü 271+ bandı) · ?gun=K → bugün o kademenin K. kutusu (varsayılan 14) */
+var N = Math.max(1, Math.min(99, Math.round(+q.get('ay')) || 1));
 var BUGUN = Math.max(1, Math.min(30, Math.round(+q.get('gun')) || 14));
-var alinan = (N - 1) * 30 + BUGUN - 1, bugun = false, secilen = null;
+var bugun = !!q.get('tamam'), alinan = (N - 1) * 30 + BUGUN - 1 + (bugun ? 1 : 0);
+/* KS: oyuncunun bandı · V: bakılan band (başka banda bakmak salt okunur önizlemedir) */
+var KS = Math.min(10, N) - 1, V = q.get('bak') ? Math.max(1, Math.min(10, +q.get('bak') || 1)) - 1 : KS;
 function od(img, mk, ad) { return { img: img, mk: mk, ad: ad }; }
-/* 30 günlük ay ızgarasının 1–29. günleri (örnek veri): [tür, 1. kademe miktarı] */
+/* 30 günlük ızgaranın 1–29. günleri (örnek veri): [tür, 1. kademe miktarı] */
 var IZGARA = [['alt', 20], ['kk', 2], ['zum', 30], ['ok', 1], ['mad', 20], ['alt', 30], ['fa', 1], ['kk', 3], ['zum', 30], ['ok', 1], ['mad', 20], ['zum', 50], ['alt', 50], ['kk', 3], ['mad', 25], ['bk', 1], ['mad', 30], ['alt', 40], ['alt', 50], ['ok', 2], ['zum', 50], ['fa', 1], ['mad', 30], ['ok', 2], ['alt', 75], ['bk', 1], ['zum', 100], ['fa', 1], ['bk', 2]];
 var TUR = { alt: ['Cur_Altin', 'Altın'], zum: ['Cur_Zumrut', 'Zümrüt'], mad: ['Cur_Madalya', 'Madalya'], kk: ['Item_KucukKitap', 'Küçük Tecrübe Kitabı'], ok: ['Item_OrtaKitap', 'Orta Tecrübe Kitabı'], bk: ['Item_BuyukKitap', 'Büyük Tecrübe Kitabı'], fa: ['Item_FMateryal_Altin', 'Altın Tier F-Materyali'] };
-/* miktar kademe başına %25 artar; 271+ (10. kademe) sabittir, 30 günde bir aynı ızgara baştan başlar */
-function odul(t, n) {
-  var k = 1 + (N - 1) * 0.25, v = /alt|zum|mad/.test(t) ? Math.round(n * k / 5) * 5 : Math.round(n * k), x = TUR[t], img = I + x[0] + '.png';
+/* miktar kademe başına %25 artar; 271+ (10. kademe ve sonrası) sabittir, 30 günde bir aynı ızgara baştan başlar */
+function odul(t, n, kad) {
+  var k = 1 + (Math.min(10, kad) - 1) * 0.25, v = /alt|zum|mad/.test(t) ? Math.round(n * k / 5) * 5 : Math.round(n * k), x = TUR[t], img = I + x[0] + '.png';
   if (t === 'alt') return od(img, v + 'K', WS.grp(v * 1000) + ' Altın');
   return od(img, /zum|mad/.test(t) ? String(v) : 'x' + v, v + ' ' + x[1]);
 }
-/* kademe bantları (Hami, İş 58 ek): komutan seçimi; İmparator hiçbir kademede verilmez */
-var HV = window.WS_HAVUZ;
-var GUM = { ad: 'Gümüş Komutan', alt: 'Komutan seçimi', iki: 'Tüm Gümüş komutanlar', t: 'Gümüş', yz: 3, renk: '#3A4A66', l: HV.g };
-var ZAY = { ad: 'Altın Komutan', alt: 'Komutan seçimi', iki: '1. Altın grubu', t: 'Altın', yz: 4, renk: '#6A4A16', l: HV.a.filter(function (x) { return HV.z.indexOf(x.s) > -1; }) };
-var TUM = { ad: 'Altın Komutan', alt: 'Komutan seçimi', iki: 'Tüm Altın komutanlar', t: 'Altın', yz: 4, renk: '#8A5A12', l: HV.a };
-var SON = { ad: 'Altın Komutan Paketi', alt: 'Her 30 günde baştan', iki: '30. kutuda 1 paket', t: 'Altın', yz: 0, renk: '#4A3A14' };
-var KD = [GUM, GUM, GUM, ZAY, ZAY, ZAY, TUM, TUM, Object.assign({}, TUM, { iki: '+ 1 Altın Tier F-Materyali', fm: 1 }), SON];
-var AY = IZGARA.map(function (o) { return odul(o[0], o[1]); });
-AY.push(N < 10 ? od(I + 'Icon_Komutanlar.png', 'Seçim', KD[N - 1].ad + ' seçimi' + (KD[N - 1].fm ? ' + 1 Altın Tier F-Materyali' : '')) : od(O + 'paket_GoldKarakterPaketi.webp', 'x1', '1 Altın Komutan Paketi'));
-function sahip(s) { return WS.komutan(s); }
-function kartHtml(x) {
-  var s = sahip(x.s);
-  return '<span class="kk" style="border-color:' + WS.TIER[x.t] + '"><img class="pt" src="' + (x.av || s.av) + '" alt="">' + (s ? '<span class="f">F' + s.F + '</span>' : '') + '<img class="ci" src="' + I + WS.SINIF[x.c] + '.png" alt=""></span>';
+/* Sadakat Komutanı: her 30. kutu bir kopya. n. kademe → F(n−1); F10'dan sonra kopya 1 Altın Tier F-Materyali olur (GDD 03) */
+var S = window.WS_SADAKAT;
+if (N > 1) WS_KOMUTAN.push(Object.assign({}, S, { F: Math.min(10, N - 2) }));
+function ulasilan(n) { return Math.min(10, n - 1); }
+function kopya(n) {
+  return n === 1 ? S.n + ' · komutanı kazan (F0)' : n <= 11 ? S.n + ' · kopya: F' + (n - 2) + ' → F' + (n - 1) : S.n + ' · F10: kopya 1 Altın Tier F-Materyali olur';
 }
-function sonuc(x) { var s = sahip(x.s); return !s ? 'yeni komutan (F0)' : s.F < 10 ? 'kopya: F' + s.F + ' → F' + (s.F + 1) : x.t === 'Altın' ? 'F10: kopya 1 Altın Tier F-Materyali olur' : 'F10: kopya 15.000 Altın ya da 30 Zümrüt olur'; }
-/* Görüntüle: havuz yalnız bakılır; Topla (30. gün): aynı pencere seçim modunda */
-function havuz(i, secimde) {
-  var k = KD[i], gunNo = (i + 1) * 30, harita = {};
-  k.l.forEach(function (x) { harita[x.s] = x; });
-  WS.secim({ baslik: k.ad + ' Seçimi', tur: 'kart', secili: [null], bak: !secimde, zorunlu: true, dugme: secimde ? 'Onayla' : 'Kapat', etiket: 'örnek veri · ' + k.l.length + ' komutan',
-    durum: function (s) { return !secimde ? 'Seçim yalnız ' + gunNo + '. günde yapılır' : s[0] === null ? 'Bir komutan seç' : harita[s[0]].n + ' · ' + sonuc(harita[s[0]]); },
-    ogeler: k.l.map(function (x) { return { id: x.s, ad: x.n, html: kartHtml(x), bilgi: '<b>' + x.n + '</b><br>' + x.t + ' · ' + x.c + (sahip(x.s) ? '<br>Sende: F' + sahip(x.s).F : '') }; }),
-    tamam: function (s) {
-      var x = harita[s[0]], eski = sahip(x.s);
-      secilen = { img: x.av || eski.av, mk: '', ad: x.n + ' · ' + sonuc(x), portre: 1, f: !eski ? 0 : Math.min(10, eski.F + 1) };
-      alinan++; bugun = true; ciz(); WS.toast(x.n + ' · ' + sonuc(x) + (k.fm ? ' · +1 Altın Tier F-Materyali' : ''));
-    } });
-}
+function kno(v) { return v === 9 ? '271+' : v + 1; }
 var X = '<button class="ws-x" data-kapa="1" aria-label="Kapat"></button>';
 function bas(t) { return '<div class="ob"><h2 class="cz">' + t + '</h2></div>' + X; }
-function bant(k, i) {
-  var s = i === N - 1, cls = 'bnt' + (s ? ' s' : i < N - 1 ? ' al' : ' kl'), renk = WS.TIER[k.t];
-  return '<button class="' + cls + '" data-k="' + i + '" style="top:' + (4 + i * 109) + 'px;background:linear-gradient(110deg,#0E1730 25%,' + k.renk + ')"><span class="gb" style="display:block">' + (i < 9 ? (i + 1) * 30 : '271+') + ' Gün</span><span class="ov">örnek veri</span><span class="ad" style="color:' + renk + (i < 9 ? '' : ';font-size:14px') + '">' + k.ad + '</span><span class="rl">' + k.alt + '</span><span class="rl iki">' + k.iki + '</span>' + (k.yz ? '<span class="yz">' + '★★★★★'.slice(0, k.yz) + '</span>' : '') + '<span class="md" style="border-color:' + renk + '"><img src="' + (i < 9 ? I + 'Icon_Komutanlar.png' : O + 'paket_GoldKarakterPaketi.webp') + '" alt=""></span></button>';
+function bant(x, v) {
+  var cls = 'bnt' + (v === V ? ' s' : '') + (v < KS ? ' al' : v > KS ? ' kl' : v === V ? '' : ' sm');
+  var yazi = v === 0 ? '<span class="rl">Komutanı kazan · F0</span>' : v < 9 ? '<span class="rl">Kopya ' + (v + 1) + ' · F' + v + '</span>' : '<span class="rl">Gün 300: F9 · Gün 330: F10</span><span class="rl iki">Sonra her 30 günde<br>1 Altın Tier F-Materyali</span>';
+  return '<button class="' + cls + '" data-k="' + v + '" style="top:' + (4 + v * 109) + 'px;background:linear-gradient(110deg,#0E1730 25%,' + (v === 9 ? '#4A3A14' : '#7A5214') + ')"><span class="gb" style="display:block">' + (v < 9 ? (v + 1) * 30 : '271+') + ' Gün</span><span class="ad" style="color:' + WS.TIER[S.t] + '">' + S.n + '</span>' + yazi + (v < 9 ? '<span class="yz">★★★★</span>' : '') + '<img class="pr" src="' + S.av + '" alt="">' + (v > KS ? '<img class="klt" src="' + I + 'Icon_G_Kilit.png" alt="Kilitli">' : '') + '</button>';
+}
+/* bakılan bandın kademe numarası: kendi bandında oyuncunun kademesi (271+ içinde N), ötekilerde bandın kendisi */
+function kad() { return V === KS ? N : V + 1; }
+function kutular() {
+  var n = kad(), l = IZGARA.map(function (o) { return odul(o[0], o[1], n); });
+  l.push({ img: S.av, mk: '', ad: kopya(n), portre: 1, f: ulasilan(n) });
+  return l;
 }
 function gunluk() {
-  var h = bas('Günlük Giriş Ödülleri');
-  h += '<div class="bl" id="bl"><div>' + KD.map(bant).join('') + '</div></div><div class="bc"><u id="bcu"></u></div>';
-  h += AY.map(function (o, i) {
-    var d = (N - 1) * 30 + i + 1, al = d <= alinan, bu = d === alinan + 1 && !bugun, son = i === 29;
-    if (son && secilen) o = secilen;
-    return H({ x: 297 + (i % 6) * 63.6, y: 50 + Math.floor(i / 6) * 65, g: 58, yk: 58, gun: 'Gün ' + d, img: o.img, mk: o.mk, portre: o.portre, f: o.f, al: al, bu: bu, tpl: 'ust', gor: son, renk: son ? '#E2B04A' : '', ek: son && KD[N - 1].fm ? '<img class="fm" src="' + I + 'Item_FMateryal_Altin.png" alt="">' : '', veri: 'data-gun="' + i + '"' });
+  var onizle = V !== KS;
+  var h = onizle ? '<div class="ob onz"><button class="btn b-gold don" data-simdi="1">Şu anki kademeye dön</button><h2 class="cz">Önizleme · Kademe ' + kno(V) + ' <small>(yaşadığınız: ' + kno(KS) + ')</small></h2></div>' + X : bas('Günlük Giriş Ödülleri');
+  h += '<div class="bl" id="bl"><div>' + new Array(10).fill(0).map(bant).join('') + '</div></div><div class="bc"><u id="bcu"></u></div>';
+  h += kutular().map(function (o, i) {
+    var d = (kad() - 1) * 30 + i + 1, al = V < KS || (!onizle && d <= alinan), bu = !onizle && d === alinan + 1 && !bugun, son = i === 29;
+    var ek = (son ? '<span class="kky">' + (kad() === 1 ? 'Komutan' : 'Komutan<br>Kopyası') + '</span>' : '') + (V > KS ? '<img class="klt" src="' + I + 'Icon_G_Kilit.png" alt="Kilitli">' : '');
+    return H({ x: 297 + (i % 6) * 63.6, y: 50 + Math.floor(i / 6) * 65, g: 58, yk: 58, gun: 'Gün ' + d, img: o.img, mk: o.mk, portre: o.portre, f: o.f, al: al, bu: bu, tpl: 'ust', gor: son, renk: son ? '#E2B04A' : '', ek: ek, veri: 'data-gun="' + i + '"' });
   }).join('');
   return h;
 }
+/* 30. kutu toplanınca zaten yapılı kopya birleşmesi sunumu oynar */
+function sunum() { WS_PAKET.ac({ ad: 'Günlük Giriş · ' + N * 30 + '. Gün', kartlar: [S], dogrudan: true, kapat: ciz }); }
+function dizine() { location.href = '../komutan-dizini/?gg=' + kad() + '&ay=' + N + '&gun=' + BUGUN + (bugun ? '&tamam=1' : '') + '&komutan=' + encodeURIComponent(S.n) + '&civ=' + encodeURIComponent(S.v); }
 /* Seviye ve Oynayış: içerik aynen, yalnız aile */
 function ikon(t) { return /Paket/.test(t) ? 'Icon_KomutanPaketi' : /Zümrüt/.test(t) ? 'Cur_Zumrut' : /XP|Tecrübe/.test(t) ? 'Item_OrtaKitap' : /çerçeve/.test(t) ? 'UI_Frame_Avatar' : ''; }
 var SEV = ['20 Zümrüt · 10.000 Altın', 'Tecrübe Desteği', 'Gümüş Paket', 'Tecrübe Desteği', 'Tecrübe Desteği', 'Altın Komutan Paketi', 'Gümüş Paket', 'Altın Komutan Paketi', 'Gümüş Paket', 'Altın Komutan Paketi', 'Gümüş Paket', 'Altın Komutan Paketi', 'Gümüş Paket', 'Altın Komutan Paketi', 'Gümüş Paket', 'Unvan + avatar çerçevesi'];
@@ -140,31 +140,34 @@ var sur = null, kaydi = null;
 function cubuk() { var b = $('bl'), u = $('bcu'); u.style.height = b.clientHeight / b.scrollHeight * 100 + '%'; u.style.top = b.scrollTop / b.scrollHeight * 100 + '%'; }
 function ciz() {
   ODUL.balonSil();
+  pen.classList.toggle('gl', sec === 'gunluk' && V > KS);
   pen.innerHTML = sec === 'gunluk' ? gunluk() : sec === 'seviye' ? seviye() : oynayis();
   if (sec !== 'gunluk') return;
   var b = $('bl');
   sur = WS.surukle(b, 'y');
-  /* açılışta içinde olunan kademe görünür (bir öncekiyle birlikte) */
-  b.scrollTop = kaydi === null ? Math.max(0, (N - 2) * 109) : kaydi;
+  /* açılışta bakılan kademe görünür (bir öncekiyle birlikte) */
+  b.scrollTop = kaydi === null ? Math.max(0, (V - 1) * 109) : kaydi;
   ['scroll', 'pointermove', 'wheel'].forEach(function (e) { b.addEventListener(e, function () { kaydi = b.scrollTop; requestAnimationFrame(cubuk); }); });
   cubuk();
 }
-if (sec === 'gunluk') $('oyun').insertAdjacentHTML('beforeend', '<div class="gec">Örnek veri<br>Kademe ' + (N === 10 ? '271+' : N) + '<div><a class="' + (N === 1 ? 'yok' : '') + '" href="?sekme=gunluk&amp;v=58&amp;ay=' + (N - 1) + '" aria-label="Önceki kademe">‹</a><a class="' + (N === 10 ? 'yok' : '') + '" href="?sekme=gunluk&amp;v=58&amp;ay=' + (N + 1) + '" aria-label="Sonraki kademe">›</a></div><a class="uz" href="?sekme=gunluk&amp;v=58&amp;ay=' + N + (BUGUN === 30 ? '' : '&amp;gun=30') + '">' + (BUGUN === 30 ? '14. güne dön' : '30. güne git') + '</a></div>');
+function ornekAdres(n, g) { return '?sekme=gunluk&amp;v=59&amp;ay=' + n + (g === 30 ? '&amp;gun=30' : ''); }
+if (sec === 'gunluk') $('oyun').insertAdjacentHTML('beforeend', '<div class="gec">Örnek veri<br>' + (N < 10 ? 'Kademe ' + N : '271+ · gün ' + N * 30) + '<div><a class="' + (N === 1 ? 'yok' : '') + '" href="' + ornekAdres(N - 1, BUGUN) + '" aria-label="Önceki kademe">‹</a><a class="' + (N >= 12 ? 'yok' : '') + '" href="' + ornekAdres(N + 1, BUGUN) + '" aria-label="Sonraki kademe">›</a></div><a class="uz" href="' + ornekAdres(N, BUGUN === 30 ? 14 : 30) + '">' + (BUGUN === 30 ? '14. güne dön' : '30. güne git') + '</a></div>');
 pen.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return ODUL.balonSil();
   var d = b.dataset;
   if (d.kapa) { location.href = wsDon(); return; }
-  if (d.k) { if (sur && sur.moved) return; return +d.k < 9 ? havuz(+d.k, false) : WS.toast('271. günden sonra her 30. kutuda 1 Altın Komutan Paketi'); }
+  if (d.k) { if (sur && sur.moved) return; V = +d.k; return ciz(); }
+  if (d.simdi) { V = KS; kaydi = null; return ciz(); }
   if (d.gun) {
-    var i = +d.gun, o = AY[i], g = (N - 1) * 30 + i + 1, siradaki = g === alinan + 1 && !bugun;
-    if (i === 29 && N < 10) return havuz(N - 1, siradaki);
-    if (i === 29 && e.target.closest('[data-gor]')) return ODUL.balon(pen, b, o.ad);
-    if (siradaki) {
+    var i = +d.gun, o = kutular()[i], g = (kad() - 1) * 30 + i + 1;
+    if (i === 29 && e.target.closest('[data-gor]')) return dizine();
+    /* toplama yalnız oyuncunun kendi kademesinin bugünkü kutusunda */
+    if (V === KS && g === alinan + 1 && !bugun) {
       alinan++; bugun = true; ciz();
-      if (i === 29) return WS_OTAG.ekle('altinp', 1);
+      if (i === 29) return sunum();
       return WS.toast('Toplandı: ' + o.ad + ' · toplam giriş günü ' + alinan);
     }
-    return ODUL.balon(pen, b, i === 29 && secilen ? secilen.ad : o.ad);
+    return ODUL.balon(pen, b, o.ad);
   }
   if (d.kart) return ODUL.balon(pen, b, sec === 'seviye' ? '<b>' + SEVN[+d.kart] + '</b><br>' + SEV[+d.kart] : 'Ödül kartı');
   if (d.git) return WS.toast('Seviyeye git (örnek)');

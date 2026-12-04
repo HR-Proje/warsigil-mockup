@@ -1,7 +1,7 @@
 /* Paket açma ekranı (Bekleyen_Sistemler Bölüm 11). Çağrı Otağı, Paket Açılışı sayfası ve Sezon Dükkânı sandıkları aynı ekranı kullanır.
    Gerekir: komutan-veri.js (WS_KOMUTAN, WS_STAT) ve kabuk.js (kapatma X). Ferman ve mühür onaylı görsel (assets/oyun, Uretilecekler.md §17);
    kart arkası ve ışık görselleri henüz yok (CSS yer tutucu).
-   WS_PAKET.ac({ad, kartlar, stok, birim:'z'|'a', tekrar, tekrarVar, kapat}) · WS_PAKET.sandik('hs'|'sh', {kapat, tekrar}) */
+   WS_PAKET.ac({ad, kartlar, stok, birim:'z'|'a', dogrudan, tekrar, tekrarVar, kapat}) · WS_PAKET.sandik('hs'|'sh', {kapat, tekrar}) */
 (function () {
   var TIER = { 'Bronz': '#C47A3E', 'Gümüş': '#C9D4E2', 'Altın': '#E2B04A', 'İmparator': '#B98BFF' };
   var SINIF = { 'Piyade': [1300, 75, 130], 'Okçu': [700, 140, 55], 'Süvari': [950, 120, 80] };
@@ -331,7 +331,8 @@
         if (faz === 'kapali') ac(); else if (i < L.length) kart(); else sonuc();
       });
       var atla = false; try { atla = localStorage.getItem('ws_paket_atla') === '1'; } catch (e) {}
-      if (atla) sonuc(); else kapali();
+      if (o.dogrudan) el.querySelector('.pa-n').style.visibility = 'hidden';
+      if (atla) sonuc(); else if (o.dogrudan) { el.classList.add('koyu'); kart(); } else kapali();
     },
     /* Sezon Dükkânı sandıkları (GDD 03): içerik sabit, rastgele komutanlar tier içinde eşit olasılıkla; sezon komutanı çıkmaz. */
     sandik: function (k, ek) {
