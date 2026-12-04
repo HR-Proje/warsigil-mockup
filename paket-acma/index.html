@@ -28,15 +28,15 @@
 <script src="../assets/tuval/paket-ac.js"></script>
 <script>
 (function () {
-  /* Örnek açılış: 1 yeni Bronz, Gümüş, Altın ve İmparator kopyası (her tier'ın ışığı ve birleşmesi görülsün). Sağdaki örnek seçimi yalnız taslak içindir. */
+  /* Onay bekleyen ferman ve mühür ilk örnekleri yalnız bu sayfada önizlenir (ornek: true). Örnek açılış: 1 yeni Bronz, Gümüş, Altın ve İmparator kopyası (her tier'ın ışığı ve birleşmesi görülsün). Sağdaki örnek seçimi yalnız taslak içindir. */
   function K(s) { return window.WS_KOMUTAN.filter(function (c) { return c.s === s; })[0]; }
   var YENI = { s: 'GolgeSuvari', n: 'Gölge Süvari', t: 'Bronz', c: 'Süvari', av: '../assets/avatar/Bronz_GolgeSuvari.webp' };
   var TUR = [['paket', 'Paket'], ['hs', 'Sefer Sandığı'], ['sh', 'Sezon Hazinesi']], sec = new URLSearchParams(location.search).get('tur') || 'paket', stok = 3;
   function don() { location.href = window.wsDon(); }
   function ac() {
     document.getElementById('ornek').innerHTML = TUR.map(function (t) { return '<button data-t="' + t[0] + '" class="' + (t[0] === sec ? 'sec' : '') + '">' + t[1] + '</button>'; }).join('');
-    if (sec !== 'paket') return WS_PAKET.sandik(sec, { kapat: don });
-    WS_PAKET.ac({ ad: 'Örnek Paket', kartlar: [YENI, K('Berlichingen'), K('JoanOfArc'), K('Augustus')], stok: stok, birim: 'z', kapat: don, tekrar: function () { stok--; ac(); }, tekrarVar: function () { return stok > 1; } });
+    if (sec !== 'paket') return WS_PAKET.sandik(sec, { kapat: don, ornek: true });
+    WS_PAKET.ac({ ornek: true, ad: 'Örnek Paket', kartlar: [YENI, K('Berlichingen'), K('JoanOfArc'), K('Augustus')], stok: stok, birim: 'z', kapat: don, tekrar: function () { stok--; ac(); }, tekrarVar: function () { return stok > 1; } });
   }
   document.getElementById('ornek').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { sec = b.dataset.t; stok = 3; ac(); } });
   ac();

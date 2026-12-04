@@ -1,10 +1,11 @@
 /* Paket açma ekranı (Bekleyen_Sistemler Bölüm 11). Çağrı Otağı, Paket Açılışı sayfası ve Sezon Dükkânı sandıkları aynı ekranı kullanır.
-   Gerekir: komutan-veri.js (WS_KOMUTAN, WS_STAT) ve kabuk.js (kapatma X). Görseller şimdilik CSS yer tutucu (Uretilecekler.md §17).
-   WS_PAKET.ac({ad, kartlar, stok, birim:'z'|'a', tekrar, tekrarVar, kapat}) · WS_PAKET.sandik('hs'|'sh', {kapat, tekrar}) */
+   Gerekir: komutan-veri.js (WS_KOMUTAN, WS_STAT) ve kabuk.js (kapatma X). Görseller CSS yer tutucu (Uretilecekler.md §17);
+   ornek:true ile onay bekleyen ferman ve mühür ilk örnekleri (assets/ornek) önizlenir. Hami onaylayınca varsayılan olur.
+   WS_PAKET.ac({ad, kartlar, stok, birim:'z'|'a', tekrar, tekrarVar, kapat, ornek}) · WS_PAKET.sandik('hs'|'sh', {kapat, tekrar}) */
 (function () {
   var TIER = { 'Bronz': '#C47A3E', 'Gümüş': '#C9D4E2', 'Altın': '#E2B04A', 'İmparator': '#B98BFF' };
   var SINIF = { 'Piyade': [1300, 75, 130], 'Okçu': [700, 140, 55], 'Süvari': [950, 120, 80] };
-  var A = '../assets/', I = A + 'ikon/';
+  var A = '../assets/', I = A + 'ikon/', O = A + 'ornek/';
   var css = '#pa{position:absolute;left:0;top:0;width:844px;height:390px;z-index:40;overflow:hidden;background:radial-gradient(70% 90% at 50% 45%,#3C2366 0%,#171232 55%,#050813 100%);font-family:"Barlow Semi Condensed",system-ui,sans-serif;color:#F4ECD8;touch-action:none;user-select:none;-webkit-user-select:none}' +
     '#pa *{box-sizing:border-box}#pa .pa-cz{font-family:"Cinzel",Georgia,serif;text-transform:uppercase;letter-spacing:.06em;font-weight:900;color:#F6D88E}' +
     '#pa .pa-bas{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:16px;line-height:22px}' +
@@ -28,6 +29,11 @@
     '#pa .pa-yarim.r .pa-mum{left:-42px}#pa .pa-yarim.l .pa-mum{left:0}' +
     '#pa .kirik .pa-yarim.l{transform:translate(-340px,-34px) rotate(-230deg)}#pa .kirik .pa-yarim.r{transform:translate(340px,-22px) rotate(230deg)}#pa .kirik .pa-bant{display:none}' +
     '#pa .acik .pa-govde{transform:scaleY(1)}#pa .acik .pa-mil.u{transform:translateY(-72px)}#pa .acik .pa-mil.a{transform:translateY(72px)}' +
+    /* ilk örnek görseller (onay bekliyor): kapalı ferman 300×150, mühür 150×150 (maskeyle iki yarı), açık ferman 300×300 */
+    '#pa .pa-fk{position:absolute;left:0;top:5px;width:300px;height:150px}' +
+    '#pa .gr .pa-muhur{left:73px;top:3px;width:150px;height:150px}#pa .gr .pa-yarim{width:75px;height:150px}#pa .gr .pa-yarim.r{left:75px}#pa .gr .pa-yarim img{position:absolute;top:0;left:0;width:150px;height:150px;max-width:none}#pa .gr .pa-yarim.r img{left:-75px}' +
+    '#pa .gr.kirik .pa-yarim.l{transform:translate(-480px,-44px) rotate(-230deg)}#pa .gr.kirik .pa-yarim.r{transform:translate(480px,-28px) rotate(230deg)}' +
+    '#pa .pa-fa{position:absolute;left:272px;top:-8px;width:300px;height:300px;transform:scaleY(.2);transition:transform .26s cubic-bezier(.2,.9,.3,1)}#pa .pa-fa.acildi{transform:none}#pa .pa-fa.git{transform:translateY(60px) scale(0);transition:transform .25s ease-in}' +
     '#pa .pa-dalga{position:absolute;left:342px;top:62px;width:160px;height:160px;border-radius:50%;border:5px solid #FFE08A;box-shadow:0 0 24px 7px rgba(255,190,70,.9),inset 0 0 24px 7px rgba(255,190,70,.7);animation:paDalga .6s ease-out forwards;pointer-events:none}' +
     '@keyframes paDalga{0%{transform:scale(.3);opacity:1}60%{opacity:.9}100%{transform:scale(4.4);opacity:0}}' +
     '#pa .pa-isik{position:absolute;left:222px;top:-8px;width:400px;height:300px;background:radial-gradient(closest-side,#FFFFFF,rgba(255,236,170,.95) 30%,rgba(255,180,60,.5) 62%,transparent);animation:paIsik .65s ease-out forwards;pointer-events:none}' +
@@ -125,8 +131,9 @@
     faz = 'kapali';
     el.classList.remove('koyu');
     S.innerHTML = '';
-    div('pa-ferman', '<div class="pa-govde"></div><div class="pa-mil u"></div><div class="pa-mil a"></div><div class="pa-bant"></div><div class="pa-muhur"><div class="pa-yarim l"><div class="pa-mum">W</div></div><div class="pa-yarim r"><div class="pa-mum">W</div></div></div>');
-    div('pa-yt', 'yer tutucu: Paket_Ferman_Muhurlu · 300×160', 'position:absolute;left:0;right:0;top:244px;text-align:center;font-size:10.5px;font-weight:600;color:#8791AE');
+    var g = o.ornek, yarim = g ? '<img src="' + O + 'Paket_Muhur.webp" alt="">' : '<div class="pa-mum">W</div>';
+    div('pa-ferman' + (g ? ' gr' : ''), (g ? '<img class="pa-fk" src="' + O + 'Paket_Ferman_Kapali.webp" alt="">' : '<div class="pa-govde"></div><div class="pa-mil u"></div><div class="pa-mil a"></div><div class="pa-bant"></div>') + '<div class="pa-muhur"><div class="pa-yarim l">' + yarim + '</div><div class="pa-yarim r">' + yarim + '</div></div>');
+    div('pa-yt', g ? 'ilk örnek görseller · Hami onayı bekliyor' : 'yer tutucu: Paket_Ferman_Kapali 300×160 + Paket_Muhur 150×150', 'position:absolute;left:0;right:0;top:' + (g ? 270 : 244) + 'px;text-align:center;font-size:10.5px;font-weight:600;color:#8791AE');
     ipucu('Dokun: aç');
   }
   function kivilcim(n, x, y, renk, once) {
@@ -136,19 +143,23 @@
   /* Açılış ~1,5 sn: karartma + ferman büyür → mühür ikiye ayrılıp fırlar, altın halka → ferman dikey açılır, ışık → kartlar yelpaze → deste. Dokununca atlanır. */
   function ac() {
     faz = 'aciliyor'; ipucu('');
-    var f = S.querySelector('.pa-ferman'), n = Math.min(5, L.length), yel = [];
+    var f = S.querySelector('.pa-ferman'), n = Math.min(5, L.length), yel = [], fa;
     S.querySelector('.pa-yt').remove();
     el.classList.add('koyu'); f.classList.add('buyu');
     plan([
       [300, function () { f.classList.add('kirik'); div('pa-dalga'); kivilcim(24, 422, 142); }],
-      [520, function () { f.classList.add('acik'); div('pa-isik'); }],
+      [520, function () {
+        if (o.ornek) { f.querySelector('.pa-fk').remove(); fa = div('pa-fa', '<img src="' + O + 'Paket_Ferman_Acik.webp" alt="" style="width:100%;height:100%">'); S.insertBefore(fa, f); fa.offsetWidth; fa.classList.add('acildi'); }
+        else f.classList.add('acik');
+        div('pa-isik');
+      }],
       [780, function () {
-        f.classList.add('git');
+        if (!o.ornek) f.classList.add('git');
         for (var k = 0; k < n; k++) { yel.push(div('pa-yel pa-arka', arka(), 'transform:translateY(30px) scale(.35)')); }
         S.offsetWidth;
         yel.forEach(function (c, k) { var o = k - (n - 1) / 2; c.style.transform = 'translate(' + o * 78 + 'px,' + (-30 + Math.abs(o) * 14) + 'px) rotate(' + o * 13 + 'deg)'; });
       }],
-      [1160, function () { yel.forEach(function (c, k) { var o = Math.min(2, n - 1 - k); c.style.transform = 'translate(' + (o * 4 - 4) + 'px,' + (o * 3 - 26) + 'px)'; }); }],
+      [1160, function () { if (fa) fa.classList.add('git'); yel.forEach(function (c, k) { var o = Math.min(2, n - 1 - k); c.style.transform = 'translate(' + (o * 4 - 4) + 'px,' + (o * 3 - 26) + 'px)'; }); }],
       [1460, desteOrta]
     ]);
   }
