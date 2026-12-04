@@ -172,7 +172,7 @@ function ciz() {
   }
 }
 function dizine(k) { location.href = '../komutan-dizini/?takip=' + iz + '&asama=' + asama + (tamam ? '&tamam=1' : '') + '&komutan=' + encodeURIComponent(k.n) + '&civ=' + encodeURIComponent(k.v); }
-/* dizinden dönüşte aynı pencere açılır */
+/* sicilden dönüşte aynı pencere açılır */
 var q = new URLSearchParams(location.search);
 if (/^[by]$/.test(q.get('ac'))) { iz = q.get('ac'); asama = q.get('asama') === '2' ? 2 : 1; }
 kok.addEventListener('click', function (e) {

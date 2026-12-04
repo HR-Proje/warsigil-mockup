@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
-<title>Warsigil · Komutan Dizini</title>
+<title>Warsigil · Komutan Sicili</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -44,6 +44,8 @@
 .kd .sn{font-size:11px;font-weight:700;color:#F6D88E;line-height:13px}
 .kd .ka{font-size:11.5px;font-weight:700;line-height:1.15}
 .kd.yok i{filter:grayscale(.85) brightness(.55)}
+.kd i .eksik,.kb1 i .eksik{position:absolute;inset:0;border:0;font-style:normal;font-size:9px}
+.kb1 i{position:relative}
 .kd.yok .sn,.kd.yok .ka{opacity:.6}
 .oz{display:inline-block;padding:0 6px;border-radius:999px;box-shadow:inset 0 0 0 1px #E2B04A;background:rgba(6,10,22,.8);color:#F6D88E;font-size:10px;font-weight:700;line-height:16px;white-space:nowrap}
 .kd .oz{display:block;margin-top:2px;padding:0 3px;font-size:8.5px;line-height:13px}
@@ -56,23 +58,43 @@
 .med img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}
 .fig{position:absolute;left:128px;top:46px;width:330px;height:344px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
 .fig img{max-width:100%;height:100%;object-fit:contain;object-position:bottom}
-.fig .eksik{width:196px;height:294px;margin-bottom:26px}
+.fig .eksik{width:196px;height:268px;margin-bottom:60px}
 .fig.yok img{filter:grayscale(.85) brightness(.6)}
-.ok{position:absolute;top:196px;width:44px;height:44px;font-size:24px;z-index:2}
+.ok{position:absolute;top:173px;width:44px;height:44px;font-size:24px;z-index:2}
+.btn.ok{border-radius:50%}
 .rt{position:absolute;left:470px;top:56px;width:76px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;z-index:2}
 .rt .tr{padding:0 8px;border-radius:4px;color:#0B1224;font-size:12px;font-weight:800;line-height:18px;white-space:nowrap}
 .rt b{font-size:13px;font-weight:800}
 .ibt{position:absolute;left:44px;top:320px;width:44px;height:44px;border-radius:50%;border:1px solid #C9A04E;background:linear-gradient(180deg,#2A3B68,#141D36);color:#F6D88E;font:italic 700 24px/40px Georgia,serif;padding:0;cursor:pointer;z-index:2}
-.nrd{position:absolute;left:213px;width:160px;top:338px;height:44px;font-size:13.5px;font-weight:800;z-index:3}
+.nrd{position:absolute;left:203px;width:180px;top:338px;height:44px;font-size:13.5px;font-weight:800;z-index:3;text-decoration:none}
+/* sol alt: Komutan Hikâyesi */
+.hkb{position:absolute;left:10px;top:242px;width:112px;height:70px;padding:0;border:0;background:none;color:#F4ECD8;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:700;white-space:nowrap;z-index:2}
+.hkb i{width:48px;height:48px;border-radius:50%;background:radial-gradient(80% 80% at 50% 30%,#1A2647,#0B1224);box-shadow:inset 0 0 0 2px #C9A04E,inset 0 0 0 3px rgba(6,10,22,.7),0 2px 4px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.hkb i::after{content:"";width:24px;height:24px;background:url(../assets/tuval/img/be5d982cbeea83b066514b5734f5c64d.png) 0 -24px/120px 48px no-repeat}
+.hkb:disabled{filter:grayscale(1) brightness(.62);cursor:default}
+/* sağ üst sekme ve kostüm kartları */
+.skm{position:absolute;left:556px;right:8px;top:48px;height:32px;display:flex;gap:2px;z-index:3}
+.skm .btn{flex:1;height:32px;font-size:13px;font-weight:800}
+.skm .btn:first-child{border-radius:999px 0 0 999px}
+.skm .btn:last-child{border-radius:0 999px 999px 0}
+.ksl{position:absolute;left:556px;right:8px;top:86px;height:258px;padding:9px;display:flex;flex-direction:column;gap:8px}
+.ksk{position:relative;flex:none;height:116px;padding:0;border:2px solid #C9A04E;border-radius:10px;overflow:hidden;background:#0A1226;color:#F4ECD8;cursor:pointer;display:flex;flex-direction:column}
+.ksk .eksik{flex:1;border:0;border-radius:0}
+.ksk>b{height:26px;line-height:26px;font-size:13px;background:rgba(30,87,100,.75);text-align:center}
+.ksk.sec{border-color:#4DFF7A;box-shadow:0 0 0 1px #4DFF7A,0 0 12px rgba(77,255,122,.75)}
+.ksk.kil .eksik,.ksk.kil>b{opacity:.45}
+.ksk .kl{position:absolute;left:50%;top:8px;width:30px;height:30px;margin-left:-15px;object-fit:contain;filter:drop-shadow(0 2px 3px #000)}
+.ksk.kil .eksik{justify-content:flex-end;padding-bottom:4px}
+.ksad{position:absolute;left:556px;right:8px;top:348px;height:36px;line-height:36px;text-align:center;font-size:19px;font-weight:900;color:#F6D88E;white-space:nowrap;text-shadow:0 2px 4px #000}
 .alb{position:absolute;left:128px;width:330px;top:310px;display:flex;justify-content:center;gap:6px;z-index:3}
 .gf{height:20px;padding:0 10px;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#F0C25A 60%,#C9902C);color:#2A1D06;font-size:11.5px;font-weight:800;line-height:20px;white-space:nowrap}
-.sag{position:absolute;left:556px;right:8px;top:52px;height:330px;padding:12px 14px;display:flex;flex-direction:column;align-items:center}
+.sag{position:absolute;left:556px;right:8px;top:86px;height:296px;padding:8px 14px;display:flex;flex-direction:column;align-items:center}
 .sag.pnl2{position:absolute}
-.ytk{width:72px;height:72px;flex:none;border-radius:50%;border:1.5px solid #E2B04A;background:radial-gradient(circle at 50% 30%,#33467A,#0A1022 75%);box-shadow:0 0 12px rgba(226,176,74,.35);padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.ytk img{width:48px;height:48px;object-fit:contain}
-.ib2{display:flex;align-items:center;gap:8px;margin:12px 0 6px;height:26px;font-size:13.5px;font-weight:800;color:#F6D88E}
+.ytk{width:60px;height:60px;flex:none;border-radius:50%;border:1.5px solid #E2B04A;background:radial-gradient(circle at 50% 30%,#33467A,#0A1022 75%);box-shadow:0 0 12px rgba(226,176,74,.35);padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ytk img{width:40px;height:40px;object-fit:contain}
+.ib2{display:flex;align-items:center;gap:8px;margin:6px 0 4px;height:26px;font-size:13.5px;font-weight:800;color:#F6D88E}
 .iz{align-self:stretch}
-.iz div{display:flex;justify-content:space-between;height:23.5px;line-height:23.5px;font-size:12.5px;font-weight:600;color:#C9D1E6;border-bottom:1px solid rgba(201,160,78,.16)}
+.iz div{display:flex;justify-content:space-between;height:22px;line-height:22px;font-size:12.5px;font-weight:600;color:#C9D1E6;border-bottom:1px solid rgba(201,160,78,.16)}
 .iz b{color:#F4ECD8;font-weight:700}
 /* 4 · komutan bilgisi (nereden alınır) */
 .kb1{display:flex;gap:12px;align-items:center;justify-content:center;text-align:left;margin:0 -18px 12px;padding:8px 18px;background:rgba(30,87,100,.4)}
@@ -99,7 +121,7 @@
 <div id="pn"></div>
 <button class="ws-x" id="kapat" aria-label="Kapat"></button>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
-<script src="../assets/tuval/kabuk.js?v=60"></script>
+<script src="../assets/tuval/kabuk.js?v=61"></script>
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
@@ -109,14 +131,19 @@
 var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
 var CIV = [['Türk', 'Turkish'], ['Roma', 'Roman'], ['Yunan', 'Greek'], ['Pers', 'Persian'], ['Çin', 'Chinese'], ['Moğol', 'Mongol'], ['Arap', 'Arab'], ['Alman', 'German'], ['Viking', 'Viking'], ['Fransız', 'French'], ['İngiliz', 'English'], ['Japon', 'Japanese']];
 var K = window.WS_KOMUTAN.concat([{ s: 'Fatih', n: 'Fatih Sultan Mehmet', t: 'İmparator', c: 'Okçu', v: 'Türk', av: '../assets/avatar/Imp_Fatih.webp', lv: 60, F: 10, hp: 1320, atk: 250, df: 108, skn: 'Şahi Topu', skd: 'Rakip kadronun tamamına alan hasarı verir ve savunmasını düşürür.' }]);
+/* Tarihçe görselleri (İş 59'daki liste) */
+var TH = { 'Fatih Sultan Mehmet': 'fatih', 'Cengiz Han': 'cengizhan', 'Augustus': 'augustus', 'Tarık bin Ziyad': 'tarikbinziyad', 'Leonidas': 'leonidas', 'Surena': 'surena', 'Joan of Arc': 'joanofarc', 'Barbaros': 'barbaros', 'Björn Ironside': 'bjornironside', 'Sun Bin': 'sunbin', 'Musashi': 'miyamotomusashi', 'William Marshal': 'williammarshal', 'Berlichingen': 'berlichingen', 'Kanuni Sultan Süleyman': 'kanunisultansuleyman', 'Bilge Kağan': 'bilgekagan', 'Gazneli Mahmud': 'gaznelimahmud', 'Afşin Bey': 'afsinbey', 'Kılıç Arslan': 'kilicarslan' };
+/* Örnek kostüm verisi: herkeste Klasik; bu sezon komutanlarında bir de kilitli Sezon Kostümü (Bekleyen_Sistemler 6) */
+var SEZONLUK = ['Zhuge Liang', 'Kanuni Sultan Süleyman', 'Barbaros'];
+function kostumler(n) { var l = [{ ad: 'Klasik Kostüm', sahip: true }]; if (SEZONLUK.indexOf(n) > -1) l.push({ ad: 'Sezon Kostümü', sahip: false }); return l; }
 var TIER = ['İmparator', 'Altın', 'Gümüş', 'Bronz'];
 function av(n) { return '../assets/avatar/' + n + '.webp'; }
 var BRONZ = [['Kalkan Nöbetçisi', 'KalkanNobetcisi', 'Piyade'], ['Demir Duvar', 'DemirDuvar', 'Piyade'], ['Siper Muhafızı', 'SiperMuhafizi', 'Piyade'], ['Azimli Er', 'AzimliEr', 'Piyade'], ['Keskin Nişancı', 'KeskinNisanci', 'Okçu'], ['Alev Okçusu', 'AlevOkcusu', 'Okçu'], ['Zırh Delen', 'ZirhDelen', 'Okçu'], ['Hızlı Kılıç', 'HizliKilic', 'Süvari'], ['Gölge Süvari', 'GolgeSuvari', 'Süvari'], ['Kasırga Atlısı', 'KasirgaAtlisi', 'Süvari']];
-var EK = { 'Türk': [['Kanuni Sultan Süleyman', 'İmparator', av('Imp_KanuniSultanSuleyman'), 'Süvari'], ['Kılıç Arslan', 'Gümüş', av('Gumus_KilicArslan'), 'Süvari']], 'Medeniyetsiz': BRONZ.map(function (b) { return [b[0], 'Bronz', av('Bronz_' + b[1]), b[2]]; }) };
+var EK = { 'Yunan': [['Themistokles', 'Altın', '', 'Piyade']], 'Türk': [['Kanuni Sultan Süleyman', 'İmparator', av('Imp_KanuniSultanSuleyman'), 'Süvari'], ['Kılıç Arslan', 'Gümüş', av('Gumus_KilicArslan'), 'Süvari']], 'Medeniyetsiz': BRONZ.map(function (b) { return [b[0], 'Bronz', av('Bronz_' + b[1]), b[2]]; }) };
 /* Sadakat Komutanı: yalnız Günlük Giriş (İş 59). ?gg=N ile gelinmişse N. kademenin 30. gününde ulaşılacak F gösterilir. */
 var S = window.WS_SADAKAT, GG = +new URLSearchParams(location.search).get('gg') || 0;
 function ggF() { return 'Kademe ' + (GG < 10 ? GG : '271+') + ' · Gün ' + GG * 30 + ': ' + (GG === 1 ? 'komutan F0' : GG <= 11 ? 'F' + (GG - 1) : 'F10 · kopya 1 Altın Tier F-Materyali'); }
-var ekran = 'ana', civ = 'Türk', sec = 0, sinif = 'Tümü';
+var ekran = 'ana', civ = 'Türk', sec = 0, sinif = 'Tümü', sekme = 'Beceriler', kos = 0;
 function liste(c) {
   var l = K.filter(function (k) { return (k.v || 'Medeniyetsiz') === c; }).map(function (k) { return { n: k.n, t: k.t, c: k.c, av: k.av, k: k }; });
   var t5 = (window.WS_CIV.filter(function (v) { return v.n === c; })[0] || { t5: [] }).t5.map(function (m) { return [m.n, m.t, m.av, m.c]; });
@@ -132,11 +159,11 @@ function hap(sol, ik, ad, v) { return '<div class="hap" style="left:' + sol + 'p
 var PARA = hap(590, 'Cur_Altin', 'Altın', '4,95M') + hap(690, 'Cur_Zumrut', 'Zümrüt', '1.260');
 var FILTRE = '<button class="btn b-ghost flb" data-filtre="1" aria-label="Filtre"><img src="' + I + 'Icon_G_Filtre.png" alt=""></button>';
 
-/* Nereden alınır: kaynak komutana göre (GDD 03, GDD 11 B.6; Leonidas mockup'ın örnek Meydan Okuma Komutanı) */
+/* Nereden alınır: kaynak komutana göre (GDD 03, GDD 11 B.6; Themistokles mockup'ın örnek Meydan Okuma Komutanı) */
 function kaynaklar(x) {
   var cagri = function (alt, g) { return ['Çağrı Otağı', O + g + '.webp', alt, '../cagri-otagi/?v=60']; };
   if (x.n === S.n) return [['Günlük Giriş', I + 'Icon_Takvim.png', 'Yalnız bu kanal: her 30. gün kutusu', '../gunluk-giris-oduller/?v=60']];
-  if (x.n === 'Leonidas') return [['Meydan Okuma', O + 'amblem_meydan.webp', 'Bu haftanın Meydan Okuma Komutanı', '../meydan-okuma/?v=60']];
+  if (x.n === 'Themistokles') return [['Meydan Okuma', O + 'amblem_meydan.webp', 'Bu haftanın Meydan Okuma Komutanı', '../meydan-okuma/?v=60']];
   if (x.n === 'Kanuni Sultan Süleyman') return [['Sezon Dükkânı', O + 'paket_SezonKarakterPaketi.webp', 'Sezon Komutan Paketi', '../pazar/?v=60'], ['Sezon Bileti', I + 'Icon_SezonBileti.png', 'Premium başlangıç ödülü', '../sezon-bileti/?v=60']];
   if (x.t === 'İmparator') return [cagri('Elite İmparator Paketi · Normal Paket', 'paket_EliteImparatorPaketi')];
   if (x.t === 'Altın') return [cagri('Altın Komutan Paketi · Elite ve Normal Paket', 'paket_GoldKarakterPaketi')];
@@ -144,30 +171,37 @@ function kaynaklar(x) {
   return [cagri('Gümüş Paket', 'paket_GumusPaket')];
 }
 function nereden(x) {
-  WS.pencere('Komutan Bilgisi', '<div class="kb1"><i style="border-color:' + WS.TIER[x.t] + '"><img src="' + x.av + '" alt=""></i><div><b>' + x.n + '</b>' + x.c + ' · <span style="color:' + WS.TIER[x.t] + '">' + x.t + '</span><br>Bu komutan şuralardan elde edilebilir:</div></div><div class="ky">' +
+  WS.pencere('Komutan Bilgisi', '<div class="kb1"><i style="border-color:' + WS.TIER[x.t] + '">' + (x.av ? '<img src="' + x.av + '" alt="">' : eksik('avatar')) + '</i><div><b>' + x.n + '</b>' + x.c + ' · <span style="color:' + WS.TIER[x.t] + '">' + x.t + '</span><br>Bu komutan şuralardan elde edilebilir:</div></div><div class="ky">' +
     kaynaklar(x).map(function (k) { return '<div class="kk2"><h4>' + k[0] + '</h4><img src="' + k[1] + '" alt=""><small>' + k[2] + '</small><a href="' + k[3] + '">Git <span>›</span></a></div>'; }).join('') + '</div>', 440);
 }
 function ciz() {
   var h, l = liste(civ);
-  if (ekran === 'ana') h = '<div class="cz bas1">Komutan Dizini | Medeniyetler</div>' + PARA + FILTRE + '<button class="btn b-ghost mdz" data-civ="Medeniyetsiz" aria-label="Medeniyetsiz Bronz komutanlar">Bronz</button>' +
+  if (ekran === 'ana') h = '<div class="cz bas1">Komutan Sicili | Medeniyetler</div>' + PARA + FILTRE + '<button class="btn b-ghost mdz" data-civ="Medeniyetsiz" aria-label="Medeniyetsiz Bronz komutanlar">Bronz</button>' +
     '<div class="kay" id="tl"><div class="civ">' + CIV.map(function (c) { var a = liste(c[0]); return '<button class="cv" data-civ="' + c[0] + '"><span class="hale"></span><img src="' + amblem(c[0]) + '" alt=""><span class="say">' + a.filter(function (x) { return x.k; }).length + '/' + a.length + '</span><span class="ad">' + c[0] + '</span></button>'; }).join('') + '</div></div>';
   else if (ekran === 'civ') h = '<div class="cz bas1" id="cb">' + civ + '</div><button class="bi" id="cbi" data-bilgi="1" aria-label="Medeniyet bilgisi" style="position:absolute;top:9px;z-index:3">i</button>' + PARA + FILTRE +
-    '<div class="kay" id="tl"><div style="padding-top:6px">' + (TIER.map(function (t) { var g = l.filter(function (x) { return x.t === t; }); return g.length ? '<div class="th" style="color:' + WS.TIER[t] + '">' + t + '</div><div class="dz">' + g.map(function (x) { return '<button class="kd' + (x.k ? '' : ' yok') + '" data-k="' + l.indexOf(x) + '" data-ad="' + x.n + '"><i style="border-color:' + WS.TIER[t] + '"><img class="pt" src="' + x.av + '" alt="">' + sinifIk(x.c) + '</i><span class="sn">' + x.c + '</span><span class="ka">' + x.n + '</span>' + (x.n === S.n ? '<span class="oz">Günlük Giriş’e özel</span>' : '') + '</button>'; }).join('') + '</div>' : ''; }).join('') || '<div class="bos">Bu filtrede komutan yok.</div>') + '</div></div>';
+    '<div class="kay" id="tl"><div style="padding-top:6px">' + (TIER.map(function (t) { var g = l.filter(function (x) { return x.t === t; }); return g.length ? '<div class="th" style="color:' + WS.TIER[t] + '">' + t + '</div><div class="dz">' + g.map(function (x) { return '<button class="kd' + (x.k ? '' : ' yok') + '" data-k="' + l.indexOf(x) + '" data-ad="' + x.n + '"><i style="border-color:' + WS.TIER[t] + '">' + (x.av ? '<img class="pt" src="' + x.av + '" alt="">' : eksik('avatar')) + sinifIk(x.c) + '</i><span class="sn">' + x.c + '</span><span class="ka">' + x.n + '</span>' + (x.n === S.n ? '<span class="oz">Günlük Giriş’e özel</span>' : '') + '</button>'; }).join('') + '</div>' : ''; }).join('') || '<div class="bos">Bu filtrede komutan yok.</div>') + '</div></div>';
   else {
     var x = l[sec], k = x.k, oz = x.n === S.n, st = k || (oz ? S : {});
     var gorsel = k && k.s === 'Fatih' ? O + 'tamboy_fatih.webp' : k && k.fb ? k.fb : TB[x.n] ? O + 'tamboy_' + TB[x.n] + '.webp' : '';
     var stat = [['Can', st.hp], ['Saldırı', st.atk], ['Savunma', st.df], ['Kritik Şans'], ['Kritik Hasar'], ['Öfke Kazanımı'], ['Hasar Azaltma'], ['Zırh Kırma']];
+    var kl = kostumler(x.n), ko = kl[kos] || kl[0], kt = sekme === 'Kostümler';
+    var resim = kt && kos ? eksik('kostüm tam boy', '196×294') : gorsel ? '<img src="' + gorsel + '" alt="' + x.n + '">' : eksik('tam boy', '196×294');
+    var sag = kt
+      ? '<div class="pnl2 ksl">' + kl.map(function (c, i) { return '<button class="ksk' + (i === kos ? ' sec' : '') + (c.sahip ? '' : ' kil') + '" data-kos="' + i + '">' + eksik('kostüm kartı', '258×88') + (c.sahip ? '' : '<img class="kl" src="' + I + 'Icon_G_Kilit.png" alt="Kilitli">') + '<b>' + c.ad + '</b></button>'; }).join('') + '</div><div class="ksad cz">' + ko.ad + '</div>'
+      : '<div class="sag pnl2"><button class="ytk" data-yetenek="1" aria-label="Yetenek"><img src="' + I + 'Icon_G_Beceri.png" alt=""></button>' +
+        '<div class="ib2">Toplam İstatistikler<button class="bi" data-stat="1" aria-label="İstatistik bilgisi">i</button></div>' +
+        '<div class="iz">' + stat.map(function (s) { return '<div><span>' + s[0] + '</span><b>' + (s[1] ? WS.grp(s[1]) : '—') + '</b></div>'; }).join('') + '</div></div>';
     h = '<div class="ubas">' + sinifIk(x.c).replace(' class="ci"', '') + '<h3 class="cz">Sv ' + (k ? k.lv : 1) + '&nbsp; ' + x.n + '</h3><span class="fr">F' + (k ? k.F : 0) + '</span></div>' +
       '<div class="med"><img src="' + amblem(civ) + '" alt="">' + civ + (oz ? '<span class="oz">Günlük Giriş’e özel</span>' : '') + '</div>' +
-      '<div class="fig' + (k ? '' : ' yok') + '">' + (gorsel ? '<img src="' + gorsel + '" alt="' + x.n + '">' : eksik('tam boy', '196×294')) + '</div>' +
+      '<div class="fig' + (k ? '' : ' yok') + '">' + resim + '</div>' +
+      '<div class="skm">' + ['Beceriler', 'Kostümler'].map(function (s) { return '<button class="btn ' + (sekme === s ? 'b-gold' : 'b-ghost') + '" data-sekme="' + s + '">' + s + '</button>'; }).join('') + '</div>' +
+      '<button class="hkb" data-tarih="1"' + (TH[x.n] ? '' : ' disabled') + '><i></i>Komutan Hikâyesi</button>' +
       '<button class="btn b-ghost ok" data-yon="-1" style="left:122px" aria-label="Önceki">‹</button><button class="btn b-ghost ok" data-yon="1" style="left:454px" aria-label="Sonraki">›</button>' +
       '<div class="rt"><span class="tr" style="background:' + WS.TIER[x.t] + '">' + x.t + '</span><b>' + x.c + '</b></div>' +
       '<button class="ibt" data-nerede="1" aria-label="Nereden alınır">i</button>' +
       (oz && GG ? '<div class="alb"><span class="gf">' + ggF() + '</span></div>' : '') +
-      (k ? '' : '<button class="btn b-gold nrd" data-nerede="1">Nereden Alınır</button>') +
-      '<div class="sag pnl2"><button class="ytk" data-yetenek="1" aria-label="Yetenek"><img src="' + I + 'Icon_G_Beceri.png" alt=""></button>' +
-      '<div class="ib2">Toplam İstatistikler<button class="bi" data-stat="1" aria-label="İstatistik bilgisi">i</button></div>' +
-      '<div class="iz">' + stat.map(function (s) { return '<div><span>' + s[0] + '</span><b>' + (s[1] ? WS.grp(s[1]) : '—') + '</b></div>'; }).join('') + '</div></div>';
+      (kt && !ko.sahip ? '<a class="btn b-gold nrd" href="../kostum/">Kostüm ekranına git</a>' : k ? '' : '<button class="btn b-gold nrd" data-nerede="1">Nereden Alınır</button>') +
+      sag;
   }
   $('pn').innerHTML = h;
   var cb = $('cb'); if (cb) $('cbi').style.left = (cb.offsetLeft + cb.offsetWidth + 10) + 'px';
@@ -180,8 +214,11 @@ oyun.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b || (sr && sr.moved && (b.dataset.k || b.dataset.civ))) return;
   var d = b.dataset, x = ekran === 'profil' ? liste(civ)[sec] : null;
   if (d.civ) { civ = d.civ; ekran = 'civ'; }
-  else if (d.k) { sec = +d.k; ekran = 'profil'; }
-  else if (d.yon) { var n = liste(civ).length; sec = (sec + +d.yon + n) % n; }
+  else if (d.k) { sec = +d.k; ekran = 'profil'; sekme = 'Beceriler'; kos = 0; }
+  else if (d.yon) { var n = liste(civ).length; sec = (sec + +d.yon + n) % n; kos = 0; }
+  else if (d.sekme) { sekme = d.sekme; kos = 0; }
+  else if (d.kos) kos = +d.kos;
+  else if (d.tarih) { var ta = liste(civ)[sec].n; return WS.pencere('Tarihçe', '<img src="' + O + 'tarihce_' + TH[ta] + '.webp" alt="' + ta + '" style="display:block;width:360px;height:110px;object-fit:cover;border-radius:8px;margin:0 auto">'); }
   else if (d.sinif) { sinif = d.sinif; WS.kapa(); }
   else if (d.filtre) return WS.pencere('Komutan Filtresi', '<div class="flt">' + ['Tümü', 'Piyade', 'Okçu', 'Süvari'].map(function (s) { return '<button class="btn kbt ' + (sinif === s ? 'b-gold' : 'b-ghost') + '" data-sinif="' + s + '">' + s + '</button>'; }).join('') + '</div>');
   else if (d.bilgi) return WS.pencere(civ, '<img src="' + amblem(civ) + '" alt="" style="width:80px;height:80px;object-fit:contain"><div class="not">Medeniyet bonusu yalnız Başkomutanın medeniyetinden gelir.</div>');

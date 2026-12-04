@@ -7,7 +7,7 @@ Adres: https://hr-proje.github.io/warsigil-mockup/<slug>/
 |---|---|---|---|---|---|
 | 1 | takip-merkezi | Takip Merkezi | Raid 46–49 (Drive Referans_Gelen) | yapıldı | |
 | 2 | kisla | Kışla | Raid 25–27 | yapıldı | |
-| 3 | komutan-dizini | Komutan Dizini | Raid 28 | yapıldı | |
+| 3 | komutan-dizini | Komutan Sicili | Raid 28 | yapıldı | |
 | 4 | sancak-salonu | Sancak Salonu | Raid 29–30 | yapıldı | |
 | 5 | cagri-otagi | Çağrı Otağı | Raid 31–32 | yapıldı | |
 | 6 | kadro-hazirlik | Kadro hazırlık | Raid 5 | düzeltildi | |
@@ -57,7 +57,7 @@ kilitli-yapi | Görselde kilitli yapı penceresi ve liste akışı sığıyor; r
 komutan-detayi | Ekran görüntülerinde komutan kartları, açılır pencereler ve liste akışı sığıyor; gerçek çakışma yok | Duzeltildi (yanlis alarm; dogrulanmis sorun yok)
 avatar-rozetleri | Rapor iç içe HUD/rozet çakışmaları; görünen sayfa ve pencerelerde doğrulanmış kesilme yok | Duzeltildi (yanlis alarm; dogrulanmis sorun yok)
 kisla | Kışla ekranında metin ve kontroller sığıyor; kaydırma sinyalleri beklenen yatay içerik | Duzeltildi (yanlis alarm; dogrulanmis sorun yok)
-komutan-dizini | Dizin kartları ve seçili durum penceresi sığıyor; raporda gerçek dışarı taşma yok | Duzeltildi (yanlis alarm; dogrulanmis sorun yok)
+komutan-dizini | Sicil kartları ve seçili durum penceresi sığıyor; raporda gerçek dışarı taşma yok | Duzeltildi (yanlis alarm; dogrulanmis sorun yok)
 sancak-salonu | Sancak kartları/paneli sığıyor; kaydırma sinyali içerik şeridinden | Duzeltildi (yanlis alarm; dogrulanmis sorun yok)
 cagri-otagi | Cagri ekrani ve pencereleri gorunur alana sigiyor; rapor dis olcumleri tuval katmanlarindan | Duzeltildi (yanlis alarm; dogrulanmis sorun yok)
 kadro-hazirlik | Rapor kaydırma/iç içe çakışma; görsel yuvaları işaretli, içerik sığıyor | Düzeltildi (yanlış alarm)

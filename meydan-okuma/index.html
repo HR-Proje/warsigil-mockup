@@ -43,6 +43,8 @@
 .ob{position:relative;width:46px;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:2px;border-radius:7px;background:rgba(6,10,22,.7);box-shadow:inset 0 0 0 1px rgba(201,160,78,.55);font-size:9.5px;font-weight:800;line-height:11px;text-align:center}
 .ob img{position:absolute;left:8px;top:8px;width:30px;height:30px;object-fit:contain}
 .ob img.pt{left:9px;top:3px;width:28px;height:42px;border-radius:4px;box-shadow:0 0 0 1px #E2B04A}
+.ob .pt.eksik{position:absolute;left:9px;top:3px;width:28px;height:42px;border-radius:4px;font-size:5.5px;overflow:hidden}
+.ob .pt.eksik b{font-size:6px;line-height:1.1}
 .ob em{font-style:normal;color:#F6D88E;font-size:9px;white-space:nowrap}
 .zc.kil{border-color:#4A5576;cursor:default}
 .zc.kil .rw{opacity:.45;filter:grayscale(.8)}
@@ -61,7 +63,7 @@
   <div class="hap" style="left:690px"><i>+</i><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt">1.260</div>
   <button class="ws-x" id="kapat" aria-label="Kapat"></button>
 
-  <section class="kah pnl2"><img class="tbl" src="../assets/tuval/img/e879d0396c8a960ac460194e888f452a.webp" alt="Leonidas"><h3 class="cz">Haftanın komutanı</h3></section>
+  <section class="kah pnl2"><span class="eksik tbl"><b>Görsel gerekli</b>Themistokles tam boy<br>178×208</span><h3 class="cz" lang="en">Themistokles</h3></section>
   <div class="mt"><h2 class="cz" id="mtb">Kuleler</h2><button class="btn b-ghost bi" data-p="zorluk" aria-label="Zorluk bilgisi">i</button><span>Haftalık döngü · 4g 12sa</span></div>
   <div class="kls" id="kls"><div id="kl"></div></div>
   <div class="zk" id="zk"></div>
@@ -86,7 +88,7 @@
   var TAM = { Normal: ['F0', 'Yeni', 10], Zorlu: ['F1', 'Kopya', 20], Kadim: ['F2', 'Kopya', 40] };
   function odulKutu(z) {
     var t = TAM[z];
-    return '<span class="ob"><img class="pt" src="../assets/avatar/Altin_Leonidas.webp" alt="Leonidas kartı"><em>' + t[1] + ' ' + t[0] + '</em>×1</span><span class="ob"><img src="' + I + 'Cur_Madalya.png" alt="Madalya"><em>Madalya</em>×' + t[2] + '</span>' + (z === 'Kadim' ? '<span class="ob"><img src="' + I + 'Item_FMateryal_Altin.png" alt="Altın Tier F-Materyali"><em>F büyük</em>×1</span>' : '');
+    return '<span class="ob"><span class="pt eksik" aria-label="Themistokles kartı"><b>Görsel gerekli</b></span><em>' + t[1] + ' ' + t[0] + '</em>×1</span><span class="ob"><img src="' + I + 'Cur_Madalya.png" alt="Madalya"><em>Madalya</em>×' + t[2] + '</span>' + (z === 'Kadim' ? '<span class="ob"><img src="' + I + 'Item_FMateryal_Altin.png" alt="Altın Tier F-Materyali"><em>F büyük</em>×1</span>' : '');
   }
   function ciz() {
     $('mtb').textContent = 'Kuleler · ' + zor;

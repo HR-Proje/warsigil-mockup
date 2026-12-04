@@ -28,7 +28,7 @@
 /* Sadakat Komutanı (İş 59): yalnız Günlük Giriş'ten gelir. Komutan değişirse yalnız bu tanım değişir. */
 window.WS_SADAKAT = { s: 'ZhugeLiang', n: 'Zhuge Liang', t: 'Altın', c: 'Okçu', v: 'Çin', av: '../assets/avatar/Altin_ZhugeLiang.webp', lv: 1, sk: 1, F: 0, hp: 1070, atk: 195, df: 88 };
 
-/* Takip'ten Komutan Dizini'ne gelindiyse (İş 58): dizin sayfasının dosyası değişmeden komutanın profili açılır;
+/* Takip'ten Komutan Sicili'ne gelindiyse (İş 58): sicil sayfasının dosyası değişmeden komutanın profili açılır;
    X ve ‹ Takip penceresine döner. Adres: ?takip=b|y&asama=&komutan=&civ=
    Günlük Giriş'in 30. kutusundan (İş 59): ?gg=<kademe>&ay=&gun=&komutan=&civ=; X ve ‹ aynı kademeye döner. */
 (function () {
