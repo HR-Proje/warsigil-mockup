@@ -11,17 +11,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
-.bg{position:absolute;inset:0;background:radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
-.ray{position:absolute;left:8px;top:52px;width:148px;height:330px;display:flex;flex-direction:column;gap:7px;padding:8px}
-.ray .btn{height:46px;flex:none;font-size:13px;font-weight:800;line-height:1.15;text-align:center;padding:0 8px}
-.ray .btn i{position:absolute;right:4px;top:3px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
-.ic{position:absolute;left:164px;right:8px;top:52px;height:330px}
-.sk{display:flex;gap:6px;height:32px}
-.sk .btn{flex:1;height:32px;font-size:12px;font-weight:800;white-space:nowrap}
-.sat{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;border-bottom:1px solid rgba(201,160,78,.3);font-size:13px;font-weight:600}
-.kb{height:30px;min-width:86px;padding:0 14px;font-size:12px;font-weight:800;gap:4px;white-space:nowrap;flex:none}
+/* tek varsayılan arka plan (görseli gelene kadar boyama) */
+.bg{position:absolute;inset:0;background:radial-gradient(45% 60% at 22% 38%,rgba(226,176,74,.22),rgba(226,176,74,0) 70%),radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
+.bgyok{position:absolute;left:12px;bottom:0;font-size:9px;line-height:10px;font-weight:700;color:#F6D88E;opacity:.85}
 .soluk{color:#A9B4D0;font-size:11.5px;font-weight:600}
-.pn{position:absolute;top:52px;height:330px;padding:8px 10px}
+.pn{position:absolute;top:52px;height:328px;padding:8px 10px}
 .pn.pnl2{position:absolute}
 .pn h3{margin:0;font-size:12px;font-weight:900;color:#F6D88E;display:flex;justify-content:space-between;align-items:center;height:26px}
 .pn h3 .btn{height:22px;padding:0 10px;font-size:10.5px;font-weight:800;font-family:'Barlow Semi Condensed';letter-spacing:0;text-transform:none}
@@ -29,25 +23,23 @@
 .tb img{width:100%;height:100%;object-fit:contain;object-position:bottom}
 .hb{position:absolute;left:186px;right:10px;top:40px;display:flex;flex-direction:column;gap:6px}
 .hb b{font-size:15px}
-.hb .btn{height:28px;font-size:11.5px;font-weight:800}
 .av{width:56px;height:56px;border-radius:50%;border:1.5px solid #C9A04E;overflow:hidden;padding:0;background:#0A1022;flex:none}
 .av img{width:100%;height:100%;object-fit:cover}
 .alt{position:absolute;left:10px;right:10px;bottom:8px;height:58px;display:flex;gap:10px;align-items:center;border-top:1px solid rgba(201,160,78,.35);padding-top:6px;font-size:12px;font-weight:700}
 .alt .btn.kb{height:24px;min-width:0;padding:0 10px;font-size:11px}
 .rz{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px}
-.rz img{width:46px;height:46px;justify-self:center}
-.ap{width:120px;height:70px;padding:0;border:1.5px solid #C9A04E;border-radius:8px;overflow:hidden;background:#0A1022;cursor:pointer}.ap img{display:block;width:100%;height:100%;object-fit:cover}.ap.s{box-shadow:0 0 0 2px #FFD37A}
+.rz button{justify-self:center;width:46px;height:46px;margin:0;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.rz button.bos{border:1.5px dashed #C9A04E;color:#F6D88E;font:700 20px/40px sans-serif}
 .ni{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
 .ni div{display:flex;flex-direction:column;align-items:center;justify-content:center;height:62px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:11px;font-weight:600;color:#A9B4D0}
 .ni b{font-size:12.5px;color:#F4ECD8}
-.fv{display:flex;gap:8px;justify-content:center}
-.sec{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-height:210px;overflow:hidden}
-.sec .eksik{width:62px;height:62px;font-size:9px}
+.fv{display:flex;gap:8px;justify-content:center;min-height:78px}
+.fv .bos{width:52px;height:78px;padding:0;border:1.5px dashed #C9A04E;border-radius:6px;background:none;color:#F6D88E;font:700 20px sans-serif}
 </style>
 </head>
 <body>
 <div id="alan"><div id="sahne"><div id="oyun" class="ws">
-<div class="bg"></div><div class="ust"></div>
+<div class="bg"></div><span class="bgyok">Görsel gerekli · Bg_Profil_Varsayilan · 844×390</span><div class="ust"></div>
 <div class="cz bas1">Profil</div>
 <a id="liste" href="../">← Liste</a>
 
@@ -59,35 +51,52 @@
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
+<script src="../assets/tuval/odul.js"></script>
+<script src="../assets/tuval/secim.js"></script>
 <script>
 (function () {
-var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
+var $ = WS.$, O = '../assets/oyun/', oyun = $('oyun');
 $('kapat').addEventListener('click', function () { location.href = wsDon(); });
-var K = [{ s: 'Fatih', n: 'Fatih Sultan Mehmet', t: 'İmparator', c: 'Okçu', v: 'Türk', av: '../assets/avatar/Imp_Fatih.webp', lv: 60, F: 10, skn: 'Yetenek', skd: 'Ayrıntı komutan detayında.' }].concat(window.WS_KOMUTAN), komutan = 0, favori = [0, 1, 2, 3], ad = 'Oyuncu', arka = '', ARKA = ['ordugah', 'saray', 'liman', 'bozkir', 'dag'], ROZET = [['kule', 'Kule'], ['arena', 'Arena'], ['kusatma', 'Kuşatma'], ['hikaye', 'Hikâye'], ['fetihyarisi', 'Fetih Yarışı'], ['meydan', 'Meydan']];
-/* rozet seçimi avatar rozetleri ekranında kaydedilir (örnek veri) */
-var SECILI = null; try { SECILI = JSON.parse(localStorage.getItem('ws_rozet')); } catch (e) {}
-function arkaPencere() { WS.pencere('Arka Plan', '<div class="sec">' + ARKA.map(function (a) { return '<button class="ap' + (arka === a ? ' s' : '') + '" data-bg="' + a + '" aria-label="' + a + '"><img src="' + O + 'bg_profil_' + a + '.webp" alt=""></button>'; }).join('') + '</div><button class="btn b-gold ana" data-tamam="1">Onayla</button>', 440); }
+var K = [{ s: 'Fatih', n: 'Fatih Sultan Mehmet', t: 'İmparator', c: 'Okçu', v: 'Türk', av: '../assets/avatar/Imp_Fatih.webp', lv: 60, F: 10, skn: 'Yetenek', skd: 'Ayrıntı komutan detayında.' }].concat(window.WS_KOMUTAN);
+/* örnek veri 60 komutana çıkarılır (kaydırma testi): eldeki komutanlar farklı seviyeyle tekrarlanır */
+var TEMEL = K.length;
+while (K.length < 60) { var i0 = K.length, c0 = {}, kaynak = K[i0 % TEMEL]; for (var a in kaynak) c0[a] = kaynak[a]; c0.lv = 1 + (i0 * 7) % 59; c0.F = 1 + i0 % 9; K.push(c0); }
+var komutan = 0, favori = [0, 1, 2, 3], ad = 'Oyuncu';
+/* Rozetler: adlar ve açılış koşulları örnek veridir (GDD'de rozet listesi yok) */
+var ROZET = [['kule', 'Kule', 1], ['arena', 'Arena', 1], ['kusatma', 'Kuşatma', 1], ['hikaye', 'Hikâye', 1], ['fetihyarisi', 'Fetih Yarışı', 1], ['meydan', 'Meydan', 1, 'Meydan Okuma’da bir zorluğu bitir.']].concat(
+  [['kat100', 'Kat 100', 'Medeniyet Kulesi’nde 100. kata çık.'], ['altinlig', 'Altın Lig', 'Arena’da Altın lige yüksel.'], ['fetih12', '12 Bölüm', 'Hikâye’nin 12 bölümünü bitir.'], ['koleksiyon', 'Koleksiyon', '30 farklı komutan topla.'], ['f10', 'Usta', 'Bir komutanı F10 yap.'], ['sefer', 'Sefer', '100 sefer topla.'], ['davet', 'Davet', 'Davet Programı’nda bir grubu tamamla.'], ['sezon', 'Sezon', 'Sezon Bileti’ni tamamla.'], ['formasyon', 'Formasyon', 'Üç formasyonla da savaş kazan.'], ['kusatma10', 'Burç', 'Kuşatma’da Sv 10’a ulaş.'], ['gunluk', 'Sadakat', '90 gün oyuna gir.'], ['paket', 'Çağrı', '100 paket aç.']].map(function (r) { return [r[0], r[1], 0, r[2]]; }));
+function rozet(id) { return ROZET.filter(function (r) { return r[0] === id; })[0]; }
+function rozetImg(r) { return r[2] ? '<img class="rzi" src="' + O + 'rozet_' + r[0] + '.webp" alt="' + r[1] + '">' : '<span class="rzy">Görsel<br>gerekli</span>'; }
+var secRozet = null; try { secRozet = JSON.parse(localStorage.getItem('ws_rozet')); } catch (e) {}
+if (!Array.isArray(secRozet)) secRozet = ['kule', 'arena', 'kusatma', 'hikaye', 'fetihyarisi'];
+secRozet = [0, 1, 2, 3, 4, 5].map(function (i) { var r = rozet(secRozet[i]); return r && !r[3] ? r[0] : null; });
 function eksik(a) { return '<span class="eksik"><b>Görsel gerekli</b>' + a + '</span>'; }
 function ciz() {
   var k = K[komutan];
-  $('sol').innerHTML = '<h3 class="cz">Kart Komutanı<button class="btn b-ghost" data-ac="kom">Düzenle</button></h3><div class="tb">' + (k.s === 'Fatih' || k.fb ? '<img src="' + (k.fb || O + 'tamboy_fatih.webp') + '" alt="">' : eksik('tam boy 164×222').replace('class="eksik"', 'class="eksik" style="height:100%"')) + '</div><div class="hb"><b>' + k.n + '</b><span class="soluk" style="color:' + WS.TIER[k.t] + '">' + k.t + ' · ' + k.c + '</span><button class="btn b-ghost" data-ac="arka">Arka Plan</button></div><div class="alt"><button class="btn av" data-ac="av" aria-label="Avatarı düzenle"><img src="' + k.av + '" alt=""></button><div style="flex:1;line-height:1.5">' + ad + '<br><span class="soluk">Komutan Seviyesi ' + WS.sv + ' · Güç 48.200</span></div><button class="btn b-ghost kb" data-ac="ad">Düzenle</button></div>';
-  $('sag').innerHTML = '<h3 class="cz">Favori Rozetler<a class="btn b-ghost" href="../avatar-rozetleri/?duzenle=1" style="text-decoration:none">Düzenle</a></h3><div class="rz">' + ROZET.filter(function (r) { return !SECILI || SECILI.indexOf(r[0]) > -1; }).map(function (r) { return '<img src="' + O + 'rozet_' + r[0] + '.webp" alt="' + r[1] + '">'; }).join('') + '</div><h3 class="cz">Nişanlar</h3><div class="ni">' + [['Arena', 'Gümüş III'], ['Kule', 'Kat 42'], ['Kuşatma', 'Sv 6'], ['Hikâye', 'Bölüm 4']].map(function (x) { return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('') + '</div><h3 class="cz">Favori Komutanlar<button class="btn b-ghost" data-ac="fav">Düzenle</button></h3><div class="fv">' + favori.map(function (i) { return WS.kart(K[i]); }).join('') + '</div>';
+  $('sol').innerHTML = '<h3 class="cz">Kart Komutanı<button class="btn b-ghost" data-ac="kom">Düzenle</button></h3><div class="tb">' + (k.s === 'Fatih' || k.fb ? '<img src="' + (k.fb || O + 'tamboy_fatih.webp') + '" alt="">' : eksik('tam boy 164×222').replace('class="eksik"', 'class="eksik" style="height:100%"')) + '</div><div class="hb"><b>' + k.n + '</b><span class="soluk" style="color:' + WS.TIER[k.t] + '">' + k.t + ' · ' + k.c + '</span></div><div class="alt"><button class="btn av" data-ac="av" aria-label="Avatarı düzenle"><img src="' + k.av + '" alt=""></button><div style="flex:1;line-height:1.5">' + ad + '<br><span class="soluk">Komutan Seviyesi ' + WS.sv + ' · Güç 48.200</span></div><button class="btn b-ghost kb" data-ac="ad">Düzenle</button></div>';
+  $('sag').innerHTML = '<h3 class="cz">Favori Rozetler<button class="btn b-ghost" data-ac="rozet">Düzenle</button></h3><div class="rz">' + secRozet.map(function (id) { return id ? '<button data-ac="rozet" aria-label="' + rozet(id)[1] + '">' + rozetImg(rozet(id)) + '</button>' : '<button class="bos" data-ac="rozet" aria-label="Boş rozet yuvası">+</button>'; }).join('') + '</div><h3 class="cz">Nişanlar</h3><div class="ni">' + [['Arena', 'Gümüş III'], ['Kule', 'Kat 42'], ['Kuşatma', 'Sv 6'], ['Hikâye', 'Bölüm 4']].map(function (x) { return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('') + '</div><h3 class="cz">Favori Komutanlar<button class="btn b-ghost" data-ac="fav">Düzenle</button></h3><div class="fv">' + favori.map(function (i) { return i === null ? '<button class="bos" data-ac="fav" aria-label="Boş favori yuvası">+</button>' : WS.kart(K[i]).replace('<button ', '<button data-ac="fav" '); }).join('') + '</div>';
 }
-function secim(t, mod) { WS.pencere(t, '<div class="sec">' + K.map(function (c, i) { return WS.kart(c, { sec: mod === 'fav' ? favori.indexOf(i) > -1 : i === komutan }).replace('<button ', '<button data-' + mod + '="' + i + '" '); }).join('') + '</div><button class="btn b-gold ana" data-tamam="1">Onayla</button>', 520); }
+function komutanSec(baslik, secili, tamam) {
+  WS.secim({ baslik: baslik, tur: 'kart', secili: secili, tamam: tamam, ogeler: K.map(function (c, i) { return { id: i, ad: c.n, html: WS.kart(c).replace('<button ', '<span ').replace('</button>', '</span>') }; }) });
+}
+function tekSec(baslik) { komutanSec(baslik, [komutan], function (s) { komutan = s[0]; ciz(); }); }
+function rozetSec() {
+  WS.secim({ baslik: 'Favori Rozetler', tur: 'rozet', secili: secRozet, ogeler: ROZET.map(function (r) { return { id: r[0], ad: r[1], kilit: r[3], html: rozetImg(r) + '<span class="rza">' + r[1] + '</span>' }; }),
+    tamam: function (s) { secRozet = s; try { localStorage.setItem('ws_rozet', JSON.stringify(s)); } catch (e) {} ciz(); } });
+}
 oyun.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
   var d = b.dataset;
-  if (d.ac === 'kom') secim('Kart Komutanı', 'kom');
-  else if (d.ac === 'av') secim('Avatar', 'kom');
-  else if (d.ac === 'fav') secim('Favori Komutanlar', 'fav');
-  else if (d.ac === 'arka') arkaPencere();
-  else if (d.bg) { arka = d.bg; $('sol').style.background = 'linear-gradient(rgba(6,10,22,.45),rgba(6,10,22,.7)),url(' + O + 'bg_profil_' + arka + '.webp) center/cover'; arkaPencere(); }
+  if (d.ac === 'kom') tekSec('Kart Komutanı');
+  else if (d.ac === 'av') tekSec('Avatar');
+  else if (d.ac === 'fav') komutanSec('Favori Komutanlar', favori, function (s) { favori = s; ciz(); });
+  else if (d.ac === 'rozet') rozetSec();
   else if (d.ac === 'ad') WS.pencere('Oyuncu Kimliği', '<input id="adi" value="' + ad + '" maxlength="16" style="width:240px;height:38px;border:1px solid #C9A04E;border-radius:999px;background:#0A1022;color:#F4ECD8;text-align:center;font-size:15px;user-select:text;-webkit-user-select:text"><br><button class="btn b-gold ana" data-tamam="1">Onayla</button>');
-  else if (d.kom) { komutan = +d.kom; ciz(); secim('Kart Komutanı', 'kom'); }
-  else if (d.fav) { var i = +d.fav, p = favori.indexOf(i); if (p > -1) favori.splice(p, 1); else if (favori.length < 4) favori.push(i); else return WS.toast('En çok 4 favori'); ciz(); secim('Favori Komutanlar', 'fav'); }
   else if (d.tamam) { var a = $('adi'); if (a && a.value.trim()) ad = a.value.trim().replace(/[<>&"]/g, ''); WS.kapa(); ciz(); }
 });
 ciz();
+/* ana ekran / avatar rozetleri yolundan gelen rozet seçimi aynı pencereyi açar */
+if (/[?&]rozet=1/.test(location.search)) rozetSec();
 })();
 </script>
 </body>

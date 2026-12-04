@@ -15,16 +15,6 @@
   #oyun { position: absolute; left: 0; top: 0; width: 844px; height: 390px; }
   #liste { position: absolute; z-index: 5; left: 240px; top: 2px; padding: 3px 8px; border-radius: 999px; background: rgba(6, 10, 22, .55); border: 1px solid rgba(201, 160, 78, .45); color: #F4ECD8; opacity: .5; font: 600 11px/14px "Barlow Semi Condensed", system-ui, sans-serif; text-decoration: none; -webkit-tap-highlight-color: transparent; }
   #liste:active { opacity: .9; }
-  #rzp { display: none; position: absolute; inset: 0; z-index: 20; background: rgba(3, 7, 16, .68); font-family: "Barlow Semi Condensed", system-ui, sans-serif; color: #F4ECD8; }
-  #rzp .pn { position: absolute; left: 172px; top: 62px; width: 500px; height: 266px; box-sizing: border-box; border: 1px solid #C9A04E; border-radius: 10px; background: linear-gradient(180deg, rgba(24, 36, 66, .98), rgba(10, 16, 32, .98)); text-align: center; }
-  #rzp h2 { margin: 0; height: 44px; line-height: 44px; font: 900 15px/44px "Cinzel", Georgia, serif; letter-spacing: .08em; text-transform: uppercase; color: #F6D88E; }
-  #rzp .ig { display: grid; grid-template-columns: repeat(3, 140px); justify-content: center; gap: 8px; }
-  #rzp .ig button { display: flex; align-items: center; justify-content: center; gap: 8px; height: 64px; padding: 0; border: 0; border-radius: 8px; background: rgba(6, 10, 22, .6); box-shadow: inset 0 0 0 1px rgba(201, 160, 78, .45); color: #A9B4D0; font: 700 13px "Barlow Semi Condensed", system-ui, sans-serif; cursor: pointer; }
-  #rzp .ig img { width: 46px; height: 46px; filter: grayscale(1) brightness(.6); }
-  #rzp .ig .s { box-shadow: inset 0 0 0 2px #FFD37A; color: #F4ECD8; }
-  #rzp .ig .s img { filter: none; }
-  #rzp .say { height: 26px; line-height: 26px; font-size: 12px; font-weight: 600; color: #A9B4D0; }
-  #rzp #kaydet { width: 200px; height: 44px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #43DDA0, #14925F 52%, #0A4A32); box-shadow: inset 0 0 0 1px #EAD29A; color: #F4ECD8; font: 800 14px "Barlow Semi Condensed", system-ui, sans-serif; cursor: pointer; }
   #dondur { display: none; position: absolute; inset: 0; z-index: 6; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #F6D88E; font: 800 18px/1.3 "Cinzel", Georgia, serif; letter-spacing: .08em; text-transform: uppercase; background: #060A16; }
   @media (orientation: portrait) { #sahne { visibility: hidden; } #dondur { display: flex; } }
 </style>
@@ -34,14 +24,13 @@
   <div id="sahne">
     <div id="oyun"></div>
     <a id="liste" href="../">← Liste</a>
-    <div id="rzp"><section class="pn" aria-label="Favori rozetler"><button class="ws-x" id="rzx" aria-label="Kapat"></button><h2>Favori Rozetler</h2><div class="ig" id="rzg"></div><div class="say" id="rzs"></div><button id="kaydet">Kaydet</button></section></div>
   </div>
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
 <script>
-  /* ?duzenle=1: Profil'den gelinir; ana ekran üstünde rozet seçimi açılır. Parametresiz: eski avatar rozetleri taslağı (X'siz). */
-  var DUZENLE = /[?&]duzenle=1/.test(location.search);
-  window.WS_BASLANGIC = DUZENLE ? 'ana-ekran' : 'avatar-rozetleri';
+  /* Rozet seçimi Profil'deki ortak pencereden yapılır (İş 57); eski ?duzenle=1 bağlantısı oraya yönlenir. */
+  if (/[?&]duzenle=1/.test(location.search)) location.replace('../profil/?rozet=1');
+  window.WS_BASLANGIC = 'avatar-rozetleri';
   (function () {
     var alan = document.getElementById('alan'), sahne = document.getElementById('sahne');
     function sigdir() {
@@ -57,22 +46,5 @@
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/kabuk.js"></script>
 <script src="../assets/tuval/dc-mini.js"></script>
-<script>
-  if (DUZENLE) (function () {
-    var ROZET = [['kule', 'Kule'], ['arena', 'Arena'], ['kusatma', 'Kuşatma'], ['hikaye', 'Hikâye'], ['fetihyarisi', 'Fetih Yarışı'], ['meydan', 'Meydan']];
-    var sec = null; try { sec = JSON.parse(localStorage.getItem('ws_rozet')); } catch (e) {}
-    if (!sec) sec = ROZET.map(function (r) { return r[0]; });
-    var g = document.getElementById('rzg');
-    function ciz() {
-      g.innerHTML = ROZET.map(function (r) { return '<button data-r="' + r[0] + '" class="' + (sec.indexOf(r[0]) > -1 ? 's' : '') + '"><img src="../assets/oyun/rozet_' + r[0] + '.webp" alt="">' + r[1] + '</button>'; }).join('');
-      document.getElementById('rzs').textContent = sec.length + ' / ' + ROZET.length + ' rozet profilde gösterilir';
-    }
-    g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var i = sec.indexOf(b.dataset.r); if (i > -1) sec.splice(i, 1); else sec.push(b.dataset.r); ciz(); });
-    document.getElementById('kaydet').addEventListener('click', function () { try { localStorage.setItem('ws_rozet', JSON.stringify(sec)); } catch (e) {} location.href = '../profil/'; });
-    document.getElementById('rzx').addEventListener('click', function () { location.href = '../profil/'; });
-    ciz();
-    document.getElementById('rzp').style.display = 'block';
-  })();
-</script>
 </body>
 </html>
