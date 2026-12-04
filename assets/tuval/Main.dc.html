@@ -677,6 +677,8 @@ function walkersAt(box,t){
 var EQIMN = {aki:'Akinci', muh:'Muhafiz', vat:'Vatan', sav:'Savasci', koc:'Kocbasi', gla:'Gladyator', muc:'MuhtesemCag'}, EQSLN = {S:'Silah', Z:'Zirh', M:'Migfer', N:'Nisan'};
 function eqImg(p){ return '../assets/ikon/Eq_'+EQIMN[p.set]+'_'+EQSLN[p.sl]+'.png'; }
 var KDCIV = {'Moğol':'Mongol','Roma':'Roman','Arap':'Arab','Yunan':'Greek','Pers':'Persian','Türk':'Turkish','Çin':'Chinese','Alman':'German','Viking':'Viking','Fransız':'French','İngiliz':'English','Japon':'Japanese'};
+/* Haftalık Sefer Sandığı ve Sezon Hazinesi ortak paket açma ekranıyla açılır (paket-ac.js; ilk kullanımda yüklenir). */
+function wsSandik(k){ if(window.WS_PAKET) return window.WS_PAKET.sandik(k); var l=['komutan-veri.js','paket-ac.js']; (function sira(i){ if(i>=l.length) return window.WS_PAKET.sandik(k); var s=document.createElement('script'); s.src='../assets/tuval/'+l[i]; s.onload=function(){ sira(i+1); }; document.body.appendChild(s); })(0); }
 class Component extends DCLogic {
   constructor(props){
     super(props);
@@ -879,7 +881,7 @@ class Component extends DCLogic {
   ocakCollect(){ var st=this.state; if(st.ocakStore<=0) return; this.setState({gems:st.gems+st.ocakStore, ocakStore:0}); this.mini('+'+st.ocakStore+' Zümrüt toplandı'); }
   cephBuy(key){ var st=this.state; if(st.mdl<100){ this.mini('Yeterli Madalya yok'); return; } var o=Object.assign({},st.own), a=key.split('_'); o[key]=(o[key]||0)+1; this.setState({mdl:st.mdl-100, own:o}); this.mini(PXSET[a[0]]+' '+PXSLOT[a[1]]+' alındı · Depo\'ya geldi · -100 Madalya'); }
   arenaBuy(k){ var st=this.state, p=PXAR[k], nm=KLR.filter(function(c){ return c.s===k; })[0].n; if(st.ab[k]) return; if(st.ajt<p){ this.mini('Yeterli Arena Jetonu yok'); return; } var b=Object.assign({},st.ab); b[k]=1; this.setState({ajt:st.ajt-p, ab:b}); this.mini(nm+' alındı · -'+grp(p)+' Arena Jetonu'); }
-  sezonBuy(k,ad){ ad=ad||1; var st=this.state, z=PXSZ[k], n=st.sb[k]||0, p=z.p*ad; if(z.lim && n>=z.lim){ this.mini(z.ad+' · sezon sınırı doldu'); return; } if(st.sjt<p){ this.mini('Yeterli Sezon Jetonu yok'); return; } var b=Object.assign({},st.sb); b[k]=n+ad; if(k==='paket') window.WS_OTAG.ekle('sezon',ad); this.setState({sjt:st.sjt-p, sb:b, szp:false}); if(k!=='paket') this.mini(z.ad+' alındı · -'+z.p+' Sezon Jetonu'); }
+  sezonBuy(k,ad){ ad=ad||1; var st=this.state, z=PXSZ[k], n=st.sb[k]||0, p=z.p*ad; if(z.lim && n>=z.lim){ this.mini(z.ad+' · sezon sınırı doldu'); return; } if(st.sjt<p){ this.mini('Yeterli Sezon Jetonu yok'); return; } var b=Object.assign({},st.sb); b[k]=n+ad; if(k==='paket') window.WS_OTAG.ekle('sezon',ad); this.setState({sjt:st.sjt-p, sb:b, szp:false}); if(k==='hs'||k==='sh') wsSandik(k); else if(k!=='paket') this.mini(z.ad+' alındı · -'+z.p+' Sezon Jetonu'); }
   selTab(k){ var lv=this.state.lvl; if(k==='arena'&&lv<8){ this.mini('Arena Mağazası 8. seviyede açılır'); return; } if(k==='sezon'&&lv<5){ this.mini('Sezon Dükkânı 5. seviyede açılır'); return; } this.setState({tab:k}); }
   pzMax(){ var el=this.pzEl; return el? Math.max(0, el.scrollWidth-el.clientWidth) : 0; }
   pzArrows(){ var el=this.pzEl; if(!el) return; var x=el.scrollLeft, m=this.pzMax(), l=x>4, r=x<m-4;

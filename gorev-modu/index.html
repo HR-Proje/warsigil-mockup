@@ -41,22 +41,13 @@
 .alt{font-size:11.5px;font-weight:600;color:#A9B4D0}
 .sure{display:flex;align-items:baseline;gap:6px;margin:3px 0 4px;font-size:12px;font-weight:600;color:#C9D1E6}
 .sure s{color:#8791AE}.sure b{color:#F4ECD8;font-size:13.5px}.sure em{margin-left:auto;font-style:normal;color:#8FE3BB;font-size:11px}
-.ks{display:flex;align-items:center;gap:6px;height:23px;border-top:1px solid rgba(201,160,78,.25);font-size:11.5px;font-weight:600;color:#C9D1E6;white-space:nowrap}
-.ks .is{flex:none;width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8791AE;position:relative}
-.ks.tam .is{background:#2FA777;box-shadow:inset 0 0 0 1px #EAD29A}
-.ks.tam .is:after{content:"";position:absolute;left:5px;top:2.5px;width:3px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.ks.yarim .is{background:linear-gradient(90deg,#2FA777 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px #2FA777}
-.ks.tam{color:#F4ECD8}
-.ks .tur{flex:none;width:56px;font-size:10.5px;color:#F6D88E}
-.ks .m{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.ks .il{font-size:10.5px;color:#A9B4D0}
-.ks .ag{flex:none;width:32px;text-align:right;font-weight:800;color:#F4ECD8}
-.sans{display:flex;align-items:center;gap:6px;height:19px;margin:3px 0 5px;font-size:11.5px;font-weight:800;white-space:nowrap}
-.dilim{flex:1;display:flex;gap:2px;height:19px;min-width:0}
-.dilim i{flex:1 1 0;min-width:0;overflow:hidden;border-radius:4px;background:rgba(0,0,0,.6);font-style:normal;font-size:10px;line-height:19px;text-align:center}
-.dilim .dolu{background:linear-gradient(180deg,#43DDA0,#0A4A32)}
-.dilim .bos{flex:0 0 18px;border:1px dashed #C9A04E;line-height:17px;color:#A9B4D0}
-.dilim .kal{box-shadow:inset 0 0 0 1px #6B4E1C}
+.kosul{margin:-5px 0 8px;font-size:13px;font-weight:700;color:#8FE3BB;text-align:center;white-space:nowrap}
+.sans{display:flex;justify-content:space-between;align-items:baseline;margin:2px 0 3px;font-size:13px;font-weight:800;white-space:nowrap}
+.sans small{font-size:11.5px;font-weight:700;color:#A9B4D0}
+.dilim{display:flex;gap:2px;height:22px;padding:2px;margin-bottom:7px;border-radius:7px;background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px #8A6420}
+.dilim i{flex-basis:0;flex-shrink:1;min-width:0;overflow:hidden;border-radius:4px;background:linear-gradient(180deg,#43DDA0,#0A4A32);font-style:normal;font-size:10.5px;font-weight:800;line-height:18px;text-align:center;white-space:nowrap}
+.dilim i.bnl{background:linear-gradient(180deg,#FFE9AE,#B98222);color:#2A1D06}
+.dilim .kal{background:none}
 .yv1{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:800;line-height:12px;color:#8FE3BB}
 .yv1.sifir{color:#A9B4D0}
 .odl{display:flex;gap:5px}
@@ -69,10 +60,16 @@
 .yuva .kk,.yuva .bs{width:50px;height:75px}
 .yuva .kk{cursor:pointer}
 .bs{display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px dashed rgba(201,160,78,.6);background:rgba(6,10,22,.5);font-size:20px;color:#C9A04E}
-.fl{display:flex;justify-content:space-between;margin:9px 2px 4px;font-size:11px;font-weight:700;color:#A9B4D0}
-.kad{height:82px;cursor:grab}
+.fl{display:flex;justify-content:space-between;align-items:center;margin:5px 2px 2px;font-size:11px;font-weight:700;color:#A9B4D0}
+.fl button{height:24px;padding:0 10px;border:0;border-radius:999px;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E;color:#F6D88E;font-size:11px;font-weight:800;cursor:pointer;position:relative}
+.fl button:after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-6px}
+.dolun{height:13px;margin-top:3px;font-size:10.5px;font-weight:700;color:#8FE3BB}
+.kad{height:96px;cursor:grab}
 .kad>div{display:flex;gap:6px;width:max-content;padding:2px}
+.kad .kw{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:700;line-height:12px;color:#C9D1E6}
 .kad .kk{width:52px;height:78px;cursor:pointer}
+.kk .bn{position:absolute;left:0;right:0;top:0;background:linear-gradient(180deg,#FFE9AE,#D9A23C);color:#2A1D06;font-style:normal;font-size:9px;font-weight:800;line-height:13px;text-align:center;white-space:nowrap}
+.kk.bonuslu .f{top:14px}
 .kad .kk.gorevde img{filter:grayscale(1) brightness(.5)}
 .kad .kk.gorevde:after{content:"Görevde";position:absolute;left:0;right:0;top:31px;background:rgba(6,10,22,.9);font-size:10px;font-weight:800;color:#F6D88E;line-height:14px}
 .mh{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(201,160,78,.25);text-align:left;font-size:12px;font-weight:600;color:#C9D1E6}
@@ -109,76 +106,75 @@
     8: { kat: 'Uzun', muhur: 8, gan: 0, odul: [['Cur_Altin', 'Altın', 30000], ['Cur_Zumrut', 'Zümrüt', 25], ['Item_OrtaKitap', 'Orta Kitap', 1], ['Cur_Madalya_Kucuk', 'Madalya', 2]] },
     24: { kat: 'Günlük', muhur: 12, gan: 4, odul: [['Cur_Altin', 'Altın', 60000], ['Cur_Zumrut', 'Zümrüt', 60], ['Item_BuyukKitap', 'Büyük Kitap', 1], ['Cur_Madalya_Kucuk', 'Madalya', 5]] }
   };
-  /* Koşullar: her görevde ağırlık toplamı %100. */
-  function sinif(c, n, w) { return { tur: 'Sınıf', c: c, n: n, w: w }; }
-  function med(v, per, w) { return { tur: 'Medeniyet', v: v, per: per, w: w }; }
-  function tier(t, n, w) { return { tur: 'Tier', t: t, n: n, w: w }; }
-  function lv(min, w) { return { tur: 'Seviye', min: min, w: w }; }
-  function fus(min, w) { return { tur: 'Seviye', f: true, min: min, w: w }; }
-  function ozel(s, w) { return { tur: 'Komutan', s: s, w: w }; }
+  /* Koşullar komutan başınadır (Bekleyen_Sistemler 8.1): uyan komutan gücünün üstüne +%50, iki koşula uyan +%100 katkı verir. */
+  var COK = { 'Okçu': 'Okçular', 'Piyade': 'Piyadeler', 'Süvari': 'Süvariler' };
+  function sinif(c) { return { tur: 'Sınıf', c: c, ad: COK[c] }; }
+  function med(v) { return { tur: 'Medeniyet', v: v, ad: v + ' komutanlar' }; }
+  function tier(t) { return { tur: 'Tier', t: t, ad: t === 'Gümüş' ? 'Gümüş komutanlar' : t + ' ve üstü komutanlar' }; }
+  function lv(min) { return { tur: 'Seviye', min: min, ad: 'Seviye ' + min + ' ve üzeri komutanlar' }; }
+  function ozel(s, ad) { return { tur: 'Komutan', s: s, ad: ad }; }
+  /* Önerilen Güç süreye göre (örnek sayılar, dengelemede yazılır). Ölçüt: koşula uyan 5 orta seviye Gümüş (Lv 30 F3, ~5.500 güç) = 5 × 5.500 × 1,5 = 41.250 çubuğu doldurur. */
+  var ONERI = { 1: 20000, 4: 30000, 8: 36000, 24: 40000 }, BONUS = 0.5;
   var GOREV = [
-    { ad: 'Kervan Yolu', alt: 'Sınır yolundaki kervana eşlik et.', saat: 4, x: 40, y: 180, k: [sinif('Süvari', 2, 40), med('Türk', 15, 30), lv(30, 30)] },
-    { ad: 'Gözcü Kulesi', alt: 'Kuledeki nöbeti devral.', saat: 1, x: 250, y: 180, k: [sinif('Okçu', 1, 60), lv(25, 40)] },
-    { ad: 'Kuzey Geçidi', alt: 'Geçidi akıncılardan temizle.', saat: 8, x: 460, y: 180, k: [tier('Altın', 1, 30), med('Viking', 20, 40), sinif('Piyade', 2, 30)] },
-    { ad: 'Güney Limanı', alt: 'Limana giden yolu aç.', saat: 24, x: 670, y: 180, k: [ozel('Surena', 30), tier('Altın', 2, 40), fus(4, 30)] },
-    { ad: 'Tuz Yolu', alt: 'Tuz yüklü arabaları koru.', saat: 1, x: 100, y: 285, k: [tier('Gümüş', 1, 100)] },
-    { ad: 'Taş Köprü', alt: 'Köprünün onarımına gözcülük et.', saat: 4, x: 310, y: 285, k: [ozel('Leonidas', 25), sinif('Piyade', 2, 45), med('Yunan', 15, 30)] },
-    { ad: 'Dağ Karakolu', alt: 'Karakola erzak ulaştır.', saat: 8, x: 520, y: 285, k: [lv(40, 50), sinif('Süvari', 1, 50)] },
-    { ad: 'Sınır Kalesi', alt: 'Kalenin savunmasını güçlendir.', saat: 24, x: 722, y: 285, k: [tier('Altın', 1, 30), med('Japon', 20, 40), lv(35, 30)] }];
+    { ad: 'Kervan Yolu', alt: 'Sınır yolundaki kervana eşlik et.', saat: 4, x: 40, y: 180, k: [sinif('Okçu'), med('Türk')] },
+    { ad: 'Gözcü Kulesi', alt: 'Kuledeki nöbeti devral.', saat: 1, x: 250, y: 180, k: [sinif('Piyade')] },
+    { ad: 'Kuzey Geçidi', alt: 'Geçidi akıncılardan temizle.', saat: 8, x: 460, y: 180, k: [sinif('Piyade'), med('Viking')] },
+    { ad: 'Güney Limanı', alt: 'Limana giden yolu aç.', saat: 24, x: 670, y: 180, k: [ozel('Surena', 'Surena'), tier('Altın')] },
+    { ad: 'Tuz Yolu', alt: 'Tuz yüklü arabaları koru.', saat: 1, x: 100, y: 285, k: [tier('Gümüş')] },
+    { ad: 'Taş Köprü', alt: 'Köprünün onarımına gözcülük et.', saat: 4, x: 310, y: 285, k: [ozel('Leonidas', 'Leonidas'), med('Yunan')] },
+    { ad: 'Dağ Karakolu', alt: 'Karakola erzak ulaştır.', saat: 8, x: 520, y: 285, k: [sinif('Süvari'), lv(40)] },
+    { ad: 'Sınır Kalesi', alt: 'Kalenin savunmasını güçlendir.', saat: 24, x: 722, y: 285, k: [med('Japon'), sinif('Piyade')] }];
   GOREV.forEach(function (g) { g.d = 'uygun'; g.takim = []; });
 
   /* Slotlar: hesap seviyesi 1 / 3 / 5 (GDD 03 "Seviyeyle açılan içerikler"). Biten sefer ödülü toplanana kadar slotu tutar. */
   var SLOT_SV = [1, 3, 5], ACIK = SLOT_SV.filter(function (s) { return WS.sv >= s; }).length;
-  [[1, 'bitti', ['SunBin']], [2, 'yolda', ['BjornIronside', 'WilliamMarshal', 'KalkanNobetcisi']]].slice(0, ACIK).forEach(function (a, i) {
+  [[1, 'bitti', ['KalkanNobetcisi']], [2, 'yolda', ['BjornIronside', 'WilliamMarshal']]].slice(0, ACIK).forEach(function (a, i) {
     var g = GOREV[a[0]]; g.d = a[1]; g.takim = a[2]; g.slot = i; if (g.d === 'yolda') g.kalan = '2 sa 10 dk';
   });
   function aktif() { return GOREV.filter(function (g) { return g.d !== 'uygun'; }); }
   function bosSlot() { var dolu = aktif().map(function (g) { return g.slot; }); for (var i = 0; i < ACIK; i++) if (dolu.indexOf(i) < 0) return i; return -1; }
 
   var SIRA = { 'Bronz': 0, 'Gümüş': 1, 'Altın': 2, 'İmparator': 3 };
-  function uyar(k, c) { return k.tur === 'Sınıf' ? c.c === k.c : k.tur === 'Medeniyet' ? c.v === k.v : k.tur === 'Tier' ? SIRA[c.t] >= SIRA[k.t] : k.tur === 'Komutan' ? c.s === k.s : c[k.f ? 'F' : 'lv'] >= k.min; }
+  function uyar(k, c) { return k.tur === 'Sınıf' ? c.c === k.c : k.tur === 'Medeniyet' ? c.v === k.v : k.tur === 'Tier' ? (k.t === 'Gümüş' ? c.t === k.t : SIRA[c.t] >= SIRA[k.t]) : k.tur === 'Komutan' ? c.s === k.s : c.lv >= k.min; }
   function ondalik(v) { return String(Math.round(v * 10) / 10).replace('.', ','); }
-  function olc(k, ek) {
-    var n = ek.filter(function (c) { return uyar(k, c); }).length;
-    if (k.tur === 'Sınıf') return { m: 'En az ' + k.n + ' ' + k.c, p: n >= k.n ? k.w : 0, il: n + '/' + k.n };
-    if (k.tur === 'Medeniyet') { var p = Math.min(k.w, n * k.per); return { m: k.v + ' komutanı başına %' + k.per + ', en çok %' + k.w, p: p, il: p && p < k.w ? '+%' + p : '' }; }
-    if (k.tur === 'Tier') return { m: k.t + ' veya üstü en az ' + k.n + ' komutan', p: n >= k.n ? k.w : 0, il: n + '/' + k.n };
-    if (k.tur === 'Komutan') return { m: WS.komutan(k.s).n + ' gönderilirse', p: n ? k.w : 0, il: '' };
-    var ort = ek.length ? ek.reduce(function (t, c) { return t + c[k.f ? 'F' : 'lv']; }, 0) / ek.length : 0;
-    return { m: 'Ortalama ' + (k.f ? 'F' : 'Lv ') + k.min + ' ve üzeri', p: ek.length && ort >= k.min ? k.w : 0, il: ek.length ? 'ort. ' + ondalik(ort) : '' };
-  }
+  function bonus(g, c) { return BONUS * Math.min(2, g.k.filter(function (k) { return uyar(k, c); }).length); }
+  function guc(c) { return WS_STAT(c).g; }
+  function kosulYazi(g) { return g.k.map(function (k) { return k.ad; }).join(' ve ') + ' Görev Bonusu alır'; }
+  /* Uyum Oranı = Σ (güç × (1 + bonus)) ÷ Önerilen Güç, en çok %100; ödül tabanı %40. */
   function hesap(g, ek) {
-    var s = g.k.map(function (k) { var r = olc(k, ek); r.tur = k.tur; r.w = k.w; r.d = r.p >= k.w ? 'tam' : r.p ? 'yarim' : 'yok'; return r; });
-    var u = s.reduce(function (t, r) { return t + r.p; }, 0);
-    return { satir: s, uyum: u, oran: TABAN + (1 - TABAN) * u / 100 };
+    var top = ek.reduce(function (t, c) { return t + Math.round(guc(c) * (1 + bonus(g, c))); }, 0);
+    var u = Math.min(100, Math.floor(top / ONERI[g.saat] * 100));
+    return { toplam: top, oneri: ONERI[g.saat], uyum: u, oran: TABAN + (1 - TABAN) * u / 100 };
   }
-  /* Komutan dilimi: sağlanan her koşulun puanı o koşula uyan komutanlara eşit bölünür; dilimlerin toplamı Uyum Oranı'dır. */
+  /* Komutan dilimi: komutanın katkısı kadar; %100'ün üstü boşa gider. */
   function katki(g, ek) {
-    var s = hesap(g, ek).satir;
-    return ek.map(function (c) { return g.k.reduce(function (t, k, i) { return uyar(k, c) && s[i].p ? t + s[i].p / ek.filter(function (x) { return uyar(k, x); }).length : t; }, 0); });
+    var kalan = 100;
+    return ek.map(function (c) { var v = Math.min(kalan, guc(c) * (1 + bonus(g, c)) / ONERI[g.saat] * 100); kalan -= v; return v; });
   }
   /* Ödül yuvarlama: Altın en yakın 10, diğerleri en yakın tam sayı; hiçbir ödül 1'in altına inmez. */
   function yuvarla(ikon, v) { return Math.max(1, ikon === 'Cur_Altin' ? Math.round(v / 10) * 10 : Math.round(v)); }
   function sureYazi(dk) { var s = Math.floor(dk / 60), d = Math.round(dk % 60); return (s ? s + ' sa' : '') + (s && d ? ' ' : '') + (d ? d + ' dk' : ''); }
 
-  /* Görev kartının ve atama ekranının ortak bölümü: süre, koşullar, uyum, ödül önizlemesi, şanslar. */
+  /* Görev kartının ve atama ekranının ortak bölümü: süre, uyum, ödül önizlemesi, şanslar. */
   function bilgi(g, ek) {
-    var h = hesap(g, ek), s = SURE[g.saat];
+    var h = hesap(g, ek), s = SURE[g.saat], v = katki(g, ek), bos = Math.max(0, 100 - v.reduce(function (t, x) { return t + x; }, 0));
     return '<div class="sure"><span>Süre</span><s>' + g.saat + ' sa</s><b>' + sureYazi(g.saat * 60 * (1 - YOL)) + '</b><em>Yol Mührü -%' + YOL * 100 + '</em></div>' +
-      h.satir.map(function (r) { return '<div class="ks ' + r.d + '"><i class="is"></i><span class="tur">' + r.tur + '</span><span class="m">' + r.m + '</span><span class="il">' + r.il + '</span><span class="ag">%' + r.w + '</span></div>'; }).join('') +
-      '<div class="sans"><span>Uyum Oranı %' + h.uyum + '</span><div class="dilim">' + katki(g, ek).map(function (v) { return v ? '<i class="dolu" style="flex-grow:' + v + '">+' + ondalik(v) + '</i>' : '<i class="bos">0</i>'; }).join('') + (h.uyum < 100 ? '<i class="kal" style="flex-grow:' + (100 - h.uyum) + '"></i>' : '') + '</div></div>' +
+      '<div class="sans"><span>Uyum Oranı %' + h.uyum + '</span><small>' + WS.grp(h.toplam) + ' / Önerilen Güç ' + WS.grp(h.oneri) + '</small></div>' +
+      '<div class="dilim">' + v.map(function (x, i) { return x > 0 ? '<i class="' + (bonus(g, ek[i]) ? 'bnl' : '') + '" style="flex-grow:' + x + '">' + (x >= 9 ? '+%' + Math.round(x) : '') + '</i>' : ''; }).join('') + (bos > 0 ? '<i class="kal" style="flex-grow:' + bos + '"></i>' : '') + '</div>' +
       '<div class="odl">' + s.odul.map(function (o) { var tam = o[2] * (1 + KERVAN); return '<div><img src="' + I + o[0] + '.png" alt=""><b>' + WS.grp(yuvarla(o[0], tam * h.oran)) + '</b>' + o[1] + '<br>tam ' + WS.grp(yuvarla(o[0], tam)) + '</div>'; }).join('') + '</div>' +
       '<div class="frm">Tam ödül × %' + Math.round(h.oran * 100) + ' (taban %40 + %60 × uyum %' + h.uyum + ') · Kervan Mührü +%' + KERVAN * 100 + '</div>' +
       '<div class="sns"><span>' + (s.gan ? 'Ganimet: Altın F-Materyali %' + ondalik(s.gan * h.uyum / 100 * GANIMET) : 'Ganimet: yalnız 24 saatlik görevde') + '</span><span>Sefer Mührü %' + ondalik(s.muhur * h.uyum / 100) + '</span></div>';
   }
+  function kosulSatiri(g) { return '<div class="kosul">' + kosulYazi(g) + '</div>'; }
+  function seritli(g, c, html) { var b = bonus(g, c); return b ? html.replace('class="kk', 'class="kk bonuslu').replace('</button>', '<em class="bn">+%' + b * 100 + ' Bonus</em></button>') : html; }
   function yuvalar(g, ek) {
     var h = '<div class="yuva">', v = katki(g, ek);
-    for (var i = 0; i < 5; i++) h += ek[i] ? '<span class="yv1' + (v[i] ? '' : ' sifir') + '">' + WS.kart(ek[i]) + (v[i] ? '+%' + ondalik(v[i]) : '%0') + '</span>' : '<span class="bs">+</span>';
+    for (var i = 0; i < 5; i++) h += ek[i] ? '<span class="yv1' + (v[i] > 0 ? '' : ' sifir') + '">' + seritli(g, ek[i], WS.kart(ek[i])) + (v[i] > 0 ? '+%' + Math.max(1, Math.round(v[i])) : 'boşa') + '</span>' : '<span class="bs">+</span>';
     return h + '</div>';
   }
   function kisiler(s) { return s.map(WS.komutan); }
 
-  var sec = 0, takim = [], kadSt = null;
+  var sec = 0, takim = [], kadSt = null, sirala = 'bonus';
   function ciz() {
     $('harita').innerHTML = GOREV.map(function (g, i) { return '<button class="im ' + (g.d === 'uygun' ? '' : g.d) + '" data-g="' + i + '" style="left:' + g.x + 'px;top:' + g.y + 'px"><i><img src="' + I + 'Icon_Sefer.png" alt=""></i><b>' + g.ad + '</b><small>' + g.saat + ' sa · ' + SURE[g.saat].kat + '</small></button>'; }).join('');
     $('slothap').textContent = 'Slot ' + aktif().length + '/' + ACIK;
@@ -198,19 +194,20 @@
     var dugme = g.d === 'bitti' ? '<button class="btn b-gold" id="topla" style="width:100%">Topla</button>' :
       g.d === 'yolda' ? '<button class="btn b-off" style="width:100%">Kalan ' + g.kalan + '</button>' :
       bosSlot() < 0 ? '<button class="btn b-off" id="dolu" style="width:100%">Slot dolu</button>' : '<button class="btn b-emer" id="komutan" style="width:100%">Komutan Seç</button>';
-    WS.pencere(g.ad + ' · ' + g.saat + ' sa', '<div class="gd"><div class="s"><div class="alt">' + g.alt + '</div>' + bilgi(g, kisiler(g.takim)) + '</div>' +
+    WS.pencere(g.ad + ' · ' + g.saat + ' sa', kosulSatiri(g) + '<div class="gd"><div class="s"><div class="alt">' + g.alt + '</div>' + bilgi(g, kisiler(g.takim)) + '</div>' +
       '<div class="y" style="width:170px"><div style="margin-bottom:5px">Komutanlar · 1–5</div>' + yuvalar(g, kisiler(g.takim)) + '<div style="margin:7px 0">Seferdeki komutan ödül toplanana kadar kullanılamaz.</div>' + dugme + '</div></div>', 660);
   }
   function ata() {
     var g = GOREV[sec], gorevde = [].concat.apply([], aktif().map(function (a) { return a.takim; }));
-    function puan(c) { return (gorevde.indexOf(c.s) >= 0 ? -100 : 0) + g.k.filter(function (k) { return uyar(k, c); }).length; }
+    function puan(c) { return (gorevde.indexOf(c.s) >= 0 ? -1e9 : 0) + (sirala === 'bonus' ? bonus(g, c) * 1e6 : 0) + guc(c); }
     var kadro = (window.WS_KOMUTAN || []).slice().sort(function (a, b) { return puan(b) - puan(a); });
-    var eski = $('kad') ? $('kad').scrollLeft : 0;
-    WS.pencere(g.ad + ' · ' + g.saat + ' sa', '<div class="gd"><div class="s">' + bilgi(g, kisiler(takim)) + '</div>' +
-      '<div class="y" style="width:320px"><div style="margin-bottom:5px">Komutanlar ' + takim.length + '/5 · en az 1</div>' + yuvalar(g, kisiler(takim)) +
-      '<div class="fl"><span>Filtre: Tümü</span><span>Sırala: Görev uyumu</span></div><div class="kad" id="kad"><div>' +
-      kadro.map(function (c) { var h = WS.kart(c, { sec: takim.indexOf(c.s) >= 0 }); return gorevde.indexOf(c.s) >= 0 ? h.replace('class="kk', 'class="kk gorevde') : h; }).join('') +
-      '</div></div><button class="btn ' + (takim.length ? 'b-gold' : 'b-off') + ' ana" id="basla" style="width:180px;margin-top:10px">Seferi Başlat</button></div></div>', 790);
+    var eski = $('kad') ? $('kad').scrollLeft : 0, dolu = hesap(g, kisiler(takim)).uyum >= 100;
+    WS.pencere(g.ad + ' · ' + g.saat + ' sa', kosulSatiri(g) + '<div class="gd"><div class="s">' + bilgi(g, kisiler(takim)) + '</div>' +
+      '<div class="y" style="width:320px">' + yuvalar(g, kisiler(takim)) +
+      '<div class="dolun">' + (dolu && takim.length < 5 ? 'Çubuk dolu · kalan yuvalar boş kalabilir' : '') + '</div>' +
+      '<div class="fl"><span>Komutanlar ' + takim.length + '/5 · en az 1</span><button id="sirala">Sırala: ' + (sirala === 'bonus' ? 'Görev Bonusu' : 'Güç') + '</button></div><div class="kad" id="kad"><div>' +
+      kadro.map(function (c) { var h = seritli(g, c, WS.kart(c, { sec: takim.indexOf(c.s) >= 0 })); if (gorevde.indexOf(c.s) >= 0) h = h.replace('class="kk', 'class="kk gorevde'); return '<span class="kw">' + h + WS.grp(guc(c)) + '</span>'; }).join('') +
+      '</div></div><button class="btn ' + (takim.length ? 'b-gold' : 'b-off') + ' ana" id="basla" style="width:180px;margin-top:5px">Seferi Başlat</button></div></div>', 790);
     var el = $('kad'); kadSt = WS.surukle(el, 'x'); el.scrollLeft = eski;
   }
   $('harita').addEventListener('click', function (e) { if (st.moved) return; var b = e.target.closest('.im'); if (b) kartAc(+b.dataset.g); });
@@ -227,7 +224,8 @@
     var g = GOREV[sec], s = b.dataset.s, i = takim.indexOf(s);
     if (b.id === 'topla') { g.d = 'uygun'; g.takim = []; WS.kapa(); ciz(); WS.toast('Sefer ödülü alındı · slot boşaldı'); }
     else if (b.id === 'dolu') WS.toast(slotUyari());
-    else if (b.id === 'komutan') { takim = []; ata(); }
+    else if (b.id === 'komutan') { takim = []; if ($('kad')) $('kad').scrollLeft = 0; ata(); }
+    else if (b.id === 'sirala') { sirala = sirala === 'bonus' ? 'guc' : 'bonus'; $('kad').scrollLeft = 0; ata(); }
     else if (b.classList.contains('gorevde')) WS.toast('Bu komutan görevde');
     else if (b.classList.contains('kk') && $('kad')) {
       if (b.closest('.kad') && kadSt.moved) return;

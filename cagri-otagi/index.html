@@ -34,20 +34,6 @@
 .pad small{display:block;margin-top:2px;font-size:11px;font-weight:600;color:#C9D1E6}
 .ac{position:absolute;left:372px;bottom:8px;width:200px;height:40px;font-size:13.5px;font-weight:900}
 .sek{position:absolute;left:712px;top:54px;width:124px;height:42px;font-size:13px;font-weight:800}
-.acilis{position:absolute;inset:0;z-index:15;display:none;background:radial-gradient(70% 90% at 50% 45%,rgba(70,40,130,.97),rgba(4,3,12,.99))}
-.acilis.a{display:block}
-.kartlar{position:absolute;left:0;right:0;top:56px;height:250px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 14px;padding:0 110px}
-.mk{position:relative;perspective:600px;width:80px;height:120px}
-.mk.tek{width:150px;height:225px}
-.mk .y{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s ease}
-.mk.ac1 .y{transform:rotateY(180deg)}
-.mk .y>div{position:absolute;inset:0;backface-visibility:hidden;border-radius:9px;overflow:hidden;box-shadow:0 0 0 1.5px #EAD29A,0 8px 16px rgba(0,0,0,.7)}
-.mk .y img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mk .ar{transform:rotateY(180deg)}
-.mk .rz{position:absolute;left:0;right:0;bottom:0;padding:2px 2px 3px;font-size:9.5px;font-weight:800;text-align:center;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.4));white-space:nowrap;overflow:hidden}
-.mk.tek .rz{font-size:13px;padding:5px}
-.mk.tek .rz small{display:block;font-size:11px;font-weight:600}
-.atl{position:absolute;bottom:14px;height:40px;font-size:13px;font-weight:800}
 </style>
 </head>
 <body>
@@ -71,12 +57,6 @@
       <div class="pad" id="pad"></div>
       <button class="btn ac b-gold" id="ac"></button>
       <button class="btn sek b-gold"><span>Paketler</span></button>
-      <div class="acilis" id="acilis">
-        <button class="ws-x" id="aX" aria-label="Kapat"></button>
-        <div class="kartlar" id="kartlar"></div>
-        <button class="btn b-ghost atl" id="devam" style="left:262px;width:140px"></button>
-        <button class="btn b-gold atl" id="tekrar" style="left:442px;width:150px"><span class="cz">Tekrar Aç</span></button>
-      </div>
       <a id="liste" href="../">← Liste</a>
     </div>
   </div>
@@ -86,6 +66,7 @@
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
+<script src="../assets/tuval/paket-ac.js"></script>
 <script>
 (function () {
   var $ = WS.$;
@@ -105,7 +86,7 @@
   ];
   P.forEach(function (x) { x.ad = WS_OTAG.AD[x.k]; });
   var BIRIM = { z: 'Zümrüt', a: 'Altın', j: 'Sezon Jetonu' };
-  var sec = 0, adet = 1, para = { a: 4950000, z: 1260, j: WS_ORNEK.sezon }, zam = [];
+  var sec = 0, adet = 1, para = { a: 4950000, z: 1260, j: WS_ORNEK.sezon };
   function paraYaz() { $('ha').textContent = (para.a / 1e6).toFixed(2).replace('.', ',') + 'M'; $('hz').textContent = WS.grp(para.z); $('hj').textContent = WS.grp(para.j); }
   function fiyat(p) { return p.f == null ? null : (adet === 10 ? p.f10 : p.f); }
   function ciz() {
@@ -126,7 +107,6 @@
     if (t === 'Sezon') return SEZON;
     var h = WS_KOMUTAN.concat(BRONZ).filter(function (c) { return c.t === t && c.s !== SEZON.s; }); h = h.length ? h : WS_KOMUTAN; return h[Math.floor(Math.random() * h.length)];
   }
-  function temizle() { zam.forEach(clearTimeout); zam = []; }
   function ac() {
     var p = P[sec];
     if (WS_OTAG.stok(p.k) >= adet) WS_OTAG.degis(p.k, -adet);
@@ -134,20 +114,16 @@
     /* sayaçlar açılışa göre işler */
     if (p.say != null) p.say = (p.say + adet) % 50;
     if (p.k === 'sezon') WS_OTAG.acildi(adet);
-    paraYaz(); ciz(); temizle();
-    var son = []; for (var i = 0; i < adet; i++) son.push(cek(p));
-    $('kartlar').innerHTML = son.map(function (c, i) { return '<div class="mk' + (adet === 1 ? ' tek' : '') + '"><div class="y"><div><img src="../assets/oyun/kart_arkasi.webp" alt=""></div><div class="ar" style="box-shadow:0 0 0 2px ' + WS.TIER[c.t] + ',0 0 18px ' + WS.TIER[c.t] + '"><img src="' + c.av + '" alt="' + c.n + '"><div class="rz" style="color:' + WS.TIER[c.t] + '">' + c.n + (adet === 1 ? '<small>' + c.t + ' · ' + c.c + ' · +1 F ilerlemesi</small>' : '') + '</div></div></div></div>'; }).join('');
-    $('acilis').classList.add('a'); $('devam').innerHTML = '<span>Hepsini Aç</span>';
-    var k = $('kartlar').querySelectorAll('.mk');
-    k.forEach(function (el, i) { zam.push(setTimeout(function () { el.classList.add('ac1'); if (i === k.length - 1) $('devam').innerHTML = '<span>Tamam</span>'; }, 700 + i * 420)); });
+    var n = adet, son = []; for (var i = 0; i < n; i++) son.push(cek(p));
+    paraYaz(); ciz();
+    var kalan = WS_OTAG.stok(p.k);
+    /* Açılacak paket: bu açılış dahil stoktaki sayı; Tekrar Aç yalnız stokta yeterli paket varsa */
+    WS_PAKET.ac({ ad: p.ad, kartlar: son, stok: kalan + n, birim: p.p === 'a' ? 'a' : 'z', tekrar: ac, tekrarVar: function () { return WS_OTAG.stok(p.k) >= n; } });
   }
   var st = WS.surukle($('sol'), 'y');
   $('sin').addEventListener('click', function (e) { if (st.moved) return; var b = e.target.closest('.pk'); if (!b) return; sec = +b.dataset.i; ciz(); });
   $('sc').addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; var p = P[sec], n = +b.dataset.a, k = WS_OTAG.stok(p.k); if (n === 10 && (p.f10 === 0 || (p.f == null && k < 10) || (k > 0 && k < 10))) { WS.toast(p.f10 === 0 ? 'Bu paket haftada 1' : '10’lu için paket yetmiyor'); return; } adet = n; ciz(); });
   $('ac').addEventListener('click', ac);
-  $('tekrar').addEventListener('click', ac);
-  $('devam').addEventListener('click', function () { var k = $('kartlar').querySelectorAll('.mk:not(.ac1)'); if (k.length) { temizle(); k.forEach(function (el) { el.classList.add('ac1'); }); $('devam').innerHTML = '<span>Tamam</span>'; } else $('acilis').classList.remove('a'); });
-  $('aX').addEventListener('click', function () { temizle(); $('acilis').classList.remove('a'); });
   $('bilgi').addEventListener('click', function () { WS.pencere(P[sec].ad, '<div class="not" style="font-size:12.5px;color:#F4ECD8">' + P[sec].o + '</div>'); });
   $('kapat').addEventListener('click', function () { location.href = '../ana-ekran/'; });
   paraYaz(); ciz();

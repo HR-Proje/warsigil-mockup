@@ -11,86 +11,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
-.bg{position:absolute;inset:0;background:radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
-.ray{position:absolute;left:8px;top:52px;width:148px;height:330px;display:flex;flex-direction:column;gap:7px;padding:8px}
-.ray .btn{height:46px;flex:none;font-size:13px;font-weight:800;line-height:1.15;text-align:center;padding:0 8px}
-.ray .btn i{position:absolute;right:4px;top:3px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
-.ic{position:absolute;left:164px;right:8px;top:52px;height:330px}
-.sk{display:flex;gap:6px;height:32px}
-.sk .btn{flex:1;height:32px;font-size:12px;font-weight:800;white-space:nowrap}
-.sat{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;border-bottom:1px solid rgba(201,160,78,.3);font-size:13px;font-weight:600}
-.kb{height:30px;min-width:86px;padding:0 14px;font-size:12px;font-weight:800;gap:4px;white-space:nowrap;flex:none}
-.soluk{color:#A9B4D0;font-size:11.5px;font-weight:600}
-.shn{position:absolute;left:8px;right:8px;top:52px;height:280px;display:flex;align-items:center;justify-content:center;gap:34px}
-.kutu{width:190px;height:268px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative}
-.kutu.pnl2{position:relative}
-.kutu h3{margin:0;font-size:12.5px;font-weight:900;color:#F6D88E}
-.kutu>img{width:120px;height:120px;object-fit:contain}
-.kart{width:112px;text-align:center;font-size:12px;font-weight:800;animation:popIn .35s ease-out}
-.kart i{display:block;position:relative;width:112px;height:168px;margin-bottom:4px;border:2px solid;border-radius:8px;overflow:hidden;background:#0A1226;box-shadow:0 0 16px rgba(255,200,90,.35)}
-.kart i img{width:100%;height:100%;display:block}
-.kart small{display:block;font-size:10.5px}
-.kart .eksik{width:100%;height:100%;border:0}
-.orta{width:150px;text-align:center;font-weight:900;color:#F6D88E;font-size:15px}
-.ft{font-size:22px;font-weight:900;color:#FFD37A}
-.iz{display:grid;grid-template-columns:auto auto auto;gap:4px 14px;font-size:12.5px;font-weight:700}
-.iz b{color:#43DDA0}
-.alt{position:absolute;left:16px;right:16px;top:340px;height:40px;display:flex;align-items:center;gap:8px}
-.alt .soluk{flex:1}
-.alt .btn{height:36px;padding:0 18px;font-size:13px;font-weight:800;white-space:nowrap}
-.res{display:flex;gap:18px;justify-content:center}
-.res .kart{width:92px;font-size:11px}
-.res .kart i{width:92px;height:138px}
+#liste{z-index:41;left:12px;top:12px}
+.ornek{position:absolute;left:96px;top:6px;z-index:41;display:flex;gap:4px}
+.ornek button{position:relative;height:30px;padding:0 9px;border:0;border-radius:999px;background:rgba(6,10,22,.85);box-shadow:inset 0 0 0 1px rgba(201,160,78,.55);color:#A9B4D0;font:700 11px 'Barlow Semi Condensed',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.ornek button.sec{color:#F6D88E;box-shadow:inset 0 0 0 1px #EAD29A}
+.ornek button:after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-8px}
 </style>
 </head>
 <body>
-<div id="alan"><div id="sahne"><div id="oyun" class="ws">
-<div class="bg"></div><div class="ust"></div>
-<div class="cz bas1">Paket Açılışı</div>
+<div id="alan"><div id="sahne"><div id="oyun" class="ws"></div>
 <a id="liste" href="../">← Liste</a>
-
-<button class="ws-x" id="kapat" aria-label="Kapat"></button>
-<div class="shn" id="shn"></div>
-<div class="alt"><span class="soluk" id="du"></span><button class="btn b-crim" data-a="atla">Tümünü Atla</button><button class="btn b-ghost" data-a="tekrar">Tekrar Aç</button><button class="btn b-emer" data-a="dukkan">Dükkâna Dön</button></div>
-</div></div><div id="dondur">Telefonu yatay çevir</div></div>
+<div class="ornek" id="ornek"></div>
+</div><div id="dondur">Telefonu yatay çevir</div></div>
 <script src="../assets/tuval/kabuk.js"></script>
-<script src="../assets/tuval/ornek-veri.js"></script>
-<script src="../assets/tuval/yardimci.js"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
+<script src="../assets/tuval/paket-ac.js"></script>
 <script>
 (function () {
-var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
-$('kapat').addEventListener('click', function () { location.href = wsDon(); });
-function T(t) { return window.WS_KOMUTAN.filter(function (c) { return c.t === t; })[0] || window.WS_KOMUTAN[0]; }
-var P = [{ k: T('Gümüş'), copy: 0 }, { k: T('Altın'), copy: 1 }, { k: T('Bronz'), copy: 0 }];
-var t = null, adim = 0;
-function kart(p) { var k = p.k; return '<div class="kart"><i style="border-color:' + WS.TIER[k.t] + '"><img src="' + k.av + '" alt=""></i>' + k.n + '<small style="color:' + WS.TIER[k.t] + '">' + k.t + (p.copy ? ' · +1 kopya' : ' · yeni, F0') + '</small></div>'; }
-function son() {
-  clearTimeout(t); adim = 99; $('du').textContent = 'Açılan kartlar';
-  $('shn').innerHTML = '<div class="pnl2" style="position:relative;width:520px;height:268px;padding:12px;text-align:center"><div class="cz" style="font-weight:900;color:#F6D88E;margin-bottom:12px">Açılan Komutanlar</div><div class="res">' + P.map(kart).join('') + '</div><a class="btn b-gold kb" href="../komutan-dizini/" style="width:180px;margin:10px auto 0;text-decoration:none">Komutanlara Git</a></div>';
-}
-function goster() {
-  clearTimeout(t);
-  if (adim < P.length) {
-    $('du').textContent = 'Kartlar sırayla açılıyor · ' + (adim + 1) + ' / ' + P.length + ' · dokunarak geç';
-    $('shn').innerHTML = '<div class="kutu pnl2"><h3 class="cz">Çıkan Kart</h3>' + kart(P[adim]) + '</div><div class="orta">✦<br>' + (adim + 1) + ' / ' + P.length + '</div><div class="kutu pnl2"><h3 class="cz">Paket</h3><img src="' + O + 'paket_GoldKarakterPaketi.webp" alt=""></div>';
-  } else if (adim === P.length) {
-    var p = P.filter(function (x) { return x.copy; })[0];
-    if (!p) return son();
-    $('du').textContent = 'Kopya birleşmesi · dokunarak geç';
-    $('shn').innerHTML = '<div class="kutu pnl2"><h3 class="cz">Mevcut Kart</h3>' + kart(p) + '</div><div class="orta">Kopya Birleşiyor<div class="ft">F6 → F7</div></div><div class="kutu pnl2"><h3 class="cz">F7 Kazancı</h3><div class="iz"><span>Can</span><span>1.040</span><b>1.102</b><span>Saldırı</span><span>182</span><b>193</b><span>Savunma</span><span>96</span><b>102</b><span>Güç</span><span>4.310</span><b>4.570</b></div><span class="soluk">örnek değerler</span></div>';
-  } else return son();
-  t = setTimeout(function () { adim++; goster(); }, 1600);
-}
-function bas() { adim = 0; goster(); }
-oyun.addEventListener('click', function (e) {
-  var b = e.target.closest('button,a');
-  if (!b) { if (adim < 99 && e.target.closest('#shn,.bg,.alt')) { adim++; goster(); } return; }
-  if (b.dataset.a === 'atla') son();
-  else if (b.dataset.a === 'tekrar') bas();
-  else if (b.dataset.a === 'dukkan') location.href = '../dukkan/';
-});
-bas();
+  /* Örnek açılış: 1 yeni Bronz, Gümüş, Altın ve İmparator kopyası (her tier'ın ışığı ve birleşmesi görülsün). Sağdaki örnek seçimi yalnız taslak içindir. */
+  function K(s) { return window.WS_KOMUTAN.filter(function (c) { return c.s === s; })[0]; }
+  var YENI = { s: 'GolgeSuvari', n: 'Gölge Süvari', t: 'Bronz', c: 'Süvari', av: '../assets/avatar/Bronz_GolgeSuvari.webp' };
+  var TUR = [['paket', 'Paket'], ['hs', 'Sefer Sandığı'], ['sh', 'Sezon Hazinesi']], sec = new URLSearchParams(location.search).get('tur') || 'paket', stok = 3;
+  function don() { location.href = window.wsDon(); }
+  function ac() {
+    document.getElementById('ornek').innerHTML = TUR.map(function (t) { return '<button data-t="' + t[0] + '" class="' + (t[0] === sec ? 'sec' : '') + '">' + t[1] + '</button>'; }).join('');
+    if (sec !== 'paket') return WS_PAKET.sandik(sec, { kapat: don });
+    WS_PAKET.ac({ ad: 'Örnek Paket', kartlar: [YENI, K('Berlichingen'), K('JoanOfArc'), K('Augustus')], stok: stok, birim: 'z', kapat: don, tekrar: function () { stok--; ac(); }, tekrarVar: function () { return stok > 1; } });
+  }
+  document.getElementById('ornek').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { sec = b.dataset.t; stok = 3; ac(); } });
+  ac();
 })();
 </script>
 </body>
