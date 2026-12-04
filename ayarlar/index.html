@@ -54,7 +54,9 @@
 var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
 $('kapat').addEventListener('click', function () { location.href = wsDon(); });
 var S = [['hesap', 'Hesap'], ['oyun', 'Seçenekler'], ['bilgi', 'Bilgi'], ['dil', 'Dil']];
+var ATLA = 'Paket animasyonlarını atla', atla = 0; try { atla = localStorage.getItem('ws_paket_atla') === '1' ? 1 : 0; } catch (e) {}
 var sec = 'hesap', D = { muzik: 70, efekt: 70, kaydir: 60, grafik: 'Orta', fps: '30', hiz: '×1', dil: 'Türkçe', Titreşim: 1, 'Kuşatma hakkı': 1, 'Zümrüt Ocağı dolu': 1, 'Sefer dönüşü': 1, 'Etkinlik başladı': 1 };
+D[ATLA] = atla;
 function sat(a, b) { return '<div class="sat"><span>' + a + '</span>' + b + '</div>'; }
 function dg(ad, t) { return '<button class="btn b-ghost kb" data-n="' + (t || ad) + '">' + ad + '</button>'; }
 function coklu(k, l) { return '<div class="sec">' + l.map(function (x) { return '<button class="btn ' + (D[k] === x ? 'b-gold' : 'b-ghost') + '" data-k="' + k + '" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>'; }
@@ -62,7 +64,7 @@ function anahtar(k) { return sat(k, '<button class="btn an' + (D[k] ? ' a' : '')
 function cubuk(a, k) { return sat(a, '<div class="cu" data-cu="' + k + '" style="--v:' + D[k] + '%"></div>'); }
 var G = {
   hesap: function () { return '<h3 class="cz">Hesap</h3>' + sat('Bağlı hesap', '<span class="soluk">Bağlı değil</span>') + sat('Google hesabı', dg('Google ile bağla')) + sat('Oturum', '<button class="btn b-crim kb" data-n="Çıkış">Çıkış</button>'); },
-  oyun: function () { return '<h3 class="cz">Seçenekler</h3>' + cubuk('Müzik', 'muzik') + cubuk('Ses efektleri', 'efekt') + cubuk('Kaydırma Hassasiyeti', 'kaydir') + sat('Grafik Kalitesi', coklu('grafik', ['Düşük', 'Orta', 'Yüksek'])) + sat('Kare Hızı', coklu('fps', ['30', '60'])) + sat('Varsayılan Savaş Hızı', coklu('hiz', ['×1', '×2', '×4'])) + anahtar('Titreşim') + sat('<b>Bildirimler</b>', '<span class="soluk">Kapalı · Yazılı · Yazılı &amp; Sesli</span>') + ['Kuşatma hakkı', 'Zümrüt Ocağı dolu', 'Sefer dönüşü', 'Etkinlik başladı'].map(anahtar).join(''); },
+  oyun: function () { return '<h3 class="cz">Seçenekler</h3>' + cubuk('Müzik', 'muzik') + cubuk('Ses efektleri', 'efekt') + cubuk('Kaydırma Hassasiyeti', 'kaydir') + sat('Grafik Kalitesi', coklu('grafik', ['Düşük', 'Orta', 'Yüksek'])) + sat('Kare Hızı', coklu('fps', ['30', '60'])) + sat('Varsayılan Savaş Hızı', coklu('hiz', ['×1', '×2', '×4'])) + anahtar('Titreşim') + anahtar(ATLA) + sat('<b>Bildirimler</b>', '<span class="soluk">Kapalı · Yazılı · Yazılı &amp; Sesli</span>') + ['Kuşatma hakkı', 'Zümrüt Ocağı dolu', 'Sefer dönüşü', 'Etkinlik başladı'].map(anahtar).join(''); },
   bilgi: function () { return '<h3 class="cz">Bilgi</h3><div class="izg">' + sat('Sürüm', '<b>0.9.0</b>') + sat('Sunucu', '<b>Deneme</b>') + sat('Oyuncu Kimliği', dg('Kopyala', 'Kimlik kopyalandı')) + sat('Destek', dg('Aç', 'Destek')) + sat('Kullanım Koşulları', dg('Aç', 'Kullanım Koşulları')) + sat('Gizlilik', dg('Aç', 'Gizlilik')) + sat('Hakkında', dg('Aç', 'Cinzel · Barlow Semi Condensed · SIL OFL')) + '</div>'; },
   dil: function () { return '<h3 class="cz">Dil</h3><div class="dil">' + ['Türkçe', 'İngilizce'].map(function (x) { return '<button class="btn ' + (D.dil === x ? 'b-gold' : 'b-ghost') + '" data-k="dil" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>'; }
 };
@@ -80,7 +82,7 @@ oyun.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
   if (b.dataset.s) { sec = b.dataset.s; $('pn').scrollTop = 0; ciz(); }
   else if (b.dataset.k) { D[b.dataset.k] = b.dataset.v; ciz(); }
-  else if (b.dataset.an) { D[b.dataset.an] ^= 1; ciz(); }
+  else if (b.dataset.an) { D[b.dataset.an] ^= 1; if (b.dataset.an === ATLA) try { localStorage.setItem('ws_paket_atla', D[ATLA] ? '1' : '0'); } catch (e) {} ciz(); }
   else if (b.dataset.n) WS.toast(b.dataset.n);
 });
 ciz();
