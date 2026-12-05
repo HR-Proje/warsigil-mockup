@@ -77,7 +77,7 @@
 <nav class="ray" id="ray"></nav>
 <section class="ic" id="ic"><div id="ust"></div><div class="lst" id="lst"></div><div class="alt"><button class="btn b-emer" id="hepsi">Hepsini Al</button></div></section>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
-<script src="../assets/tuval/kabuk.js?v=63"></script>
+<script src="../assets/tuval/kabuk.js?v=64"></script>
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script>
@@ -107,7 +107,7 @@ var D = {
     gunluk('Mağazadan 1 paket aç', 0, 1, [['A', 5000]], '../dukkan/'),
     gunluk('Hikaye Modu’nda 2 sahne tamamla', 1, 2, [['A', 5000]], HIK),
     gunluk('Meydan Okuma’da 1 savaş yap', 0, 1, [['Z', 5]], '../meydan-okuma/'),
-    gunluk('Günlük ödülü topla', 1, 1, [['A', 5000]], '../gunluk-giris-oduller/?v=63&sekme=gunluk'),
+    gunluk('Günlük ödülü topla', 1, 1, [['A', 5000]], '../gunluk-giris-oduller/?v=64&sekme=gunluk'),
     gunluk('Kadroyu kaydet', 1, 1, [['Z', 5]], '../kadro-hazirlik/'),
     gunluk('Bir komutana Tecrübe Kitabı kullan', 0, 1, [['A', 5000]], KISLA + '?t=sev'),
     gunluk('Bir Medeniyet Kartını geliştir', 0, 1, [['Z', 5]], '../sancak-salonu/', 10, ['5 Kule savaşı yap', 5, KULE]),
@@ -136,7 +136,7 @@ var D = {
   ] },
   /* Sezon görevleri (Bekleyen_Sistemler 10.2): ödül yalnız Sezon Puanı; 840 + özet 160. Mockup terimi: basma → yükseltme */
   sezon: { b: 'Sezon', baslik: 'Tüm Sezon Görevlerini Tamamla', ikon: 'Icon_Gorev_Ozet_Sezon', ozet: [['SP', 160]], l: [
-    ['20 farklı gün oyuna gir', 18, 20, [['SP', 60]], '../gunluk-giris-oduller/?v=63&sekme=gunluk'],
+    ['20 farklı gün oyuna gir', 18, 20, [['SP', 60]], '../gunluk-giris-oduller/?v=64&sekme=gunluk'],
     ['Tüm Günlük Görevleri 12 kez tamamla', 12, 12, [['SP', 100]], '#gunluk'],
     ['Görev Modu’nda 100 görev topla', 64, 100, [['SP', 80]], GM],
     ['Hikâye’de 80 sahne kazan (atlanan sayılmaz)', 80, 80, [['SP', 70]], HIK],
@@ -151,7 +151,7 @@ var D = {
   ] }
 };
 /* başarım: [ad, yapılan, hedef, Zümrüt (0: unvan), Git adresi, alındı] — sayılar MockData/account.json; Ustalık Bekleyen_Sistemler §10.1 */
-var DIZ = '../komutan-dizini/?v=63';
+var DIZ = '../komutan-dizini/?v=64';
 var B = {
   'Koleksiyon': [['İlk Gümüş komutanını edin', 1, 1, 20, DIZ, 1], ['İlk Altın komutanını edin', 1, 1, 30, DIZ, 1], ['İlk İmparator komutanını edin', 1, 1, 50, DIZ, 1], ['Her medeniyetten en az 1 komutan topla', 9, 12, 100, DIZ], ['Türk medeniyetinin tüm komutanlarını topla', 6, 10, 100, DIZ], ['Bir komutanı F10’a yükselt', 1, 1, 100, KISLA + '?t=f'], ['İlk Turuncu seti tamamla (4 parça)', 0, 1, 100, '../techizat-depo/']],
   'İlerleme': [['Medeniyet Kulesi’nde 25. kata ulaş', 25, 25, 30, KULE, 1], ['Medeniyet Kulesi’nde 50. kata ulaş', 50, 50, 50, KULE], ['Medeniyet Kulesi’nde 100. kata ulaş', 64, 100, 100, KULE], ['Hikaye Modu’nda bir medeniyet bölümünü bitir', 1, 1, 50, HIK, 1], ['Hikaye Modu’nda 12 medeniyetin tümünü bitir', 2, 12, 300, HIK]],

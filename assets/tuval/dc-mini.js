@@ -9,11 +9,11 @@
   var P = window.preact;
   var h = P.h, Fragment = P.Fragment;
   var SRC = (document.currentScript && document.currentScript.src) || '';
-  var TEMPLATE_URL = new URL('Main.dc.html?v=63', SRC || location.href).href;
+  var TEMPLATE_URL = new URL('Main.dc.html?v=64', SRC || location.href).href;
 
   /* Ortak Tarihçe bileşeni (<ws-tarihce>) */
   var ts = document.createElement('script');
-  ts.src = new URL('tarihce.js?v=63', SRC || location.href).href;
+  ts.src = new URL('tarihce.js?v=64', SRC || location.href).href;
   document.head.appendChild(ts);
 
   /* ---------- delik ifadeleri ---------- */

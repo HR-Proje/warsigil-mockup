@@ -1,7 +1,7 @@
 /* 3D komutan önizlemesi (İş 63). Modeli olan komutan <model-viewer> ile Idle klibini oynatır, parmakla hafif döner;
    olmayanda 2D tam boy kalır ve "3D model gerekli" etiketi çıkar. Yeni model: yalnız MODEL tablosuna satır eklenir. */
 (function () {
-  var MODEL = { Fatih: { src: '../assets/model/Fatih_30K_Idle.glb', afis: '../assets/oyun/tamboy_fatih.webp' } };
+  var MODEL = { Fatih: { src: '../assets/model/Fatih.glb', afis: '../assets/oyun/tamboy_fatih.webp' } };
   var s = document.createElement('script');
   s.type = 'module'; s.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
   document.head.appendChild(s);

@@ -117,13 +117,13 @@
 <div id="pn"></div>
 <button class="ws-x" id="kapat" aria-label="Kapat"></button>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
-<script src="../assets/tuval/kabuk.js?v=63"></script>
+<script src="../assets/tuval/kabuk.js?v=64"></script>
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
-<script src="../assets/tuval/model3d.js?v=63"></script>
+<script src="../assets/tuval/model3d.js?v=64"></script>
 <script src="../assets/tuval/hikaye-veri.js"></script>
-<script src="../assets/tuval/tarihce.js?v=63"></script>
+<script src="../assets/tuval/tarihce.js?v=64"></script>
 <script>
 (function () {
 var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
@@ -157,10 +157,10 @@ var FILTRE = '<button class="btn b-ghost flb" data-filtre="1" aria-label="Filtre
 
 /* Nereden alınır: kaynak komutana göre (GDD 03, GDD 11 B.6; Themistokles mockup'ın örnek Meydan Okuma Komutanı) */
 function kaynaklar(x) {
-  var cagri = function (alt, g) { return ['Çağrı Otağı', O + g + '.webp', alt, '../cagri-otagi/?v=60']; };
-  if (x.n === S.n) return [['Günlük Giriş', I + 'Icon_Takvim.png', 'Yalnız bu kanal: her 30. gün kutusu', '../gunluk-giris-oduller/?v=63']];
-  if (x.n === 'Themistokles') return [['Meydan Okuma', O + 'amblem_meydan.webp', 'Bu haftanın Meydan Okuma Komutanı', '../meydan-okuma/?v=60']];
-  if (x.n === 'Kanuni Sultan Süleyman') return [['Sezon Dükkânı', O + 'paket_SezonKarakterPaketi.webp', 'Sezon Komutan Paketi', '../pazar/?v=60'], ['Sezon Bileti', I + 'Icon_SezonBileti.png', 'Premium başlangıç ödülü', '../sezon-bileti/?v=60']];
+  var cagri = function (alt, g) { return ['Çağrı Otağı', O + g + '.webp', alt, '../cagri-otagi/?v=64']; };
+  if (x.n === S.n) return [['Günlük Giriş', I + 'Icon_Takvim.png', 'Yalnız bu kanal: her 30. gün kutusu', '../gunluk-giris-oduller/?v=64']];
+  if (x.n === 'Themistokles') return [['Meydan Okuma', O + 'amblem_meydan.webp', 'Bu haftanın Meydan Okuma Komutanı', '../meydan-okuma/?v=64']];
+  if (x.n === 'Kanuni Sultan Süleyman') return [['Sezon Dükkânı', O + 'paket_SezonKarakterPaketi.webp', 'Sezon Komutan Paketi', '../pazar/?v=64'], ['Sezon Bileti', I + 'Icon_SezonBileti.png', 'Premium başlangıç ödülü', '../sezon-bileti/?v=64']];
   if (x.t === 'İmparator') return [cagri('Elite İmparator Paketi · Normal Paket', 'paket_EliteImparatorPaketi')];
   if (x.t === 'Altın') return [cagri('Altın Komutan Paketi · Elite ve Normal Paket', 'paket_GoldKarakterPaketi')];
   if (x.t === 'Gümüş') return [cagri('Gümüş Paket · Normal ve Elite Paket', 'paket_GumusPaket')];

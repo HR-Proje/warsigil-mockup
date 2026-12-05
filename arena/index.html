@@ -117,7 +117,7 @@
   </div>
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
-<script src="../assets/tuval/kabuk.js?v=63"></script>
+<script src="../assets/tuval/kabuk.js?v=64"></script>
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
@@ -183,14 +183,14 @@
     else if (b.dataset.s && b.closest('#ray')) { sekme = b.dataset.s; ciz(); }
     else if (b.dataset.k) { kayit = b.dataset.k; ciz(); }
     else if (b.dataset.u) { uz = +b.dataset.u; zincirCiz(); }
-    else if (b.dataset.savas || b.id === 'zbas') { if (savas < 5) savas++; try { localStorage.setItem('wsArenaSavas', String(savas)); } catch (x) {} location.href = '../kadro-hazirlik/?v=63&mod=arena'; }
+    else if (b.dataset.savas || b.id === 'zbas') { if (savas < 5) savas++; try { localStorage.setItem('wsArenaSavas', String(savas)); } catch (x) {} location.href = '../kadro-hazirlik/?v=64&mod=arena'; }
     else if (b.id === 'yenile') { RAKIP.push(RAKIP.shift()); ciz(); WS.toast('Rakip listesi yenilendi'); }
     else if (b.id === 'duzenle') WS.pencere('Savunma kadrosu', '<div class="sir" style="flex-wrap:wrap;gap:6px">' + WS_KOMUTAN.map(function (c) { return WS.kart(c, { sec: SAVUNMA.indexOf(c.s) >= 0, stil: 'width:44px;height:66px' }); }).join('') + '</div><button class="btn b-gold ana" id="kaydet">Kaydet</button>');
     else if (b.id === 'kaydet') { WS.kapa(); WS.toast('Savunma kadrosu kaydedildi'); }
     else if (b.id === 'odul') { git('sira', 'ligler'); }
-    else if (b.id === 'sehir') location.href = '../ana-ekran/?v=63';
+    else if (b.id === 'sehir') location.href = '../ana-ekran/?v=64';
   });
-  $('kapat').addEventListener('click', function () { if (mod !== 'harita') git('harita'); else location.href = /\/mod-haritasi\//.test(document.referrer) ? '../mod-haritasi/?sv=' + sv : '../ana-ekran/?v=63'; });
+  $('kapat').addEventListener('click', function () { if (mod !== 'harita') git('harita'); else location.href = /\/mod-haritasi\//.test(document.referrer) ? '../mod-haritasi/?sv=' + sv : '../ana-ekran/?v=64'; });
   if (sv < 8) { WS.pencere('Arena kilitli', '<div class="not">Arena 8. seviyede açılır. Komutan Seviyesi ' + sv + ' / 8</div>'); }
 })();
 </script>

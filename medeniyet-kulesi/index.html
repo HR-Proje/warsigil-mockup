@@ -74,7 +74,7 @@
   </aside>
   <aside class="dt pnl2" id="dt"></aside>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
-<script src="../assets/tuval/kabuk.js?v=63"></script>
+<script src="../assets/tuval/kabuk.js?v=64"></script>
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script>
@@ -106,7 +106,7 @@
       '<div class="rk">' + ad + '<small>' + (b ? 'Kat boss’u' : 'Kat rakibi') + '</small></div>' +
       '<div class="od"><div><img src="' + I + 'Cur_Madalya.png" alt=""><b>' + (b ? 22 : 2) + '</b>Madalya</div><div><img src="' + I + 'Cur_Altin.png" alt=""><b>' + (b ? 'Yüksek' : 'Var') + '</b>Altın</div><div><img src="' + I + 'Cur_Zumrut.png" alt=""><b>' + (b ? 'Yüksek' : 'Az') + '</b>Zümrüt</div>' + (b ? '<div><img src="' + I + 'Cur_SezonJetonu.png" alt=""><b>Var</b>Jeton</div>' : '') + '</div>' +
       '<div class="kos">' + (sec <= 50 ? 'Serbest kadro' : 'Medeniyet koşulu') + (b ? ' · Savaş Koşulu bu katta uygulanır' : '') + '</div>' +
-      (kilit || gec ? '<button class="btn b-off">' + (gec ? 'Geçildi' : 'Kilitli') + '</button>' : '<a class="btn b-gold" href="../kadro-hazirlik/?v=63&mod=kule&kat=' + sec + '" style="text-decoration:none">Savaşa Hazırla</a>');
+      (kilit || gec ? '<button class="btn b-off">' + (gec ? 'Geçildi' : 'Kilitli') + '</button>' : '<a class="btn b-gold" href="../kadro-hazirlik/?v=64&mod=kule&kat=' + sec + '" style="text-decoration:none">Savaşa Hazırla</a>');
   }
   var kule = $('kule'), st = WS.surukle(kule, 'y');
   $('ic').addEventListener('click', function (e) { if (st.moved) return; var s = e.target.closest('.snd'); if (s) return sandik(+s.dataset.sandik); var b = e.target.closest('.kat'); if (!b) return; sec = +b.dataset.n; ciz(); detay(); });

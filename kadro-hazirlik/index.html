@@ -9,7 +9,7 @@
 <title>Warsigil · Kadro hazırlık</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/tuval/eski-stil.css?v=63">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css?v=64">
 <style>
 /* Yerleşim ve oranlar: Raid kadro hazırlık referansları (İş 63); görünüş Warsigil. */
 .bg{position:absolute;inset:0;background:#070B18 url(../assets/tuval/img/1132c0174a39fb9bfbf16397ff26ff83.webp) center/cover no-repeat}
@@ -129,7 +129,7 @@
       <div class="guc" id="gucA">Kadro Gücü<b id="guc">0</b></div>
 
       <!-- Orta -->
-      <img class="yak" id="yak" src="../assets/tuval/yakinlik.svg?v=63" alt="Sınıf üstünlüğü: Piyade, Süvari, Okçu">
+      <img class="yak" id="yak" src="../assets/tuval/yakinlik.svg?v=64" alt="Sınıf üstünlüğü: Piyade, Süvari, Okçu">
       <button class="bilgi" id="bilgi" aria-label="Sınıf üstünlüğü bilgisi"></button>
       <div class="cz vs" id="vs">VS</div>
       <div class="yildiz" id="yildiz"><em>★</em><span>Kazan</span><em>★★</em><span>Hiç komutan kaybetmeden kazan</span><em>★★★</em><span>Süre hedefinin altında kazan</span></div>
@@ -155,7 +155,7 @@
   </div>
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
-<script src="../assets/tuval/kabuk.js?v=63"></script>
+<script src="../assets/tuval/kabuk.js?v=64"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
 <script src="../assets/tuval/hikaye-veri.js"></script>
 <script>
@@ -339,7 +339,7 @@
   $('moX').addEventListener('click', function () { $('mo').classList.remove('a'); });
   $('mo').addEventListener('click', function (e) { if (e.target === $('mo')) $('mo').classList.remove('a'); });
   $('basla').addEventListener('click', function () { if (!sq.filter(Boolean).length) { toast('Kadroya en az bir komutan koy'); return; } if (MEYDAN && !sartTamam()) { toast('Kadro şartı: ' + SART[MK][0]); return; } location.href = '../savas-hud/'; });
-  $('kapat').addEventListener('click', function () { location.href = MEYDAN ? '../meydan-okuma/?v=63' : MOD === 'arena' ? '../arena/?v=63' : MOD === 'kule' ? '../medeniyet-kulesi/?v=63' : '../ana-ekran/?v=63'; });
+  $('kapat').addEventListener('click', function () { location.href = MEYDAN ? '../meydan-okuma/?v=64' : MOD === 'arena' ? '../arena/?v=64' : MOD === 'kule' ? '../medeniyet-kulesi/?v=64' : '../ana-ekran/?v=64'; });
   drawSquad(); drawEnemy(); drawRoster();
 })();
 </script>

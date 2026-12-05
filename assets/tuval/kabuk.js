@@ -8,7 +8,7 @@
     'button.ws-x::after{transform:rotate(-45deg)}';
   document.head.appendChild(st);
   /* Mod haritasından gelindiyse oraya, değilse ana ekrana dönülür. */
-  window.wsDon = function () { return /\/mod-haritasi\//.test(document.referrer) ? '../mod-haritasi/' : '../ana-ekran/?v=63'; };
+  window.wsDon = function () { return /\/mod-haritasi\//.test(document.referrer) ? '../mod-haritasi/' : '../ana-ekran/?v=64'; };
 })();
 
 /* Genel ölçü (İş 63): düğme ve öğeler Raid referans oranlarına çekildi. Yalnız bu bölüm değişir.
@@ -84,8 +84,8 @@ window.WS_SADAKAT = { s: 'ZhugeLiang', n: 'Zhuge Liang', t: 'Altın', c: 'Okçu'
   var q = new URLSearchParams(location.search), iz = q.get('takip');
   var gg = +q.get('gg');
   if (iz !== 'b' && iz !== 'y' && !gg) return;
-  var don = gg ? '../gunluk-giris-oduller/?v=63&ay=' + q.get('ay') + '&gun=' + q.get('gun') + '&bak=' + Math.min(10, gg) + (q.get('tamam') ? '&tamam=1' : '')
-    : '../takip-merkezi/?v=63&ac=' + iz + (q.get('asama') === '2' ? '&asama=2' : '') + (q.get('tamam') ? '&tamam=1' : '');
+  var don = gg ? '../gunluk-giris-oduller/?v=64&ay=' + q.get('ay') + '&gun=' + q.get('gun') + '&bak=' + Math.min(10, gg) + (q.get('tamam') ? '&tamam=1' : '')
+    : '../takip-merkezi/?v=64&ac=' + iz + (q.get('asama') === '2' ? '&asama=2' : '') + (q.get('tamam') ? '&tamam=1' : '');
   window.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#kapat,[data-geri]')) { e.stopImmediatePropagation(); location.href = don; } }, true);
   window.addEventListener('load', function () {
     function bas(secici, uyar) { var b = [].filter.call(document.querySelectorAll(secici), uyar)[0]; if (b) b.click(); }
