@@ -62,7 +62,7 @@
   </div>
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
-<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/kabuk.js?v=63"></script>
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
@@ -125,7 +125,7 @@
   $('sc').addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; var p = P[sec], n = +b.dataset.a, k = WS_OTAG.stok(p.k); if (n === 10 && (p.f10 === 0 || (p.f == null && k < 10) || (k > 0 && k < 10))) { WS.toast(p.f10 === 0 ? 'Bu paket haftada 1' : '10’lu için paket yetmiyor'); return; } adet = n; ciz(); });
   $('ac').addEventListener('click', ac);
   $('bilgi').addEventListener('click', function () { WS.pencere(P[sec].ad, '<div class="not" style="font-size:12.5px;color:#F4ECD8">' + P[sec].o + '</div>'); });
-  $('kapat').addEventListener('click', function () { location.href = '../ana-ekran/?v=62'; });
+  $('kapat').addEventListener('click', function () { location.href = '../ana-ekran/?v=63'; });
   paraYaz(); ciz();
 })();
 </script>

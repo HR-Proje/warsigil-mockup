@@ -24,6 +24,7 @@
 .kom b{display:block;font-size:12.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:190px}
 .kom small{font-size:10.5px;font-weight:600;color:#A9B4D0}
 .fb{position:absolute;left:325px;top:90px;width:174px;height:261px;display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+#m3{position:absolute;left:312px;top:88px;width:200px;height:256px;display:none}
 .zem{position:absolute;left:322px;top:332px;width:180px;height:30px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),rgba(0,0,0,0) 70%)}
 .arka{position:absolute;left:206px;top:92px;width:104px;height:30px}
 .yv{position:absolute;width:52px;height:52px;padding:0;border:1px solid #C9A04E;border-radius:10px;background:rgba(10,18,40,.88);display:flex;align-items:center;justify-content:center;color:#C9A04E;font-size:22px;cursor:pointer}
@@ -74,6 +75,8 @@
 
       <div class="zem"></div>
       <img class="fb" id="fb" alt="">
+      <div id="m3"></div>
+      <div class="ws3d-yok" id="yok3d" style="left:412px;top:325px">3D model gerekli</div>
       <div class="pnl2 kom" id="kom"></div>
       <div id="sahnelik"></div>
       <div class="alt" id="alt"></div>
@@ -90,17 +93,19 @@
   </div>
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
-<script src="../assets/tuval/kabuk.js"></script>
+<script src="../assets/tuval/kabuk.js?v=63"></script>
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
+<script src="../assets/tuval/model3d.js?v=63"></script>
 <script>
 (function () {
   var $ = WS.$;
   var XPK = { K: [500, 'Küçük', 'Item_KucukKitap'], O: [2000, 'Orta', 'Item_OrtaKitap'], B: [8000, 'Büyük', 'Item_BuyukKitap'] };
   var env = { K: 46, O: 12, B: 5 }, mat = { 'Altın': 3, 'İmparator': 1 };
   var CARP = { 'Bronz': 0.6, 'Gümüş': 0.8, 'Altın': 1, 'İmparator': 1.25 };
-  var L = WS_KOMUTAN.slice(), sirala = 'Tier\'e Göre', sinif = 'Tümü', sec = 'Surena', tab = 'sev', yuva = [null, null, null, null, null, null];
+  WS_KOMUTAN.unshift({ s: 'Fatih', n: 'Fatih Sultan Mehmet', t: 'İmparator', c: 'Okçu', v: 'Türk', av: '../assets/avatar/Imp_Fatih.webp', fb: '../assets/oyun/tamboy_fatih.webp', lv: 60, F: 10, sk: 10, hp: 1320, atk: 250, df: 108, skn: 'Şahi Topu', skd: 'Rakip kadronun tamamına alan hasarı verir ve savunmasını düşürür.' });
+  var L = WS_KOMUTAN.slice(), sirala = 'Tier\'e Göre', sinif = 'Tümü', sec = 'Fatih', tab = 'sev', yuva = [null, null, null, null, null, null];
   var xpIc = {}; L.forEach(function (c) { xpIc[c.s] = 0.3; });
   var SIRA = { 'İmparator': 4, 'Altın': 3, 'Gümüş': 2, 'Bronz': 1 };
   function gerek(c, lv) { return Math.round(CARP[c.t] * (80 + 20 * (lv - 1) + 1.2 * (lv - 1) * (lv - 1)) / 10) * 10; }
@@ -123,6 +128,9 @@
     liste();
     $('kom').innerHTML = WS.kart(c) + '<div><b>' + c.n + '</b><small style="color:' + WS.TIER[c.t] + '">' + c.t + '</small><small> · ' + c.c + ' · F' + c.F + ' · Sv ' + c.lv + '</small></div>';
     $('fb').src = c.fb; $('fb').alt = c.n;
+    var uc = WS3D.var(c.s);   // 3D modeli olan komutanda 2D yerine model
+    $('fb').style.display = uc ? 'none' : ''; $('yok3d').style.display = uc ? 'none' : ''; $('m3').style.display = uc ? 'block' : 'none';
+    if (uc && $('m3').getAttribute('data-s') !== c.s) { $('m3').setAttribute('data-s', c.s); $('m3').innerHTML = WS3D.html(c.s, c.n); }
     // üst çubuk: kitap hapları yalnız Seviye Atlat'ta
     $('kit').innerHTML = tab === 'sev' ? ['K', 'O', 'B'].map(function (k, i) { return '<div class="hap" style="left:' + (312 + i * 84) + 'px"><img src="../assets/ikon/' + XPK[k][2] + '.png" alt="' + XPK[k][1] + ' Tecrübe Kitabı">' + (env[k] - kullanilan(k)) + '</div>'; }).join('') : '';
     [['sev', 'Seviye Atlat', c.lv < cap], ['f', 'F Yükselt', (mat[c.t] || 0) >= fGerek(c) && c.F < 10], ['yet', 'Yetenek Geliştir', c.sk < yetMax(c)]].forEach(function (a) {
@@ -194,7 +202,7 @@
     else if (b.dataset.fl) { sinif = b.dataset.fl; WS.kapa(); liste(); }
     else if (b.id === 'bilgi') WS.pencere('Kışla', '<div class="not">Seviye Atlat: Tecrübe Kitapları. F Yükselt: Altın ve İmparator için tier F-Materyali. Yetenek Geliştir: Altın.</div>');
   });
-  $('kapat').addEventListener('click', function () { location.href = '../ana-ekran/?v=62'; });
+  $('kapat').addEventListener('click', function () { location.href = '../ana-ekran/?v=63'; });
   var q = new URLSearchParams(location.search); if (q.get('k') && WS.komutan(q.get('k'))) sec = q.get('k'); if (['sev', 'f', 'yet'].indexOf(q.get('t')) >= 0) tab = q.get('t');
   ciz();
 })();

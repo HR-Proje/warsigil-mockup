@@ -8,7 +8,55 @@
     'button.ws-x::after{transform:rotate(-45deg)}';
   document.head.appendChild(st);
   /* Mod haritasından gelindiyse oraya, değilse ana ekrana dönülür. */
-  window.wsDon = function () { return /\/mod-haritasi\//.test(document.referrer) ? '../mod-haritasi/' : '../ana-ekran/?v=62'; };
+  window.wsDon = function () { return /\/mod-haritasi\//.test(document.referrer) ? '../mod-haritasi/' : '../ana-ekran/?v=63'; };
+})();
+
+/* Genel ölçü (İş 63): düğme ve öğeler Raid referans oranlarına çekildi. Yalnız bu bölüm değişir.
+   Üst çubuk 32 px. Düğmede görsel ölçü saydam kenarlıkla küçülür: yerleşim ve dokunma alanı aynı kalır.
+   Büyük kutularda (ana ekran madalyonları, kartlar, karolar) `scale`; küçülmüş hali 44 px altına inmez. */
+(function () {
+  var st = document.createElement('style');
+  var kis = function (k, y, x) { return '[data-wsk="' + k + '"]{border-style:solid!important;border-color:transparent!important;border-width:' + y + 'px ' + x + 'px!important;background-clip:padding-box!important}'; };
+  st.textContent = '[data-wsbar]{height:32px!important}' +
+    '.ws .bas1,.ws .cz.ttl,#oyun .bas1{top:4px!important;font-size:15px!important}' +
+    '[data-wsust]{top:6px!important}.hap[data-wsust]{top:5px!important;font-size:12px!important}.hap img{width:16px;height:16px}' +
+    kis('1', 2, 1) + kis('2', 3, 2) + kis('3', 4, 3) +
+    '[data-wso]{scale:var(--wso)}' +
+    /* Ortak ok (İş 63): ‹ › yazı işareti yerine SVG; dairenin tam ortasında. */
+    '[data-wsok]{display:inline-flex!important;align-items:center;justify-content:center;font-size:0!important;line-height:0!important;padding:0!important;text-indent:0!important}' +
+    '[data-wsok]::before{content:"";flex:none;width:16px;height:16px;background:#F4ECD8;-webkit-mask:var(--ok) center/contain no-repeat;mask:var(--ok) center/contain no-repeat;--ok:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\'%3E%3Cpath d=\'M15.5 4L8.5 12L15.5 20\' fill=\'none\' stroke=\'black\' stroke-width=\'3.4\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/%3E%3C/svg%3E")}' +
+    '[data-wsok="sag"]::before{transform:scaleX(-1)}' +
+    /* Medeniyet amblemleri: çizimi tuvalde ortalı olmayanlar (kalıcı çözüm sabit tuvalde üretim, Uretilecekler). */
+    'img[src*="Icon_G_Civ_German"]{translate:-10.2% 3.9%}img[src*="Icon_G_Civ_Japanese"]{translate:0 4.7%}';
+  document.head.appendChild(st);
+  var DUGME = '.btn.b-gold,.btn.b-emer,.btn.b-crim,.btn.b-ghost,.btn.b-navy,.btn.b-off,.tab,button.sek,.eqbb,.hap';
+  var OLCEKLI = [['.med', .86], ['.side', .88], ['.kk', .9], ['.statue-pick', .9], ['button.cv', .93], ['button.kl', .95], ['button.kt', .95]];
+  function gez() {
+    [].forEach.call(document.querySelectorAll('.ust,.top,.ubas'), function (e) { if (e.offsetHeight === 44 && e.offsetTop === 0) e.setAttribute('data-wsbar', ''); });
+    [].forEach.call(document.querySelectorAll('.hap,.pill'), function (e) { if (!e.hasAttribute('data-wsust') && e.offsetHeight && e.offsetTop >= 7 && e.offsetTop <= 13) e.setAttribute('data-wsust', ''); });
+    if (document.querySelector('[data-wsbar]')) [].forEach.call(document.querySelectorAll('.ws>button.btn:not(.ws-x),.ws>header>button.btn:not(.ws-x)'), function (e) {
+      var h = e.offsetHeight, t = e.offsetTop; if (h >= 24 && h <= 32 && t >= 5 && t <= 12 && t + h > 32) e.style.setProperty('top', Math.floor((32 - h) / 2) + 'px', 'important');
+    });
+    [].forEach.call(document.querySelectorAll('button,a'), function (e) {
+      if (e.hasAttribute('data-wsok')) return;
+      var t = e.textContent.trim(); if (t === '‹' || t === '›') e.setAttribute('data-wsok', t === '‹' ? 'sol' : 'sag');
+    });
+    [].forEach.call(document.querySelectorAll(DUGME), function (e) {
+      var h = e.offsetHeight; if (!h || e.hasAttribute('data-wsk')) return;
+      var k = e.classList.contains('hap') ? '1' : h >= 52 ? '3' : h >= 44 ? '2' : h >= 38 ? '1' : '0';
+      e.setAttribute('data-wsk', k);
+    });
+    OLCEKLI.forEach(function (o) {
+      [].forEach.call(document.querySelectorAll(o[0]), function (e) {
+        var k = Math.min(e.offsetWidth, e.offsetHeight); if (!k || e.style.getPropertyValue('--wso')) return;
+        var s = Math.min(1, Math.max(o[1], 44 / k)); if (s < 1) { e.style.setProperty('--wso', s.toFixed(3)); e.setAttribute('data-wso', ''); }
+      });
+    });
+  }
+  var bekle = 0;
+  function sira() { if (!bekle) bekle = requestAnimationFrame(function () { bekle = 0; gez(); }); }
+  new MutationObserver(sira).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+  window.addEventListener('load', sira); sira();
 })();
 
 /* Sahneyi (844x390) ekrana oranı koruyarak sığdırır; eski ekranlardaki sigdir ile aynıdır. */
@@ -36,8 +84,8 @@ window.WS_SADAKAT = { s: 'ZhugeLiang', n: 'Zhuge Liang', t: 'Altın', c: 'Okçu'
   var q = new URLSearchParams(location.search), iz = q.get('takip');
   var gg = +q.get('gg');
   if (iz !== 'b' && iz !== 'y' && !gg) return;
-  var don = gg ? '../gunluk-giris-oduller/?v=62&ay=' + q.get('ay') + '&gun=' + q.get('gun') + '&bak=' + Math.min(10, gg) + (q.get('tamam') ? '&tamam=1' : '')
-    : '../takip-merkezi/?v=62&ac=' + iz + (q.get('asama') === '2' ? '&asama=2' : '') + (q.get('tamam') ? '&tamam=1' : '');
+  var don = gg ? '../gunluk-giris-oduller/?v=63&ay=' + q.get('ay') + '&gun=' + q.get('gun') + '&bak=' + Math.min(10, gg) + (q.get('tamam') ? '&tamam=1' : '')
+    : '../takip-merkezi/?v=63&ac=' + iz + (q.get('asama') === '2' ? '&asama=2' : '') + (q.get('tamam') ? '&tamam=1' : '');
   window.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#kapat,[data-geri]')) { e.stopImmediatePropagation(); location.href = don; } }, true);
   window.addEventListener('load', function () {
     function bas(secici, uyar) { var b = [].filter.call(document.querySelectorAll(secici), uyar)[0]; if (b) b.click(); }

@@ -9,184 +9,193 @@
 <title>Warsigil · Kadro hazırlık</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/tuval/eski-stil.css">
+<link rel="stylesheet" href="../assets/tuval/eski-stil.css?v=63">
 <style>
+/* Yerleşim ve oranlar: Raid kadro hazırlık referansları (İş 63); görünüş Warsigil. */
 .bg{position:absolute;inset:0;background:#070B18 url(../assets/tuval/img/1132c0174a39fb9bfbf16397ff26ff83.webp) center/cover no-repeat}
-.bgd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,18,.55),rgba(5,8,18,.35) 40%,rgba(5,8,18,.7))}
-.top{position:absolute;left:0;right:0;top:0;height:44px;background:linear-gradient(180deg,rgba(6,10,22,.95),rgba(6,10,22,.75));box-shadow:inset 0 -1px 0 #8A6420}
-.ttl{position:absolute;left:16px;top:10px;font-size:17px;font-weight:900;color:#F6D88E;letter-spacing:.06em;white-space:nowrap}
-.pn{position:absolute;top:52px;height:250px;border:1px solid #C9A04E;border-radius:8px;overflow:hidden}
-.pn.al{left:8px;width:318px;background:linear-gradient(180deg,rgba(26,44,86,.9),rgba(10,18,40,.92))}
-.pn.en{left:518px;width:318px;background:linear-gradient(180deg,rgba(70,24,34,.9),rgba(26,10,18,.93));border-color:#B5576A}
-.aura{position:absolute;left:6px;right:6px;top:5px;height:22px;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;color:#F6D88E;background:rgba(6,10,22,.55);box-shadow:inset 0 0 0 1px rgba(201,160,78,.55);white-space:nowrap}
-.en .aura{color:#FFB3BD;box-shadow:inset 0 0 0 1px rgba(214,98,118,.7)}
-.aura img{width:16px;height:16px;object-fit:contain}
-.row{position:absolute;display:flex;gap:10px;justify-content:center}
-.rl{position:absolute;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#A9B4D0;text-transform:uppercase}
-.sl{position:relative;width:50px;height:75px;border:1px solid #C9A04E;border-radius:6px;background:#0A1226;overflow:visible;cursor:pointer;padding:0}
-.sl.dash{border-style:dashed;border-color:rgba(201,160,78,.7)}
-.sl img.pt{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:5px}
-.sl .lv{position:absolute;left:0;right:0;bottom:0;height:14px;border-radius:0 0 5px 5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#F4ECD8;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,0))}
-.sl .ci{position:absolute;left:2px;top:2px;width:16px;height:16px;object-fit:contain;filter:drop-shadow(0 1px 1px #000)}
-.sl .plus{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#C9A04E;font-size:9.5px;font-weight:600;text-align:center;line-height:1.1}
-.sl .plus b{font-size:22px;font-weight:400;line-height:1}
-.sl.en{cursor:default}
-.ldr{position:absolute;left:50%;top:-8px;transform:translateX(-50%);padding:0 6px;height:15px;display:flex;align-items:center;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#B98222);color:#2A1D06;font-size:8.5px;font-weight:800;letter-spacing:.06em;white-space:nowrap;z-index:2}
-.pw{position:absolute;left:8px;right:8px;bottom:6px;height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-radius:999px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.5);font-size:11px;font-weight:700;color:#A9B4D0;letter-spacing:.06em}
-.pw b{font-size:14px;color:#F6D88E;letter-spacing:.02em}
-.en .pw b{color:#FFB3BD}
-.tool{position:absolute;left:8px;width:56px;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;color:#F4ECD8;cursor:pointer;padding:0}
-.tool i{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#2A3B68,#141D36);box-shadow:inset 0 0 0 1px #EAD29A}
-.tool i img{width:22px;height:22px;object-fit:contain}
-.tool span b{display:block;font-size:9.5px;font-weight:700;color:#F6D88E}.tool em{position:absolute;right:2px;top:-3px;min-width:22px;height:14px;padding:0 3px;border-radius:999px;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E;font-style:normal;font-size:9px;font-weight:800;line-height:14px;color:#F6D88E}
-.tool span{font-size:10px;font-weight:700;line-height:1.1;text-align:center}
+.yan{position:absolute;top:32px;height:218px}
+.yan.al{left:0;width:372px;background:linear-gradient(90deg,rgba(24,48,98,.93),rgba(20,38,80,.9) 80%,rgba(20,38,80,0))}
+.yan.en{right:0;width:372px;background:linear-gradient(270deg,rgba(94,28,40,.93),rgba(74,24,36,.9) 80%,rgba(74,24,36,0))}
+.orta{position:absolute;left:0;right:0;top:32px;height:218px;background:rgba(8,13,28,.72)}
+.aura{position:absolute;top:36px;height:14px;display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#F6D88E;white-space:nowrap}
+#auraA{left:10px}#auraE{right:10px;color:#FFB3BD}
+.aura img{width:14px;height:14px;object-fit:contain}
+.tool{position:absolute;left:6px;width:58px;height:48px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#F4ECD8;cursor:pointer;padding:0}
+.tool i{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#2A3B68,#141D36);box-shadow:inset 0 0 0 1px #EAD29A}
+.tool i img{width:19px;height:19px;object-fit:contain}
+.tool span{font-size:10px;font-weight:700;line-height:1.1;text-align:center;white-space:nowrap}
+.tool span b{color:#F6D88E}
+.tool em{position:absolute;right:3px;top:-3px;min-width:22px;height:13px;padding:0 3px;border-radius:999px;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E;font-style:normal;font-size:9px;font-weight:800;line-height:13px;color:#F6D88E}
 .tool:active{transform:scale(.95)}
-.mid{position:absolute;left:334px;width:176px;top:52px;height:250px}
-.tri{position:absolute;left:12px;top:0;width:152px;height:104px;border:1px solid #C9A04E;border-radius:8px;background:linear-gradient(180deg,rgba(24,36,66,.92),rgba(10,16,32,.92))}
-.tri svg{position:absolute;inset:0}
-.tri .cn{position:absolute;display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:700;color:#F4ECD8;line-height:1}
-.tri .cn img{width:26px;height:26px;object-fit:contain;margin-bottom:1px}
-.vs{position:absolute;left:0;right:0;top:106px;text-align:center;font-size:32px;font-weight:900;color:#F6D88E;line-height:1;text-shadow:0 2px 0 #6E4C14,0 0 10px rgba(0,0,0,.8)}
-.dt{position:absolute;left:28px;top:146px;width:120px;height:28px;font-size:12px;font-weight:700}
-.cond{position:absolute;left:4px;right:4px;top:180px;height:70px;border:1px solid #C9A04E;border-radius:8px;background:linear-gradient(180deg,rgba(24,36,66,.92),rgba(10,16,32,.92));padding:5px 8px;font-size:11px;font-weight:600;color:#C9D1E6;line-height:1.35}
-.cond b{display:block;font-size:10.5px;letter-spacing:.08em;color:#F6D88E;margin-bottom:1px}
-.cond em{font-style:normal;color:#F6D88E;margin-right:3px}
-.ro{position:absolute;left:0;right:0;bottom:0;height:84px;background:linear-gradient(180deg,rgba(6,10,22,.8),rgba(6,10,22,.95));box-shadow:inset 0 1px 0 #8A6420}
-.rot{position:absolute;left:12px;top:6px;font-size:11px;font-weight:800;color:#F6D88E;letter-spacing:.08em;line-height:1.1}
-.rot small{display:block;margin-top:2px;font-size:10.5px;font-weight:600;color:#A9B4D0;letter-spacing:0;font-family:'Barlow Semi Condensed',sans-serif;text-transform:none}
-.rs{position:absolute;left:112px;right:140px;top:4px;height:78px;overflow:hidden;touch-action:none;cursor:grab}
-.rs .in{position:absolute;left:0;top:0;height:78px;display:flex;gap:7px;padding:2px 2px}
-.rc{position:relative;flex:none;width:50px;height:75px;border:1px solid #C9A04E;border-radius:6px;overflow:hidden;background:#0A1226;padding:0}
+.rl{position:absolute;width:216px;text-align:center;font-size:9.5px;line-height:11px;font-weight:700;letter-spacing:.1em;color:#A9B4D0}
+.row{position:absolute;width:216px;height:69px;display:flex;gap:9px;justify-content:center}
+#rlOA,#rlAA,#onA,#arkaA{left:76px}#rlOE,#rlAE,#onE,#arkaE{left:552px}
+#rlOA,#rlOE{top:52px}#onA,#onE{top:70px}#rlAA,#rlAE{top:142px}#arkaA,#arkaE{top:155px}
+.sl{position:relative;flex:none;width:46px;height:69px;border:1px solid #C9A04E;border-radius:6px;background:#0A1226;padding:0;cursor:grab;touch-action:none;color:#F4ECD8}
+.sl.dash{border-style:dashed;border-color:rgba(201,160,78,.7);background:rgba(6,10,22,.35);cursor:default}
+.sl img.pt{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:5px;pointer-events:none}
+.sl .ci{position:absolute;left:1px;top:1px;width:15px;height:15px;object-fit:contain;filter:drop-shadow(0 1px 1px #000);pointer-events:none}
+.sl .lv{position:absolute;left:0;right:0;bottom:0;height:13px;border-radius:0 0 5px 5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,0));pointer-events:none}
+.sl .plus{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#C9A04E;font-size:22px;pointer-events:none}
+.sl.en{cursor:default}
+.sl.kaynak{opacity:.35}
+.sl.hedef{box-shadow:0 0 0 2px #FFD37A,0 0 10px rgba(255,200,90,.9)}
+.surukle{position:absolute;z-index:11;pointer-events:none;box-shadow:0 8px 16px rgba(0,0,0,.7);transform:scale(1.1)}
+.ldr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);padding:0 5px;height:13px;display:flex;align-items:center;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#B98222);color:#2A1D06;font-size:7.5px;font-weight:800;letter-spacing:.04em;white-space:nowrap;z-index:2;pointer-events:none}
+.tool i svg{display:block}
+.guc{position:absolute;top:229px;font-size:11px;font-weight:700;color:#A9B4D0;white-space:nowrap}
+.guc b{font-size:13.5px;color:#F6D88E;margin-left:4px}
+#gucA{left:76px;width:216px;text-align:center}#gucE{left:552px;width:216px;text-align:center}#gucE b{color:#FFB3BD}
+.yak{position:absolute;left:372px;top:34px;width:100px;height:98px;display:block}
+.bilgi{position:absolute;left:466px;top:32px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.bilgi::before{content:"i";position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:50%;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E;font:italic 700 13px/19px Georgia,serif;color:#F6D88E}
+.vs{position:absolute;left:372px;width:100px;top:136px;text-align:center;font-size:38px;font-weight:900;color:#F6D88E;line-height:40px;text-shadow:0 2px 0 #6E4C14,0 0 12px rgba(0,0,0,.8)}
+.yildiz{position:absolute;left:329px;width:186px;top:184px;display:grid;grid-template-columns:34px 1fr;column-gap:5px;row-gap:4px;align-items:center;font-size:10.5px;line-height:12px;font-weight:600;color:#C9D1E6}
+.yildiz em{justify-self:end;font-style:normal;font-size:10.5px;letter-spacing:-.5px;color:#FFD37A;white-space:nowrap}
+.vs.tek{top:158px}
+.rehber{position:absolute;left:778px;top:188px;width:62px;height:58px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;color:#F4ECD8;cursor:pointer}
+.rehber[hidden]{display:none}
+.rehber i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#7A2434,#33101A);box-shadow:inset 0 0 0 1.5px #EAD29A}
+.rehber span{font-size:9.5px;font-weight:700;line-height:10.5px;text-align:center}
+.ro{position:absolute;left:0;right:0;top:250px;bottom:0;background:linear-gradient(180deg,rgba(12,22,46,.96),rgba(6,10,22,.97));box-shadow:inset 0 1px 0 #8A6420}
+.rs{position:absolute;left:8px;width:664px;top:3px;height:136px;overflow:hidden;touch-action:none;cursor:grab}
+.rs .in{position:absolute;left:0;top:0;height:136px;display:grid;grid-template-rows:66px 66px;grid-auto-flow:column;grid-auto-columns:44px;gap:3px 6px;padding:0 2px;align-content:start}
+.rc{position:relative;width:44px;height:66px;border:1px solid #C9A04E;border-radius:6px;overflow:hidden;background:#0A1226;padding:0;color:#F4ECD8}
 .rc img.pt{position:absolute;inset:0;width:100%;height:100%;display:block}
-.rc.on{border:2px solid #1DB377;box-shadow:0 0 6px rgba(29,179,119,.7)}
-.rc .ck{position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#1DB377;display:none;align-items:center;justify-content:center}
+.rc.on{border:2px solid #2FE39A;box-shadow:0 0 7px rgba(47,227,154,.8)}
+.rc .ck{position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#1DB377;display:none;align-items:center;justify-content:center}
 .rc.on .ck{display:flex}
-.rc .ck:after{content:"";width:6px;height:3px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
-.rc .lv{position:absolute;left:0;right:0;bottom:0;height:14px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#F4ECD8;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,0))}
-.rc .ci{position:absolute;left:2px;top:2px;width:15px;height:15px;object-fit:contain;filter:drop-shadow(0 1px 1px #000)}
-.bas{position:absolute;right:14px;top:26px;width:112px;height:44px}
-.bas span{font-size:16px;font-weight:900;letter-spacing:.1em}
-.kc{position:absolute;right:14px;top:8px;width:112px;text-align:center;font-size:11px;font-weight:600;color:#A9B4D0}
-.mo{position:absolute;inset:0;background:rgba(3,7,16,.78);display:none;align-items:center;justify-content:center;z-index:8}
-.mo.a{display:flex}
-.dlg{position:relative;width:330px;border:1px solid #C9A04E;border-radius:8px;background:linear-gradient(180deg,rgba(24,36,66,.98),rgba(10,16,32,.98));padding:14px 16px 16px;animation:popIn .18s ease-out}
-.dlg h2{margin:0 0 10px;font-size:15px;font-weight:900;color:#F6D88E;letter-spacing:.08em}
+.rc .ck:after{content:"";width:5px;height:3px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.rc .lv{position:absolute;left:0;right:0;bottom:0;height:13px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,0))}
+.rc .ci{position:absolute;left:1px;top:1px;width:14px;height:14px;object-fit:contain;filter:drop-shadow(0 1px 1px #000)}
+.kc{position:absolute;left:686px;width:144px;top:34px;text-align:center;font-size:11.5px;font-weight:700;color:#A9B4D0;line-height:15px}
+.kc b{display:block;font-size:17px;color:#F6D88E}
+.bas{position:absolute;left:686px;top:77px;width:144px;height:53px}
+.bas span{font-size:17px;font-weight:900;letter-spacing:.1em}
+.dlg.kad{width:330px;text-align:left;padding:14px 16px 16px}
 .opt{display:flex;flex-wrap:wrap;gap:8px}
-.opt .btn{height:32px;padding:0 16px;font-size:12.5px;font-weight:700}
-.kr{display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 8px;border-radius:7px;background:rgba(6,10,22,.55);box-shadow:inset 0 0 0 1px rgba(201,160,78,.4);font-size:12.5px;font-weight:600}
+.opt .btn{height:44px;padding:0 16px;font-size:12.5px;font-weight:700}
+.kr{display:flex;align-items:center;gap:8px;margin-top:4px;padding:0 8px;border-radius:8px;background:rgba(6,10,22,.55);box-shadow:inset 0 0 0 1px rgba(201,160,78,.4);font-size:12.5px;font-weight:600}
 .kr span{flex:1}
-.kr .btn{height:28px;padding:0 14px;font-size:12px;font-weight:700}
-.dtx{font-size:12.5px;font-weight:600;color:#C9D1E6;line-height:1.45}
-.dtx b{color:#F6D88E}
-.toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(4,7,16,.92);box-shadow:inset 0 0 0 1px #C9A04E;font-size:12px;font-weight:700;color:#F4ECD8;white-space:nowrap;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none}
-.toast.a{opacity:1}
-/* Meydan Okuma modu: üstte kadro şartı + Savaş Koşulu şeridi, paneller 28 px aşağıda */
-.serit{position:absolute;left:8px;right:8px;top:49px;height:26px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:rgba(6,10,22,.88);box-shadow:inset 0 0 0 1px #C9A04E;font-size:11.5px;font-weight:700;color:#F4ECD8;white-space:nowrap}
-.serit b{color:#F6D88E}.serit i{width:1px;height:14px;background:rgba(201,160,78,.55)}
-.serit em{font-style:normal;padding:0 7px;border-radius:999px;line-height:16px;background:#14925F}.serit em.yok{background:#B5172E}
-.meydan .pn,.meydan .mid{top:80px;height:222px}
-.meydan .cond{display:none}
-.meydan .aura{top:3px;height:20px}
-.meydan .pn .rl[style*="top:33px"]{top:24px!important}.meydan .pn .rl[style*="top:123px"]{top:112px!important}
-.meydan #onA,.meydan #onE,.meydan #enLdr{top:34px!important}
-.meydan #arkaA,.meydan #arkaE{top:122px!important}
-.meydan .pw{bottom:2px;height:20px}
-.meydan .tool[data-mo="kadro"]{top:26px!important}.meydan .tool[data-mo="filtre"]{top:88px!important}.meydan .tool[data-mo="sirala"]{top:138px!important}
+.kr .btn{height:44px;padding:0 14px;font-size:12px;font-weight:700}
+.dr{display:flex;gap:12px;text-align:left}
+.dr img.pt{width:76px;height:114px;border:1px solid #C9A04E;border-radius:6px;background:#0A1226}
+.dr h3{margin:0;font-size:15px;font-weight:900;color:#F4ECD8}
+.dr .snf{display:flex;align-items:center;gap:5px;margin:4px 0 8px;font-size:12px;font-weight:700;color:#A9B4D0}
+.dr .snf img{width:18px;height:18px;object-fit:contain}
+.dr .yt{padding:7px 9px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:12px;font-weight:600;line-height:1.35;color:#C9D1E6}
+.dr .yt b{display:block;margin-bottom:2px;font-size:13px;color:#F6D88E}
+.yp{position:absolute;inset:0;display:none;z-index:13}
+.yp.a{display:block}
+.yp>div{position:absolute;left:500px;top:38px;width:262px;padding:10px 12px;border:1px solid #C9A04E;border-radius:10px;background:linear-gradient(180deg,rgba(24,36,66,.98),rgba(10,16,32,.98));box-shadow:0 8px 20px rgba(0,0,0,.6);font-size:12px;font-weight:600;line-height:1.35;color:#F4ECD8;animation:popIn .15s ease-out}
+.yp b{display:block;font-size:12.5px;color:#F6D88E}
+.yp p{margin:1px 0 8px 8px}
+.yp p:last-child{margin-bottom:0}
+.yp small{display:block;font-size:10.5px;color:#A9B4D0}
+/* Meydan Okuma modu: üstte kadro şartı + Savaş Koşulu şeridi, alanlar aşağıda */
+.serit{position:absolute;left:8px;right:8px;top:34px;height:19px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:rgba(6,10,22,.92);box-shadow:inset 0 0 0 1px #C9A04E;font-size:11px;font-weight:700;color:#F4ECD8;white-space:nowrap;z-index:2}
+.serit b{color:#F6D88E}.serit i{width:1px;height:12px;background:rgba(201,160,78,.55)}
+.serit em{font-style:normal;padding:0 7px;border-radius:999px;line-height:15px;background:#14925F}.serit em.yok{background:#B5172E}
+.meydan .aura{top:56px}
+.meydan #rlOA,.meydan #rlOE{top:70px}.meydan #onA,.meydan #onE{top:87px}.meydan #rlAA,.meydan #rlAE{top:154px}.meydan #arkaA,.meydan #arkaE{top:166px}
+.meydan .row{height:62px}.meydan .sl{width:42px;height:62px}
+.meydan .guc{top:233px}.meydan .tool{height:44px}
+.meydan .tool[data-mo="dizilim"]{top:72px!important}.meydan .tool[data-mo="kadro"]{top:116px!important}.meydan .tool[data-mo="filtre"]{top:160px!important}.meydan .tool[data-mo="sirala"]{top:204px!important}
+.meydan .yak{top:56px;width:88px;height:86px;left:378px}.meydan .bilgi{top:54px}
+.meydan .vs{top:172px}
 </style>
 </head>
 <body>
 <div id="alan">
   <div id="sahne">
     <div id="oyun" class="ws">
-      <div class="bg"></div><div class="bgd"></div>
-      <div class="top"></div>
-      <div class="cz ttl" id="ttl">Roma 2 · Normal</div>
+      <div class="bg"></div>
+      <div class="orta"></div><div class="yan al"></div><div class="yan en"></div>
+      <div class="ust"></div>
+      <div class="cz bas1" id="ttl">Roma 2 · Normal</div>
       <a id="liste" href="../">← Liste</a>
-      <div class="pill" style="left:560px;top:10px;width:124px"><div class="pf"></div><button class="btn pbtn" aria-label="Altın al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:0px 0px"></span></div><div class="pv" style="margin-left:5px">4,95M</div></div>
-      <div class="pill" style="left:692px;top:10px;width:100px"><div class="pf"></div><button class="btn pbtn" aria-label="Zümrüt al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:-17px 0px"></span></div><div class="pv" style="margin-left:5px">1.260</div></div>
+      <div class="hap" style="left:590px"><img src="../assets/ikon/Cur_Altin.png" alt="Altın">4,95M</div>
+      <div class="hap" style="left:690px"><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt">1.260</div>
       <button class="ws-x" id="kapat" aria-label="Kapat"></button>
 
-      <!-- Sol: Warsigil dizilimi (2 ön, 3 arka) -->
-      <section class="pn al">
-        <div class="aura" id="auraA"></div>
-        <button class="tool" data-mo="kadro" style="top:28px" aria-label="Kayıtlı Kadro"><i><img src="../assets/ikon/Icon_G_KayitliKadro.png" alt=""></i><span>Kayıtlı<br>Kadro</span><em id="tK">0/3</em></button>
-        <button class="tool" data-mo="filtre" style="top:96px" aria-label="Filtre"><i><img src="../assets/ikon/Icon_G_Filtre.png" alt=""></i><span>Filtre</span></button>
-        <button class="tool" data-mo="sirala" style="top:154px" aria-label="Sırala"><i><img src="../assets/ikon/Icon_G_Sirala.png" alt=""></i><span>Sırala <b id="tS">Güç</b></span></button>
-        <div class="rl" style="left:76px;top:33px">Ön hat</div>
-        <div class="row" id="onA" style="left:76px;top:44px;width:236px"></div>
-        <div class="rl" style="left:76px;top:123px">Arka hat</div>
-        <div class="row" id="arkaA" style="left:76px;top:134px;width:236px"></div>
-        <div class="pw"><span>KADRO GÜCÜ</span><b id="guc">0</b></div>
-      </section>
+      <!-- Sol: kendi dizilimi (kartlar sürüklenerek yer değiştirir) -->
+      <div class="aura" id="auraA"></div>
+      <button class="tool" data-mo="dizilim" style="top:54px" aria-label="Dizilim"><i><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="#FFE7A3"><circle cx="6.5" cy="5.5" r="2.4"/><circle cx="13.5" cy="5.5" r="2.4"/><circle cx="3.6" cy="14" r="2.4"/><circle cx="10" cy="14" r="2.4"/><circle cx="16.4" cy="14" r="2.4"/></svg></i><span>Dizilim <b id="tD">2-3</b></span></button>
+      <button class="tool" data-mo="kadro" style="top:102px" aria-label="Kayıtlı Kadro"><i><img src="../assets/ikon/Icon_G_KayitliKadro.png" alt=""></i><span>Kadrolar</span><em id="tK">0/3</em></button>
+      <button class="tool" data-mo="filtre" style="top:150px" aria-label="Filtre"><i><img src="../assets/ikon/Icon_G_Filtre.png" alt=""></i><span>Filtre</span></button>
+      <button class="tool" data-mo="sirala" style="top:198px" aria-label="Sırala"><i><img src="../assets/ikon/Icon_G_Sirala.png" alt=""></i><span>Sırala <b id="tS">Güç</b></span></button>
+      <div class="rl" id="rlOA">ÖN HAT</div><div class="row" id="onA"></div>
+      <div class="rl" id="rlAA">ARKA HAT</div><div class="row" id="arkaA"></div>
+      <div class="guc" id="gucA">Kadro Gücü<b id="guc">0</b></div>
 
       <!-- Orta -->
-      <section class="mid">
-        <div class="tri">
-          <svg viewBox="0 0 152 104" aria-hidden="true">
-            <defs><marker id="ok" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#F6D88E"/></marker></defs>
-            <path d="M88 40 L116 62" stroke="#F6D88E" stroke-width="1.6" fill="none" marker-end="url(#ok)"/>
-            <path d="M108 80 L46 80" stroke="#F6D88E" stroke-width="1.6" fill="none" marker-end="url(#ok)"/>
-            <path d="M36 62 L64 40" stroke="#F6D88E" stroke-width="1.6" fill="none" marker-end="url(#ok)"/>
-          </svg>
-          <div class="cn" style="left:60px;top:3px"><img src="../assets/ikon/Cls_Piyade.png" alt="">Piyade</div>
-          <div class="cn" style="left:4px;top:64px"><img src="../assets/ikon/Cls_Okcu.png" alt="">Okçu</div>
-          <div class="cn" style="left:112px;top:64px"><img src="../assets/ikon/Cls_Suvari.png" alt="">Süvari</div>
-        </div>
-        <div class="cz vs">VS</div>
-        <button class="btn b-ghost dt" data-mo="detay"><span>Detaylar (i)</span></button>
-        <div class="cond"><b>YILDIZ KOŞULLARI</b><em>★</em>1 kazan<br><em>★★</em>Kimse düşmeden<br><em>★★★</em>Süre hedefinin altında</div>
-      </section>
+      <img class="yak" id="yak" src="../assets/tuval/yakinlik.svg?v=63" alt="Sınıf üstünlüğü: Piyade, Süvari, Okçu">
+      <button class="bilgi" id="bilgi" aria-label="Sınıf üstünlüğü bilgisi"></button>
+      <div class="cz vs" id="vs">VS</div>
+      <div class="yildiz" id="yildiz"><em>★</em><span>Kazan</span><em>★★</em><span>Hiç komutan kaybetmeden kazan</span><em>★★★</em><span>Süre hedefinin altında kazan</span></div>
 
       <!-- Sağ: düşman -->
-      <section class="pn en">
-        <div class="aura" id="auraE"></div>
-        <div class="rl" style="left:10px;top:33px">Ön hat</div>
-        <div class="row" id="onE" style="left:10px;top:44px;width:236px"></div>
-        <div class="rl" style="left:10px;top:123px">Arka hat</div>
-        <div class="row" id="arkaE" style="left:10px;top:134px;width:236px"></div>
-        <div id="enLdr" style="position:absolute;right:3px;top:44px;width:72px;text-align:center"></div>
-        <div class="pw"><span>ÖNERİLEN GÜÇ</span><b id="onGuc">0</b></div>
-      </section>
+      <div class="aura" id="auraE"></div>
+      <div class="rl" id="rlOE">ÖN HAT</div><div class="row" id="onE"></div>
+      <div class="rl" id="rlAE">ARKA HAT</div><div class="row" id="arkaE"></div>
+      <div class="guc" id="gucE">Önerilen Güç<b id="onGuc">0</b></div>
+      <button class="rehber" id="rehber" aria-label="Düşman Rehberi" hidden><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.6 4 5.4V18c3-.8 6-.6 8 1.1 2-1.7 5-1.9 8-1.1V5.4c-3-.8-6-.6-8 1.1zM12 6.5v12.6" fill="none" stroke="#FFE7A3" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></i><span>Düşman<br>Rehberi</span></button>
 
-      <!-- Alt bant -->
+      <!-- Alt bant: iki sıra komutan + Başla -->
       <footer class="ro">
-        <div class="cz rot">Komutanlar<small id="sayac">5 / 5</small></div>
         <div class="rs" id="rs"><div class="in" id="rin"></div></div>
-        <div class="kc" id="kc">Kadro 5/5</div>
-        <button class="btn b-crim bas" id="basla" aria-label="Başla"><span class="cz">Başla</span></button>
+        <div class="kc" id="kc"></div>
+        <button class="btn b-crim bas" id="basla" aria-label="Başla" data-wsk="0"><span class="cz">Başla</span></button>
       </footer>
 
-      <div class="mo" id="mo"><div class="dlg"><button class="ws-x" id="moX" aria-label="Kapat"></button><h2 class="cz" id="moT"></h2><div id="moB"></div></div></div>
+      <div class="yp" id="yp"><div><b>Üstün sınıfla saldırırken</b><p>Ham hasar %20 artar (×1,2).<small>Piyade → Süvari · Süvari → Okçu · Okçu → Piyade</small></p><b>Zayıf kaldığın sınıfa saldırırken</b><p>Ham hasar %20 azalır (×0,8).</p><b>Aynı sınıfa saldırırken</b><p>Hasar değişmez (×1,0).<small>Çarpan savunmadan önce uygulanır; yetenek ve medeniyet bonusu onu değiştiremez.</small></p></div></div>
+      <div class="mo" id="mo"><div class="dlg kad" id="dlg"><button class="ws-x" id="moX" aria-label="Kapat"></button><h2 class="cz" id="moT"></h2><div id="moB"></div></div></div>
       <div class="toast" id="toast"></div>
     </div>
   </div>
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
-<script src="../assets/tuval/kabuk.js?v=60"></script>
+<script src="../assets/tuval/kabuk.js?v=63"></script>
+<script src="../assets/tuval/komutan-veri.js"></script>
 <script src="../assets/tuval/hikaye-veri.js"></script>
 <script>
 (function () {
   var C = [{"s": "KalkanNobetcisi", "n": "Kalkan Nöbetçisi", "c": "Piyade", "lv": 24, "p": 3834, "av": "../assets/tuval/img/527ca851546d14875f1ae7815002a20e.webp"}, {"s": "SunBin", "n": "Sun Bin", "c": "Okçu", "lv": 50, "p": 8869, "av": "../assets/tuval/img/2a8d463e69b8894c06468a8ef2ca63aa.webp"}, {"s": "Berlichingen", "n": "Berlichingen", "c": "Süvari", "lv": 28, "p": 4872, "av": "../assets/tuval/img/2efe02b209a6a7cb9d01093c8ed1fa2f.webp"}, {"s": "WilliamMarshal", "n": "William Marshal", "c": "Piyade", "lv": 33, "p": 6328, "av": "../assets/tuval/img/ded5b530362884d0547e616e8b9c20c2.webp"}, {"s": "MiyamotoMusashi", "n": "Musashi", "c": "Süvari", "lv": 46, "p": 7397, "av": "../assets/tuval/img/a1922b55460cb9291d3d5cf025971e31.webp"}, {"s": "Leonidas", "n": "Leonidas", "c": "Piyade", "lv": 55, "p": 16012, "av": "../assets/tuval/img/d10dbf40c0e53e2d1283ef630fdc8115.webp"}, {"s": "Surena", "n": "Surena", "c": "Okçu", "lv": 45, "p": 9325, "av": "../assets/tuval/img/d162887dd073aacb311b9c9bf587bd4d.webp"}, {"s": "BjornIronside", "n": "Björn Ironside", "c": "Süvari", "lv": 38, "p": 7713, "av": "../assets/tuval/img/b8eb5b278691fa23e94d0e6706e23199.webp"}, {"s": "JoanOfArc", "n": "Joan of Arc", "c": "Süvari", "lv": 42, "p": 7987, "av": "../assets/tuval/img/8cda246c356292a7bec1749df43d5c3c.webp"}, {"s": "Barbaros", "n": "Barbaros", "c": "Okçu", "lv": 40, "p": 7640, "av": "../assets/tuval/img/775b79858123b176fbdab7fe6130d81b.webp"}, {"s": "Augustus", "n": "Augustus", "c": "Piyade", "lv": 35, "p": 8554, "av": "../assets/tuval/img/bee0342b76d8015f42e2f1aa924086ce.webp"}, {"s": "CengizHan", "n": "Cengiz Han", "c": "Okçu", "lv": 60, "p": 21222, "av": "../assets/tuval/img/e8af4c9e4d55c9a6fa62510106cd0096.webp"}, {"s": "TarikBinZiyad", "n": "Tarık bin Ziyad", "c": "Süvari", "lv": 30, "p": 6864, "av": "../assets/tuval/img/807558f8fe4ce7327d606362bac98810.webp"}], E = [{"s": "Augustus", "n": "Augustus", "c": "Piyade", "lv": 35, "p": 8554, "av": "../assets/tuval/img/bee0342b76d8015f42e2f1aa924086ce.webp"}, {"s": "Sulla", "n": "Sulla", "c": "Piyade", "lv": 33, "p": 3716, "av": "../assets/tuval/img/76d9da9e689e63f42a6300a108448bb0.webp"}, {"s": "Aurelianus", "n": "Aurelianus", "c": "Süvari", "lv": 34, "p": 3496, "av": "../assets/tuval/img/7cb494c50d72cccf869b8ecc957a1645.webp"}, {"s": "MarcusAntonius", "n": "Marcus Antonius", "c": "Süvari", "lv": 31, "p": 2848, "av": "../assets/tuval/img/21be60c7e8782f9eb0820eb331f00282.webp"}, {"s": "Germanicus", "n": "Germanicus", "c": "Piyade", "lv": 32, "p": 2992, "av": "../assets/tuval/img/f577442bb1d91c318f2d1effdf8c93dd.webp"}];
   var BONUS = {"KalkanNobetcisi": null, "SunBin": "Çin", "Berlichingen": "Alman", "WilliamMarshal": "İngiliz", "MiyamotoMusashi": "Japon", "Leonidas": "Yunan", "Surena": "Pers", "BjornIronside": "Viking", "JoanOfArc": "Fransız", "Barbaros": "Türk", "Augustus": "Roma", "CengizHan": "Moğol", "TarikBinZiyad": "Arap"};   // komutan → medeniyet (Bronz medeniyetsiz)
-  // Meydan Okuma'dan gelinen savaş: ?mod=meydan&kule=0..4&zor= (GDD 11 B.4 kadro şartı, B.7A Savaş Koşulu)
-  var MQ = new URLSearchParams(location.search), MEYDAN = MQ.get('mod') === 'meydan', MK = Math.max(0, Math.min(4, +MQ.get('kule') || 0));
-  var MZ = ['Normal', 'Zorlu', 'Kadim'].indexOf(MQ.get('zor')) >= 0 ? MQ.get('zor') : 'Normal';
-  var YUNAN = WS_CIV.filter(function (v) { return v.n === 'Yunan'; })[0].t5;
-  if (MEYDAN) YUNAN.forEach(function (m) { var ek = { 'Epaminondas': [36, 6900], 'Miltiades': [34, 4100], 'Belisarius': [31, 3600] }[m.n]; if (ek) { C.push({ s: m.s, n: m.n, c: m.c, lv: ek[0], p: ek[1], av: m.av }); BONUS[m.s] = 'Yunan'; } });
   var byS = {}; C.forEach(function (c) { byS[c.s] = c; });
   function civOf(ad) { return WS_CIV.filter(function (v) { return v.n === ad; })[0]; }
   function buyuk(s) { return s.toLocaleUpperCase('tr'); }
-  // Hikâye'den gelen seçim: ?b=bölüm&s=sahne&z=zorluk (yoksa Roma 2 · Normal örneği)
-  var Q = new URLSearchParams(location.search), qb = Q.has('b') ? Math.max(0, Math.min(11, +Q.get('b') || 0)) : 1;
+  function $(id) { return document.getElementById(id); }
+  function grp(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('a'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('a'); }, 2000); }
+  // Hikâye'den gelen seçim: ?b=bölüm&s=sahne&z=zorluk (yoksa Roma 2 · Normal örneği). Diğer modlar: ?mod=meydan|arena|kule
+  var Q = new URLSearchParams(location.search), MOD = Q.get('mod') || 'hikaye';
+  var qb = Q.has('b') ? Math.max(0, Math.min(11, +Q.get('b') || 0)) : 1;
   var qs = Math.max(1, Math.min(10, +Q.get('s') || 2)), qz = ['Normal', 'Zor', 'Kahraman'].indexOf(Q.get('z')) >= 0 ? Q.get('z') : 'Normal';
-  var BOLUM = WS_CIV[qb], FINAL = qs === 10;
+  var MEYDAN = MOD === 'meydan', MK = Math.max(0, Math.min(4, +Q.get('kule') || 0));
+  var MZ = ['Normal', 'Zorlu', 'Kadim'].indexOf(Q.get('zor')) >= 0 ? Q.get('zor') : 'Normal';
+  var YILDIZLI = MOD === 'hikaye';   // yıldız yalnız Hikâye sahnelerinde (GDD 12 Bölüm 4A)
+  var BOLUM = WS_CIV[qb], FINAL = qs === 10, BOSS = false;
   var SEVIYE = 8 + qs * 4 + (qz === 'Zor' ? 10 : qz === 'Kahraman' ? 20 : 0);
   var HP = { 'İmparator': 244, 'Altın': 110, 'Gümüş': 93 };
-  E = BOLUM.t5.map(function (m, i) { var lv = SEVIYE + (i === 0 ? 2 : 0); return { s: m.s, n: m.n, c: m.c, lv: lv, p: lv * (HP[m.t] || 93), av: m.av }; });
-  $('ttl').textContent = BOLUM.n + ' ' + (FINAL ? 'Bölüm Finali' : qs) + ' · ' + qz;
-  $('auraE').innerHTML = '<img src="../assets/ikon/' + BOLUM.ik + '.png" alt="">' + buyuk(BOLUM.n) + ' · DÜŞMAN MEDENİYET BONUSU';
+  function dusman(liste, taban) { return liste.map(function (m, i) { var lv = taban + (i === 0 ? 2 : 0); return { s: m.s, n: m.n, c: m.c, t: m.t, lv: lv, p: lv * (HP[m.t] || 93), av: m.av }; }); }
+  function bolumBasligi(ik, yazi) { $('auraE').innerHTML = '<img src="../assets/ikon/' + ik + '.png" alt="">' + yazi; }
+  var E;
+  if (MOD === 'arena') {
+    E = dusman(WS_CIV[1].t5, 36); $('ttl').textContent = 'Arena'; bolumBasligi('Icon_G_Civ_Roman', 'RAKİP KADRO');
+  } else if (MOD === 'kule') {
+    var kat = Math.max(1, +Q.get('kat') || 1); BOSS = kat % 10 === 0;
+    var KB = { 10: { s: 'KilicArslan', n: 'Kılıç Arslan', c: 'Süvari', t: 'Gümüş', av: '../assets/avatar/Gumus_KilicArslan.webp' }, 20: { s: 'AfsinBey', n: 'Afşin Bey', c: 'Süvari', t: 'Gümüş', av: '../assets/avatar/Gumus_AfsinBey.webp' }, 30: WS_CIV[0].t5[0] }[kat];
+    E = dusman(KB ? [KB].concat(WS_CIV[0].t5.filter(function (m) { return m.s !== KB.s; }).slice(0, 4)) : WS_CIV[0].t5, 10 + kat);
+    $('ttl').textContent = 'Medeniyet Kulesi · ' + kat + '. Kat'; bolumBasligi('Icon_G_Civ_Turkish', BOSS ? 'KAT BOSS’U' : 'KAT RAKİBİ');
+  } else {
+    E = dusman(BOLUM.t5, SEVIYE); BOSS = FINAL;
+    $('ttl').textContent = BOLUM.n + ' ' + (FINAL ? 'Bölüm Finali' : qs) + ' · ' + qz;
+    bolumBasligi(BOLUM.ik, buyuk(BOLUM.n) + ' · DÜŞMAN MEDENİYET BONUSU');
+  }
   var CLS = { 'Piyade': 'Cls_Piyade', 'Okçu': 'Cls_Okcu', 'Süvari': 'Cls_Suvari' };
-  var sq = ['Leonidas', 'WilliamMarshal', 'CengizHan', 'Surena', 'SunBin'];   // sıra: ön 2, arka 3; ilk = Başkomutan
+  var sq = ['Leonidas', 'WilliamMarshal', 'CengizHan', 'Surena', 'SunBin'];   // sıra: önce ön hat, sonra arka; ilk yuva = Başkomutan
+  var ON = 2;   // dizilim şablonu (GDD 02 Bölüm 1): ön hattaki komutan sayısı 2, 1 ya da 3; kalanı arka hat
   var saved = [null, null, null];
   var flt = 'Tümü', srt = 'Güç';
   var UST_TIER = ['Leonidas', 'Surena', 'BjornIronside', 'JoanOfArc', 'Barbaros', 'Epaminondas', 'Augustus', 'CengizHan', 'TarikBinZiyad'];
@@ -205,38 +214,38 @@
   function serit() {
     if (!MEYDAN) return;
     var d = SART[MK][1]().map(function (x) { return x[2] ? Math.min(x[1], x[2]) + '/' + x[2] : x[1] ? x[1] + ' fazla' : ''; }).filter(Boolean).join(' · ');
-    document.getElementById('serit').innerHTML = '<span>Savaş 1/' + (MK === 4 ? 15 : 12) + '</span><i></i><span><b>Kadro şartı:</b> ' + SART[MK][0] + '</span><em class="' + (sartTamam() ? '' : 'yok') + '">' + (sartTamam() ? '✓' : d) + '</em><i></i><span><b>Savaş Koşulu:</b> ' + (KOSUL ? KOSUL[0] + ' · ' + KOSUL[1] : 'yok') + '</span>';
+    $('serit').innerHTML = '<span>Savaş 1/' + (MK === 4 ? 15 : 12) + '</span><i></i><span><b>Kadro şartı:</b> ' + SART[MK][0] + '</span><em class="' + (sartTamam() ? '' : 'yok') + '">' + (sartTamam() ? '✓' : d) + '</em><i></i><span><b>Savaş Koşulu:</b> ' + (KOSUL ? KOSUL[0] + ' · ' + KOSUL[1] : 'yok') + '</span>';
   }
   if (MEYDAN) {
+    var YUNAN = WS_CIV.filter(function (v) { return v.n === 'Yunan'; })[0].t5;
+    YUNAN.forEach(function (m) { var ek = { 'Epaminondas': [36, 6900], 'Miltiades': [34, 4100], 'Belisarius': [31, 3600] }[m.n]; if (ek) { var c = { s: m.s, n: m.n, c: m.c, lv: ek[0], p: ek[1], av: m.av }; C.push(c); byS[m.s] = c; BONUS[m.s] = 'Yunan'; } });
     sq = [['KalkanNobetcisi', 'WilliamMarshal', 'SunBin', 'MiyamotoMusashi', 'Berlichingen'], ['WilliamMarshal', 'KalkanNobetcisi', 'CengizHan', 'Surena', 'SunBin'], ['Epaminondas', 'Miltiades', 'CengizHan', 'Surena', 'SunBin'], ['Epaminondas', 'Miltiades', 'CengizHan', 'Surena', 'SunBin'], ['Epaminondas', 'Miltiades', 'Belisarius', 'Surena', 'CengizHan']][MK];
-    E = YUNAN.map(function (m, i) { var lv = 30 + MK * 3 + (i === 0 ? 2 : 0); return { s: m.s, n: m.n, c: m.c, lv: lv, p: lv * (m.t === 'İmparator' ? 244 : m.t === 'Altın' ? 110 : 93), av: m.av }; });
-    if (MK === 4) E.unshift(E.splice(1, 1)[0]);
-    $('oyun').classList.add('meydan'); $('oyun').insertAdjacentHTML('beforeend', '<div class="serit" id="serit"></div>');
-    $('oyun').insertBefore($('serit'), $('mo'));
+    E = dusman(YUNAN, 30 + MK * 3); BOSS = MK === 4;
+    if (BOSS) { var L = WS_KOMUTAN.filter(function (k) { return k.s === 'Leonidas'; })[0]; E = dusman([{ s: 'Leonidas', n: L.n, c: L.c, t: L.t, av: byS.Leonidas.av }].concat(YUNAN.filter(function (m) { return m.s !== 'Leonidas'; }).slice(0, 4)), 30 + MK * 3); }
+    $('oyun').classList.add('meydan'); $('mo').insertAdjacentHTML('beforebegin', '<div class="serit" id="serit"></div>');
     $('ttl').textContent = 'Kule ' + ['I', 'II', 'III', 'IV', 'V'][MK] + ' · ' + MZ;
-    $('auraE').innerHTML = '<img src="../assets/ikon/Icon_G_Civ_Greek.png" alt="">' + (MK === 4 ? 'MEYDAN OKUMA KOMUTANI · LEONIDAS' : 'MEYDAN OKUMA · RAKİP KADRO');
+    bolumBasligi('Icon_G_Civ_Greek', BOSS ? 'MEYDAN OKUMA KOMUTANI' : 'RAKİP KADRO');
   }
-  function $(id) { return document.getElementById(id); }
-  function grp(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
-  function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('a'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('a'); }, 2000); }
+  if (!YILDIZLI) { $('yildiz').remove(); if (!MEYDAN) $('vs').classList.add('tek'); }
+  $('rehber').hidden = !BOSS;
+
   function slotHtml(c, i, enemy) {
-    if (!c) return '<button class="sl dash" data-i="' + i + '" aria-label="Boş yuva"><div class="plus"><b>+</b>Komutan<br>seç</div></button>';
-    return '<button class="sl' + (enemy ? ' en' : '') + '" data-i="' + i + '" aria-label="' + c.n + '"><img class="pt" src="' + c.av + '" alt=""><img class="ci" src="../assets/ikon/' + CLS[c.c] + '.png" alt=""><div class="lv">Sv ' + c.lv + '</div>' + (i === 0 && !enemy ? '<span class="ldr cz">Başkomutan</span>' : '') + '</button>';
+    if (!c) return '<button class="sl dash" data-i="' + i + '" aria-label="Boş yuva"><span class="plus">+</span>' + (i === 0 ? '<span class="ldr cz">Başkomutan</span>' : '') + '</button>';
+    return '<button class="sl' + (enemy ? ' en' : '') + '" data-i="' + i + '" aria-label="' + c.n + '"><img class="pt" src="' + c.av + '" alt=""><img class="ci" src="../assets/ikon/' + CLS[c.c] + '.png" alt=""><div class="lv">Sv ' + c.lv + '</div>' + (i === 0 ? '<span class="ldr cz">Başkomutan</span>' : '') + '</button>';
   }
   function drawSquad() {
     var h1 = '', h2 = '', g = 0;
-    for (var i = 0; i < 5; i++) { var c = sq[i] ? byS[sq[i]] : null; if (c) g += c.p; (i < 2 ? (h1 += slotHtml(c, i)) : (h2 += slotHtml(c, i))); }
+    for (var i = 0; i < 5; i++) { var c = sq[i] ? byS[sq[i]] : null; if (c) g += c.p; if (i < ON) h1 += slotHtml(c, i); else h2 += slotHtml(c, i); }
     $('onA').innerHTML = h1; $('arkaA').innerHTML = h2; $('guc').textContent = grp(g);
     var bas = sq[0], cv = bas && BONUS[bas] ? civOf(BONUS[bas]) : null;   // bonus başlığı Başkomutanın medeniyetinden
-    $('auraA').innerHTML = cv ? '<img src="../assets/ikon/' + cv.ik + '.png" alt="">' + buyuk(cv.n) + ' · MEDENİYET BONUSU · BAŞKOMUTAN' : (bas ? 'MEDENİYETSİZ BAŞKOMUTAN · BONUS YOK' : 'BAŞKOMUTAN SEÇ · MEDENİYET BONUSU');
-    var n = sq.filter(Boolean).length; $('sayac').textContent = n + ' / 5'; $('kc').textContent = 'Kadro ' + n + '/5'; serit();
+    $('auraA').innerHTML = cv ? '<img src="../assets/ikon/' + cv.ik + '.png" alt="">' + buyuk(cv.n) + ' · MEDENİYET BONUSU' : (bas ? 'MEDENİYETSİZ BAŞKOMUTAN · BONUS YOK' : 'BAŞKOMUTAN SEÇ');
+    $('tD').textContent = ON + '-' + (5 - ON);
+    var n = sq.filter(Boolean).length; $('kc').innerHTML = 'Komutan<b>' + n + ' / 5</b>'; serit();
   }
   function drawEnemy() {
     var h1 = '', h2 = '', g = 0;
-    E.forEach(function (c, i) { g += c.p; (i < 2 ? (h1 += slotHtml(c, i, true)) : (h2 += slotHtml(c, i, true))); });
+    E.forEach(function (c, i) { g += c.p; if (i < 2) h1 += slotHtml(c, i, true); else h2 += slotHtml(c, i, true); });
     $('onE').innerHTML = h1; $('arkaE').innerHTML = h2; $('onGuc').textContent = grp(g * 1.15);
-    var L = E[0];
-    $('enLdr').innerHTML = '<div class="rl" style="position:static;margin-bottom:3px">Başkomutan</div><img src="../assets/ikon/' + CLS[L.c] + '.png" alt="" style="width:34px;height:34px;object-fit:contain"><div class="cz" style="font-size:11px;font-weight:800;color:#F4ECD8;margin-top:3px;line-height:1.15">' + L.n + '</div><div style="font-size:10.5px;font-weight:600;color:#FFB3BD;margin-top:2px">' + L.c + ' · Sv ' + L.lv + '</div>';
   }
   function list() {
     var a = C.filter(function (c) { return flt === 'Tümü' || c.c === flt; });
@@ -249,7 +258,7 @@
     $('rin').innerHTML = list().map(function (c) {
       return '<button class="rc' + (sq.indexOf(c.s) >= 0 ? ' on' : '') + '" data-s="' + c.s + '" aria-label="' + c.n + '"><img class="pt" src="' + c.av + '" alt=""><img class="ci" src="../assets/ikon/' + CLS[c.c] + '.png" alt=""><span class="ck"></span><div class="lv">Sv ' + c.lv + '</div></button>';
     }).join('');
-    rs.scrollLeft = Math.min(rs.scrollLeft, rs.scrollWidth - rs.clientWidth);
+    rs.scrollLeft = Math.min(rs.scrollLeft, Math.max(0, rs.scrollWidth - rs.clientWidth));
   }
   var rs = $('rs'), drag = null, moved = false;
   rs.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, l: rs.scrollLeft }; moved = false; });
@@ -259,32 +268,78 @@
   rs.addEventListener('wheel', function (e) { rs.scrollLeft += e.deltaY; });
   $('rin').addEventListener('click', function (e) {
     if (moved) return; var b = e.target.closest('.rc'); if (!b) return; var s = b.getAttribute('data-s'), i = sq.indexOf(s);
-    if (i >= 0) { sq[i] = null; } else { var f = sq.indexOf(null); if (f < 0) { for (f = 0; f < 5 && sq[f]; f++); } if (f >= 5 || sq[f]) { toast('Kadro dolu: önce bir komutanı çıkar'); return; } sq[f] = s; }
+    if (i >= 0) sq[i] = null; else { var f = sq.indexOf(null); if (f < 0) { toast('Kadro dolu: önce bir komutanı çıkar'); return; } sq[f] = s; }
     drawSquad(); drawRoster();
   });
-  document.getElementById('onA').addEventListener('click', slotTap); document.getElementById('arkaA').addEventListener('click', slotTap);
-  function slotTap(e) { var b = e.target.closest('.sl'); if (!b) return; var i = +b.getAttribute('data-i'); if (sq[i]) { sq[i] = null; drawSquad(); drawRoster(); } else toast('Alttaki komutanlardan birine dokun'); }
+
+  /* Dizilim: karta dokunup tut, başka yuvaya bırak (yer değişir). Sürüklemeden dokunmak kadrodan çıkarır. */
+  var tut = null;
+  function yuvaAlti(e) { var el = document.elementFromPoint(e.clientX, e.clientY), s = el && el.closest('#onA .sl,#arkaA .sl'); return s || null; }
+  function temizle() { [].forEach.call(document.querySelectorAll('.sl.hedef,.sl.kaynak'), function (x) { x.classList.remove('hedef', 'kaynak'); }); if (tut && tut.g) tut.g.remove(); }
+  $('oyun').addEventListener('pointerdown', function (e) {
+    var b = e.target.closest('#onA .sl,#arkaA .sl'); if (!b) return;
+    e.preventDefault(); tut = { i: +b.getAttribute('data-i'), x: e.clientX, y: e.clientY, el: b, g: null };
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!tut || !sq[tut.i]) return;
+    if (!tut.g && Math.hypot(e.clientX - tut.x, e.clientY - tut.y) < 6) return;
+    var o = $('oyun').getBoundingClientRect(), k = o.width / 844;
+    if (!tut.g) { tut.g = tut.el.cloneNode(true); tut.g.classList.add('surukle'); tut.g.style.position = 'absolute'; tut.g.style.width = tut.el.offsetWidth + 'px'; tut.g.style.height = tut.el.offsetHeight + 'px'; $('oyun').appendChild(tut.g); tut.el.classList.add('kaynak'); }
+    tut.g.style.left = ((e.clientX - o.left) / k - tut.el.offsetWidth / 2) + 'px'; tut.g.style.top = ((e.clientY - o.top) / k - tut.el.offsetHeight / 2) + 'px';
+    [].forEach.call(document.querySelectorAll('.sl.hedef'), function (x) { x.classList.remove('hedef'); });
+    var h = yuvaAlti(e); if (h && h !== tut.el) h.classList.add('hedef');
+  });
+  window.addEventListener('pointerup', function (e) {
+    if (!tut) return; var t = tut, h = yuvaAlti(e); temizle(); tut = null;
+    if (t.g) { if (!h) return; var j = +h.getAttribute('data-i'), a = sq[t.i]; sq[t.i] = sq[j]; sq[j] = a; drawSquad(); drawRoster(); }
+    else if (h === t.el) { if (sq[t.i]) { sq[t.i] = null; drawSquad(); drawRoster(); } else toast('Alttaki komutanlardan birine dokun'); }
+  });
+  window.addEventListener('pointercancel', function () { temizle(); tut = null; });
 
   function openMo(k) {
-    var T = { kadro: 'Kayıtlı kadrolar', filtre: 'Filtre', sirala: 'Sırala', detay: 'Savaş detayları' }[k], h = '';
-    if (k === 'filtre') h = '<div class="opt">' + ['Tümü', 'Piyade', 'Okçu', 'Süvari'].map(function (x) { return '<button class="btn ' + (x === flt ? 'b-gold' : 'b-ghost') + '" data-f="' + x + '">' + x + '</button>'; }).join('') + '</div>';
+    var T = { dizilim: 'Dizilim', kadro: 'Kayıtlı kadrolar', filtre: 'Filtre', sirala: 'Sırala', rehber: 'Düşman Rehberi' }[k], h = '';
+    if (k === 'dizilim') h = '<div class="opt">' + [[2, 'Dengeli'], [1, 'Agresif'], [3, 'Defansif']].map(function (f) { return '<button class="btn ' + (f[0] === ON ? 'b-gold' : 'b-ghost') + '" data-on="' + f[0] + '">' + f[0] + '-' + (5 - f[0]) + ' ' + f[1] + '</button>'; }).join('') + '</div>';
+    else if (k === 'filtre') h = '<div class="opt">' + ['Tümü', 'Piyade', 'Okçu', 'Süvari'].map(function (x) { return '<button class="btn ' + (x === flt ? 'b-gold' : 'b-ghost') + '" data-f="' + x + '">' + x + '</button>'; }).join('') + '</div>';
     else if (k === 'sirala') h = '<div class="opt">' + ['Güç', 'Seviye', 'Ad'].map(function (x) { return '<button class="btn ' + (x === srt ? 'b-gold' : 'b-ghost') + '" data-r="' + x + '">' + x + '</button>'; }).join('') + '</div>';
-    else if (k === 'kadro') h = [0, 1, 2].map(function (i) { var s = saved[i]; return '<div class="kr"><span>Kadro ' + (i + 1) + ' · ' + (s ? s.filter(Boolean).length + ' komutan' : 'Boş') + '</span>' + (s ? '<button class="btn b-ghost" data-y="' + i + '">Yükle</button>' : '') + '<button class="btn b-gold" data-k="' + i + '">Kaydet</button></div>'; }).join('');
-    else h = '<div class="dtx"><b>Sınıf üstünlüğü:</b> Piyade → Süvari → Okçu → Piyade.<br><b>Savaş koşulu:</b> ' + (MEYDAN && KOSUL ? KOSUL[0] + ' · ' + KOSUL[1] : 'yok') + '.<br><b>Dizilim:</b> 2 ön hat · 3 arka hat.</div>';
+    else if (k === 'kadro') h = [0, 1, 2].map(function (i) { var s = saved[i]; return '<div class="kr"><span>Kadro ' + (i + 1) + ' · ' + (s ? s.sq.filter(Boolean).length + ' komutan · ' + s.on + '-' + (5 - s.on) : 'Boş') + '</span>' + (s ? '<button class="btn b-ghost" data-y="' + i + '">Yükle</button>' : '') + '<button class="btn b-gold" data-k="' + i + '">Kaydet</button></div>'; }).join('');
+    else {
+      var b = E[0], y = YETENEK[b.s];
+      h = '<div class="dr"><img class="pt" src="' + b.av + '" alt=""><div><h3 class="cz">' + b.n + '</h3><div class="snf"><img src="../assets/ikon/' + CLS[b.c] + '.png" alt="">' + b.c + ' · ' + (b.t || '') + ' · Sv ' + b.lv + '</div><div class="yt">' + (y ? '<b>' + y[0] + '</b>' + y[1] : 'Yetenek verisi gerekli') + '</div></div></div>';
+    }
+    $('dlg').style.width = k === 'rehber' ? '400px' : '330px';
     $('moT').textContent = T; $('moB').innerHTML = h; $('mo').classList.add('a');
   }
+  /* Boss yetenekleri: GDD 07 / 09 ve örnek komutan verisi */
+  var YETENEK = {
+    Fatih: ['Şahi Topu', 'Rakip kadronun tamamına alan hasarı verir ve savunmasını düşürür.'],
+    Iskender: ['Gaugamela Manevrası', 'Arka hatta daldığında vurur, hedefin çevresindeki düşmanları yavaşlatır ve takımına geçici saldırı bonusu verir.'],
+    Kiros: ['Pasargad Fethi', 'Arka hatta daldığında hedefi sersemletir ve takımına maksimum can bonusu verir.'],
+    QinShiHuang: ['Altı Krallığın Birleşmesi', 'Düşmanı yavaşlatırken tüm takımına saldırı bonusu verir.'],
+    BuyukFriedrich: ['Prusya Doktrini', 'Düşmanı yavaşlatır, hedefin savunmasını düşürür ve takımına geçici saldırı bonusu verir.'],
+    Ivar: ['Büyük Ordu Seferi', 'Arka hatta daldığında vurur ve tüm takımına öfke kazandırır.'],
+    Napoleon: ['Büyük Batarya', 'Dört hedefe top ateşiyle alan hasarı verir ve savunmalarını düşürür.'],
+    RichardI: ['Arsuf Şarjı', 'Arka hatta daldığında hedefi sersemletir ve çevresindeki düşmanları yavaşlatır.'],
+    TokugawaIeyasu: ['Sekigahara Zaferi', 'Can yüzdesi en düşük hedefe çok yüksek hasar verir, yetenek kullanımını geciktirir ve takımına geçici kritik hasar bonusu verir.'],
+    KilicArslan: ['Anadolu Şarjı', 'Arka hatta daldığında vurur ve hedefi kısa süre sersemletir.'],
+    AfsinBey: ['Anadolu Akını', 'Arka hatta daldığında güçlü bir varış vuruşu yapar.']
+  };
+  (window.WS_KOMUTAN || []).forEach(function (k) { if (!YETENEK[k.s]) YETENEK[k.s] = [k.skn, k.skd]; });
   document.querySelectorAll('[data-mo]').forEach(function (b) { b.addEventListener('click', function () { openMo(b.getAttribute('data-mo')); }); });
+  $('rehber').addEventListener('click', function () { openMo('rehber'); });
+  $('bilgi').addEventListener('click', function () { $('yp').classList.add('a'); });
+  $('yp').addEventListener('click', function (e) { if (e.target === $('yp')) $('yp').classList.remove('a'); });
   $('moB').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.f) { flt = b.dataset.f; drawRoster(); openMo('filtre'); }
+    if (b.dataset.on) { ON = +b.dataset.on; drawSquad(); $('mo').classList.remove('a'); }
+    else if (b.dataset.f) { flt = b.dataset.f; drawRoster(); openMo('filtre'); }
     else if (b.dataset.r) { srt = b.dataset.r; drawRoster(); openMo('sirala'); }
-    else if (b.dataset.k) { saved[+b.dataset.k] = sq.slice(); tools(); openMo('kadro'); toast('Kadro ' + (+b.dataset.k + 1) + ' kaydedildi'); }
-    else if (b.dataset.y) { sq = saved[+b.dataset.y].slice(); drawSquad(); drawRoster(); $('mo').classList.remove('a'); toast('Kadro ' + (+b.dataset.y + 1) + ' yüklendi'); }
+    else if (b.dataset.k) { saved[+b.dataset.k] = { sq: sq.slice(), on: ON }; tools(); openMo('kadro'); toast('Kadro ' + (+b.dataset.k + 1) + ' kaydedildi'); }
+    else if (b.dataset.y) { var s = saved[+b.dataset.y]; sq = s.sq.slice(); ON = s.on; drawSquad(); drawRoster(); $('mo').classList.remove('a'); toast('Kadro ' + (+b.dataset.y + 1) + ' yüklendi'); }
   });
   $('moX').addEventListener('click', function () { $('mo').classList.remove('a'); });
   $('mo').addEventListener('click', function (e) { if (e.target === $('mo')) $('mo').classList.remove('a'); });
   $('basla').addEventListener('click', function () { if (!sq.filter(Boolean).length) { toast('Kadroya en az bir komutan koy'); return; } if (MEYDAN && !sartTamam()) { toast('Kadro şartı: ' + SART[MK][0]); return; } location.href = '../savas-hud/'; });
-  $('kapat').addEventListener('click', function () { location.href = MEYDAN ? '../meydan-okuma/?v=60' : '../ana-ekran/?v=62'; });
+  $('kapat').addEventListener('click', function () { location.href = MEYDAN ? '../meydan-okuma/?v=63' : MOD === 'arena' ? '../arena/?v=63' : MOD === 'kule' ? '../medeniyet-kulesi/?v=63' : '../ana-ekran/?v=63'; });
   drawSquad(); drawEnemy(); drawRoster();
 })();
 </script>

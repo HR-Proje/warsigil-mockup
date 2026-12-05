@@ -54,7 +54,7 @@
 <a id="liste" href="../">← Liste</a>
 <section class="op" id="pen" style="left:75px;top:2px;width:693px;height:384px" aria-label="Ödül penceresi"></section>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
-<script src="../assets/tuval/kabuk.js?v=62"></script>
+<script src="../assets/tuval/kabuk.js?v=63"></script>
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
@@ -117,7 +117,7 @@ function gunluk() {
 }
 /* 30. kutu toplanınca zaten yapılı kopya birleşmesi sunumu oynar */
 function sunum() { WS_PAKET.ac({ ad: 'Günlük Giriş · ' + N * 30 + '. Gün', kartlar: [S], dogrudan: true, kapat: ciz }); }
-function dizine() { location.href = '../komutan-dizini/?v=62&gg=' + kad() + '&ay=' + N + '&gun=' + BUGUN + (bugun ? '&tamam=1' : '') + '&komutan=' + encodeURIComponent(S.n) + '&civ=' + encodeURIComponent(S.v); }
+function dizine() { location.href = '../komutan-dizini/?v=63&gg=' + kad() + '&ay=' + N + '&gun=' + BUGUN + (bugun ? '&tamam=1' : '') + '&komutan=' + encodeURIComponent(S.n) + '&civ=' + encodeURIComponent(S.v); }
 /* Seviye ve Oynayış: içerik aynen, yalnız aile */
 function ikon(t) { return /Paket/.test(t) ? 'Icon_KomutanPaketi' : /Zümrüt/.test(t) ? 'Cur_Zumrut' : /XP|Tecrübe/.test(t) ? 'Item_OrtaKitap' : /çerçeve/.test(t) ? 'UI_Frame_Avatar' : ''; }
 var SEV = ['20 Zümrüt · 10.000 Altın', 'Tecrübe Desteği', 'Gümüş Paket', 'Tecrübe Desteği', 'Tecrübe Desteği', 'Altın Komutan Paketi', 'Gümüş Paket', 'Altın Komutan Paketi', 'Gümüş Paket', 'Altın Komutan Paketi', 'Gümüş Paket', 'Altın Komutan Paketi', 'Gümüş Paket', 'Altın Komutan Paketi', 'Gümüş Paket', 'Unvan + avatar çerçevesi'];

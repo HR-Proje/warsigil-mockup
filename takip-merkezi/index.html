@@ -79,7 +79,7 @@
 <a id="liste" href="../">← Liste</a>
 <div id="kok"></div>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
-<script src="../assets/tuval/kabuk.js?v=62"></script>
+<script src="../assets/tuval/kabuk.js?v=63"></script>
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
@@ -171,7 +171,7 @@ function ciz() {
     WS.surukle(b, 'y'); ['scroll', 'pointermove', 'wheel'].forEach(function (e) { b.addEventListener(e, function () { requestAnimationFrame(yer); }); }); yer();
   }
 }
-function dizine(k) { location.href = '../komutan-dizini/?v=62&takip=' + iz + '&asama=' + asama + (tamam ? '&tamam=1' : '') + '&komutan=' + encodeURIComponent(k.n) + '&civ=' + encodeURIComponent(k.v); }
+function dizine(k) { location.href = '../komutan-dizini/?v=63&takip=' + iz + '&asama=' + asama + (tamam ? '&tamam=1' : '') + '&komutan=' + encodeURIComponent(k.n) + '&civ=' + encodeURIComponent(k.v); }
 /* Medeniyetler'den dönüşte aynı pencere açılır */
 var q = new URLSearchParams(location.search);
 if (/^[by]$/.test(q.get('ac'))) { iz = q.get('ac'); asama = q.get('asama') === '2' ? 2 : 1; }
