@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Savaş sonucu</title>
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -15,37 +16,37 @@
 .bgd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,18,.72),rgba(5,8,18,.5) 40%,rgba(5,8,18,.88))}
 .yen .bgd{background:linear-gradient(180deg,rgba(60,8,16,.82),rgba(24,6,12,.66) 40%,rgba(8,4,10,.92))}
 .sa{position:absolute;left:16px;top:7px;width:222px}
-.sa b{display:block;font-size:13px;font-weight:900;color:#F6D88E;white-space:nowrap}
-.sa span{font-size:11px;font-weight:600;color:#C9D1E6}
+.sa b{display:block;font-size:var(--y-govde);font-weight:900;color:#F6D88E;white-space:nowrap}
+.sa span{font-size:var(--y-kucuk);font-weight:600;color:#C9D1E6}
 .san{position:absolute;left:312px;top:0;width:220px;height:84px;border-radius:0 0 40px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#2B4579,#14213F);box-shadow:inset 0 0 0 1.5px #EAD29A,0 6px 14px rgba(0,0,0,.6);z-index:3}
 .yen .san{background:linear-gradient(180deg,#8E1C2E,#44101A)}
-.san .y{font-size:20px;letter-spacing:6px;color:#FFC857;line-height:1;text-shadow:0 2px 0 #6E4C14}
+.san .y{font-size:var(--y-baslik);letter-spacing:6px;color:#FFC857;line-height:1;text-shadow:0 2px 0 #6E4C14}
 .san .y s{text-decoration:none;color:#4A5370;text-shadow:none}
-.san h1{margin:5px 0 0;font-size:28px;font-weight:900;color:#F6D88E;letter-spacing:.1em;line-height:1;text-shadow:0 2px 0 #000}
+.san h1{margin:5px 0 0;font-size:var(--y-afis);font-weight:900;color:#F6D88E;letter-spacing:.1em;line-height:1;text-shadow:0 2px 0 #000}
 .yen .san h1{color:#FFD7DC}
 .ser{position:absolute;left:0;right:0;top:92px;height:62px;display:flex;align-items:center;justify-content:center;gap:22px;background:linear-gradient(90deg,rgba(20,60,90,0),rgba(20,60,90,.8) 16%,rgba(20,60,90,.8) 84%,rgba(20,60,90,0))}
 .yen .ser{background:linear-gradient(90deg,rgba(120,20,34,0),rgba(120,20,34,.85) 16%,rgba(120,20,34,.85) 84%,rgba(120,20,34,0))}
-.ser .et{font-size:12px;font-weight:900;color:#F6D88E;letter-spacing:.14em}
-.ser .o{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800}
+.ser .et{font-size:var(--y-etiket);font-weight:900;color:#F6D88E;letter-spacing:.14em}
+.ser .o{display:flex;align-items:center;gap:6px;font-size:var(--y-govde);font-weight:800}
 .ser .o img{width:36px;height:32px;object-fit:contain}
-.ser .xp{padding:3px 12px;border-radius:999px;background:rgba(6,10,22,.7);box-shadow:inset 0 0 0 1px #7DB8FF;color:#BFDcff;font-size:12px;font-weight:800}
-.ser .btn{height:26px;padding:0 12px;font-size:11.5px;font-weight:800}
+.ser .xp{padding:3px 12px;border-radius:999px;background:rgba(6,10,22,.7);box-shadow:inset 0 0 0 1px #7DB8FF;color:#BFDcff;font-size:var(--y-etiket);font-weight:800}
+.ser .btn{height:26px;padding:0 12px;font-size:var(--y-etiket);font-weight:800}
 .tk{position:absolute;left:0;right:0;top:160px;height:170px;display:flex;justify-content:center;gap:26px}
 .km{width:112px;display:flex;flex-direction:column;align-items:center}
-.xb2{width:70px;height:12px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;color:#BFDCFF;white-space:nowrap}
+.xb2{width:70px;height:12px;display:flex;align-items:center;justify-content:center;font-size:var(--y-kucuk);font-weight:800;color:#BFDCFF;white-space:nowrap}
 .xbar{width:60px;height:5px;margin:1px 0 3px;border-radius:999px;background:rgba(0,0,0,.65)}
 .xbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(180deg,#9ED0FF,#3C7FD0)}
 .atladi{color:#7CF0B8}
 .km .kk{width:54px;height:81px;cursor:default}
-.km .ad{width:100%;margin-top:3px;font-size:11px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.km .ad{width:100%;margin-top:3px;font-size:var(--y-kucuk);font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cb{position:relative;width:104px;height:11px;margin-top:2px;border-radius:999px;background:rgba(0,0,0,.6);overflow:hidden}
 .cb i{position:absolute;left:0;top:0;bottom:0}
-.cb span{position:absolute;right:5px;top:0;font-size:9px;font-weight:700;line-height:11px;text-shadow:0 1px 0 #000}
-.kisa{position:absolute;bottom:3px;width:52px;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;padding:0;color:#F4ECD8;font-size:9.5px;font-weight:700;cursor:pointer}
+.cb span{position:absolute;right:5px;top:0;font-size:var(--y-kucuk);font-weight:700;line-height:11px;text-shadow:0 1px 0 #000}
+.kisa{position:absolute;bottom:3px;width:52px;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;padding:0;color:#F4ECD8;font-size:var(--y-kucuk);font-weight:700;cursor:pointer}
 .kisa i{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#2A3B68,#141D36);box-shadow:inset 0 0 0 1px #EAD29A}
 .kisa img{width:24px;height:24px;object-fit:contain}
-.dg{position:absolute;bottom:10px;height:40px;font-size:13px;font-weight:800}
-.demo{position:absolute;left:186px;bottom:16px;height:24px;padding:0 10px;font-size:10.5px;font-weight:700;opacity:.75}
+.dg{position:absolute;bottom:10px;height:40px;font-size:var(--y-govde);font-weight:800}
+.demo{position:absolute;left:186px;bottom:16px;height:24px;padding:0 10px;font-size:var(--y-kucuk);font-weight:700;opacity:.75}
 </style>
 </head>
 <body>
@@ -55,7 +56,7 @@
       <div class="bg"></div><div class="bgd"></div>
       <div class="sa"><b class="cz" id="ad"></b><span id="sure"></span></div>
       <div class="san"><div class="y" id="y"></div><h1 class="cz" id="son"></h1></div>
-      <button class="btn b-ghost" id="asama" style="position:absolute;left:668px;top:9px;width:118px;height:28px;font-size:12px;font-weight:800;z-index:3"><span>Aşama Seçimi ›</span></button>
+      <button class="btn b-ghost" id="asama" style="position:absolute;left:668px;top:9px;width:118px;height:28px;font-size:var(--y-etiket);font-weight:800;z-index:3"><span>Aşama Seçimi ›</span></button>
       <button class="ws-x" id="kapat" aria-label="Kapat"></button>
       <div class="ser" id="ser"></div>
       <div class="tk" id="tk"></div>
@@ -88,7 +89,7 @@
   $('y').innerHTML = yen ? '<s>★★★</s>' : '★★<s>★</s>';
   $('son').textContent = yen ? 'Yenilgi' : 'Zafer';
   $('ser').innerHTML = yen
-    ? '<span class="et cz">Ödül yok</span><span style="font-size:11.5px;font-weight:700">Güçlen:</span><button class="btn b-ghost" data-git="../kisla/">Kışla</button><button class="btn b-ghost" data-git="../techizat-depo/">Teçhizat</button><button class="btn b-ghost" data-git="../sancak-salonu/">Sancak Salonu</button>'
+    ? '<span class="et cz">Ödül yok</span><span style="font-size:var(--y-etiket);font-weight:700">Güçlen:</span><button class="btn b-ghost" data-git="../kisla/">Kışla</button><button class="btn b-ghost" data-git="../techizat-depo/">Teçhizat</button><button class="btn b-ghost" data-git="../sancak-salonu/">Sancak Salonu</button>'
     : '<span class="et cz">Ödül</span><span class="o"><img src="../assets/ikon/Cur_Altin.png" alt="Altın">5.000</span><span class="o"><img src="../assets/ikon/Item_KucukKitap.png" alt="Küçük Tecrübe Kitabı">×1</span><span class="xp">+40 XP</span>';
   // örnek savaş dökümü: [hasar, alınan, iyileştirme, XP doluluk, seviye atladı mı]
   var DOKUM = [['Leonidas', 3120, 6840, 0, 62, 0], ['WilliamMarshal', 2480, 4210, 960, 38, 1], ['CengizHan', 8960, 1220, 0, 100, 0], ['Surena', 7340, 1860, 0, 71, 0], ['SunBin', 4110, 940, 2380, 54, 0]];

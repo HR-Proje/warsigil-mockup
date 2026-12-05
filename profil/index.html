@@ -7,34 +7,35 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Profil</title>
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
 /* tek varsayılan arka plan (görseli gelene kadar boyama) */
 .bg{position:absolute;inset:0;background:radial-gradient(45% 60% at 22% 38%,rgba(226,176,74,.22),rgba(226,176,74,0) 70%),radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
-.bgyok{position:absolute;left:12px;bottom:0;font-size:9px;line-height:10px;font-weight:700;color:#F6D88E;opacity:.85}
-.soluk{color:#A9B4D0;font-size:11.5px;font-weight:600}
+.bgyok{position:absolute;left:12px;bottom:0;font-size:var(--y-kucuk);line-height:10px;font-weight:700;color:#F6D88E;opacity:.85}
+.soluk{color:#A9B4D0;font-size:var(--y-etiket);font-weight:600}
 .pn{position:absolute;top:52px;height:328px;padding:8px 10px}
 .pn.pnl2{position:absolute}
-.pn h3{margin:0;font-size:12px;font-weight:900;color:#F6D88E;display:flex;justify-content:space-between;align-items:center;height:26px}
-.pn h3 .btn{height:22px;padding:0 10px;font-size:10.5px;font-weight:800;font-family:'Barlow Semi Condensed';letter-spacing:0;text-transform:none}
+.pn h3{margin:0;font-size:var(--y-etiket);font-weight:900;color:#F6D88E;display:flex;justify-content:space-between;align-items:center;height:26px}
+.pn h3 .btn{height:22px;padding:0 10px;font-size:var(--y-kucuk);font-weight:800;font-family:'Barlow Semi Condensed';letter-spacing:0;text-transform:none}
 .tb{position:absolute;left:10px;top:38px;width:164px;height:222px;overflow:hidden}
 .tb img{width:100%;height:100%;object-fit:contain;object-position:bottom}
 .hb{position:absolute;left:186px;right:10px;top:40px;display:flex;flex-direction:column;gap:6px}
-.hb b{font-size:15px}
+.hb b{font-size:var(--y-alt)}
 .av{width:56px;height:56px;border-radius:50%;border:1.5px solid #C9A04E;overflow:hidden;padding:0;background:#0A1022;flex:none}
 .av img{width:100%;height:100%;object-fit:cover}
-.alt{position:absolute;left:10px;right:10px;bottom:8px;height:58px;display:flex;gap:10px;align-items:center;border-top:1px solid rgba(201,160,78,.35);padding-top:6px;font-size:12px;font-weight:700}
-.alt .btn.kb{height:24px;min-width:0;padding:0 10px;font-size:11px}
+.alt{position:absolute;left:10px;right:10px;bottom:8px;height:58px;display:flex;gap:10px;align-items:center;border-top:1px solid rgba(201,160,78,.35);padding-top:6px;font-size:var(--y-etiket);font-weight:700}
+.alt .btn.kb{height:24px;min-width:0;padding:0 10px;font-size:var(--y-kucuk)}
 .rz{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px}
 .rz button{justify-self:center;width:46px;height:46px;margin:0;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
-.rz button.bos{border:1.5px dashed #C9A04E;color:#F6D88E;font:700 20px/40px sans-serif}
+.rz button.bos{border:1.5px dashed #C9A04E;color:#F6D88E;font:700 var(--y-baslik)/40px sans-serif}
 .ni{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
-.ni div{display:flex;flex-direction:column;align-items:center;justify-content:center;height:62px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:11px;font-weight:600;color:#A9B4D0}
-.ni b{font-size:12.5px;color:#F4ECD8}
+.ni div{display:flex;flex-direction:column;align-items:center;justify-content:center;height:62px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:var(--y-kucuk);font-weight:600;color:#A9B4D0}
+.ni b{font-size:var(--y-govde);color:#F4ECD8}
 .fv{display:flex;gap:8px;justify-content:center;min-height:78px}
-.fv .bos{width:52px;height:78px;padding:0;border:1.5px dashed #C9A04E;border-radius:6px;background:none;color:#F6D88E;font:700 20px sans-serif}
+.fv .bos{width:52px;height:78px;padding:0;border:1.5px dashed #C9A04E;border-radius:6px;background:none;color:#F6D88E;font:700 var(--y-baslik) sans-serif}
 </style>
 </head>
 <body>
@@ -91,7 +92,7 @@ oyun.addEventListener('click', function (e) {
   else if (d.ac === 'av') tekSec('Avatar');
   else if (d.ac === 'fav') komutanSec('Favori Komutanlar', favori, function (s) { favori = s; ciz(); });
   else if (d.ac === 'rozet') rozetSec();
-  else if (d.ac === 'ad') WS.pencere('Oyuncu Kimliği', '<input id="adi" value="' + ad + '" maxlength="16" style="width:240px;height:38px;border:1px solid #C9A04E;border-radius:999px;background:#0A1022;color:#F4ECD8;text-align:center;font-size:15px;user-select:text;-webkit-user-select:text"><br><button class="btn b-gold ana" data-tamam="1">Onayla</button>');
+  else if (d.ac === 'ad') WS.pencere('Oyuncu Kimliği', '<input id="adi" value="' + ad + '" maxlength="16" style="width:240px;height:38px;border:1px solid #C9A04E;border-radius:999px;background:#0A1022;color:#F4ECD8;text-align:center;font-size:var(--y-alt);user-select:text;-webkit-user-select:text"><br><button class="btn b-gold ana" data-tamam="1">Onayla</button>');
   else if (d.tamam) { var a = $('adi'); if (a && a.value.trim()) ad = a.value.trim().replace(/[<>&"]/g, ''); WS.kapa(); ciz(); }
 });
 ciz();
