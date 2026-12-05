@@ -11,6 +11,8 @@
 }
 /* İş 63'te `scale` ile küçültülen kutuların yazısı küçülmez: ekranda yine basamak boyunda görünür. */
 [data-wso]{--y-afis:calc(24px / var(--wso));--y-baslik:calc(18px / var(--wso));--y-alt:calc(15px / var(--wso));--y-govde:calc(13px / var(--wso));--y-etiket:calc(12px / var(--wso));--y-kucuk:calc(11px / var(--wso));--y-dugme-ana:calc(15px / var(--wso));--y-dugme:calc(13px / var(--wso))}
+/* Madalyon ve kenar düğmesi (İş 68): yazı bildirilen basamakta kalır (ara boy oluşmaz), kutunun küçültmesini yazı kendisi geri alır. */
+.med[data-wso] :is(.ml,.chip,.cnt),.side[data-wso] :is(.sidel,.sidet,.cnt){--y-kucuk:11px;scale:calc(1/var(--wso))}
 /* Düğme yazısı: aynı türdeki bütün düğmelerde aynı boy. Ana satırı kabuk.js işaretler (data-wsy). */
 [data-wsy="d"]{font-size:var(--y-dugme)!important}
 [data-wsy="a"]{font-size:var(--y-dugme-ana)!important}

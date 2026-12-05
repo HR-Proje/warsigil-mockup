@@ -94,7 +94,7 @@ window.WS_ORNEK = {
       nc: [['Görev Modu ganimeti', GOREV, 1]],
       nk: [['Görev Modu: süre, ganimet şansı, sabit ödül', GOREV]] },
     { c: 'materyal', n: 'Altın Tier F-Materyali', img: I + 'Item_FMateryal_Altin.png', adet: sayi(W.fmat.altin), ac: 'Altın komutanların F seviyesini ilerletir.',
-      nc: [['Görev Modu · 24 saatlik sefer', GOREV, 1], ['Meydan Okuma kuleleri', MEYDAN], ['Sezon Bileti', BILET], ['Geliştirme Rafı ve sandıklar', SEZOND], ['Etkinlik Giriş Ödülü', ETKINLIK], ['Davet Programı', DAVET]],
+      nc: [['Görev Modu · 24 saatlik sefer', GOREV, 1], ['Meydan Okuma kuleleri', MEYDAN], ['Sezon Bileti', BILET], ['Geliştirme Rafı ve sandıklar', SEZOND], ['Etkinlik Giriş Ödülü', ETKINLIK], ['Davet Programı', DAVET], ['Günlük Giriş · Zhuge Liang F10 sonrası: gün 330+ ve 271+ tekrarında 1', GIRIS]],
       nk: [['Kışla: Altın komutanda F yükseltme', KISLA]] },
     { c: 'materyal', n: 'İmparator Tier F-Materyali', img: I + 'Item_FMateryal_Imparator.png', adet: sayi(W.fmat.imparator), ac: 'İmparator komutanların F seviyesini ilerletir.',
       nc: [['Sezon Bileti · Premium yol', BILET], ['Geliştirme Rafı ve Sezon Hazinesi', SEZOND], ['Meydan Okuma · Kadim Kule 5 (İmparator haftası)', MEYDAN]],
