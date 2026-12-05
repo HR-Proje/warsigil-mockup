@@ -7,27 +7,28 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Medeniyet Kulesi</title>
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
 .bg{position:absolute;inset:0;background:radial-gradient(60% 120% at 48% 40%,#33497C 0%,#18233F 46%,#070B17 100%)}
-.bgyok{position:absolute;left:8px;bottom:0;height:8px;font-size:8px;line-height:8px;font-weight:700;color:#F6D88E;opacity:.8;z-index:1}
+.bgyok{position:absolute;left:8px;bottom:0;height:8px;font-size:var(--y-kucuk);line-height:8px;font-weight:700;color:#F6D88E;opacity:.8;z-index:1}
 .sol{position:absolute;left:8px;top:52px;width:154px;height:330px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px;text-align:center}
 .sol .kart{width:122px;height:183px;border-radius:9px;box-shadow:0 0 0 1.5px #EAD29A,0 6px 14px rgba(0,0,0,.6)}
-.sol .med{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#F6D88E}
+.sol .med{display:flex;align-items:center;gap:6px;font-size:var(--y-govde);font-weight:800;color:#F6D88E}
 .sol .med img{width:28px;height:28px}
-.sol small{font-size:10.5px;font-weight:600;color:#A9B4D0;line-height:1.3}
-.sol .btn{width:134px;height:30px;font-size:12px;font-weight:800;flex:none}
+.sol small{font-size:var(--y-kucuk);font-weight:600;color:#A9B4D0;line-height:1.3}
+.sol .btn{width:134px;height:30px;font-size:var(--y-etiket);font-weight:800;flex:none}
 .sol .b1{margin-top:auto}
 .kule{position:absolute;left:170px;width:360px;top:44px;bottom:0;cursor:grab}
 .ic{position:relative;width:360px}
 .gvd{position:absolute;left:82px;width:196px;top:0;bottom:0;background:repeating-linear-gradient(0deg,rgba(201,160,78,.16) 0 2px,transparent 2px 62px),linear-gradient(90deg,rgba(6,10,22,.7),rgba(36,50,88,.75) 50%,rgba(6,10,22,.7));border-left:2px solid rgba(201,160,78,.5);border-right:2px solid rgba(201,160,78,.5)}
 .kat{position:absolute;left:96px;width:168px;height:50px;display:flex;align-items:center;gap:8px;padding:0 10px 0 7px;border-radius:999px;border:1px solid #6B7CA3;background:linear-gradient(180deg,#26355F,#121B33);color:#A9B4D0;cursor:pointer;text-align:left}
-.kat .d{width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#0B1224;box-shadow:inset 0 0 0 1px #6B7CA3;font-size:15px;font-weight:800;overflow:hidden}
+.kat .d{width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#0B1224;box-shadow:inset 0 0 0 1px #6B7CA3;font-size:var(--y-alt);font-weight:800;overflow:hidden}
 .kat .d img{width:100%;height:100%;object-fit:cover}
-.kat b{display:block;font-size:12.5px;color:#F4ECD8}
-.kat small{font-size:10.5px;font-weight:600}
+.kat b{display:block;font-size:var(--y-govde);color:#F4ECD8}
+.kat small{font-size:var(--y-kucuk);font-weight:600}
 .kat.ok{border-color:#2FA777}.kat.ok .d{color:#6EF0B4;box-shadow:inset 0 0 0 1px #2FA777}
 .kat.kl{opacity:.6}
 .kat.sm{border-color:#FFD37A;box-shadow:0 0 0 2px rgba(255,211,122,.7),0 0 14px rgba(255,200,90,.55)}
@@ -37,21 +38,21 @@
 .snd{border-radius:50%;background:radial-gradient(circle,rgba(246,216,142,.28),rgba(6,10,22,.75) 70%);box-shadow:inset 0 0 0 1px rgba(201,160,78,.55)}
 .snd img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(.45) brightness(.9);opacity:.75}
 .snd.al img{filter:none;opacity:1}
-.tik{position:absolute;right:-3px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#1DB377;box-shadow:0 0 0 1.5px #F4ECD8;color:#fff;font:800 12px/18px sans-serif;text-align:center;font-style:normal}
+.tik{position:absolute;right:-3px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#1DB377;box-shadow:0 0 0 1.5px #F4ECD8;color:#fff;font:800 var(--y-etiket)/18px sans-serif;text-align:center;font-style:normal}
 .sk .od>div{position:relative;width:84px}
 .sk .od img{width:44px;height:40px}
 .sk .od .km{width:32px;height:48px;object-fit:cover;border-radius:5px;box-shadow:0 0 0 1px #E2B04A;margin:-4px auto 0}
 .sk.bek .od{opacity:.55;filter:grayscale(.6)}
 .dt{position:absolute;left:538px;right:8px;top:52px;height:330px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;text-align:center}
-.dt h3{margin:0;font-size:15px;color:#F6D88E}
+.dt h3{margin:0;font-size:var(--y-alt);color:#F6D88E}
 .dt .por{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #E2B04A,0 6px 14px rgba(0,0,0,.6)}
-.dt .rk{font-size:12px;font-weight:700}
-.dt .rk small{display:block;font-size:10.5px;font-weight:600;color:#A9B4D0}
+.dt .rk{font-size:var(--y-etiket);font-weight:700}
+.dt .rk small{display:block;font-size:var(--y-kucuk);font-weight:600;color:#A9B4D0}
 .dt .od>div{width:65px;padding:5px 2px 4px}
 .dt .od{gap:6px;flex-wrap:nowrap}
 .dt .od img{height:28px;width:32px}
-.dt .kos{width:100%;padding:5px 8px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:11px;font-weight:600;color:#C9D1E6}
-.dt .btn{width:200px;height:38px;font-size:13.5px;font-weight:800;margin-top:auto;flex:none}
+.dt .kos{width:100%;padding:5px 8px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45);font-size:var(--y-kucuk);font-weight:600;color:#C9D1E6}
+.dt .btn{width:200px;height:38px;font-size:var(--y-govde);font-weight:800;margin-top:auto;flex:none}
 </style>
 </head>
 <body>
