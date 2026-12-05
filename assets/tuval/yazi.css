@@ -1,0 +1,18 @@
+/* Ortak yazı ölçeği (İş 64), 844×390. Altı basamak; en küçük 11 px. Sayfalarda sabit font-size yazılmaz, bu değişkenler kullanılır. */
+:root{
+  --y-afis:24px;    /* ekran afişi, büyük sayı */
+  --y-baslik:18px;  /* sayfa ve ekran başlığı */
+  --y-alt:15px;     /* alt başlık, pencere başlığı */
+  --y-govde:13px;   /* gövde metni, liste satırı */
+  --y-etiket:12px;  /* etiket, istatistik adı */
+  --y-kucuk:11px;   /* küçük etiket, rozet, sayaç */
+  --y-dugme-ana:15px; /* 44 px ve üstü metinli düğme */
+  --y-dugme:13px;     /* diğer metinli düğme, sekme, para hapı */
+}
+/* İş 63'te `scale` ile küçültülen kutuların yazısı küçülmez: ekranda yine basamak boyunda görünür. */
+[data-wso]{--y-afis:calc(24px / var(--wso));--y-baslik:calc(18px / var(--wso));--y-alt:calc(15px / var(--wso));--y-govde:calc(13px / var(--wso));--y-etiket:calc(12px / var(--wso));--y-kucuk:calc(11px / var(--wso));--y-dugme-ana:calc(15px / var(--wso));--y-dugme:calc(13px / var(--wso))}
+/* Düğme yazısı: aynı türdeki bütün düğmelerde aynı boy. Ana satırı kabuk.js işaretler (data-wsy). */
+[data-wsy="d"]{font-size:var(--y-dugme)!important}
+[data-wsy="a"]{font-size:var(--y-dugme-ana)!important}
+/* boyu yazılmamış metin tarayıcının 16 px varsayılanına düşmez */
+body{font-size:var(--y-govde)}
