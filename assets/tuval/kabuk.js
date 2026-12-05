@@ -59,6 +59,79 @@
   window.addEventListener('load', sira); sira();
 })();
 
+/* Dokunma alanı 44×44 (İş 64): görsel ölçü değişmez. Küçük bir düğmenin çevresindeki boşluğa dokunmak o düğmeye gider;
+   alanlar üst üste binerse en yakın merkez kazanır; doğrudan başka düğmenin üstüne dokunuş o düğmenindir.
+   ::before yerine tek çözücü: birçok düğmede ::before dolu ve overflow gizli kapsayıcılar onu kırpar.
+   Denetim: window.WS_DOKUN (denetim-araci/dokunma.mjs aynı çözücüyü ölçer). */
+(function () {
+  var SEC = 'button,a[href],input,select,textarea,label,summary,[role="button"],[onclick]';
+  var HARIC = '#liste,#alan,#sahne,#oyun,body,html';
+  function el44() { return 44 * (window.WS_OLCEK || 1); }
+  function tiklanir(e) {
+    if (e.matches(HARIC)) return false;
+    if (e.matches(SEC)) return true;
+    var c = getComputedStyle(e).cursor;
+    return c === 'pointer' && !!e.parentElement && getComputedStyle(e.parentElement).cursor !== 'pointer';
+  }
+  function ata(e) { for (; e && e.nodeType === 1; e = e.parentElement) if (tiklanir(e)) return e; return null; }
+  function gorunur(e, r) {
+    var s = getComputedStyle(e);
+    if (s.visibility === 'hidden' || s.pointerEvents === 'none') return false;
+    var o = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return !!o && (o === e || e.contains(o));
+  }
+  function sahne() { var e = document.getElementById('sahne'); return e ? e.getBoundingClientRect() : { left: 0, top: 0, right: innerWidth, bottom: innerHeight }; }
+  /* 44'ten küçük görünür öğeler ve genişletilmiş kutuları (sahne kenarında içeri kaydırılır). */
+  function kucukler() {
+    var m = el44(), S = sahne(), l = [];
+    [].forEach.call(document.body.getElementsByTagName('*'), function (e) {
+      var r = e.getBoundingClientRect();
+      if (!r.width || !r.height || (r.width >= m - .5 && r.height >= m - .5)) return;
+      if (!tiklanir(e) || (e.parentElement && e.parentElement.closest('button,a[href],label,summary')) || !gorunur(e, r)) return;
+      var w = Math.max(r.width, m), h = Math.max(r.height, m), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var x = Math.max(S.left, Math.min(cx - w / 2, S.right - w)), y = Math.max(S.top, Math.min(cy - h / 2, S.bottom - h));
+      l.push({ e: e, r: r, cx: cx, cy: cy, x: x, y: y, w: w, h: h });
+    });
+    return l;
+  }
+  /* (x,y) noktasındaki dokunuşun gideceği öğe. */
+  function coz(x, y, liste) {
+    var ust = document.elementFromPoint(x, y); if (!ust) return null;
+    var vurulan = ata(ust), hr = vurulan && vurulan.getBoundingClientRect(), S = sahne();
+    var perde = hr && hr.width * hr.height > .5 * (S.right - S.left) * (S.bottom - S.top);
+    var m = el44();
+    if (vurulan && !perde && (hr.width < m - .5 || hr.height < m - .5)) return vurulan;
+    var en = null, ed = 1e9;
+    (liste || kucukler()).forEach(function (k) {
+      if (x < k.x || x > k.x + k.w || y < k.y || y > k.y + k.h) return;
+      var d = Math.hypot(x - k.cx, y - k.cy);
+      if (vurulan && !perde && !vurulan.contains(k.e) && !(k.r.left >= hr.left - 1 && k.r.right <= hr.right + 1 && k.r.top >= hr.top - 1 && k.r.bottom <= hr.bottom + 1)) {
+        /* büyük komşunun kenarı: merkez küçük düğmeye daha yakınsa ve komşu o yönde yine 44 kalıyorsa küçük düğmeye gider. */
+        var ox = Math.min(k.x + k.w, hr.right) - Math.max(k.x, hr.left), oy = Math.min(k.y + k.h, hr.bottom) - Math.max(k.y, hr.top);
+        if (!(hr.width - ox >= m - .5 || hr.height - oy >= m - .5) || d >= Math.hypot(x - hr.left - hr.width / 2, y - hr.top - hr.height / 2)) return;
+      }
+      if (d < ed) { ed = d; en = k.e; }
+    });
+    return en || vurulan;
+  }
+  var yonlendiriyor = false;
+  window.addEventListener('click', function (e) {
+    if (yonlendiriyor || !e.isTrusted || (!e.clientX && !e.clientY)) return;
+    var asil = ata(e.target), hedef = coz(e.clientX, e.clientY);
+    if (!hedef || hedef === asil) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    var o = { bubbles: true, cancelable: true, composed: true, clientX: e.clientX, clientY: e.clientY, button: 0, pointerId: 1, isPrimary: true, pointerType: 'touch', view: window };
+    yonlendiriyor = true;
+    try {
+      hedef.dispatchEvent(new PointerEvent('pointerdown', o)); hedef.dispatchEvent(new PointerEvent('pointerup', o));
+      if (hedef.isConnected) { if (hedef.matches('input,select,textarea')) hedef.focus(); hedef.click(); }
+    } finally { yonlendiriyor = false; }
+  }, true);
+  /* iOS: düğme olmayan yere dokunuşta da click olayı gelsin. */
+  window.addEventListener('load', function () { var s = document.getElementById('sahne') || document.body; if (!s.onclick) s.onclick = function () {}; });
+  window.WS_DOKUN = { kucukler: kucukler, coz: coz, tiklanir: tiklanir };
+})();
+
 /* Sahneyi (844x390) ekrana oranı koruyarak sığdırır; eski ekranlardaki sigdir ile aynıdır. */
 (function () {
   var alan = document.getElementById('alan'), sahne = document.getElementById('sahne');
