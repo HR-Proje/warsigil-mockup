@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Çağrı Otağı</title>
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -17,23 +18,23 @@
 .pk.sec{border:2px solid #7DB8FF;box-shadow:0 0 8px rgba(125,184,255,.6)}
 .pk .res{position:relative;width:58px;height:58px;flex:none}
 .pk .res img{width:58px;height:58px;object-fit:contain}
-.pk .res .eksik{width:58px;height:58px;font-size:8.5px}
-.pk .res em{position:absolute;right:-3px;bottom:-3px;min-width:20px;height:18px;padding:0 5px;border-radius:999px;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E;font-style:normal;font-size:11px;font-weight:800;line-height:18px;text-align:center;color:#F6D88E}
-.pk b{display:block;font-size:12.5px;line-height:1.15}
-.pk .t{display:flex;flex-wrap:wrap;gap:0 6px;margin-top:3px;font-size:10px;font-weight:700}
+.pk .res .eksik{width:58px;height:58px;font-size:var(--y-kucuk)}
+.pk .res em{position:absolute;right:-3px;bottom:-3px;min-width:20px;height:18px;padding:0 5px;border-radius:999px;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E;font-style:normal;font-size:var(--y-kucuk);font-weight:800;line-height:18px;text-align:center;color:#F6D88E}
+.pk b{display:block;font-size:var(--y-govde);line-height:1.15}
+.pk .t{display:flex;flex-wrap:wrap;gap:0 6px;margin-top:3px;font-size:var(--y-kucuk);font-weight:700}
 .sc{position:absolute;left:244px;top:54px;display:flex;z-index:2}
-.sc .btn{width:58px;height:34px;font-size:12px;font-weight:800;border-radius:999px 0 0 999px!important}
+.sc .btn{width:58px;height:34px;font-size:var(--y-etiket);font-weight:800;border-radius:999px 0 0 999px!important}
 .sc .btn+.btn{border-radius:0 999px 999px 0!important}
 .hale{position:absolute;left:360px;top:66px;width:224px;height:224px;border-radius:50%;background:radial-gradient(circle,rgba(190,150,255,.55) 0%,rgba(120,80,220,.18) 46%,rgba(120,80,220,0) 70%);animation:nbz 2.4s ease-in-out infinite}
 @keyframes nbz{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.07);opacity:1}}
 .buyuk{position:absolute;left:372px;top:78px;width:200px;height:200px;display:block;filter:drop-shadow(0 12px 16px rgba(0,0,0,.7))}
-.sayac{position:absolute;left:244px;top:96px;width:116px;font-size:11px;font-weight:700;color:#C9D1E6;line-height:1.3}
-.sayac b{display:block;font-size:14px;color:#F6D88E}
+.sayac{position:absolute;left:244px;top:96px;width:116px;font-size:var(--y-kucuk);font-weight:700;color:#C9D1E6;line-height:1.3}
+.sayac b{display:block;font-size:var(--y-govde);color:#F6D88E}
 .pad{position:absolute;left:240px;width:464px;top:288px;text-align:center}
-.pad b{font-size:16px;font-weight:900;color:#F6D88E}
-.pad small{display:block;margin-top:2px;font-size:11px;font-weight:600;color:#C9D1E6}
-.ac{position:absolute;left:372px;bottom:8px;width:200px;height:40px;font-size:13.5px;font-weight:900}
-.sek{position:absolute;left:712px;top:54px;width:124px;height:42px;font-size:13px;font-weight:800}
+.pad b{font-size:var(--y-alt);font-weight:900;color:#F6D88E}
+.pad small{display:block;margin-top:2px;font-size:var(--y-kucuk);font-weight:600;color:#C9D1E6}
+.ac{position:absolute;left:372px;bottom:8px;width:200px;height:40px;font-size:var(--y-govde);font-weight:900}
+.sek{position:absolute;left:712px;top:54px;width:124px;height:42px;font-size:var(--y-govde);font-weight:800}
 </style>
 </head>
 <body>
@@ -46,7 +47,7 @@
       <div class="hap" style="left:586px"><img src="../assets/ikon/Cur_Altin.png" alt="Altın"><span id="ha"></span></div>
       <div class="hap" style="left:688px"><img src="../assets/ikon/Cur_Zumrut.png" alt="Zümrüt"><span id="hz"></span></div>
       <button class="ws-x" id="kapat" aria-label="Kapat"></button>
-      <div class="eksik" style="position:absolute;left:712px;top:340px;width:124px;height:42px;font-size:9.5px"><span>Otağ içi arka planı:<br>görsel gerekli</span></div>
+      <div class="eksik" style="position:absolute;left:712px;top:340px;width:124px;height:42px;font-size:var(--y-kucuk)"><span>Otağ içi arka planı:<br>görsel gerekli</span></div>
       <div class="sol" id="sol"><div id="sin"></div></div>
       <div class="hale"></div>
       <img class="buyuk" id="buyuk" alt="">
@@ -124,7 +125,7 @@
   $('sin').addEventListener('click', function (e) { if (st.moved) return; var b = e.target.closest('.pk'); if (!b) return; sec = +b.dataset.i; ciz(); });
   $('sc').addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; var p = P[sec], n = +b.dataset.a, k = WS_OTAG.stok(p.k); if (n === 10 && (p.f10 === 0 || (p.f == null && k < 10) || (k > 0 && k < 10))) { WS.toast(p.f10 === 0 ? 'Bu paket haftada 1' : '10’lu için paket yetmiyor'); return; } adet = n; ciz(); });
   $('ac').addEventListener('click', ac);
-  $('bilgi').addEventListener('click', function () { WS.pencere(P[sec].ad, '<div class="not" style="font-size:12.5px;color:#F4ECD8">' + P[sec].o + '</div>'); });
+  $('bilgi').addEventListener('click', function () { WS.pencere(P[sec].ad, '<div class="not" style="font-size:var(--y-govde);color:#F4ECD8">' + P[sec].o + '</div>'); });
   $('kapat').addEventListener('click', function () { location.href = '../ana-ekran/?v=64'; });
   paraYaz(); ciz();
 })();

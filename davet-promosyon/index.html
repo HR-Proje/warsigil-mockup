@@ -7,40 +7,41 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Davet Programı</title>
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
 .bg{position:absolute;inset:0;background:radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
 .ray{position:absolute;left:8px;top:52px;width:104px;height:330px}
-.ray .btn{width:100%;height:44px;font-size:12px;font-weight:800;line-height:1.15;text-align:center;padding:0 8px}
+.ray .btn{width:100%;height:44px;font-size:var(--y-etiket);font-weight:800;line-height:1.15;text-align:center;padding:0 8px}
 .pn{position:absolute;left:118px;right:8px;top:50px;height:334px;padding:5px 8px}
 .pn.pnl2{position:absolute}
-.pu{display:flex;align-items:flex-start;gap:10px;height:46px;font-size:12px;font-weight:800;white-space:nowrap}
+.pu{display:flex;align-items:flex-start;gap:10px;height:46px;font-size:var(--y-etiket);font-weight:800;white-space:nowrap}
 .pu>div:first-child{line-height:15px;width:150px}
-.soluk{color:#A9B4D0;font-size:10px;font-weight:600}
+.soluk{color:#A9B4D0;font-size:var(--y-kucuk);font-weight:600}
 .cb{position:relative;flex:1;height:46px;margin-right:14px}
 .cb>s{position:absolute;left:0;right:0;top:9px;height:8px;border-radius:4px;background:#0A1022;box-shadow:inset 0 0 0 1px #8A6420;overflow:hidden;text-decoration:none}
 .cb>s u{display:block;height:100%;background:linear-gradient(180deg,#43DDA0,#14925F)}
-.es{position:absolute;top:0;width:44px;margin-left:-22px;display:flex;flex-direction:column;align-items:center;border:0;padding:0;background:none;color:inherit;cursor:pointer;font:700 10px/12px "Barlow Semi Condensed",system-ui,sans-serif}
+.es{position:absolute;top:0;width:44px;margin-left:-22px;display:flex;flex-direction:column;align-items:center;border:0;padding:0;background:none;color:inherit;cursor:pointer;font:700 var(--y-kucuk)/12px "Barlow Semi Condensed",system-ui,sans-serif}
 .es i{width:28px;height:28px;border-radius:50%;background:#0A1022;box-shadow:inset 0 0 0 1px #8A6420;display:flex;align-items:center;justify-content:center;font-style:normal}
 .es img{width:21px;height:21px;object-fit:contain}
-.es .unv{font-size:13px;color:#F6D88E}
+.es .unv{font-size:var(--y-govde);color:#F6D88E}
 .tbl{display:grid;grid-template-columns:132px 40px 46px repeat(5,1fr) 84px;gap:3px 4px}
-.h{height:17px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#F6D88E;border-bottom:1px solid #6B4E1C}
-.c{height:41px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:7px;background:rgba(6,10,22,.55);box-shadow:inset 0 0 0 1px rgba(201,160,78,.35);font-size:12px;font-weight:800}
+.h{height:17px;display:flex;align-items:center;justify-content:center;font-size:var(--y-kucuk);font-weight:800;color:#F6D88E;border-bottom:1px solid #6B4E1C}
+.c{height:41px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:7px;background:rgba(6,10,22,.55);box-shadow:inset 0 0 0 1px rgba(201,160,78,.35);font-size:var(--y-etiket);font-weight:800}
 button.c{flex-direction:row;gap:4px;border:0;padding:0;color:inherit;cursor:pointer;font-family:inherit}
 button.c img{width:26px;height:26px;object-fit:contain}
-button.c span{display:flex;flex-direction:column;align-items:flex-start;font-size:11px;line-height:12px}
-button.c small{font-size:9px;color:#A9B4D0}
+button.c span{display:flex;flex-direction:column;align-items:flex-start;font-size:var(--y-kucuk);line-height:12px}
+button.c small{font-size:var(--y-kucuk);color:#A9B4D0}
 button.c.al{box-shadow:inset 0 0 0 2px #43DDA0}
-.ar{flex-direction:row;justify-content:flex-start;gap:6px;padding:0 6px;font-size:11.5px;white-space:nowrap}
+.ar{flex-direction:row;justify-content:flex-start;gap:6px;padding:0 6px;font-size:var(--y-etiket);white-space:nowrap}
 .ar img{width:28px;height:28px;border-radius:50%}
-.gv{width:20px;height:20px;border-radius:50%;background:linear-gradient(180deg,#43DDA0,#14925F);color:#06231A;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
-.bos .btn{width:170px;height:30px;font-size:11.5px;font-weight:800;border-radius:999px}
+.gv{width:20px;height:20px;border-radius:50%;background:linear-gradient(180deg,#43DDA0,#14925F);color:#06231A;display:flex;align-items:center;justify-content:center;font-size:var(--y-govde);font-weight:900}
+.bos .btn{width:170px;height:30px;font-size:var(--y-etiket);font-weight:800;border-radius:999px}
 button.c.bn{grid-column:9;flex-direction:column;gap:3px;height:auto;grid-row:span 3}
-.bn b{font-size:11px;color:#F6D88E}
-.kl{height:25px;flex-direction:row;gap:8px;font-size:11px;color:#A9B4D0;font-weight:600}
+.bn b{font-size:var(--y-kucuk);color:#F6D88E}
+.kl{height:25px;flex-direction:row;gap:8px;font-size:var(--y-kucuk);color:#A9B4D0;font-weight:600}
 .kl b{color:#F6D88E;font-weight:800}
 button.c.kb2{height:25px;grid-column:9}
 button.c.kb2 img{width:19px;height:19px}
