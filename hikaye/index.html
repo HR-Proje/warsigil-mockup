@@ -57,7 +57,7 @@
 .yc.got:after{content:"";position:absolute;left:23px;top:22px;width:11px;height:6px;border-left:3px solid #43DDA0;border-bottom:3px solid #43DDA0;transform:rotate(-45deg);filter:drop-shadow(0 1px 1px #000)}
 .yc.big.got:after{top:20px}
 @keyframes parla{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
-.bb{position:absolute;left:330px;top:7px;width:158px;height:30px;gap:6px;font-size:var(--y-govde);font-weight:800;z-index:3}
+.bb{position:absolute;left:330px;top:1px;width:124px;height:30px;gap:6px;font-size:var(--y-govde);font-weight:800;z-index:3}
 .bb img{width:20px;height:20px;object-fit:contain}
 .bb i{position:absolute;right:2px;top:-2px;width:11px;height:11px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
 .mo{position:absolute;inset:0;background:rgba(3,7,16,.78);display:none;align-items:center;justify-content:center;z-index:8}
@@ -137,7 +137,7 @@
       <a id="liste" href="../" style="z-index:5">← Liste</a>
       <div class="pill" style="left:560px;top:10px;width:124px;z-index:3"><div class="pf"></div><button class="btn pbtn" aria-label="Altın al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:0px 0px"></span></div><div class="pv" style="margin-left:5px">4,95M</div></div>
       <div class="pill" style="left:692px;top:10px;width:100px;z-index:3"><div class="pf"></div><button class="btn pbtn" aria-label="Zümrüt al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:-17px 0px"></span></div><div class="pv" style="margin-left:5px" id="zp">1.260</div></div>
-      <button class="btn b-ghost bb" id="bb" aria-label="Boşta Birikim"><img src="../assets/ikon/Icon_Sandik.png" alt=""><span>Boşta Birikim</span><i id="bbd"></i></button>
+      <button class="btn b-ghost bb" id="bb" aria-label="Birikim"><img src="../assets/ikon/Icon_Sandik.png" alt=""><span>Birikim</span><i id="bbd"></i></button>
       <button class="ws-x" id="kapat" aria-label="Kapat"></button>
 
       <!-- Bölüm haritası -->
@@ -174,7 +174,7 @@
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
 <script src="../assets/tuval/kabuk.js?v=64"></script>
-<script src="../assets/tuval/ornek-veri.js"></script>
+<script src="../assets/tuval/ornek-veri.js?v=65"></script>
 <script src="../assets/tuval/hikaye-veri.js"></script>
 <script>
 (function () {
@@ -250,17 +250,17 @@
   }
   $('yin').addEventListener('click', function (e) { if (ykS.moved) return; var b = e.target.closest('.yc'); if (b) sandikAc(+b.dataset.n); });
 
-  // ---- boşta birikim (GDD 12 Bölüm 5): elle toplanır, 10 saatte dolar ----
+  // ---- birikim (GDD 12 Bölüm 5): elle toplanır, 10 saatte dolar ----
   function saatYaz(s) { var h = Math.floor(s), m = Math.floor((s - h) * 60); return h + ' sa ' + m + ' dk'; }
-  function nokta() { $('bbd').style.display = WS_ORNEK.bostaVar() ? '' : 'none'; }
+  function nokta() { $('bbd').style.display = WS_ORNEK.birikimVar() ? '' : 'none'; }
   function birikimAc() {
-    var b = WS_ORNEK.bosta, r = WS_ORNEK.birikim(), bos = !(r.altin || r.zumrut || r.madalya);
+    var b = WS_ORNEK.birikimVeri, r = WS_ORNEK.birikim(), bos = !(r.altin || r.zumrut || r.madalya);
     var h = '<div class="od">' + kutu('Cur_Altin', 'Altın', r.altin.toLocaleString('tr-TR')) + kutu('Cur_Zumrut', 'Zümrüt', r.zumrut) + kutu('Cur_Madalya', 'Madalya', r.madalya) + '</div>';
     h += '<div class="sure"><span>Dolum süresi</span><b>' + saatYaz(r.saat) + ' / ' + b.ust + ' sa' + (r.saat >= b.ust ? ' · dolu' : '') + '</b></div>';
     h += '<div class="mb" style="margin:5px 4px 0"><i style="width:' + Math.min(100, r.saat / b.ust * 100) + '%"></i></div>';
     h += '<div class="not">Tamamlanan sahne ' + b.sahne + ' · saatte ' + b.sahne * b.altinSaat + ' Altın, ' + b.sahne * b.zumrutSaat + ' Zümrüt · günde en çok ' + b.madalyaGun + ' Madalya<br>10 saatte dolar ve durur. Otomatik tahsil edilmez.</div>';
     h += '<button class="btn ' + (bos ? 'b-off' : 'b-gold') + ' ana" id="topla"' + (bos ? ' disabled' : '') + '>Topla</button>';
-    pencere('Boşta Birikim', h);
+    pencere('Birikim', h);
   }
   $('bb').addEventListener('click', birikimAc);
   $('moB').addEventListener('click', function (e) {

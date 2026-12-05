@@ -60,7 +60,7 @@
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
 <script src="../assets/tuval/kabuk.js?v=64"></script>
-<script src="../assets/tuval/ornek-veri.js"></script>
+<script src="../assets/tuval/ornek-veri.js?v=65"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script>
 (function () {
@@ -68,9 +68,9 @@
   var sv = WS.sv, SV = '?sv=' + sv;
   function ligKalan() { var n = new Date(), g = (8 - n.getUTCDay()) % 7 || 7, b = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + g), s = Math.floor((b - n.getTime()) / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d > 0 ? d + 'g ' + h + 'sa' : h + 'sa ' + m + 'dk'; }
   var arena = 3; try { var kv = parseInt(localStorage.getItem('wsArenaSavas'), 10); if (!isNaN(kv)) arena = kv; } catch (e) {}
-  var bosta = WS_ORNEK.bostaVar();
+  var birikim = WS_ORNEK.birikimVar();
   var K = [
-    { ad: 'Hikâye', art: 'mod_hikaye', amb: 'Icon_Rehber', href: '../hikaye/', sec: true, nok: bosta, alt: bosta ? '<b>Boşta birikim hazır</b>' : '', bilgi: '12 bölüm · 10 sahne; 3 zorluk. Boşta birikim Hikâye ekranından toplanır.' },
+    { ad: 'Hikâye', art: 'mod_hikaye', amb: 'Icon_Rehber', href: '../hikaye/', sec: true, nok: birikim, alt: birikim ? '<b>Birikim hazır</b>' : '', bilgi: '12 bölüm · 10 sahne; 3 zorluk. Birikim Hikâye ekranından toplanır.' },
     { ad: 'Meydan Okuma', art: 'mod_meydan', amb: 'Icon_Savas', href: '../meydan-okuma/', bilgi: 'Haftalık döngüde beş kule; her kulenin dövüşleri sırayla ilerler.' },
     { ad: 'Arena', art: 'mod_arena', href: '../arena/' + SV, sv: 8, nok: arena < 5, arena: true, alt: '<b>Zafer Puanı 1.240</b><span>Lig sonu ' + ligKalan() + '</span>', bilgi: 'Zafer Zinciri ve Sıralama Arenası; haftalık lig ödülü Arena Jetonu ve Madalya.' },
     { ad: 'Kuşatma', art: 'mod_kusatma', amb: 'Icon_Kusatma', href: '../kusatma/' + SV, sv: 6, olay: 'Fetih Yarışı · 2g 14sa ›', alt: '<span>Boss saldırıları</span>', bilgi: 'Boss’a haftalık saldırılar; geçilen hasar eşikleri sandık verir.' },

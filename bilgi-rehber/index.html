@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
-<title>Warsigil · Eşya Rehberi</title>
+<title>Warsigil · Rehber</title>
 <link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
@@ -15,61 +15,105 @@
 .bg{position:absolute;inset:0;background:radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
 .ray{position:absolute;left:8px;top:52px;width:148px;height:330px;display:flex;flex-direction:column;gap:7px;padding:8px}
 .ray .btn{height:46px;flex:none;font-size:var(--y-govde);font-weight:800;line-height:1.15;text-align:center;padding:0 8px}
-.ray .btn i{position:absolute;right:4px;top:3px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
-.ic{position:absolute;left:164px;right:8px;top:52px;height:330px}
-.sk{display:flex;gap:6px;height:32px}
+.ic{position:absolute;left:164px;right:8px;top:52px;height:330px;display:flex;flex-direction:column;padding:8px 10px;gap:6px}
+.sk{display:flex;gap:6px;height:32px;flex:none}
 .sk .btn{flex:1;height:32px;font-size:var(--y-etiket);font-weight:800;white-space:nowrap}
-.sat{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;border-bottom:1px solid rgba(201,160,78,.3);font-size:var(--y-govde);font-weight:600}
-.kb{height:30px;min-width:86px;padding:0 14px;font-size:var(--y-etiket);font-weight:800;gap:4px;white-space:nowrap;flex:none}
-.soluk{color:#A9B4D0;font-size:var(--y-etiket);font-weight:600}
-.pn{position:absolute;top:52px;height:330px;padding:12px 14px}
-.pn.pnl2{position:absolute}
-.pn h3{margin:0 0 10px;font-size:var(--y-govde);font-weight:900;color:#F6D88E;text-align:center}
-.es{display:flex;gap:12px;align-items:center;margin-bottom:8px}
-.es img{width:92px;height:92px;object-fit:contain;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px #8A6420}
-.es b{display:block;font-size:var(--y-alt)}
-.ar{color:#43DDA0}
-#sol .sat{min-height:33px}
-.sk{margin-bottom:8px}
-.mt{font-size:var(--y-govde);font-weight:600;line-height:1.45;color:#C9D1E6}
-.mt p{margin:6px 0}
-.kk2{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
-.kk2 .btn{height:58px;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45)}
-.kk2 .btn.s{box-shadow:inset 0 0 0 2px #FFD37A}
-.kk2 img{width:48px;height:48px;object-fit:contain}
+#kay{flex:1;min-height:0}
+.sat{width:100%;display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 4px;border:0;border-bottom:1px solid rgba(201,160,78,.3);background:none;color:#F4ECD8;text-align:left;font-size:var(--y-govde);font-weight:600}
+button.sat{cursor:pointer}
+.sat .ik{flex:none;width:36px;height:36px;object-fit:contain}
+.sat .eksik{flex:none;width:36px;height:36px;font-size:var(--y-kucuk);line-height:1}
+.sat .mtn{flex:1;min-width:0}
+.sat b{display:block;font-size:var(--y-govde);font-weight:800}
+.sat small{display:block;font-size:var(--y-etiket);font-weight:600;line-height:1.3;color:#A9B4D0}
+.sat .ok{flex:none;width:8px;height:8px;margin-right:6px;border-top:2px solid #C9A04E;border-right:2px solid #C9A04E;transform:rotate(45deg)}
+.vg{flex:none;padding:1px 8px;border-radius:999px;border:1px dashed #C9A04E;font-size:var(--y-kucuk);font-weight:700;color:#F6D88E;white-space:nowrap}
+.yv{flex:none;display:flex;gap:4px}
+.yv img{width:30px;height:30px;object-fit:contain}
+.ara{margin:10px 0 4px;font-size:var(--y-govde);font-weight:900;color:#F6D88E;letter-spacing:.08em}
+.slh{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.slh .btn,.slh .eksik{height:52px;border-radius:8px}
+.slh .btn{background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px rgba(201,160,78,.45)}
+.slh img{width:44px;height:44px;object-fit:contain}
+.kb{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:8px}
+.kb img,.kb .eksik{flex:none;width:56px;height:56px;object-fit:contain;border-radius:8px;background:rgba(6,10,22,.6);box-shadow:inset 0 0 0 1px #8A6420}
+.kb p{margin:0 0 3px;font-size:var(--y-govde);font-weight:600;line-height:1.35;color:#C9D1E6}
+.kb span{font-size:var(--y-etiket);font-weight:700;color:#A9B4D0}
+.kb span b{color:#F6D88E}
+#kk{height:208px;text-align:left}
+#kk h3{margin:6px 0 0;font-size:var(--y-etiket);font-weight:900;color:#F6D88E;letter-spacing:.08em}
+.kr{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border-bottom:1px solid rgba(201,160,78,.3);font-size:var(--y-govde);font-weight:600}
+.kr.kul{min-height:30px}
+.kr i{font-style:normal;font-size:var(--y-etiket);font-weight:700;color:#FFB547}
+.kr a{flex:none;display:flex;align-items:center;justify-content:center;height:30px;min-width:62px;font-size:var(--y-etiket);font-weight:800;text-decoration:none}
+.bos{padding:8px 0}
+.met{margin:0;font-size:var(--y-govde);font-weight:600;line-height:1.55;color:#C9D1E6;text-align:left}
+.dlg .ana{text-decoration:none;width:max-content}
 </style>
 </head>
 <body>
 <div id="alan"><div id="sahne"><div id="oyun" class="ws">
 <div class="bg"></div><div class="ust"></div>
-<div class="cz bas1">Eşya Rehberi</div>
+<div class="cz bas1" id="bas"></div>
 <a id="liste" href="../">← Liste</a>
-
 <button class="ws-x" id="kapat" aria-label="Kapat"></button>
-<section class="pn pnl2" style="left:8px;width:326px" id="sol"></section>
-<section class="pn pnl2" style="left:342px;right:8px" id="sag"></section>
+<nav class="pnl2 ray" id="ray"></nav>
+<section class="pnl2 ic"><div class="sk" id="sk"></div><div id="kay"></div></section>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
 <script src="../assets/tuval/kabuk.js?v=64"></script>
-<script src="../assets/tuval/ornek-veri.js"></script>
+<script src="../assets/tuval/ornek-veri.js?v=65"></script>
+<script src="../assets/tuval/rehber-veri.js?v=65"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script>
 (function () {
-var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
+var $ = WS.$, I = '../assets/ikon/', oyun = $('oyun'), R = WS_REHBER, Y = R.yazi, E = WS_ESYA;
+var Q = new URLSearchParams(location.search), sek = Y.sekme[Q.get('sekme')] ? Q.get('sekme') : 'esya', kat = '';
+$('bas').textContent = Y.baslik;
 $('kapat').addEventListener('click', function () { location.href = wsDon(); });
-var E = [['Eq_Akinci_Silah', 'Akıncı Kılıcı', 'Silah', 'Akıncı', 'Saldırı'], ['Eq_Muhafiz_Silah', 'Muhafız Silahı', 'Silah', 'Muhafız', 'Savunma'], ['Eq_Gladyator_Silah', 'Gladyatör Silahı', 'Silah', 'Gladyatör', 'Saldırı'], ['Eq_Vatan_Silah', 'Vatan Silahı', 'Silah', 'Vatan', 'Can'], ['Eq_Kocbasi_Silah', 'Koçbaşı Silahı', 'Silah', 'Koçbaşı', 'Zırh Kırma'], ['Eq_MuhtesemCag_Silah', 'Muhteşem Çağ Kılıcı', 'Silah', 'Muhteşem Çağ', 'Saldırı']];
-var sec = 0, sek = 'Genel';
-var M = { 'Genel': '<p>Eşya kartında tür, set, seviye ve özellikler görünür.</p><p>Listeden bir eşya seç; ayrıntısı solda açılır.</p>', 'Özellikler': '<p>Ana özellik eşyanın türüne bağlıdır; ek özellikler kartta alt alta listelenir.</p><p>Değerler oyun verisiyle doldurulur.</p>', 'Setler': '<p>Aynı setten 2 ve 4 parça takılınca set etkisi açılır.</p><p>Set satırı kartın altında gösterilir.</p>' };
-function ciz() {
-  var e = E[sec];
-  $('sol').innerHTML = '<h3 class="cz">Eşya Bilgi Kartı</h3><div class="es"><img src="' + I + e[0] + '.png" alt=""><div><b>' + e[1] + '</b><span class="soluk">' + e[2] + ' · ' + e[3] + ' seti</span></div></div><div class="sat"><span>Ana özellik</span><b>' + e[4] + '</b></div><div class="sat"><span>Ek özellikler</span><b class="ar">4 satır</b></div><div class="sat"><span>Seviye</span><b>1</b></div><div class="sat"><span>Set bonusu</span><b>2’li · 4’lü</b></div><div class="sir" style="margin-top:10px"><a class="btn b-gold kb" href="../techizat-depo/" style="text-decoration:none">Teçhizata Git</a></div>';
-  $('sag').innerHTML = '<h3 class="cz">Eşya Rehberi</h3><div class="sk">' + Object.keys(M).map(function (s) { return '<button class="btn ' + (sek === s ? 'b-gold' : 'b-ghost') + '" data-s="' + s + '">' + s + '</button>'; }).join('') + '</div><div class="mt" style="height:150px">' + M[sek] + '</div><div class="kk2">' + E.map(function (x, i) { return '<button class="btn' + (i === sec ? ' s' : '') + '" data-i="' + i + '" aria-label="' + x[1] + '"><img src="' + I + x[0] + '.png" alt=""></button>'; }).join('') + '</div>';
+function gorsel(src, dosya) { return src ? '<img class="ik" src="' + src + '" alt="">' : '<span class="eksik" title="' + Y.gorselYok + ': ' + dosya + '"><b>?</b></span>'; }
+function satir(veri, ikon, ad, ac, son) { return '<button class="sat" ' + veri + '>' + ikon + '<span class="mtn"><b>' + ad + '</b>' + (ac ? '<small>' + ac + '</small>' : '') + '</span>' + (son || '<span class="ok"></span>') + '</button>'; }
+var G = {
+  esya: function () { return E.map(function (e, i) { return kat && e.c !== kat ? '' : satir('data-e="' + i + '"', gorsel(e.img, e.dosya), e.n, e.eksik ? '' : e.ac, e.eksik ? '<span class="vg">' + Y.veriYok + '</span>' : ''); }).join(''); },
+  sistem: function () { return R.sistemler.map(function (s, i) { return satir('data-s="' + i + '"', '', s[0]); }).join(''); },
+  ekipman: function () {
+    return R.ekipman.map(function (k) { return '<div class="sat"><span class="mtn"><b>' + k[0] + '</b><small>' + k[1] + '</small></span>' + (k[2] ? '<span class="yv">' + k[2].map(function (n) { return '<img src="' + I + n + '.png" alt="">'; }).join('') + '</span>' : '') + '</div>'; }).join('') +
+      '<div class="ara cz">' + Y.silahlar + '</div><div class="slh">' + R.setler.map(function (s, i) { return '<button class="btn" data-w="' + i + '" aria-label="' + s[4] + '"><img src="' + I + 'Eq_' + s[0] + '_Silah.png" alt=""></button>'; }).join('') + '</div>' +
+      '<div class="ara cz">' + Y.setler + '</div>' + R.setler.map(function (s) { return '<div class="sat"><img class="ik" src="' + I + 'Icon_G_Set_' + s[0] + '.png" alt=""><span class="mtn"><b>' + s[1] + '</b><small>' + Y.ikili + ': ' + s[2] + ' · ' + Y.dortlu + ': ' + s[3] + '</small></span></div>'; }).join('');
+  }
+};
+function ciz(bastan) {
+  $('ray').innerHTML = Object.keys(Y.sekme).map(function (s) { return '<button class="btn ' + (sek === s ? 'b-gold' : 'b-ghost') + '" data-t="' + s + '">' + Y.sekme[s] + '</button>'; }).join('');
+  $('sk').style.display = sek === 'esya' ? '' : 'none';
+  $('sk').innerHTML = Object.keys(Y.kategori).map(function (c) { return '<button class="btn ' + (kat === c ? 'b-gold' : 'b-ghost') + '" data-c="' + c + '">' + Y.kategori[c] + '</button>'; }).join('');
+  $('kay').innerHTML = G[sek]();
+  if (bastan) $('kay').scrollTop = 0;
 }
+/* Eşya Bilgi Kartı (GDD 03): ad, açıklama, envanter, nereden çıkar (Git), nerede kullanılır */
+function kart(e) {
+  var adet = e.otag ? WS_OTAG.stok(e.otag) : e.adet, yok = '<div class="bos"><span class="vg">' + Y.veriYok + '</span></div>';
+  var h = '<div class="kb">' + (e.img ? '<img src="' + e.img + '" alt="">' : '<span class="eksik"><b>' + Y.gorselYok + '</b></span>') + '<div><p>' + e.ac + '</p><span>' + Y.envanter + ': <b>' + adet + '</b></span></div></div><div id="kk"><h3 class="cz">' + Y.nereden + '</h3>';
+  h += e.nc.length ? e.nc.map(function (k) { return '<div class="kr"><span>' + k[0] + (k[2] ? ' <i>(' + Y.sansla + ')</i>' : '') + '</span><a class="btn b-gold" href="' + k[1] + '">' + Y.git + '</a></div>'; }).join('') : yok;
+  h += '<h3 class="cz">' + Y.nerede + '</h3>';
+  h += e.nk.length ? e.nk.map(function (k) { return '<div class="kr"><span>' + k[0] + '</span><a class="btn b-ghost" href="' + k[1] + '">' + Y.git + '</a></div>'; }).join('') : yok;
+  WS.pencere(e.n, h + '</div>', 460);
+  WS.surukle($('kk'), 'y');
+}
+function silah(s) {
+  function r(a, b) { return '<div class="kr kul"><span>' + a + '</span><b style="text-align:right">' + b + '</b></div>'; }
+  WS.pencere(s[4], '<div class="kb"><img src="' + I + 'Eq_' + s[0] + '_Silah.png" alt=""><div><p>' + Y.silah + '</p><span>' + Y.set + ': <b>' + s[1] + '</b></span></div></div>' + r(Y.anaStat, Y.saldiri) + r(Y.ikili, s[2]) + r(Y.dortlu, s[3]) + '<a class="btn b-gold ana" href="../techizat-depo/">' + Y.techizat + '</a>', 440);
+}
+var kay = WS.surukle($('kay'), 'y');
 oyun.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.s) sek = b.dataset.s; else if (b.dataset.i) sec = +b.dataset.i; else return;
-  ciz();
+  var d = b.dataset;
+  if (d.t) { sek = d.t; ciz(true); }
+  else if (d.c) { kat = kat === d.c ? '' : d.c; ciz(true); }
+  else if (kay.moved) return;
+  else if (d.e) kart(E[+d.e]);
+  else if (d.s) WS.pencere(R.sistemler[+d.s][0], '<p class="met">' + R.sistemler[+d.s][1] + '</p>', 520);
+  else if (d.w) silah(R.setler[+d.w]);
 });
-ciz();
+ciz(true);
 })();
 </script>
 </body>
