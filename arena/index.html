@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Arena</title>
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -18,64 +19,64 @@
 .sn{position:absolute;top:50px;width:156px;height:332px;padding:0;background:none;border:0;color:#F4ECD8;cursor:pointer}
 .sn:active{transform:scale(.97)}
 .sn img{position:absolute;left:11px;top:0;width:134px;height:262px;display:block;border-radius:67px 67px 12px 12px;box-shadow:0 0 0 1.5px #EAD29A,0 8px 18px rgba(0,0,0,.7)}
-.sn b{position:absolute;left:0;right:0;top:270px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(6,10,22,.9);box-shadow:inset 0 0 0 1px #C9A04E;font-size:12px;font-weight:900;color:#F6D88E;white-space:nowrap}
-.sn span{position:absolute;left:0;right:0;top:304px;text-align:center;font-size:11px;font-weight:700;color:#C9D1E6;text-shadow:0 1px 0 #000,0 0 4px #000}
-.dg{position:absolute;height:34px;font-size:12px;font-weight:800}
+.sn b{position:absolute;left:0;right:0;top:270px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(6,10,22,.9);box-shadow:inset 0 0 0 1px #C9A04E;font-size:var(--y-etiket);font-weight:900;color:#F6D88E;white-space:nowrap}
+.sn span{position:absolute;left:0;right:0;top:304px;text-align:center;font-size:var(--y-kucuk);font-weight:700;color:#C9D1E6;text-shadow:0 1px 0 #000,0 0 4px #000}
+.dg{position:absolute;height:34px;font-size:var(--y-etiket);font-weight:800}
 .ray{position:absolute;left:8px;top:52px;width:128px;height:330px;display:flex;flex-direction:column;gap:6px;padding:8px}
-.ray .btn{height:40px;font-size:12px;font-weight:800;position:relative}
-.ray .sz{margin-top:auto;text-align:center;font-size:10.5px;font-weight:600;color:#A9B4D0;line-height:1.35}
-.ray .sz b{display:block;color:#FFB547;font-size:12px}
+.ray .btn{height:40px;font-size:var(--y-etiket);font-weight:800;position:relative}
+.ray .sz{margin-top:auto;text-align:center;font-size:var(--y-kucuk);font-weight:600;color:#A9B4D0;line-height:1.35}
+.ray .sz b{display:block;color:#FFB547;font-size:var(--y-etiket)}
 .ic{position:absolute;left:144px;right:8px;top:52px;height:330px}
 .lig{position:absolute;left:0;right:0;top:0;height:60px;display:flex;align-items:center;gap:10px;padding:0 10px}
 .lig>img{width:46px;height:46px;object-fit:contain}
 .lig .o{flex:1}
-.lig .o b{font-size:12px;color:#F6D88E}
-.lig .o small{display:block;font-size:11px;font-weight:600;color:#A9B4D0}
+.lig .o b{font-size:var(--y-etiket);color:#F6D88E}
+.lig .o small{display:block;font-size:var(--y-kucuk);font-weight:600;color:#A9B4D0}
 .ilr{height:9px;margin:4px 0 3px;border-radius:999px;background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px #6B4E1C;overflow:hidden}
 .ilr i{display:block;height:100%;background:linear-gradient(180deg,#FFE9AE,#B98222)}
 .lst{position:absolute;left:0;right:0;bottom:0;cursor:grab}
 .sat{position:relative;height:84px;margin-bottom:6px;display:flex;align-items:center;gap:8px;padding:0 10px}
 .sat.pnl2{position:relative}
-.sat .kim{width:118px;font-size:12px;font-weight:800;line-height:1.3}
-.sat .kim small{display:block;font-size:10.5px;font-weight:600;color:#A9B4D0}
-.sat .kim em{font-style:normal;display:inline-block;margin-top:2px;padding:0 7px;border-radius:999px;font-size:10px;font-weight:800;background:#121B33;box-shadow:inset 0 0 0 1px currentColor}
+.sat .kim{width:118px;font-size:var(--y-etiket);font-weight:800;line-height:1.3}
+.sat .kim small{display:block;font-size:var(--y-kucuk);font-weight:600;color:#A9B4D0}
+.sat .kim em{font-style:normal;display:inline-block;margin-top:2px;padding:0 7px;border-radius:999px;font-size:var(--y-kucuk);font-weight:800;background:#121B33;box-shadow:inset 0 0 0 1px currentColor}
 .mini{display:flex;gap:4px}
 .mini .kk{width:36px;height:54px;cursor:default}
 .mini .kk .f{display:none}
 .mini .kk .ci{width:11px;height:11px}
-.mini .kk .lv{font-size:9px}
-.gc{width:88px;text-align:center;font-size:10.5px;font-weight:600;color:#A9B4D0;line-height:1.35}
-.gc b{display:block;font-size:13px;color:#F6D88E}
-.sat .btn{margin-left:auto;width:86px;height:36px;font-size:12px;font-weight:800;flex:none}
+.mini .kk .lv{font-size:var(--y-kucuk)}
+.gc{width:88px;text-align:center;font-size:var(--y-kucuk);font-weight:600;color:#A9B4D0;line-height:1.35}
+.gc b{display:block;font-size:var(--y-govde);color:#F6D88E}
+.sat .btn{margin-left:auto;width:86px;height:36px;font-size:var(--y-etiket);font-weight:800;flex:none}
 .sk{display:flex;gap:6px;margin-bottom:6px}
-.sk .btn{width:104px;height:28px;font-size:12px;font-weight:800}
+.sk .btn{width:104px;height:28px;font-size:var(--y-etiket);font-weight:800}
 .sv5{position:absolute;left:0;right:0;top:0;height:268px;display:flex;justify-content:center;gap:16px}
-.fg{position:relative;width:108px;text-align:center;font-size:10.5px;font-weight:700}
+.fg{position:relative;width:108px;text-align:center;font-size:var(--y-kucuk);font-weight:700}
 .fg:before{content:"";position:absolute;left:6px;right:6px;top:168px;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,210,120,.55),rgba(255,210,120,0) 70%)}
 .fg>img{position:relative;display:block;width:108px;height:162px;margin-top:20px}
 .fg .kk{display:block;margin:6px auto 0;width:40px;height:60px}
-.fg .ld{position:absolute;left:50%;top:2px;transform:translateX(-50%);padding:0 7px;height:15px;line-height:15px;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#B98222);color:#2A1D06;font-size:8.5px;font-weight:800;white-space:nowrap}
-.at{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:14px;padding:0 14px;font-size:11.5px;font-weight:600;color:#C9D1E6}
+.fg .ld{position:absolute;left:50%;top:2px;transform:translateX(-50%);padding:0 7px;height:15px;line-height:15px;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#B98222);color:#2A1D06;font-size:var(--y-kucuk);font-weight:800;white-space:nowrap}
+.at{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:14px;padding:0 14px;font-size:var(--y-etiket);font-weight:600;color:#C9D1E6}
 .at b{color:#F6D88E}
-.at .btn{margin-left:auto;width:110px;height:36px;font-size:12.5px;font-weight:800}
+.at .btn{margin-left:auto;width:110px;height:36px;font-size:var(--y-govde);font-weight:800}
 .ligs{display:flex;gap:8px;width:max-content;height:100%}
-.lk{position:relative;width:118px;height:330px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;text-align:center;font-size:11px;font-weight:600;color:#C9D1E6}
+.lk{position:relative;width:118px;height:330px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;text-align:center;font-size:var(--y-kucuk);font-weight:600;color:#C9D1E6}
 .lk.pnl2{position:relative}
 .lk img{width:72px;height:72px;object-fit:contain}
-.lk>b{font-size:13px;color:#F6D88E}
+.lk>b{font-size:var(--y-govde);color:#F6D88E}
 .lk .o{display:flex;align-items:center;gap:5px;justify-content:center;font-weight:800;color:#F4ECD8}
 .lk .o img{width:18px;height:18px}
 .lk.siz{border:2px solid #FFD37A;box-shadow:0 0 10px rgba(255,200,90,.6)}
 .lk .sz{padding:1px 12px;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#B98222);color:#2A1D06;font-weight:900}
-.sr{height:42px;margin-bottom:5px;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:12px;font-weight:700}
+.sr{height:42px;margin-bottom:5px;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:var(--y-etiket);font-weight:700}
 .sr.pnl2{position:relative}
 .sr .kk{width:24px;height:36px;border-width:1px}
 .sr .kk span,.sr .kk .ci{display:none}
 .sr .a{flex:1}
 .zn{position:absolute;left:0;right:0;top:44px;display:flex;justify-content:space-between;padding:0 6px}
-.hl{width:88px;height:196px;padding:8px 4px;text-align:center;font-size:10.5px;font-weight:600;color:#C9D1E6}
+.hl{width:88px;height:196px;padding:8px 4px;text-align:center;font-size:var(--y-kucuk);font-weight:600;color:#C9D1E6}
 .hl.pnl2{position:relative}
-.hl>b{display:block;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;line-height:34px;font-size:15px;color:#F6D88E;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E}
+.hl>b{display:block;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;line-height:34px;font-size:var(--y-alt);color:#F6D88E;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E}
 .hl img{width:26px;height:24px;object-fit:contain;display:block;margin:6px auto 0}
 .hl.pas{opacity:.42}
 .nok{position:absolute;right:6px;top:4px;width:9px;height:9px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
@@ -109,7 +110,7 @@
         <div class="ic" style="left:12px;right:12px">
           <div class="sk" id="uz" style="justify-content:center"></div>
           <div class="zn" id="zn"></div>
-          <div class="pnl2" style="left:0;right:0;bottom:0;height:70px;display:flex;align-items:center;gap:14px;padding:0 14px;font-size:11.5px;font-weight:600;color:#C9D1E6" id="zt"></div>
+          <div class="pnl2" style="left:0;right:0;bottom:0;height:70px;display:flex;align-items:center;gap:14px;padding:0 14px;font-size:var(--y-etiket);font-weight:600;color:#C9D1E6" id="zt"></div>
         </div>
       </div>
       <a id="liste" href="../">← Liste</a>
@@ -147,7 +148,7 @@
   function ciz() {
     ray(); var h = '';
     if (sekme === 'savas') {
-      h = '<div class="pnl2 lig"><img src="../assets/oyun/rutbe_05.webp" alt=""><div class="o"><b class="cz">Yüzbaşı II</b><div class="ilr"><i style="width:62%"></i></div><small>Zafer Puanı 1.240 · galibiyet +20</small></div><img src="../assets/oyun/rutbe_06.webp" alt="" style="opacity:.55"><button class="btn b-ghost" id="yenile" style="width:104px;height:34px;font-size:11.5px;font-weight:800"><span>Listeyi Yenile</span></button></div><div class="lst" id="lst" style="top:68px">';
+      h = '<div class="pnl2 lig"><img src="../assets/oyun/rutbe_05.webp" alt=""><div class="o"><b class="cz">Yüzbaşı II</b><div class="ilr"><i style="width:62%"></i></div><small>Zafer Puanı 1.240 · galibiyet +20</small></div><img src="../assets/oyun/rutbe_06.webp" alt="" style="opacity:.55"><button class="btn b-ghost" id="yenile" style="width:104px;height:34px;font-size:var(--y-etiket);font-weight:800"><span>Listeyi Yenile</span></button></div><div class="lst" id="lst" style="top:68px">';
       h += RAKIP.map(function (r) { return '<div class="pnl2 sat"><div class="kim">' + r[0] + '<small>' + r[1] + '</small><em style="color:' + r[3] + '">' + r[2] + '</em></div>' + kadro(r[5]) + '<div class="gc">Kadro Gücü<b>' + r[4] + '</b>+20 puan</div><button class="btn b-crim" data-savas="1"><span class="cz">Savaş</span></button></div>'; }).join('') + '</div>';
     } else if (sekme === 'kayit') {
       h = '<div class="sk"><button class="btn ' + (kayit === 'savunma' ? 'b-gold' : 'b-ghost') + '" data-k="savunma">Savunma</button><button class="btn ' + (kayit === 'saldiri' ? 'b-gold' : 'b-ghost') + '" data-k="saldiri">Saldırı</button></div><div class="lst" id="lst" style="top:34px">';
@@ -168,7 +169,7 @@
     $('uz').innerHTML = [1, 3, 5, 7].map(function (n) { return '<button class="btn ' + (n === uz ? 'b-gold' : 'b-ghost') + '" data-u="' + n + '">' + n + ' savaş</button>'; }).join('');
     $('zn').innerHTML = ZN.map(function (z, i) { return '<div class="pnl2 hl' + (i >= uz ? ' pas' : '') + '"><b>' + (i + 1) + '</b>Rakip ' + z[0] + '<img src="../assets/ikon/Cur_Altin.png" alt="Altın">' + z[2] + '<img src="../assets/ikon/Item_KucukKitap.png" alt="Küçük Tecrübe Kitabı">×1<div style="margin-top:6px;color:#BFDCFF;font-weight:800">' + WS.grp(z[1]) + ' XP</div></div>'; }).join('');
     var xp = 0; for (var i = 0; i < uz; i++) xp += ZN[i][1];
-    $('zt').innerHTML = '<span>Zincir toplamı<br><b style="color:#F6D88E;font-size:13px">' + WS.grp(xp) + ' XP · ' + uz + ' kitap</b></span><span>Ödül yalnız kazanılan savaşa verilir; yenilgi zinciri bitirir.<br>İlk savaştan sonra kadroya komutan eklenmez.</span><button class="btn b-crim" id="zbas" style="margin-left:auto;width:112px;height:40px;flex:none;font-size:13px;font-weight:800"><span class="cz">Savaş</span></button>';
+    $('zt').innerHTML = '<span>Zincir toplamı<br><b style="color:#F6D88E;font-size:var(--y-govde)">' + WS.grp(xp) + ' XP · ' + uz + ' kitap</b></span><span>Ödül yalnız kazanılan savaşa verilir; yenilgi zinciri bitirir.<br>İlk savaştan sonra kadroya komutan eklenmez.</span><button class="btn b-crim" id="zbas" style="margin-left:auto;width:112px;height:40px;flex:none;font-size:var(--y-govde);font-weight:800"><span class="cz">Savaş</span></button>';
   }
   function git(m, s) {
     mod = m; if (s) sekme = s;
