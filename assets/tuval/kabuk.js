@@ -18,8 +18,8 @@
   var st = document.createElement('style');
   var kis = function (k, y, x) { return '[data-wsk="' + k + '"]{border-style:solid!important;border-color:transparent!important;border-width:' + y + 'px ' + x + 'px!important;background-clip:padding-box!important}'; };
   st.textContent = '[data-wsbar]{height:32px!important}' +
-    '.ws .bas1,.ws .cz.ttl,#oyun .bas1{top:4px!important;font-size:15px!important}' +
-    '[data-wsust]{top:6px!important}.hap[data-wsust]{top:5px!important;font-size:12px!important}.hap img{width:16px;height:16px}' +
+    '.ws .bas1,.ws .cz.ttl,#oyun .bas1{top:4px!important;font-size:var(--y-alt)!important}' +
+    '[data-wsust]{top:6px!important}.hap[data-wsust]{top:5px!important}.hap img{width:16px;height:16px}' +
     kis('1', 2, 1) + kis('2', 3, 2) + kis('3', 4, 3) +
     '[data-wso]{scale:var(--wso)}' +
     /* Ortak ok (İş 63): ‹ › yazı işareti yerine SVG; dairenin tam ortasında. */
@@ -45,6 +45,18 @@
       var h = e.offsetHeight; if (!h || e.hasAttribute('data-wsk')) return;
       var k = e.classList.contains('hap') ? '1' : h >= 52 ? '3' : h >= 44 ? '2' : h >= 38 ? '1' : '0';
       e.setAttribute('data-wsk', k);
+    });
+    /* Yazı ölçeği (İş 64): düğmedeki en büyük yazı satırı türüne göre tek boya bağlanır (yazi.css). */
+    [].forEach.call(document.querySelectorAll(DUGME), function (e) {
+      if (!e.offsetHeight || e.querySelector('[data-wsy]') || e.hasAttribute('data-wsy')) return;
+      var l = [e].concat([].slice.call(e.querySelectorAll('*'))).filter(function (x) {
+        return [].some.call(x.childNodes, function (n) { return n.nodeType === 3 && /[A-Za-zÇĞİÖŞÜçğıöşü0-9]/.test(n.textContent); });
+      });
+      if (!l.length) return;
+      var boy = l.map(function (x) { return parseFloat(getComputedStyle(x).fontSize) || 0; }), en = Math.max.apply(null, boy);
+      if (!en) return;
+      var ana = !e.matches('.tab,.sek,.hap') && e.offsetHeight >= 44 ? 'a' : 'd';
+      l.forEach(function (x, i) { if (boy[i] === en) x.setAttribute('data-wsy', ana); });
     });
     OLCEKLI.forEach(function (o) {
       [].forEach.call(document.querySelectorAll(o[0]), function (e) {

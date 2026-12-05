@@ -8,7 +8,7 @@
   var st = document.createElement('style');
   st.textContent = 'model-viewer.ws3d{display:block;width:100%;height:100%;background:transparent;pointer-events:auto;touch-action:none;--poster-color:transparent}' +
     'model-viewer.ws3d img{width:100%;height:100%;object-fit:contain;object-position:bottom}' +
-    '.ws3d-yok{position:absolute;padding:0 8px;height:16px;border-radius:999px;border:1px dashed #C9A04E;background:rgba(6,10,22,.8);color:#C9D1E6;font-size:10px;font-weight:700;line-height:14px;white-space:nowrap;transform:translateX(-50%);pointer-events:none;z-index:2}';
+    '.ws3d-yok{position:absolute;padding:0 8px;height:16px;border-radius:999px;border:1px dashed #C9A04E;background:rgba(6,10,22,.8);color:#C9D1E6;font-size:var(--y-kucuk);font-weight:700;line-height:14px;white-space:nowrap;transform:translateX(-50%);pointer-events:none;z-index:2}';
   document.head.appendChild(st);
   window.WS3D = {
     var: function (slug) { return !!MODEL[slug]; },
