@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Savaş modları</title>
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -16,7 +17,7 @@
 .in{position:relative;display:flex;gap:12px;padding:2px 12px;width:max-content}
 .mk{position:relative;flex:none;width:170px;height:324px;padding:0;border:1px solid #8A6420;border-radius:10px;background:linear-gradient(180deg,#1A2748,#0A1022);color:#F4ECD8;cursor:pointer;overflow:hidden}
 .mk.sec{border:2px solid #FFD37A;box-shadow:0 0 12px rgba(255,200,90,.55)}
-.mk h3{position:absolute;left:0;right:0;top:0;height:30px;margin:0;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:900;letter-spacing:.05em;color:#F6D88E;white-space:nowrap}
+.mk h3{position:absolute;left:0;right:0;top:0;height:30px;margin:0;display:flex;align-items:center;justify-content:center;font-size:var(--y-govde);font-weight:900;letter-spacing:.05em;color:#F6D88E;white-space:nowrap}
 .art{position:absolute;left:4px;top:30px;width:160px;height:240px;border-radius:7px;overflow:hidden;background:#070B18}
 .mk.sec .art{left:3px;top:29px}
 .art>img.g{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -25,17 +26,17 @@
 .amb img{width:42px;height:42px;object-fit:contain}
 .rut{position:absolute;left:0;right:0;top:20px;text-align:center}
 .rut img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 4px 8px #000)}
-.rut b{display:block;font-size:15px;font-weight:900;color:#F6D88E}
+.rut b{display:block;font-size:var(--y-alt);font-weight:900;color:#F6D88E}
 .alt{position:absolute;left:6px;right:6px;top:139px;display:flex;flex-direction:column;gap:5px}
-.alt span{height:24px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(6,10,22,.85);box-shadow:inset 0 0 0 1px #C9A04E;font-size:11px;font-weight:700}
+.alt span{height:24px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(6,10,22,.85);box-shadow:inset 0 0 0 1px #C9A04E;font-size:var(--y-kucuk);font-weight:700}
 .durum{position:absolute;left:4px;right:4px;top:200px;height:34px}
-.olay{height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:7px;background:linear-gradient(180deg,#C8762F,#7A3A12);font-size:11px;font-weight:800;line-height:1.2;color:#FFF3E0}
-.bilgi{position:absolute;left:6px;right:6px;top:272px;bottom:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-top:1px solid rgba(201,160,78,.35);font-size:11px;font-weight:600;color:#C9D1E6;line-height:1.15}
-.bilgi b{color:#FFB547;font-size:11.5px}
-.bilgi .dy{color:#F6D88E;font-size:11.5px;font-weight:700}
+.olay{height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:7px;background:linear-gradient(180deg,#C8762F,#7A3A12);font-size:var(--y-kucuk);font-weight:800;line-height:1.2;color:#FFF3E0}
+.bilgi{position:absolute;left:6px;right:6px;top:272px;bottom:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-top:1px solid rgba(201,160,78,.35);font-size:var(--y-kucuk);font-weight:600;color:#C9D1E6;line-height:1.15}
+.bilgi b{color:#FFB547;font-size:var(--y-etiket)}
+.bilgi .dy{color:#F6D88E;font-size:var(--y-etiket);font-weight:700}
 .mk.lk .art>img.g,.mk.lk .amb{filter:grayscale(1) brightness(.5)}
 .mk.lk h3{color:#8C96B4}
-.kil{position:absolute;left:0;right:0;top:44px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#F4ECD8}
+.kil{position:absolute;left:0;right:0;top:44px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:var(--y-etiket);font-weight:800;color:#F4ECD8}
 .kil i{position:relative;width:46px;height:46px;border-radius:50%;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E}
 .kil i:before{content:"";position:absolute;left:15px;top:10px;width:12px;height:12px;border:2.5px solid #F6D88E;border-bottom:0;border-radius:8px 8px 0 0}
 .kil i:after{content:"";position:absolute;left:12px;top:21px;width:22px;height:15px;border-radius:3px;background:#F6D88E}
@@ -50,7 +51,7 @@
       <div class="cz bas1">Savaş Modları</div>
       <button class="hap" id="ha" style="left:468px"><i>+</i><img src="../assets/ikon/Cur_Altin.png" alt="">4,95M</button>
       <button class="hap" id="hz" style="left:572px"><i>+</i><img src="../assets/ikon/Cur_Zumrut.png" alt="">1.260</button>
-      <button class="btn b-ghost" id="haklar" style="position:absolute;left:690px;top:9px;width:96px;height:26px;font-size:12px;font-weight:800;z-index:3"><span>Haklar ▾</span></button>
+      <button class="btn b-ghost" id="haklar" style="position:absolute;left:690px;top:9px;width:96px;height:26px;font-size:var(--y-etiket);font-weight:800;z-index:3"><span>Haklar ▾</span></button>
       <button class="ws-x" id="kapat" aria-label="Kapat"></button>
       <div class="ser" id="ser"><div class="in" id="in"></div></div>
       <a id="liste" href="../">← Liste</a>
