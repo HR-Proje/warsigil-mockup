@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Kışla</title>
-<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=67">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -42,7 +42,7 @@
 .alt small{display:block;margin-top:4px;font-size:var(--y-kucuk);font-weight:600;color:#C9D1E6;white-space:nowrap}
 .sag{position:absolute;left:646px;top:52px;width:190px;height:330px}
 .sag .s{position:absolute;left:0;width:190px;height:40px;font-size:var(--y-govde);font-weight:800}
-.sag .s i{position:absolute;right:8px;top:6px;width:9px;height:9px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.sag .s i{--n-sag:8px;--n-ust:6px;--n-boy:9px}
 .sag .y{position:absolute;height:36px;font-size:var(--y-kucuk);font-weight:800;line-height:1.1;text-align:center}
 .sag .an{position:absolute;left:0;bottom:0;width:190px;height:46px;font-size:var(--y-govde);font-weight:900}
 .fk{position:absolute;left:210px;top:98px;width:90px;text-align:center;font-size:var(--y-kucuk);font-weight:700}
@@ -135,7 +135,7 @@
     // üst çubuk: kitap hapları yalnız Seviye Atlat'ta
     $('kit').innerHTML = tab === 'sev' ? ['K', 'O', 'B'].map(function (k, i) { return '<div class="hap" style="left:' + (312 + i * 84) + 'px"><img src="../assets/ikon/' + XPK[k][2] + '.png" alt="' + XPK[k][1] + ' Tecrübe Kitabı">' + (env[k] - kullanilan(k)) + '</div>'; }).join('') : '';
     [['sev', 'Seviye Atlat', c.lv < cap], ['f', 'F Yükselt', (mat[c.t] || 0) >= fGerek(c) && c.F < 10], ['yet', 'Yetenek Geliştir', c.sk < yetMax(c)]].forEach(function (a) {
-      var b = document.querySelector('.s[data-t="' + a[0] + '"]'); b.className = 'btn s ' + (a[0] === tab ? 'b-gold' : 'b-ghost'); b.innerHTML = '<span>' + a[1] + '</span>' + (a[2] ? '<i></i>' : '');
+      var b = document.querySelector('.s[data-t="' + a[0] + '"]'); b.className = 'btn s ' + (a[0] === tab ? 'b-gold' : 'b-ghost'); b.innerHTML = '<span>' + a[1] + '</span>' + (a[2] ? '<i class="knokta"></i>' : '');
     });
     var s = '', alt = '', y = '', an = $('an');
     var YP = [[222, 118], [222, 182], [222, 246], [570, 118], [570, 182], [570, 246]];

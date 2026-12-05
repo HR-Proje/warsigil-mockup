@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Görevler</title>
-<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=67">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -30,7 +30,7 @@
 .ic.sezon .lst{top:154px}
 .bilet{position:absolute;left:316px;top:11px;height:22px;display:flex;align-items:center;gap:8px;font-size:var(--y-etiket);font-weight:700;color:#F4ECD8;white-space:nowrap;z-index:3}
 .bilet .cb{width:132px;height:14px}.bilet .cb u{background:linear-gradient(180deg,#FFE9AE,#B98222)}.bilet .cb span{font-size:var(--y-kucuk);line-height:14px}
-.nokta{position:absolute;left:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.nokta{--n-sol:-4px;--n-sag:auto;--n-ust:-4px;--n-boy:12px}
 .ic{position:absolute;left:169px;right:0;top:44px;bottom:0}
 .oz{position:absolute;left:0;right:0;top:0;height:82px;border-bottom:1px solid #C9A04E;background:linear-gradient(180deg,#2C4C86,#1C325E)}
 .oz .eksik{position:absolute;left:8px;top:8px;width:66px;height:66px}
@@ -45,7 +45,7 @@
 .cb span{position:absolute;left:9px;top:0;font-size:var(--y-etiket);line-height:16px;font-weight:700;text-shadow:0 1px 0 #000,0 0 3px #000}
 .kat{position:absolute;left:8px;right:8px;top:6px;height:36px;display:flex;gap:6px}
 .kat .btn{flex:1;height:36px;font-size:var(--y-govde);font-weight:800}
-.kat .btn i{position:absolute;right:6px;top:2px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.kat .btn i{--n-sag:6px;--n-ust:2px}
 .lst{position:absolute;left:8px;right:8px;top:88px;bottom:0;display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
 .ic.basarim .lst{top:48px}
 .ic.hepsi .lst{padding-bottom:48px}
@@ -211,9 +211,9 @@ function kmSatir() {
   return '<article class="km pnl2"><div class="ad">Sezon Komutanı Kilometre Taşı · Sezon Komutan Paketi aç' + cubuk(n, e) + '</div><span class="yv" title="Kanuni Sultan Süleyman · 1 kopya"><img src="../assets/avatar/Imp_KanuniSultanSuleyman.webp" alt="Kanuni Sultan Süleyman">x1</span><button class="btn kb b-gold" id="kmGit">Git</button></article>';
 }
 function ciz() {
-  $('ray').innerHTML = S.map(function (x, i) { var k = kilitli(x[0]); return '<button class="btn sek' + (sec === x[0] ? ' sec' : '') + (k ? ' klt' : '') + '" data-s="' + x[0] + '" style="top:' + (6 + i * 67) + 'px"><span class="eksik" title="Görsel gerekli: ' + x[2] + '.png">Görsel<br>gerekli</span><span>' + x[1] + (k ? '<small>Sv ' + SEZON_SV + '</small>' : '') + '</span>' + (!k && nokta(x[0]) ? '<i class="nokta"></i>' : '') + '</button>'; }).join('');
+  $('ray').innerHTML = S.map(function (x, i) { var k = kilitli(x[0]); return '<button class="btn sek' + (sec === x[0] ? ' sec' : '') + (k ? ' klt' : '') + '" data-s="' + x[0] + '" style="top:' + (6 + i * 67) + 'px"><span class="eksik" title="Görsel gerekli: ' + x[2] + '.png">Görsel<br>gerekli</span><span>' + x[1] + (k ? '<small>Sv ' + SEZON_SV + '</small>' : '') + '</span>' + (!k && nokta(x[0]) ? '<i class="knokta nokta"></i>' : '') + '</button>'; }).join('');
   var b = sec === 'basarimlar';
-  $('ust').innerHTML = b ? '<div class="kat">' + Object.keys(B).map(function (k) { return '<button class="btn ' + (k === kat ? 'b-emer' : 'b-ghost') + '" data-kat="' + k + '">' + k + (B[k].some(hazir) ? '<i></i>' : '') + '</button>'; }).join('') + '</div>' : ozet() + (sec === 'sezon' ? kmSatir() : '');
+  $('ust').innerHTML = b ? '<div class="kat">' + Object.keys(B).map(function (k) { return '<button class="btn ' + (k === kat ? 'b-emer' : 'b-ghost') + '" data-kat="' + k + '">' + k + (B[k].some(hazir) ? '<i class="knokta"></i>' : '') + '</button>'; }).join('') + '</div>' : ozet() + (sec === 'sezon' ? kmSatir() : '');
   /* yalnız bir sonraki seviye: bakiye.SP seviye içi puandan başlar, her 100'de seviye atlar */
   var sv = Math.min(50, BILET.sv + Math.floor(bakiye.SP / 100)), bn = Math.max(0, BILET.sv + Math.floor(bakiye.SP / 100) - 50);
   $('bilet').innerHTML = sec === 'sezon' ? (sv < 50 ? 'Seviye ' + sv : 'Bonus ' + Math.min(10, bn) + '/10') + ' ·' + cubuk(bn < 10 ? bakiye.SP % 100 : 100, 100) + 'Sezon Puanı' : '';

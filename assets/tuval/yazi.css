@@ -16,3 +16,7 @@
 [data-wsy="a"]{font-size:var(--y-dugme-ana)!important}
 /* boyu yazılmamış metin tarayıcının 16 px varsayılanına düşmez */
 body{font-size:var(--y-govde)}
+/* Ortak kırmızı bildirim noktası (İş 67): ölçü, konum ve kenar buradan; sayfa yalnız gereken --n-* değişkenini verir.
+   Varsayılan yer sahibinin sağ üst köşesinin 1 px içi: üst çubukta ve kenarda kesilmez. */
+:root{--n-renk:#E3333F;--n-kenar:0 0 0 1px #fff}
+.knokta{position:absolute;top:var(--n-ust,1px);right:var(--n-sag,1px);left:var(--n-sol,auto);width:var(--n-boy,10px);height:var(--n-boy,10px);border-radius:50%;background:var(--n-renk);box-shadow:var(--n-kenar)}

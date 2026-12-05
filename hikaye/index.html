@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Hikâye</title>
-<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=67">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -51,7 +51,7 @@
 .yc.rdy .yr{animation:parla 1.4s ease-in-out infinite;box-shadow:inset 0 0 0 1px #FFE9AE,0 0 12px 3px rgba(255,205,90,.85)}
 .yc.rdy .yr img{filter:none}
 .yc.rdy .yp,.yc.got .yp{background:#F6D88E}
-.yc.rdy:after{content:"";position:absolute;right:6px;top:2px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.yc.rdy:after{content:"";position:absolute;right:6px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--n-renk);box-shadow:var(--n-kenar)}
 .yc.got{color:#7FE0B4}
 .yc.got .yr img{filter:none;opacity:.45}
 .yc.got:after{content:"";position:absolute;left:23px;top:22px;width:11px;height:6px;border-left:3px solid #43DDA0;border-bottom:3px solid #43DDA0;transform:rotate(-45deg);filter:drop-shadow(0 1px 1px #000)}
@@ -59,7 +59,7 @@
 @keyframes parla{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
 .bb{position:absolute;left:330px;top:1px;width:124px;height:30px;gap:6px;font-size:var(--y-govde);font-weight:800;z-index:3}
 .bb img{width:20px;height:20px;object-fit:contain}
-.bb i{position:absolute;right:2px;top:-2px;width:11px;height:11px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.bb i{--n-boy:11px}
 .mo{position:absolute;inset:0;background:rgba(3,7,16,.78);display:none;align-items:center;justify-content:center;z-index:8}
 .mo.a{display:flex}
 .dlg{position:relative;width:400px;border:1px solid #C9A04E;border-radius:10px;background:linear-gradient(180deg,rgba(24,36,66,.98),rgba(10,16,32,.98));padding:14px 18px 16px;text-align:center;animation:popIn .18s ease-out}
@@ -137,7 +137,7 @@
       <a id="liste" href="../" style="z-index:5">← Liste</a>
       <div class="pill" style="left:560px;top:10px;width:124px;z-index:3"><div class="pf"></div><button class="btn pbtn" aria-label="Altın al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:0px 0px"></span></div><div class="pv" style="margin-left:5px">4,95M</div></div>
       <div class="pill" style="left:692px;top:10px;width:100px;z-index:3"><div class="pf"></div><button class="btn pbtn" aria-label="Zümrüt al"><div class="ib ib-plus"></div></button><div style="position:relative;margin-left:5px;display:flex"><span class="ica" aria-hidden="true" style="width:17px;height:17px;background-size:136px 85px;background-position:-17px 0px"></span></div><div class="pv" style="margin-left:5px" id="zp">1.260</div></div>
-      <button class="btn b-ghost bb" id="bb" aria-label="Birikim"><img src="../assets/ikon/Icon_Sandik.png" alt=""><span>Birikim</span><i id="bbd"></i></button>
+      <button class="btn b-ghost bb" id="bb" aria-label="Birikim"><img src="../assets/ikon/Icon_Sandik.png" alt=""><span>Birikim</span><i class="knokta" id="bbd"></i></button>
       <button class="ws-x" id="kapat" aria-label="Kapat"></button>
 
       <!-- Bölüm haritası -->

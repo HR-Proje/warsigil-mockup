@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Dükkân</title>
-<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=67">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -16,7 +16,7 @@
 .bgyok{position:absolute;left:8px;bottom:0;height:8px;font-size:var(--y-kucuk);line-height:8px;font-weight:700;color:#F6D88E;opacity:.8;z-index:1}
 .ray{position:absolute;left:8px;top:52px;width:148px;height:330px;display:flex;flex-direction:column;gap:7px;padding:8px}
 .ray .btn{height:46px;font-size:var(--y-govde);font-weight:800;line-height:1.15;text-align:center;padding:0 8px}
-.ray .btn i{position:absolute;right:4px;top:3px;width:10px;height:10px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.ray .btn i{--n-sag:4px;--n-ust:3px}
 .ic{position:absolute;left:164px;right:8px;top:52px;height:330px}
 .sk{display:flex;gap:6px;height:30px;margin-bottom:6px}
 .sk .btn{flex:1;height:30px;font-size:var(--y-etiket);font-weight:800}
@@ -179,7 +179,7 @@
     return '<article class="kt pnl2 gp' + (kilit ? ' kl' : '') + '" data-gel="' + t + i + '"><h3>' + toplam(t, i) + ' ' + g.ad + '</h3><div class="gv">' + eksik('Shop_Gelisim_' + (t === 'z' ? 'Zumrut' : 'Jeton'), '110×110', 'bg2') + '<b>Paket ' + (i + 1) + ' · Sv ' + r[0] + '–' + r[1] + '</b><span>Seviye başına ' + WS.grp(g.sb[i]) + '</span>' + (kilit ? '<small>Önce Paket ' + i + ' alınmalı</small>' : '') + '</div><div class="al">' + fiyat(['g', g.usd[i]]) + (g.zf ? fiyat(['z', g.zf[i]]) : '') + '</div></article>';
   }
   function ciz() {
-    $('ray').innerHTML = BOLUM.map(function (b) { return '<button class="btn ' + (bolum === b[0] ? 'b-gold' : 'b-ghost') + '" data-b="' + b[0] + '">' + b[1] + (b[0] === 'ucretsiz' ? '<i></i>' : '') + '</button>'; }).join('');
+    $('ray').innerHTML = BOLUM.map(function (b) { return '<button class="btn ' + (bolum === b[0] ? 'b-gold' : 'b-ghost') + '" data-b="' + b[0] + '">' + b[1] + (b[0] === 'ucretsiz' ? '<i class="knokta"></i>' : '') + '</button>'; }).join('');
     $('sk').innerHTML = SEKME[bolum].map(function (s) { return '<button class="btn ' + (sekme === s ? 'b-gold' : 'b-ghost') + '" data-s="' + s + '">' + s + '</button>'; }).join('');
     var h = '';
     if (sekme === 'Para Birimleri') h = PARA.map(paraSira).join('');

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Arena</title>
-<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=67">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -79,7 +79,7 @@
 .hl>b{display:block;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;line-height:34px;font-size:var(--y-alt);color:#F6D88E;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E}
 .hl img{width:26px;height:24px;object-fit:contain;display:block;margin:6px auto 0}
 .hl.pas{opacity:.42}
-.nok{position:absolute;right:6px;top:4px;width:9px;height:9px;border-radius:50%;background:#E3333F;box-shadow:0 0 0 1px #fff}
+.nok{--n-sag:6px;--n-ust:4px;--n-boy:9px}
 </style>
 </head>
 <body>
@@ -143,7 +143,7 @@
   var SAVUNMA = ['Leonidas', 'Augustus', 'CengizHan', 'Surena', 'SunBin'];
   var kayit = 'savunma', ic = $('ic');
   function ray() {
-    $('ray').innerHTML = [['savas', 'Savaş'], ['kayit', 'Savaş Kaydı'], ['savunma', 'Savunma'], ['ligler', 'Ligler'], ['siralama', 'Sıralama']].map(function (a) { return '<button class="btn ' + (a[0] === sekme ? 'b-gold' : 'b-ghost') + '" data-s="' + a[0] + '"><span>' + a[1] + '</span>' + (a[0] === 'savas' && savas < 5 ? '<i class="nok"></i>' : '') + '</button>'; }).join('') + '<div class="sz">Günlük görev ' + savas + ' / 5<br>Sezon sonu<b>' + kalan() + '</b></div>';
+    $('ray').innerHTML = [['savas', 'Savaş'], ['kayit', 'Savaş Kaydı'], ['savunma', 'Savunma'], ['ligler', 'Ligler'], ['siralama', 'Sıralama']].map(function (a) { return '<button class="btn ' + (a[0] === sekme ? 'b-gold' : 'b-ghost') + '" data-s="' + a[0] + '"><span>' + a[1] + '</span>' + (a[0] === 'savas' && savas < 5 ? '<i class="knokta nok"></i>' : '') + '</button>'; }).join('') + '<div class="sz">Günlük görev ' + savas + ' / 5<br>Sezon sonu<b>' + kalan() + '</b></div>';
   }
   function ciz() {
     ray(); var h = '';
