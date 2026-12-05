@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex">
 <title>Warsigil · Sınırlı Teklif</title>
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -16,36 +17,36 @@
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #area{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#1A2850,#0B1224 72%)}
 #scene{position:absolute;left:0;top:0;width:844px;height:390px;transform-origin:0 0;overflow:hidden}
-#liste{position:absolute;left:10px;top:0;z-index:6;color:#F4ECD8;font-size:12px;text-decoration:none}
+#liste{position:absolute;left:10px;top:0;z-index:6;color:#F4ECD8;font-size:var(--y-etiket);text-decoration:none}
 main{position:absolute;left:92px;top:44px;width:660px;height:322px;border:1px solid #C9A04E;border-radius:8px;background:#121B33;box-shadow:0 12px 40px #0009;overflow:hidden}
-.head{height:44px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #765a2e;font:900 19px/1 Cinzel,Georgia,serif;letter-spacing:.06em;color:#F6D88E}
-.counter{position:absolute;left:14px;top:0;height:44px;display:flex;align-items:center;font-size:13px;font-weight:700;color:#A9B4D0}
+.head{height:44px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #765a2e;font:900 var(--y-baslik)/1 Cinzel,Georgia,serif;letter-spacing:.06em;color:#F6D88E}
+.counter{position:absolute;left:14px;top:0;height:44px;display:flex;align-items:center;font-size:var(--y-govde);font-weight:700;color:#A9B4D0}
 .offer{padding:8px 20px 0}
-h1{margin:0;text-align:center;font:900 20px/1.15 Cinzel,Georgia,serif;letter-spacing:.05em;color:#F6D88E}
-.subtitle{text-align:center;color:#A9B4D0;font-size:13px;margin-top:1px}
-.timer{position:absolute;left:20px;top:54px;color:#FFB547;font-size:13px;font-weight:700}
+h1{margin:0;text-align:center;font:900 var(--y-baslik)/1.15 Cinzel,Georgia,serif;letter-spacing:.05em;color:#F6D88E}
+.subtitle{text-align:center;color:#A9B4D0;font-size:var(--y-govde);margin-top:1px}
+.timer{position:absolute;left:20px;top:54px;color:#FFB547;font-size:var(--y-govde);font-weight:700}
 .layout{display:flex;gap:16px;margin-top:12px}
 .art{flex:0 0 205px;height:139px}
-.slot{width:100%;height:100%;border:1px dashed #A9B4D0;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#A9B4D0;font-size:12px;line-height:1.3}
-.slot strong{color:#F4ECD8;font-size:13px}
+.slot{width:100%;height:100%;border:1px dashed #A9B4D0;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#A9B4D0;font-size:var(--y-etiket);line-height:1.3}
+.slot strong{color:#F4ECD8;font-size:var(--y-govde)}
 .items{flex:1;display:flex;flex-direction:column;gap:6px}
-.item{display:flex;align-items:center;gap:8px;height:31px;padding:0 12px 0 6px;background:rgba(26,38,71,.7);border-radius:7px;font-size:14px;font-weight:600;color:#C9D1E6}
+.item{display:flex;align-items:center;gap:8px;height:31px;padding:0 12px 0 6px;background:rgba(26,38,71,.7);border-radius:7px;font-size:var(--y-govde);font-weight:600;color:#C9D1E6}
 .item img{width:24px;height:24px;object-fit:contain;flex:none}
 .item span{flex:1}
 .item b{color:#fff;font-weight:700}
 .foot{position:absolute;left:20px;right:20px;bottom:28px;display:flex;justify-content:center;align-items:center}.foot .limit{position:absolute;left:0}
-.limit{color:#A9B4D0;font-size:13px}
+.limit{color:#A9B4D0;font-size:var(--y-govde)}
 .actions{display:flex;align-items:center;gap:10px}
-.round{width:44px;height:44px;border-radius:50%;border:1px solid #C9A04E;background:#121B33;color:#F6D88E;font-size:24px;line-height:1;padding:0}
-.buy{height:44px;padding:0 28px;border-radius:999px;border:1px solid #5FE3A6;background:linear-gradient(180deg,#2FA372,#14664A);color:#F4ECD8;font-size:16px;font-weight:700}
-.page{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#C9A04E;font-size:12px;letter-spacing:.3em}
+.round{width:44px;height:44px;border-radius:50%;border:1px solid #C9A04E;background:#121B33;color:#F6D88E;font-size:var(--y-afis);line-height:1;padding:0}
+.buy{height:44px;padding:0 28px;border-radius:999px;border:1px solid #5FE3A6;background:linear-gradient(180deg,#2FA372,#14664A);color:#F4ECD8;font-size:var(--y-alt);font-weight:700}
+.page{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#C9A04E;font-size:var(--y-etiket);letter-spacing:.3em}
 .modal{display:none;position:absolute;inset:0;z-index:20;align-items:center;justify-content:center;background:rgba(6,10,22,.62)}
 .dialog{width:300px;padding:18px 20px 20px;border:1px solid #C9A04E;border-radius:8px;background:#121B33;text-align:center}
-.dialog h2{margin:0 0 6px;font:900 17px/1.2 Cinzel,Georgia,serif;letter-spacing:.06em;color:#F6D88E;text-transform:uppercase}
-.dialog p{margin:0 0 14px;color:#C9D1E6;font-size:14px}
-.dialog button{height:44px;min-width:120px;padding:0 24px;border-radius:999px;border:1px solid #C9A04E;background:linear-gradient(180deg,#F6D88E,#C9A04E);color:#2A1D06;font-size:15px;font-weight:700}
-</style><style id="ws-dondur">#dondur{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F6D88E;font:800 18px/1.3 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;background:#060A16}@media (orientation:portrait){#dondur{display:flex}}</style></head>
-<body><div id="area"><div id="scene"><button class="ws-x" id="close" aria-label="Kapat"></button><a id="liste" href="../">← Liste</a><main aria-label="Sınırlı teklif penceresi"><div class="head">SINIRLI TEKLİF</div><div class="counter" id="count">1 / 3</div><div class="content"><section class="offer"><h1 id="title">KULE KAT 50 PAKETİ</h1><div class="subtitle">İlerleme teklif paketi</div><div class="timer">Kalan süre: 23:41:00</div><div class="layout"><div class="art"><div class="slot"><strong>Görsel gerekli</strong><span>Teklif paketi · 205 × 139 px</span></div></div><div class="items"><div class="item"><img src="../assets/ikon/Cur_Zumrut.png" alt=""><span>Zümrüt</span><b>1.000</b></div><div class="item"><img src="../assets/ikon/Icon_KomutanPaketi.png" alt=""><span>Altın Komutan Paketi <small id="otn" style="margin-left:8px;color:#F6D88E;font-size:12px;font-weight:700"></small></span><b>1</b></div><div class="item"><img src="../assets/ikon/Item_BuyukKitap.png" alt=""><span>Büyük Tecrübe Kitabı</span><b>2</b></div><div class="item"><img src="../assets/ikon/Cur_Altin.png" alt=""><span>Altın</span><b>150.000</b></div></div></div><div class="foot"><span class="limit">Hesap başına bir kez</span><div class="actions"><button class="round" id="prev" aria-label="Önceki teklif">‹</button><button class="buy" id="buy">$4.99 · Satın Al</button><button class="round" id="next" aria-label="Sonraki teklif">›</button></div></div><div class="page" id="dots">● ○ ○</div></section></div><div class="modal" id="modal"><div class="dialog"><h2 id="dialogTitle">Satın alma</h2><p id="dialogText">Teklif satın alma onayı</p><button id="ok">Devam</button></div></div></main></div></div>
+.dialog h2{margin:0 0 6px;font:900 var(--y-baslik)/1.2 Cinzel,Georgia,serif;letter-spacing:.06em;color:#F6D88E;text-transform:uppercase}
+.dialog p{margin:0 0 14px;color:#C9D1E6;font-size:var(--y-govde)}
+.dialog button{height:44px;min-width:120px;padding:0 24px;border-radius:999px;border:1px solid #C9A04E;background:linear-gradient(180deg,#F6D88E,#C9A04E);color:#2A1D06;font-size:var(--y-alt);font-weight:700}
+</style><style id="ws-dondur">#dondur{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F6D88E;font:800 var(--y-baslik)/1.3 "Cinzel",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;background:#060A16}@media (orientation:portrait){#dondur{display:flex}}</style></head>
+<body><div id="area"><div id="scene"><button class="ws-x" id="close" aria-label="Kapat"></button><a id="liste" href="../">← Liste</a><main aria-label="Sınırlı teklif penceresi"><div class="head">SINIRLI TEKLİF</div><div class="counter" id="count">1 / 3</div><div class="content"><section class="offer"><h1 id="title">KULE KAT 50 PAKETİ</h1><div class="subtitle">İlerleme teklif paketi</div><div class="timer">Kalan süre: 23:41:00</div><div class="layout"><div class="art"><div class="slot"><strong>Görsel gerekli</strong><span>Teklif paketi · 205 × 139 px</span></div></div><div class="items"><div class="item"><img src="../assets/ikon/Cur_Zumrut.png" alt=""><span>Zümrüt</span><b>1.000</b></div><div class="item"><img src="../assets/ikon/Icon_KomutanPaketi.png" alt=""><span>Altın Komutan Paketi <small id="otn" style="margin-left:8px;color:#F6D88E;font-size:var(--y-etiket);font-weight:700"></small></span><b>1</b></div><div class="item"><img src="../assets/ikon/Item_BuyukKitap.png" alt=""><span>Büyük Tecrübe Kitabı</span><b>2</b></div><div class="item"><img src="../assets/ikon/Cur_Altin.png" alt=""><span>Altın</span><b>150.000</b></div></div></div><div class="foot"><span class="limit">Hesap başına bir kez</span><div class="actions"><button class="round" id="prev" aria-label="Önceki teklif">‹</button><button class="buy" id="buy">$4.99 · Satın Al</button><button class="round" id="next" aria-label="Sonraki teklif">›</button></div></div><div class="page" id="dots">● ○ ○</div></section></div><div class="modal" id="modal"><div class="dialog"><h2 id="dialogTitle">Satın alma</h2><p id="dialogText">Teklif satın alma onayı</p><button id="ok">Devam</button></div></div></main></div></div>
 <script src="../assets/tuval/ornek-veri.js"></script>
 <script>
 (()=>{const area=document.getElementById('area'),scene=document.getElementById('scene');function fit(){const s=Math.min(area.clientWidth/844,area.clientHeight/390);scene.style.transform=`translate(${(area.clientWidth-844*s)/2}px,${(area.clientHeight-390*s)/2}px) scale(${s})`}fit();addEventListener('resize',fit);let n=0;const titles=['KULE KAT 50 PAKETİ','KULE KAT 100 PAKETİ','İMPARATOR KOMUTAN PAKETİ'];function show(){document.getElementById('title').textContent=titles[n];document.getElementById('count').textContent=`${n+1} / 3`;document.getElementById('dots').textContent=['○','○','○'].map((x,i)=>i===n?'●':x).join(' ')}function move(d){n=(n+d+titles.length)%titles.length;show()}document.getElementById('prev').addEventListener('pointerup',()=>move(-1));document.getElementById('next').addEventListener('pointerup',()=>move(1));const modal=document.getElementById('modal');document.getElementById('buy').addEventListener('click',()=>{document.getElementById('dialogTitle').textContent='Satın alma';document.getElementById('dialogText').textContent='Teklif satın alma onayı';document.getElementById('ok').textContent='Onayla';modal.style.display='flex'});const otn=()=>{const k=WS_OTAG.stok('altinp');document.getElementById('otn').textContent=k?'Otağ’da: '+k:''};otn();let alindi=false;document.getElementById('ok').addEventListener('click',()=>{modal.style.display='none';if(alindi)return;alindi=true;const b=document.getElementById('buy');b.textContent='Alındı';b.disabled=true;b.style.opacity=.55;WS_OTAG.ekle('altinp',1);otn()});document.getElementById('close').addEventListener('pointerup',()=>{location.href='../ana-ekran/?v=64'});modal.addEventListener('pointerup',e=>{if(e.target===modal)modal.style.display='none'})})();

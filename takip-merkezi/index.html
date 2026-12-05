@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Takip Merkezi</title>
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -16,59 +17,59 @@
 .iki{display:flex;gap:16px;justify-content:center;padding-top:52px}
 .tk{position:relative;width:280px;height:292px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:1px solid #C9A04E;border-radius:10px;background:linear-gradient(180deg,rgba(24,36,66,.94),rgba(10,16,32,.94))}
 .tk img.kr{display:block;width:240px;height:142px;object-fit:cover;border-radius:8px;flex:none}
-.tk h3{margin:0;font-size:14px;font-weight:900;color:#F6D88E;white-space:nowrap}
-.cb{position:relative;width:220px;height:18px;border-radius:9px;background:#0A1022;box-shadow:inset 0 0 0 1px #8A6420;overflow:hidden;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.tk h3{margin:0;font-size:var(--y-govde);font-weight:900;color:#F6D88E;white-space:nowrap}
+.cb{position:relative;width:220px;height:18px;border-radius:9px;background:#0A1022;box-shadow:inset 0 0 0 1px #8A6420;overflow:hidden;font-size:var(--y-kucuk);font-weight:800;line-height:18px;text-align:center}
 .cb u{position:absolute;left:0;top:0;bottom:0;background:#14925F}
 .cb b{position:relative}
-.soluk{color:#A9B4D0;font-size:11.5px;font-weight:600}
+.soluk{color:#A9B4D0;font-size:var(--y-etiket);font-weight:600}
 /* takip pencereleri: ölçüler Raid referansının 844×390'a oranlı karşılığı */
 .m{position:absolute;margin:0;white-space:nowrap}
 .fig{position:absolute;object-fit:contain;object-position:bottom;pointer-events:none}
 .yr{position:absolute;display:flex;align-items:center;gap:9px;background:linear-gradient(90deg,rgba(4,7,16,.82) 70%,rgba(4,7,16,0))}
 .yr i{flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#121B33;box-shadow:inset 0 0 0 1.5px #E2B04A,0 0 6px rgba(226,176,74,.45)}
 .yr i img{width:74%;height:74%;object-fit:contain}
-.yr span{font-size:11px;font-weight:600;line-height:13px}
+.yr span{font-size:var(--y-kucuk);font-weight:600;line-height:13px}
 .yr span b{color:#FFD37A;font-weight:700}
-.uy{position:absolute;left:16px;display:flex;align-items:center;gap:6px;height:14px;font-size:11px;font-weight:700;color:#FFD966;white-space:nowrap;text-shadow:0 1px 0 #000}
-.uy i{width:13px;height:13px;border-radius:50%;background:#FFD966;color:#1B1304;font:900 10px/13px sans-serif;text-align:center;font-style:normal}
+.uy{position:absolute;left:16px;display:flex;align-items:center;gap:6px;height:14px;font-size:var(--y-kucuk);font-weight:700;color:#FFD966;white-space:nowrap;text-shadow:0 1px 0 #000}
+.uy i{width:13px;height:13px;border-radius:50%;background:#FFD966;color:#1B1304;font:900 var(--y-kucuk)/13px sans-serif;text-align:center;font-style:normal}
 /* yeni oyuncu */
-.slg{position:absolute;left:0;right:0;top:37px;height:47px;line-height:47px;padding-left:15px;font-size:16px;font-weight:700;background:linear-gradient(90deg,rgba(4,7,16,.8) 55%,rgba(4,7,16,0));white-space:nowrap}
+.slg{position:absolute;left:0;right:0;top:37px;height:47px;line-height:47px;padding-left:15px;font-size:var(--y-alt);font-weight:700;background:linear-gradient(90deg,rgba(4,7,16,.8) 55%,rgba(4,7,16,0));white-space:nowrap}
 .alt7{position:absolute;left:0;right:0;top:241px;bottom:0;border-radius:0 0 9px 9px;background:linear-gradient(180deg,#1B2950,#0E1730);box-shadow:inset 0 1px 0 #C9A04E}
-.gsay{position:absolute;left:0;right:0;top:247px;text-align:center;font-size:14px;font-weight:800;color:#FFD966}
+.gsay{position:absolute;left:0;right:0;top:247px;text-align:center;font-size:var(--y-govde);font-weight:800;color:#FFD966}
 .cizgi{position:absolute;left:15px;right:15px;top:269px;height:1px;background:linear-gradient(90deg,rgba(226,176,74,0),#E2B04A 50%,rgba(226,176,74,0))}
 .cizgi::after{content:"";position:absolute;left:50%;top:-1px;width:7px;height:7px;margin-left:-4px;border-right:1px solid #E2B04A;border-bottom:1px solid #E2B04A;background:#162242;transform:rotate(45deg) translate(-1px,-1px)}
 /* sezon */
-.tab2{position:absolute;top:46px;height:33px;padding:0;border:1px solid #8A6420;border-radius:999px;background:linear-gradient(180deg,rgba(14,22,44,.95),rgba(6,10,22,.95));color:#F6D88E;font:700 13px 'Barlow Semi Condensed',sans-serif;cursor:pointer}
+.tab2{position:absolute;top:46px;height:33px;padding:0;border:1px solid #8A6420;border-radius:999px;background:linear-gradient(180deg,rgba(14,22,44,.95),rgba(6,10,22,.95));color:#F6D88E;font:700 var(--y-govde) 'Barlow Semi Condensed',sans-serif;cursor:pointer}
 .tab2.s{border:1.5px solid #FFD37A;color:#FFF6DC;background:linear-gradient(180deg,#2E4A82,#17274A);box-shadow:inset 0 0 10px rgba(255,200,90,.35)}
-.ib2{position:absolute;left:408px;top:47px;width:32px;height:32px;padding:0;border:1.5px solid #C9A04E;border-radius:50%;background:#121B33;color:#F6D88E;font:italic 700 19px/28px Georgia,serif;cursor:pointer}
+.ib2{position:absolute;left:408px;top:47px;width:32px;height:32px;padding:0;border:1.5px solid #C9A04E;border-radius:50%;background:#121B33;color:#F6D88E;font:italic 700 var(--y-baslik)/28px Georgia,serif;cursor:pointer}
 .ib2::after{content:"";position:absolute;inset:-7px}
-.sag-yazi{position:absolute;left:404px;width:262px;top:296px;text-align:center;font-size:14px;font-weight:700;line-height:20px;text-shadow:0 1px 0 #000,0 0 4px #000,0 0 10px #000}
+.sag-yazi{position:absolute;left:404px;width:262px;top:296px;text-align:center;font-size:var(--y-govde);font-weight:700;line-height:20px;text-shadow:0 1px 0 #000,0 0 4px #000,0 0 10px #000}
 .sag-yazi b{color:#FFD37A}
 .gk{position:absolute;box-sizing:border-box;border:1px solid #C9A04E;border-radius:8px;background:linear-gradient(180deg,rgba(32,48,90,.96),rgba(12,19,40,.96));text-align:center}
-.gk h4{position:absolute;left:3px;right:3px;top:4px;height:28px;margin:0;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:13px;font-weight:700;color:#F6D88E}
-.gk .il{position:absolute;left:5px;right:5px;top:36px;height:12px;border-radius:6px;background:#050813;box-shadow:inset 0 0 0 1px #8A6420;overflow:hidden;font-size:9.5px;font-weight:800;line-height:12px}
+.gk h4{position:absolute;left:3px;right:3px;top:4px;height:28px;margin:0;display:flex;align-items:center;justify-content:center;font-size:var(--y-kucuk);line-height:13px;font-weight:700;color:#F6D88E}
+.gk .il{position:absolute;left:5px;right:5px;top:36px;height:12px;border-radius:6px;background:#050813;box-shadow:inset 0 0 0 1px #8A6420;overflow:hidden;font-size:var(--y-kucuk);font-weight:800;line-height:12px}
 .gk .il u{position:absolute;left:0;top:0;bottom:0;background:#14925F}
 .gk .il b{position:relative}
-.gk .pu{position:absolute;left:0;right:0;top:52px;height:14px;display:flex;gap:4px;align-items:center;justify-content:center;font-size:12px;font-weight:800}
-.gk a{position:absolute;left:0;right:0;bottom:0;height:20px;line-height:20px;border-top:1px solid rgba(201,160,78,.45);font-size:11.5px;font-weight:800;color:#FFD37A;text-decoration:none}
+.gk .pu{position:absolute;left:0;right:0;top:52px;height:14px;display:flex;gap:4px;align-items:center;justify-content:center;font-size:var(--y-etiket);font-weight:800}
+.gk a{position:absolute;left:0;right:0;bottom:0;height:20px;line-height:20px;border-top:1px solid rgba(201,160,78,.45);font-size:var(--y-etiket);font-weight:800;color:#FFD37A;text-decoration:none}
 .gk a::before{content:"";position:absolute;left:0;right:0;top:-6px;bottom:0}
 /* Takip Puanı simgesi gelene kadar çizim yer tutucu (Icon_TakipPuani) */
-.tp{display:inline-block;flex:none;width:13px;height:13px;box-sizing:border-box;border:1px dashed #FFD37A;border-radius:50%;background:#1F3157;font:800 7px/11px 'Barlow Semi Condensed',sans-serif;color:#FFD37A;text-align:center}
+.tp{display:inline-block;flex:none;width:13px;height:13px;box-sizing:border-box;border:1px dashed #FFD37A;border-radius:50%;background:#1F3157;font:800 var(--y-kucuk)/11px 'Barlow Semi Condensed',sans-serif;color:#FFD37A;text-align:center}
 /* saldırı hızı düşürme simgesi gelene kadar çizim yer tutucu (Icon_W_Etki_SaldiriHizi) */
 .yr i.cizim{background:#121B33;box-shadow:none;border:1px dashed #FFD37A}
 .yr i.cizim::before{content:"";width:9px;height:9px;margin-top:-6px;border-right:2.5px solid #F4ECD8;border-bottom:2.5px solid #F4ECD8;transform:rotate(45deg);box-shadow:0 0 0 0 #000}
 .yr i.cizim::after{content:"";position:absolute;width:9px;height:9px;margin-top:5px;border-right:2.5px solid #F4ECD8;border-bottom:2.5px solid #F4ECD8;transform:rotate(45deg)}
 .yr i{position:relative}
 .ray2{position:absolute;left:16px;width:382px;height:12px;border-radius:6px;background:rgba(4,7,16,.8);box-shadow:inset 0 0 0 1px rgba(201,160,78,.35)}
-.es-n{position:absolute;width:44px;text-align:center;font-size:11px;font-weight:800;line-height:12px;text-shadow:0 1px 0 #000,0 0 3px #000}
-.kilit{position:absolute;left:478px;top:322px;width:196px;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;line-height:16px;color:#FFD37A;text-shadow:0 1px 0 #000,0 0 6px #000}
+.es-n{position:absolute;width:44px;text-align:center;font-size:var(--y-kucuk);font-weight:800;line-height:12px;text-shadow:0 1px 0 #000,0 0 3px #000}
+.kilit{position:absolute;left:478px;top:322px;width:196px;display:flex;align-items:center;gap:9px;font-size:var(--y-govde);font-weight:700;line-height:16px;color:#FFD37A;text-shadow:0 1px 0 #000,0 0 6px #000}
 .kilit img{flex:none;width:30px;height:30px;object-fit:contain}
 /* bilgi penceresi */
 .kar{position:absolute;inset:0;z-index:5;border-radius:9px;background:rgba(3,7,16,.72)}
 .bp{position:absolute;left:140px;top:17px;width:403px;height:353px;box-sizing:border-box;border:1px solid #C9A04E;border-radius:10px;background:linear-gradient(180deg,#1E2E58,#0E1730);box-shadow:0 10px 30px rgba(0,0,0,.7)}
-.bp h3{position:absolute;left:44px;right:44px;top:10px;height:28px;margin:0;text-align:center;font-size:14px;font-weight:900;line-height:28px;color:#F6D88E;border-bottom:1px solid rgba(201,160,78,.7)}
+.bp h3{position:absolute;left:44px;right:44px;top:10px;height:28px;margin:0;text-align:center;font-size:var(--y-govde);font-weight:900;line-height:28px;color:#F6D88E;border-bottom:1px solid rgba(201,160,78,.7)}
 .bk{position:absolute;left:20px;right:10px;top:48px;bottom:14px}
-.bk div{padding-right:14px;font-size:12px;font-weight:600;line-height:16px}
+.bk div{padding-right:14px;font-size:var(--y-etiket);font-weight:600;line-height:16px}
 .bk p{margin:0 0 11px}
 .kc{position:absolute;right:5px;top:50px;width:3px;height:284px;border-radius:2px;background:rgba(6,10,22,.8)}
 .kc u{position:absolute;left:0;right:0;top:0;border-radius:2px;background:#C9A04E}
@@ -141,9 +142,9 @@ function sezon() {
     h += '<div class="sag-yazi">Bir <b>Altın</b> Okçu Komutan için 7 gün,<br>kopyası için de 14 gün boyunca<br>oyuna gir!</div>';
     h += '<div class="uy" style="top:365px"><i>!</i>1. Aşamayı tamamlayınca 2. Aşama açılır.</div>';
   } else {
-    h += '<p class="m" style="left:16px;top:91px;font-size:12px;font-weight:700;line-height:16px">Şunları yaparak Puan kazanın:</p>';
+    h += '<p class="m" style="left:16px;top:91px;font-size:var(--y-etiket);font-weight:700;line-height:16px">Şunları yaparak Puan kazanın:</p>';
     h += G.map(function (g, i) { return '<div class="gk" style="left:' + (16 + i * 96.5) + 'px;top:112px;width:92px;height:90px"><h4>' + g[0] + '</h4><div class="il"><u style="width:0"></u><b>0/' + g[1] + '</b></div><div class="pu"><span class="tp">TP</span>' + g[2] + '</div>' + (g[3] ? '<a href="' + g[3] + '" data-git="' + i + '">Git ›</a>' : '') + '</div>'; }).join('');
-    h += '<p class="m" style="left:16px;top:208px;font-size:12px;font-weight:700;line-height:18px;display:flex;gap:7px;align-items:center">Toplamda kazandığınız: <span class="tp">TP</span><b style="color:#FFD37A">' + WS.grp(toplamPuan) + '/1050</b></p>';
+    h += '<p class="m" style="left:16px;top:208px;font-size:var(--y-etiket);font-weight:700;line-height:18px;display:flex;gap:7px;align-items:center">Toplamda kazandığınız: <span class="tp">TP</span><b style="color:#FFD37A">' + WS.grp(toplamPuan) + '/1050</b></p>';
     h += '<div class="ray2" style="top:258px"></div><div class="ray2" style="top:317px"></div>';
     h += Array.apply(null, Array(14)).map(function (_, i) {
       var v = (i + 1) * 75, kop = v === 600 || v === 1050, x = 32 + (i % 7) * 54.6, y = i < 7 ? 244 : 303, hazir = acik && toplamPuan >= v && !esik[v];
