@@ -33,7 +33,7 @@
 .nokta{--n-sol:-4px;--n-sag:auto;--n-ust:-4px;--n-boy:12px}
 .ic{position:absolute;left:169px;right:0;top:44px;bottom:0}
 .oz{position:absolute;left:0;right:0;top:0;height:82px;border-bottom:1px solid #C9A04E;background:linear-gradient(180deg,#2C4C86,#1C325E)}
-.oz .eksik{position:absolute;left:8px;top:8px;width:66px;height:66px}
+.oz .eksik,.oz .oi{position:absolute;left:8px;top:8px;width:66px;height:66px}
 .oz h3{position:absolute;left:84px;top:9px;margin:0;width:216px;font-size:var(--y-govde);line-height:18px;font-weight:800;white-space:nowrap}
 .oz .cb{position:absolute;left:84px;top:33px;width:200px}
 .oz .sure{position:absolute;left:84px;top:56px;font-size:var(--y-etiket);line-height:16px;font-weight:700;color:#FFB547;text-shadow:0 1px 0 #000}
@@ -202,7 +202,7 @@ function satir(g) {
 }
 function ozet() {
   var d = D[sec], n = tamam(sec), m = d.l.length, h = ozetHazir(sec);
-  return '<div class="oz"><div class="eksik" title="' + d.ikon + '.png"><b>Görsel<br>gerekli</b>66×66</div><h3>' + (d.baslik || 'Tüm ' + d.b + ' Görevleri Tamamla') + '</h3>' + cubuk(n, m) +
+  return '<div class="oz">' + (d.ikon === 'Icon_Gorev_Ozet_Sezon' ? '<img class="oi" src="' + I + d.ikon + '.png" alt="">' : '<div class="eksik" title="' + d.ikon + '.png"><b>Görsel<br>gerekli</b>66×66</div>') + '<h3>' + (d.baslik || 'Tüm ' + d.b + ' Görevleri Tamamla') + '</h3>' + cubuk(n, m) +
     (sec === 'gunluk' ? '<span class="sure">◷ ' + kalan() + '</span>' : sec === 'sezon' ? '<span class="sure" data-sabit>◷ Sezon sonuna ' + BILET.gun + ' gün</span>' : '') + '<div class="odl">' + d.ozet.map(yv).join('') + '</div><button class="btn kb ' + (h ? 'b-emer' : 'b-off') + '" id="ozetAl">' + (ozetAlindi[sec] ? 'Alındı' : 'Al') + '</button></div>';
 }
 /* Sezon sekmesinin sabit satırı: Sezon Komutanı Kilometre Taşı Görevi (12 görev sayacına girmez; sayaç paket açılışında işler) */
