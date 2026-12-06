@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060A16">
+<link rel="icon" href="data:,">
+<title>Warsigil · Komutan 3D</title>
+<link rel="stylesheet" href="assets/tuval/yazi.css?v=74">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tuval/eski-stil.css">
+<style>
+.bg{position:absolute;inset:0;background:radial-gradient(70% 90% at 50% 46%,#2E4373 0%,#1A2646 48%,#0A1124 100%)}
+.zemin{position:absolute;left:50%;bottom:-22px;width:300px;height:56px;margin-left:-150px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0))}
+#cv{position:absolute;left:0;top:0;width:844px;height:390px;display:block;touch-action:none;pointer-events:none}
+.geri{position:absolute;left:6px;top:4px;width:36px;height:36px;border-radius:50%;z-index:4;background:linear-gradient(180deg,rgba(14,20,40,.94),rgba(6,10,22,.94));box-shadow:inset 0 0 0 1px #8A6420}
+.geri::before{content:"";position:absolute;left:14px;top:12px;width:10px;height:10px;border-left:2px solid #F4ECD8;border-bottom:2px solid #F4ECD8;transform:rotate(45deg)}
+.geri::after{content:"";position:absolute;left:-4px;top:-4px;right:-4px;bottom:-4px}
+.bas1{left:54px}
+.hapsira{position:absolute;right:12px;top:0;height:44px;display:flex;align-items:center;gap:8px;z-index:3}
+.hapsira .hap{position:static;display:flex}
+.dugmeler{position:absolute;right:26px;top:140px;width:124px;display:flex;flex-direction:column;gap:10px;z-index:4}
+.dugmeler .btn{height:44px;width:124px;font-size:var(--y-dugme-ana);font-weight:800;white-space:nowrap}
+#yuk{position:absolute;inset:44px 0 0 0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#F6D88E;font-size:var(--y-alt);font-weight:700;letter-spacing:.06em;text-shadow:0 1px 0 #000}
+#yuk .cubuk{width:150px;height:6px;border-radius:3px;background:rgba(6,10,22,.7);box-shadow:inset 0 0 0 1px #8A6420;overflow:hidden}
+#yuk .cubuk i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B8862B,#FFE7A3)}
+#yuk.bitti{display:none}
+</style>
+</head>
+<body>
+<div id="alan"><div id="sahne"><div id="oyun" class="ws">
+<div class="bg"></div><div class="zemin"></div>
+<canvas id="cv" width="844" height="390"></canvas>
+<div class="ust"></div>
+<button class="geri" id="geri" aria-label="Geri"></button>
+<div class="cz bas1">Fatih · 3D</div>
+<a id="liste" href="./">← Liste</a>
+<div class="hapsira">
+  <div class="hap"><img src="assets/ikon/Cur_Madalya_Kucuk.png" alt="Madalya"><span id="k-m"></span></div>
+  <div class="hap"><img src="assets/ikon/Cur_ArenaJetonu.png" alt="Arena Jetonu"><span id="k-a"></span></div>
+  <div class="hap"><img src="assets/ikon/Cur_SezonJetonu.png" alt="Sezon Jetonu"><span id="k-s"></span></div>
+</div>
+<div class="dugmeler">
+  <button class="btn b-gold" data-klip="Idle">Bekle</button>
+  <button class="btn b-ghost" data-klip="Look">Bak</button>
+  <button class="btn b-ghost" data-klip="Hit">Hasar</button>
+</div>
+<div id="yuk"><span id="yukyazi">Yükleniyor</span><div class="cubuk"><i id="yukbar"></i></div></div>
+</div></div><div id="dondur">Telefonu yatay çevir</div></div>
+<script src="assets/tuval/kabuk.js?v=74"></script>
+<script src="assets/tuval/ornek-veri.js?v=65"></script>
+<script src="assets/tuval/yardimci.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>
+(function () {
+var W = window.WS_ORNEK;
+document.getElementById('k-m').textContent = WS.grp(W.madalya);
+document.getElementById('k-a').textContent = WS.grp(W.arena);
+document.getElementById('k-s').textContent = WS.grp(W.sezon);
+document.getElementById('geri').addEventListener('click', function () { location.href = (document.referrer && document.referrer.indexOf(location.host) >= 0 && !/komutan-3d/.test(document.referrer)) ? document.referrer : './ana-ekran/'; });
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+var MODEL = 'assets/model/Fatih_Poz2_Rig_2k.glb';
+var GECIS = 0.3;                      // crossFade süresi (sn)
+var kanvas = document.getElementById('cv');
+var yuk = document.getElementById('yuk'), yukyazi = document.getElementById('yukyazi'), yukbar = document.getElementById('yukbar');
+
+var gl;
+try { gl = new THREE.WebGLRenderer({ canvas: kanvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+catch (e) { yukyazi.textContent = 'Bu tarayıcıda 3D açılamadı'; throw e; }
+gl.setClearColor(0x000000, 0);
+function boyut() { gl.setPixelRatio(Math.min(2, (window.devicePixelRatio || 1) * (window.WS_OLCEK || 1))); gl.setSize(844, 390, false); }
+boyut(); window.addEventListener('resize', boyut); window.addEventListener('orientationchange', boyut);
+
+var sahne = new THREE.Scene();
+// Kamera önden: model 1,9 birim; üst çubuk (44 px) ile alt kenar arasına kavuktan çizmeye sığar.
+var kam = new THREE.PerspectiveCamera(28, 844 / 390, 0.1, 50);
+var YUK = 326, MERKEZ = 214;                                    // model ekranda 51..377 px arası
+var gorunen = 1.9 * 390 / YUK;
+var uzak = gorunen / 2 / Math.tan(THREE.MathUtils.degToRad(14));
+var ky = (MERKEZ - 195) / 390 * gorunen;
+kam.position.set(0, ky, uzak); kam.lookAt(0, ky, 0);
+
+// Yumuşak 3 noktalı ışık: ana (sol üst, sıcak), dolgu (sağ, soğuk), arka kenar ışığı + hafif ortam
+sahne.add(new THREE.HemisphereLight(0xdfe6ff, 0x2a2438, 1.5));
+var ana = new THREE.DirectionalLight(0xfff0d6, 2.8); ana.position.set(-2.2, 2.6, 3.4); sahne.add(ana);
+var dolgu = new THREE.DirectionalLight(0x9db4ff, 1.1); dolgu.position.set(3, 0.6, 2.4); sahne.add(dolgu);
+var arka = new THREE.DirectionalLight(0xffd9a0, 1.1); arka.position.set(0.5, 2.2, -3); sahne.add(arka);
+
+var mixer, act = {}, cur = null, saat = new THREE.Clock(), dugmeler = document.querySelectorAll('.dugmeler .btn');
+function isaret(ad) { dugmeler.forEach(function (b) { b.classList.toggle('b-gold', b.dataset.klip === ad); b.classList.toggle('b-ghost', b.dataset.klip !== ad); }); }
+
+function gec(ad) {
+  var yeni = act[ad]; if (!yeni) return;
+  if (cur === yeni && ad !== 'Hit') return;
+  yeni.reset(); yeni.enabled = true; yeni.setEffectiveTimeScale(1); yeni.setEffectiveWeight(1);
+  if (cur && cur !== yeni) yeni.crossFadeFrom(cur, GECIS, false);
+  yeni.play(); cur = yeni; isaret(ad); window.WS_3D.klip = ad;
+}
+window.WS_3D = { klip: '', zaman: function () { return cur ? cur.time : -1; } };
+
+new GLTFLoader().load(MODEL, function (g) {
+  var m = g.scene; sahne.add(m);
+  m.traverse(function (o) { if (o.isMesh) { o.frustumCulled = false; if (o.material && o.material.map) o.material.map.anisotropy = 4; } });
+  mixer = new THREE.AnimationMixer(m);
+  g.animations.forEach(function (c) {
+    if (c.name !== 'Idle' && c.name !== 'Look' && c.name !== 'Hit') return;   // Attack kullanılmaz
+    var a = mixer.clipAction(c);
+    if (c.name === 'Hit') { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; } else a.setLoop(THREE.LoopRepeat, Infinity);
+    act[c.name] = a;
+  });
+  mixer.addEventListener('finished', function (e) { if (e.action === act.Hit) gec('Idle'); });
+  gec('Idle');
+  yuk.classList.add('bitti');
+}, function (e) {
+  if (e.lengthComputable) { var p = Math.round(e.loaded / e.total * 100); yukbar.style.width = p + '%'; yukyazi.textContent = 'Yükleniyor %' + p; }
+}, function () { yukyazi.textContent = 'Model yüklenemedi'; });
+
+document.querySelector('.dugmeler').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-klip]'); if (b) gec(b.dataset.klip);
+});
+
+(function ciz() { requestAnimationFrame(ciz); if (mixer) mixer.update(Math.min(saat.getDelta(), 0.1)); else saat.getDelta(); gl.render(sahne, kam); })();
+</script>
+</body>
+</html>
