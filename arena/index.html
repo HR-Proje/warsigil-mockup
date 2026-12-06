@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Arena</title>
-<link rel="stylesheet" href="../assets/tuval/yazi.css?v=69">
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=70">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -50,10 +50,13 @@
 .sat .btn{margin-left:auto;width:86px;height:36px;font-size:var(--y-etiket);font-weight:800;flex:none}
 .sk{display:flex;gap:6px;margin-bottom:6px}
 .sk .btn{width:104px;height:28px;font-size:var(--y-etiket);font-weight:800}
-.sv5{position:absolute;left:0;right:0;top:0;height:268px;display:flex;justify-content:center;gap:16px}
-.fg{position:relative;width:108px;text-align:center;font-size:var(--y-kucuk);font-weight:700}
-.fg:before{content:"";position:absolute;left:6px;right:6px;top:168px;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,210,120,.55),rgba(255,210,120,0) 70%)}
-.fg>img{position:relative;display:block;width:108px;height:162px;margin-top:20px}
+.sv5{position:absolute;left:0;right:0;top:0;height:268px;display:flex;justify-content:center;align-items:flex-start;gap:22px}
+.hg{position:relative;padding-top:22px}
+.hg>.hh{position:absolute;left:0;right:0;top:0;height:16px;line-height:16px;text-align:center;font-size:var(--y-kucuk);font-weight:700;letter-spacing:.1em;color:#A9B4D0;border-bottom:1px solid rgba(201,160,78,.55)}
+.hg>.hr{display:flex;gap:8px}
+.fg{position:relative;width:100px;text-align:center;font-size:var(--y-kucuk);font-weight:700}
+.fg:before{content:"";position:absolute;left:6px;right:6px;top:156px;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,210,120,.55),rgba(255,210,120,0) 70%)}
+.fg>img{position:relative;display:block;width:100px;height:150px;margin-top:20px}
 .fg .kk{display:block;margin:6px auto 0;width:40px;height:60px}
 .fg .ld{position:absolute;left:50%;top:2px;transform:translateX(-50%);padding:0 7px;height:15px;line-height:15px;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#B98222);color:#2A1D06;font-size:var(--y-kucuk);font-weight:800;white-space:nowrap}
 .at{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:14px;padding:0 14px;font-size:var(--y-etiket);font-weight:600;color:#C9D1E6}
@@ -118,12 +121,11 @@
   </div>
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
-<script src="../assets/tuval/kabuk.js?v=69"></script>
+<script src="../assets/tuval/kabuk.js?v=70"></script>
 <script src="../assets/tuval/ornek-veri.js?v=65"></script>
-<script src="../assets/tuval/komutan-veri.js"></script>
+<script src="../assets/tuval/komutan-veri.js?v=70"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script src="../assets/tuval/odul.js"></script>
-<script src="../assets/tuval/secim.js?v=69"></script>
 <script>
 (function () {
   var $ = WS.$;
@@ -135,44 +137,42 @@
   // GDD 03 haftalık lig ödülü (taslak): Arena Jetonu, Madalya, ilk terfi bonusu
   var LIG = [['40-50', 35, '—'], ['70-90', 40, '+80'], ['120-150', 50, '+120'], ['200-250', 65, '+180'], ['300-350', 80, '+250'], ['400-500', 95, '+350'], ['550-650', 110, '+450'], ['700-800', 125, '+600'], ['900-1.000', 150, '+800'], ['1.200', 175, '+1.000']];
   function kadro(list) { return '<div class="mini">' + list.map(function (s) { return WS.kart(WS.komutan(s)); }).join('') + '</div>'; }
+  /* Kadro Gücü: GDD 02 §2.5 (Komutan Gücü toplamı × Başkomutan bonus çarpanı); komutan statları GDD 02 §2.6 (WS_STAT). Etiket: rakip gücü / bizim güç. */
   var RAKIP = [
-    ['Demirhan', 'Yüzbaşı III', 'Zayıf', '#7CF0B8', '54.200', ['Barbaros', 'Berlichingen', 'KalkanNobetcisi', 'WilliamMarshal', 'SunBin']],
-    ['Selçuk', 'Yüzbaşı II', 'Denk', '#F6D88E', '61.400', ['Augustus', 'JoanOfArc', 'MiyamotoMusashi', 'Surena', 'SunBin']],
-    ['Ordu', 'Yüzbaşı I', 'Güçlü', '#FF9AA5', '68.900', ['TarikBinZiyad', 'Leonidas', 'BjornIronside', 'CengizHan', 'Surena']],
-    ['Aybars', 'Yüzbaşı II', 'Zayıf', '#7CF0B8', '55.800', ['Leonidas', 'Berlichingen', 'SunBin', 'Barbaros', 'KalkanNobetcisi']],
-    ['Temur', 'Yüzbaşı I', 'Güçlü', '#FF9AA5', '66.100', ['CengizHan', 'Augustus', 'JoanOfArc', 'Surena', 'MiyamotoMusashi']]
+    ['Demirhan', 'Yüzbaşı III', ['Barbaros', 'Berlichingen', 'KalkanNobetcisi', 'WilliamMarshal', 'SunBin']],
+    ['Selçuk', 'Yüzbaşı II', ['Augustus', 'JoanOfArc', 'MiyamotoMusashi', 'Surena', 'SunBin']],
+    ['Ordu', 'Yüzbaşı I', ['TarikBinZiyad', 'Leonidas', 'BjornIronside', 'CengizHan', 'Surena']],
+    ['Aybars', 'Yüzbaşı II', ['Leonidas', 'Berlichingen', 'SunBin', 'Barbaros', 'KalkanNobetcisi']],
+    ['Temur', 'Yüzbaşı I', ['CengizHan', 'Augustus', 'JoanOfArc', 'Surena', 'MiyamotoMusashi']]
   ];
-  var SAVUNMA = ['Leonidas', 'Augustus', 'CengizHan', 'Surena', 'SunBin'];
-  /* Savunma kadrosu: profildeki ortak seçim penceresi (secim.js). Örnek veri 60 komutana çıkarılır (kaydırma testi); kopyalar aynı komutandır (grup), iki kez seçilemez. */
-  var KS = (function () {
-    var t = WS_KOMUTAN.slice(), l = [];
-    for (var i = 0; i < 60; i++) { var c = t[i % t.length]; l.push({ id: i < t.length ? c.s : c.s + '#' + i, c: c }); }
-    return l;
-  })();
-  function guc(c) { return Math.round(c.hp / 10 + c.atk * 4 + c.df * 4) * (1 + c.F * 0.05) | 0; }
-  function savunmaSec() {
-    WS.secim({ baslik: 'Savunma kadrosu', tur: 'kart', filtre: true, etiket0: 'Başkomutan', zorunlu: true, secili: SAVUNMA.slice(),
-      ogeler: KS.map(function (k) { return { id: k.id, ad: k.c.n, grup: k.c.s, sinif: k.c.c, guc: guc(k.c), html: WS.kart(k.c).replace('<button ', '<span ').replace('</button>', '</span>') }; }),
-      tamam: function (s) { SAVUNMA = s.map(function (id) { return id.split('#')[0]; }); WS.toast('Savunma kadrosu kaydedildi'); ciz(); } });
-  }
+  // Sıralama listesi örnek kadroları (ilk komutan Başkomutan)
+  var SIRA = [['CengizHan', 'Augustus', 'Leonidas', 'Surena', 'SunBin'], ['Augustus', 'CengizHan', 'Leonidas', 'Surena', 'JoanOfArc'], ['Leonidas', 'CengizHan', 'Augustus', 'Surena', 'Barbaros'], ['Surena', 'CengizHan', 'Leonidas', 'Augustus', 'SunBin'], ['JoanOfArc', 'Augustus', 'TarikBinZiyad', 'Surena', 'BjornIronside'], ['Barbaros', 'Augustus', 'Surena', 'JoanOfArc', 'SunBin'], ['TarikBinZiyad', 'Leonidas', 'BjornIronside', 'MiyamotoMusashi', 'Berlichingen'], ['SunBin', 'WilliamMarshal', 'MiyamotoMusashi', 'Berlichingen', 'KalkanNobetcisi']];
+  function kg(list) { return WS_KADRO(list.map(WS.komutan)); }
+  var SAVUNMA = ['Leonidas', 'Augustus', 'CengizHan', 'Surena', 'SunBin'], SV_ON = 2;
+  try { var kv = JSON.parse(localStorage.getItem('wsSavunma')); if (kv && kv.sq && kv.sq.length === 5) { SAVUNMA = kv.sq.map(function (x) { return String(x).split('#')[0]; }); SV_ON = kv.on; } } catch (e) {}
+  function benimGuc() { return kg(SAVUNMA); }
   var kayit = 'savunma', ic = $('ic');
   function ray() {
     $('ray').innerHTML = [['savas', 'Savaş'], ['kayit', 'Savaş Kaydı'], ['savunma', 'Savunma'], ['ligler', 'Ligler'], ['siralama', 'Sıralama']].map(function (a) { return '<button class="btn ' + (a[0] === sekme ? 'b-gold' : 'b-ghost') + '" data-s="' + a[0] + '"><span>' + a[1] + '</span>' + (a[0] === 'savas' && savas < 5 ? '<i class="knokta nok"></i>' : '') + '</button>'; }).join('') + '<div class="sz">Günlük görev ' + savas + ' / 5<br>Sezon sonu<b>' + kalan() + '</b></div>';
+  }
+  function hat(a, b, ad) {
+    return '<div class="hg"><span class="hh">' + ad + '</span><div class="hr">' + SAVUNMA.slice(a, b).map(function (s, i) { var c = WS.komutan(s); return '<div class="fg">' + (a + i === 0 ? '<span class="ld cz">Başkomutan</span>' : '') + '<img src="' + c.fb + '" alt="' + c.n + '">' + WS.kart(c) + '</div>'; }).join('') + '</div></div>';
   }
   function ciz() {
     ray(); var h = '';
     if (sekme === 'savas') {
       h = '<div class="pnl2 lig"><img src="../assets/oyun/rutbe_05.webp" alt=""><div class="o"><b class="cz">Yüzbaşı II</b><div class="ilr"><i style="width:62%"></i></div><small>Zafer Puanı 1.240 · galibiyet +20</small></div><img src="../assets/oyun/rutbe_06.webp" alt="" style="opacity:.55"><button class="btn b-ghost" id="yenile" style="width:104px;height:34px;font-size:var(--y-etiket);font-weight:800"><span>Listeyi Yenile</span></button></div><div class="lst" id="lst" style="top:68px">';
-      h += RAKIP.map(function (r) { return '<div class="pnl2 sat"><div class="kim">' + r[0] + '<small>' + r[1] + '</small><em style="color:' + r[3] + '">' + r[2] + '</em></div>' + kadro(r[5]) + '<div class="gc">Kadro Gücü<b>' + r[4] + '</b>+20 puan</div><button class="btn b-crim" data-savas="1"><span class="cz">Savaş</span></button></div>'; }).join('') + '</div>';
+      h += RAKIP.map(function (r) { var g = kg(r[2]), o = g / benimGuc(), e = o < 0.9 ? ['Zayıf', '#7CF0B8'] : o <= 1.05 ? ['Denk', '#F6D88E'] : ['Güçlü', '#FF9AA5']; return '<div class="pnl2 sat"><div class="kim">' + r[0] + '<small>' + r[1] + '</small><em style="color:' + e[1] + '">' + e[0] + '</em></div>' + kadro(r[2]) + '<div class="gc">Kadro Gücü<b>' + WS.grp(g) + '</b>+20 puan</div><button class="btn b-crim" data-savas="1"><span class="cz">Savaş</span></button></div>'; }).join('') + '</div>';
     } else if (sekme === 'kayit') {
       h = '<div class="sk"><button class="btn ' + (kayit === 'savunma' ? 'b-gold' : 'b-ghost') + '" data-k="savunma">Savunma</button><button class="btn ' + (kayit === 'saldiri' ? 'b-gold' : 'b-ghost') + '" data-k="saldiri">Saldırı</button></div><div class="lst" id="lst" style="top:34px">';
-      h += RAKIP.slice(0, 4).map(function (r, i) { var z = (i % 2 === 0) === (kayit === 'saldiri'); return '<div class="pnl2 sat"><div class="kim">' + r[0] + '<small>' + r[1] + '</small></div>' + kadro(r[5]) + '<div class="gc">Zafer Puanı<b style="color:' + (z ? '#7CF0B8' : '#FF9AA5') + '">' + (z ? '+20' : '−20') + '</b></div><div class="gc" style="margin-left:auto"><b style="color:' + (z ? '#7CF0B8' : '#FF9AA5') + '">' + (z ? 'Zafer' : 'Yenilgi') + '</b>' + (i + 1) * 3 + ' sa önce</div></div>'; }).join('') + '</div>';
+      h += RAKIP.slice(0, 4).map(function (r, i) { var z = (i % 2 === 0) === (kayit === 'saldiri'); return '<div class="pnl2 sat"><div class="kim">' + r[0] + '<small>' + r[1] + '</small></div>' + kadro(r[2]) + '<div class="gc">Zafer Puanı<b style="color:' + (z ? '#7CF0B8' : '#FF9AA5') + '">' + (z ? '+20' : '−20') + '</b></div><div class="gc" style="margin-left:auto"><b style="color:' + (z ? '#7CF0B8' : '#FF9AA5') + '">' + (z ? 'Zafer' : 'Yenilgi') + '</b>' + (i + 1) * 3 + ' sa önce</div></div>'; }).join('') + '</div>';
     } else if (sekme === 'savunma') {
-      h = '<div class="sv5">' + SAVUNMA.map(function (s, i) { var c = WS.komutan(s); return '<div class="fg">' + (i === 0 ? '<span class="ld cz">Başkomutan</span>' : '') + '<img src="' + c.fb + '" alt="' + c.n + '">' + WS.kart(c) + '</div>'; }).join('') + '</div><div class="pnl2 at"><span>Başkomutan medeniyet bonusu<br><b>' + WS.komutan(SAVUNMA[0]).v + '</b></span><span>Kadro Gücü<br><b>63.700</b></span><button class="btn b-gold" id="duzenle"><span class="cz">Düzenle</span></button></div>';
+      var bk = WS.komutan(SAVUNMA[0]);
+      h = '<div class="sv5">' + hat(0, SV_ON, 'ÖN HAT') + hat(SV_ON, 5, 'ARKA HAT') + '</div><div class="pnl2 at"><span>Başkomutan medeniyet bonusu<br><b>' + (bk.v || 'Yok (Bronz)') + '</b></span><span>Dizilim<br><b>' + SV_ON + '-' + (5 - SV_ON) + '</b></span><span>Kadro Gücü<br><b>' + WS.grp(benimGuc()) + '</b></span><button class="btn b-gold" id="duzenle"><span class="cz">Düzenle</span></button></div>';
     } else if (sekme === 'ligler') {
       h = '<div class="lst" id="lst" style="top:0"><div class="ligs">' + RUT.map(function (n, i) { var l = LIG[i]; return '<div class="pnl2 lk' + (i === 4 ? ' siz' : '') + '"><img src="../assets/oyun/rutbe_' + (i < 9 ? '0' : '') + (i + 1) + '.webp" alt=""><b class="cz">' + n + '</b><span>' + (i < 9 ? 'III · II · I' : 'Tek kademe') + '</span><span>Haftalık ödül</span><span class="o"><img src="../assets/ikon/Cur_ArenaJetonu.png" alt="Arena Jetonu">' + l[0] + '</span><span class="o"><img src="../assets/ikon/Cur_Madalya_Kucuk.png" alt="Madalya">' + l[1] + '</span><span>İlk terfi<br><b style="color:#F4ECD8">' + l[2] + '</b></span>' + (i === 4 ? '<span class="sz">Siz</span>' : '') + '</div>'; }).join('') + '</div></div>';
     } else {
-      h = '<div class="lst" id="lst" style="top:0;bottom:48px">' + ['CengizHan', 'Augustus', 'Leonidas', 'Surena', 'JoanOfArc', 'Barbaros', 'TarikBinZiyad', 'SunBin'].map(function (s, i) { return '<div class="pnl2 sr"><b style="width:22px;color:#F6D88E">' + (i + 1) + '</b>' + WS.kart(WS.komutan(s)) + '<span class="a">' + ['Kara Kartal', 'Bozkurt', 'Alp', 'Yıldırım', 'Poyraz', 'Tuğrul', 'Atsız', 'Kayra'][i] + '</span><span>Zafer Puanı ' + WS.grp(4820 - i * 190) + '</span><span style="width:92px;text-align:right">Güç ' + WS.grp(118400 - i * 3100) + '</span></div>'; }).join('') + '</div><div class="pnl2 sr" style="position:absolute;left:0;right:0;bottom:0;margin:0;border-color:#FFD37A"><b style="width:44px;color:#F6D88E">Siz</b><span class="a">Sıra 1.284</span><span>Zafer Puanı 1.240</span><span style="width:92px;text-align:right">Güç 63.700</span></div>';
+      h = '<div class="lst" id="lst" style="top:0;bottom:48px">' + SIRA.map(function (q, i) { return '<div class="pnl2 sr"><b style="width:22px;color:#F6D88E">' + (i + 1) + '</b>' + WS.kart(WS.komutan(q[0])) + '<span class="a">' + ['Kara Kartal', 'Bozkurt', 'Alp', 'Yıldırım', 'Poyraz', 'Tuğrul', 'Atsız', 'Kayra'][i] + '</span><span>Zafer Puanı ' + WS.grp(4820 - i * 190) + '</span><span style="width:92px;text-align:right">Güç ' + WS.grp(kg(q)) + '</span></div>'; }).join('') + '</div><div class="pnl2 sr" style="position:absolute;left:0;right:0;bottom:0;margin:0;border-color:#FFD37A"><b style="width:44px;color:#F6D88E">Siz</b><span class="a">Sıra 1.284</span><span>Zafer Puanı 1.240</span><span style="width:92px;text-align:right">Güç ' + WS.grp(benimGuc()) + '</span></div>';
     }
     ic.innerHTML = h;
     var l = $('lst'); if (l) { var st = WS.surukle(l, sekme === 'ligler' ? 'x' : 'y'); WS.st = st; if (sekme === 'ligler') l.scrollLeft = 250; }
@@ -198,13 +198,15 @@
     else if (b.dataset.s && b.closest('#ray')) { sekme = b.dataset.s; ciz(); }
     else if (b.dataset.k) { kayit = b.dataset.k; ciz(); }
     else if (b.dataset.u) { uz = +b.dataset.u; zincirCiz(); }
-    else if (b.dataset.savas || b.id === 'zbas') { if (savas < 5) savas++; try { localStorage.setItem('wsArenaSavas', String(savas)); } catch (x) {} location.href = '../kadro-hazirlik/?v=64&mod=arena'; }
+    else if (b.dataset.savas || b.id === 'zbas') { if (savas < 5) savas++; try { localStorage.setItem('wsArenaSavas', String(savas)); } catch (x) {} location.href = '../kadro-hazirlik/?v=70&mod=arena'; }
     else if (b.id === 'yenile') { RAKIP.push(RAKIP.shift()); ciz(); WS.toast('Rakip listesi yenilendi'); }
-    else if (b.id === 'duzenle') savunmaSec();
+    else if (b.id === 'duzenle') location.href = '../kadro-hazirlik/?v=70&mod=savunma';
     else if (b.id === 'odul') { git('sira', 'ligler'); }
     else if (b.id === 'sehir') location.href = '../ana-ekran/?v=64';
   });
   $('kapat').addEventListener('click', function () { if (mod !== 'harita') git('harita'); else location.href = /\/mod-haritasi\//.test(document.referrer) ? '../mod-haritasi/?sv=' + sv : '../ana-ekran/?v=64'; });
+  var Q = new URLSearchParams(location.search);
+  if (Q.get('sekme') === 'savunma') { git('sira', 'savunma'); if (Q.get('kayit')) WS.toast('Savunma kadrosu kaydedildi'); }
   if (sv < 8) { WS.pencere('Arena kilitli', '<div class="not">Arena 8. seviyede açılır. Komutan Seviyesi ' + sv + ' / 8</div>'); }
 })();
 </script>

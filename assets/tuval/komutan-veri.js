@@ -9,3 +9,12 @@ window.WS_STAT = function (c, F) {
   var f10 = F >= 10 && (c.t === 'Altın' || c.t === 'İmparator') ? 1.05 : 1;
   return { hp: hp, atk: atk, df: df, g: Math.round(10 * (0.08 * hp + 1.2 * atk + 0.4 * df) * (1 + 0.04 * (c.sk - 1)) * f10) };
 };
+
+/* Başkomutan medeniyet bonusu yüzdelerinin toplamı (GDD 05 §5.1–5.12; Medeniyet Bonus Kartı F0). */
+window.WS_BONUS = { 'Türk': 20, 'Roma': 32, 'Yunan': 23, 'Pers': 18, 'Çin': 18, 'Moğol': 25, 'Arap': 13, 'Alman': 25, 'Viking': 23, 'Fransız': 26, 'İngiliz': 22, 'Japon': 21 };
+/* Kadro Gücü (GDD 02 §2.5): 5 Komutan Gücü toplamı × (1 + 0,25 × Başkomutan bonus yüzdeleri toplamı); liste ilk eleman Başkomutan. Bronz Başkomutan ×1,00. */
+window.WS_KADRO = function (liste) {
+  var t = 0; liste.forEach(function (c) { t += WS_STAT(c).g; });
+  var b = liste[0] && WS_BONUS[liste[0].v] || 0;
+  return Math.round(t * (1 + 0.0025 * b));
+};

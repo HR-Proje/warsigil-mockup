@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Kadro hazırlık</title>
-<link rel="stylesheet" href="../assets/tuval/yazi.css?v=69">
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=70">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css?v=64">
@@ -93,6 +93,12 @@
 .yp p{margin:1px 0 8px 8px}
 .yp p:last-child{margin-bottom:0}
 .yp small{display:block;font-size:var(--y-kucuk);color:#A9B4D0}
+/* Savunma modu (İş 70, ?mod=savunma): yalnız kendi kadro; düşman paneli, VS, yıldız ve rehber yok. Panel ortada, dışına dokunmak kaydetmeden kapatır. */
+.sv .yan.en,.sv #auraE,.sv #rlOE,.sv #onE,.sv #rlAE,.sv #arkaE,.sv #gucE,.sv #vs,.sv #yildiz,.sv .rehber,.sv .orta{display:none}
+.sv .yan.al{left:182px;width:480px;border-radius:10px;background:rgba(14,26,56,.94);box-shadow:inset 0 0 0 1px #C9A04E}
+.sv #auraA{left:194px}.sv .tool{left:188px}
+.sv #rlOA,.sv #rlAA,.sv #onA,.sv #arkaA,.sv #gucA{left:258px}
+.sv .yak{left:500px;top:92px}.sv .bilgi{left:594px;top:90px}
 /* Meydan Okuma modu: üstte kadro şartı + Savaş Koşulu şeridi, alanlar aşağıda */
 .serit{position:absolute;left:8px;right:8px;top:34px;height:19px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:rgba(6,10,22,.92);box-shadow:inset 0 0 0 1px #C9A04E;font-size:var(--y-kucuk);font-weight:700;color:#F4ECD8;white-space:nowrap;z-index:2}
 .serit b{color:#F6D88E}.serit i{width:1px;height:12px;background:rgba(201,160,78,.55)}
@@ -156,8 +162,8 @@
   </div>
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
-<script src="../assets/tuval/kabuk.js?v=69"></script>
-<script src="../assets/tuval/komutan-veri.js"></script>
+<script src="../assets/tuval/kabuk.js?v=70"></script>
+<script src="../assets/tuval/komutan-veri.js?v=70"></script>
 <script src="../assets/tuval/hikaye-veri.js"></script>
 <script>
 (function () {
@@ -175,6 +181,11 @@
   var qs = Math.max(1, Math.min(10, +Q.get('s') || 2)), qz = ['Normal', 'Zor', 'Kahraman'].indexOf(Q.get('z')) >= 0 ? Q.get('z') : 'Normal';
   var MEYDAN = MOD === 'meydan', MK = Math.max(0, Math.min(4, +Q.get('kule') || 0));
   var MZ = ['Normal', 'Zorlu', 'Kadim'].indexOf(Q.get('zor')) >= 0 ? Q.get('zor') : 'Normal';
+  var SAV = MOD === 'savunma';   // Arena savunma kadrosu düzenleme (İş 70)
+  if (SAV) {   // örnek veri: 70 komutanda ızgara kayması denenir; kopya aynı komutandır (g = grup), kadroya bir kez girer
+    $('oyun').classList.add('sv');
+    for (var ki = C.length, n0 = ki; ki < 70; ki++) { var kb = C[ki % n0], kl = Math.max(5, kb.lv - 4 * Math.floor(ki / n0)), kc = { s: kb.s + '#' + ki, n: kb.n, c: kb.c, lv: kl, p: Math.round(kb.p * kl / kb.lv), av: kb.av, g: kb.s }; C.push(kc); byS[kc.s] = kc; BONUS[kc.s] = BONUS[kb.s]; }
+  }
   var YILDIZLI = MOD === 'hikaye';   // yıldız yalnız Hikâye sahnelerinde (GDD 12 Bölüm 4A)
   var BOLUM = WS_CIV[qb], FINAL = qs === 10, BOSS = false;
   var SEVIYE = 8 + qs * 4 + (qz === 'Zor' ? 10 : qz === 'Kahraman' ? 20 : 0);
@@ -182,7 +193,9 @@
   function dusman(liste, taban) { return liste.map(function (m, i) { var lv = taban + (i === 0 ? 2 : 0); return { s: m.s, n: m.n, c: m.c, t: m.t, lv: lv, p: lv * (HP[m.t] || 93), av: m.av }; }); }
   function bolumBasligi(ik, yazi) { $('auraE').innerHTML = '<img src="../assets/ikon/' + ik + '.png" alt="">' + yazi; }
   var E;
-  if (MOD === 'arena') {
+  if (SAV) {
+    E = []; $('ttl').textContent = 'Savunma Kadrosu';
+  } else if (MOD === 'arena') {
     E = dusman(WS_CIV[1].t5, 36); $('ttl').textContent = 'Arena'; bolumBasligi('Icon_G_Civ_Roman', 'RAKİP KADRO');
   } else if (MOD === 'kule') {
     var kat = Math.max(1, +Q.get('kat') || 1); BOSS = kat % 10 === 0;
@@ -197,6 +210,11 @@
   var CLS = { 'Piyade': 'Cls_Piyade', 'Okçu': 'Cls_Okcu', 'Süvari': 'Cls_Suvari' };
   var sq = ['Leonidas', 'WilliamMarshal', 'CengizHan', 'Surena', 'SunBin'];   // sıra: önce ön hat, sonra arka; ilk yuva = Başkomutan
   var ON = 2;   // dizilim şablonu (GDD 02 Bölüm 1): ön hattaki komutan sayısı 2, 1 ya da 3; kalanı arka hat
+  if (SAV) {
+    sq = ['Leonidas', 'Augustus', 'CengizHan', 'Surena', 'SunBin'];
+    try { var kv = JSON.parse(localStorage.getItem('wsSavunma')); if (kv && kv.sq && kv.sq.length === 5 && kv.sq.every(function (x) { return !x || byS[x]; })) { sq = kv.sq; ON = kv.on; } } catch (e) {}
+    $('basla').innerHTML = '<span class="cz">Kaydet</span>'; $('basla').setAttribute('aria-label', 'Kaydet'); $('basla').className = 'btn b-gold bas';
+  }
   var saved = [null, null, null];
   var flt = 'Tümü', srt = 'Güç';
   var UST_TIER = ['Leonidas', 'Surena', 'BjornIronside', 'JoanOfArc', 'Barbaros', 'Epaminondas', 'Augustus', 'CengizHan', 'TarikBinZiyad'];
@@ -231,14 +249,15 @@
   $('rehber').hidden = !BOSS;
 
   function slotHtml(c, i, enemy) {
-    if (!c) return '<button class="sl dash" data-i="' + i + '" aria-label="Boş yuva"><span class="plus">+</span>' + (i === 0 ? '<span class="ldr cz">Başkomutan</span>' : '') + '</button>';
-    return '<button class="sl' + (enemy ? ' en' : '') + '" data-i="' + i + '" aria-label="' + c.n + '"><img class="pt" src="' + c.av + '" alt=""><img class="ci" src="../assets/ikon/' + CLS[c.c] + '.png" alt=""><div class="lv">Sv ' + c.lv + '</div>' + (i === 0 ? '<span class="ldr cz">Başkomutan</span>' : '') + '</button>';
+    if (!c) return '<button class="sl dash" data-i="' + i + '" aria-label="Boş yuva"><span class="plus">+</span>' + (i === 0 ? '<span class="ldr cz">Başk.</span>' : '') + '</button>';
+    return '<button class="sl' + (enemy ? ' en' : '') + '" data-i="' + i + '" aria-label="' + c.n + '"><img class="pt" src="' + c.av + '" alt=""><img class="ci" src="../assets/ikon/' + CLS[c.c] + '.png" alt=""><div class="lv">Sv ' + c.lv + '</div>' + (i === 0 ? '<span class="ldr cz">Başk.</span>' : '') + '</button>';
   }
   function drawSquad() {
     var h1 = '', h2 = '', g = 0;
     for (var i = 0; i < 5; i++) { var c = sq[i] ? byS[sq[i]] : null; if (c) g += c.p; if (i < ON) h1 += slotHtml(c, i); else h2 += slotHtml(c, i); }
-    $('onA').innerHTML = h1; $('arkaA').innerHTML = h2; $('guc').textContent = grp(g);
+    $('onA').innerHTML = h1; $('arkaA').innerHTML = h2;
     var bas = sq[0], cv = bas && BONUS[bas] ? civOf(BONUS[bas]) : null;   // bonus başlığı Başkomutanın medeniyetinden
+    $('guc').textContent = grp(g * ((SAV || MOD === 'arena') && cv ? 1 + 0.0025 * WS_BONUS[BONUS[bas]] : 1));   // Kadro Gücü: GDD 02 §2.5 (Başkomutan bonusu çarpanı)
     $('auraA').innerHTML = cv ? '<img src="../assets/ikon/' + cv.ik + '.png" alt="">' + buyuk(cv.n) + ' · MEDENİYET BONUSU' : (bas ? 'MEDENİYETSİZ BAŞKOMUTAN · BONUS YOK' : 'BAŞKOMUTAN SEÇ');
     $('tD').textContent = ON + '-' + (5 - ON);
     var n = sq.filter(Boolean).length; $('kc').innerHTML = 'Komutan<b>' + n + ' / 5</b>'; serit();
@@ -269,7 +288,7 @@
   rs.addEventListener('wheel', function (e) { rs.scrollLeft += e.deltaY; });
   $('rin').addEventListener('click', function (e) {
     if (moved) return; var b = e.target.closest('.rc'); if (!b) return; var s = b.getAttribute('data-s'), i = sq.indexOf(s);
-    if (i >= 0) sq[i] = null; else { var f = sq.indexOf(null); if (f < 0) { toast('Kadro dolu: önce bir komutanı çıkar'); return; } sq[f] = s; }
+    if (i >= 0) sq[i] = null; else { var gi = byS[s].g || s; if (sq.some(function (x) { return x && (byS[x].g || x) === gi; })) { toast('Bu komutan zaten kadroda'); return; } var f = sq.indexOf(null); if (f < 0) { toast('Kadro dolu: önce bir komutanı çıkar'); return; } sq[f] = s; }
     drawSquad(); drawRoster();
   });
 
@@ -339,8 +358,9 @@
   });
   $('moX').addEventListener('click', function () { $('mo').classList.remove('a'); });
   $('mo').addEventListener('click', function (e) { if (e.target === $('mo')) $('mo').classList.remove('a'); });
-  $('basla').addEventListener('click', function () { if (!sq.filter(Boolean).length) { toast('Kadroya en az bir komutan koy'); return; } if (MEYDAN && !sartTamam()) { toast('Kadro şartı: ' + SART[MK][0]); return; } location.href = '../savas-hud/'; });
-  $('kapat').addEventListener('click', function () { location.href = MEYDAN ? '../meydan-okuma/?v=64' : MOD === 'arena' ? '../arena/?v=64' : MOD === 'kule' ? '../medeniyet-kulesi/?v=64' : '../ana-ekran/?v=64'; });
+  $('basla').addEventListener('click', function () { if (SAV) { if (sq.filter(Boolean).length < 5) { toast('Savunma kadrosu 5 komutanla kurulur'); return; } try { localStorage.setItem('wsSavunma', JSON.stringify({ sq: sq.slice(), on: ON })); } catch (x) {} location.href = '../arena/?v=70&sekme=savunma&kayit=1'; return; } if (!sq.filter(Boolean).length) { toast('Kadroya en az bir komutan koy'); return; } if (MEYDAN && !sartTamam()) { toast('Kadro şartı: ' + SART[MK][0]); return; } location.href = '../savas-hud/'; });
+  $('kapat').addEventListener('click', function () { location.href = MEYDAN ? '../meydan-okuma/?v=64' : SAV ? '../arena/?v=70&sekme=savunma' : MOD === 'arena' ? '../arena/?v=70' : MOD === 'kule' ? '../medeniyet-kulesi/?v=64' : '../ana-ekran/?v=64'; });
+  $('oyun').addEventListener('click', function (e) { if (SAV && e.target.classList.contains('bg')) location.href = '../arena/?v=70&sekme=savunma'; });   // panelin dışına dokunmak kaydetmeden kapatır
   drawSquad(); drawEnemy(); drawRoster();
 })();
 </script>
