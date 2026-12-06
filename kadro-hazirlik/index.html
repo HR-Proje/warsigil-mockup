@@ -7,44 +7,46 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Kadro hazırlık</title>
-<link rel="stylesheet" href="../assets/tuval/yazi.css?v=70">
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=71">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css?v=64">
 <style>
 /* Yerleşim ve oranlar: Raid kadro hazırlık referansları (İş 63); görünüş Warsigil. */
 .bg{position:absolute;inset:0;background:#070B18 url(../assets/tuval/img/1132c0174a39fb9bfbf16397ff26ff83.webp) center/cover no-repeat}
-.yan{position:absolute;top:32px;height:218px}
+.yan{position:absolute;top:32px;height:210px}
 .yan.al{left:0;width:372px;background:linear-gradient(90deg,rgba(24,48,98,.93),rgba(20,38,80,.9) 80%,rgba(20,38,80,0))}
 .yan.en{right:0;width:372px;background:linear-gradient(270deg,rgba(94,28,40,.93),rgba(74,24,36,.9) 80%,rgba(74,24,36,0))}
-.orta{position:absolute;left:0;right:0;top:32px;height:218px;background:rgba(8,13,28,.72)}
+.orta{position:absolute;left:0;right:0;top:32px;height:210px;background:rgba(8,13,28,.72)}
 .aura{position:absolute;top:36px;height:14px;display:flex;align-items:center;gap:4px;font-size:var(--y-kucuk);font-weight:700;color:#F6D88E;white-space:nowrap}
 #auraA{left:10px}#auraE{right:10px;color:#FFB3BD}
 .aura img{width:14px;height:14px;object-fit:contain}
 .tool{position:absolute;left:6px;width:58px;height:48px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#F4ECD8;cursor:pointer;padding:0}
-.tool i{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#2A3B68,#141D36);box-shadow:inset 0 0 0 1px #EAD29A}
+.tool i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#2A3B68,#141D36);box-shadow:inset 0 0 0 1px #EAD29A}
 .tool i img{width:19px;height:19px;object-fit:contain}
 .tool span{font-size:var(--y-kucuk);font-weight:700;line-height:1.1;text-align:center;white-space:nowrap}
 .tool span b{color:#F6D88E}
 .tool em{position:absolute;right:3px;top:-3px;min-width:22px;height:13px;padding:0 3px;border-radius:999px;background:#121B33;box-shadow:inset 0 0 0 1px #C9A04E;font-style:normal;font-size:var(--y-kucuk);font-weight:800;line-height:13px;color:#F6D88E}
 .tool:active{transform:scale(.95)}
 .rl{position:absolute;width:216px;text-align:center;font-size:var(--y-kucuk);line-height:11px;font-weight:700;letter-spacing:.1em;color:#A9B4D0}
-.row{position:absolute;width:216px;height:69px;display:flex;gap:9px;justify-content:center}
+.row{position:absolute;width:216px;height:60px;display:flex;gap:9px;justify-content:center}
 #rlOA,#rlAA,#onA,#arkaA{left:76px}#rlOE,#rlAE,#onE,#arkaE{left:552px}
-#rlOA,#rlOE{top:52px}#onA,#onE{top:70px}#rlAA,#rlAE{top:142px}#arkaA,#arkaE{top:155px}
-.sl{position:relative;flex:none;width:46px;height:69px;border:1px solid #C9A04E;border-radius:6px;background:#0A1226;padding:0;cursor:grab;touch-action:none;color:#F4ECD8}
+#rlOA,#rlOE{top:51px}#onA,#onE{top:66px}#rlAA,#rlAE{top:140px}#arkaA,#arkaE{top:152px}
+.sl{position:relative;flex:none;width:40px;height:60px;border:1px solid #C9A04E;border-radius:6px;background:#0A1226;padding:0;cursor:grab;touch-action:none;color:#F4ECD8}
 .sl.dash{border-style:dashed;border-color:rgba(201,160,78,.7);background:rgba(6,10,22,.35);cursor:default}
 .sl img.pt{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:5px;pointer-events:none}
 .sl .ci{position:absolute;left:1px;top:1px;width:15px;height:15px;object-fit:contain;filter:drop-shadow(0 1px 1px #000);pointer-events:none}
 .sl .lv{position:absolute;left:0;right:0;bottom:0;height:13px;border-radius:0 0 5px 5px;display:flex;align-items:center;justify-content:center;font-size:var(--y-kucuk);font-weight:700;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,0));pointer-events:none}
 .sl .plus{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#C9A04E;font-size:var(--y-afis);pointer-events:none}
 .sl.en{cursor:default}
+/* Kısa ad (İş 71): kartın altında, kart genişliğinde; sığmazsa ortak 11 px'te üç nokta */
+.kn{position:absolute;left:-4px;right:-4px;top:calc(100% + 1px);height:12px;line-height:12px;text-align:center;font-size:var(--y-kucuk);font-weight:600;letter-spacing:-.01em;color:#E8E0CC;text-shadow:0 1px 1px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .sl.kaynak{opacity:.35}
 .sl.hedef{box-shadow:0 0 0 2px #FFD37A,0 0 10px rgba(255,200,90,.9)}
 .surukle{position:absolute;z-index:11;pointer-events:none;box-shadow:0 8px 16px rgba(0,0,0,.7);transform:scale(1.1)}
 .ldr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);padding:0 3px;height:13px;display:flex;align-items:center;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#B98222);color:#2A1D06;font-size:var(--y-kucuk);font-weight:800;font-family:'Barlow Semi Condensed',sans-serif!important;text-transform:none!important;letter-spacing:-.01em;white-space:nowrap;z-index:2;pointer-events:none}
 .tool i svg{display:block}
-.guc{position:absolute;top:229px;font-size:var(--y-kucuk);font-weight:700;color:#A9B4D0;white-space:nowrap}
+.guc{position:absolute;top:227px;line-height:14px;font-size:var(--y-kucuk);font-weight:700;color:#A9B4D0;white-space:nowrap}
 .guc b{font-size:var(--y-govde);color:#F6D88E;margin-left:4px}
 #gucA{left:76px;width:216px;text-align:center}#gucE{left:552px;width:216px;text-align:center}#gucE b{color:#FFB3BD}
 .yak{position:absolute;left:372px;top:34px;width:100px;height:98px;display:block}
@@ -58,20 +60,20 @@
 .rehber[hidden]{display:none}
 .rehber i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#7A2434,#33101A);box-shadow:inset 0 0 0 1.5px #EAD29A}
 .rehber span{font-size:var(--y-kucuk);font-weight:700;line-height:10.5px;text-align:center}
-.ro{position:absolute;left:0;right:0;top:250px;bottom:0;background:linear-gradient(180deg,rgba(12,22,46,.96),rgba(6,10,22,.97));box-shadow:inset 0 1px 0 #8A6420}
-.rs{position:absolute;left:8px;width:664px;top:3px;height:136px;overflow:hidden;touch-action:none;cursor:grab}
-.rs .in{position:absolute;left:0;top:0;height:136px;display:grid;grid-template-rows:66px 66px;grid-auto-flow:column;grid-auto-columns:44px;gap:3px 6px;padding:0 2px;align-content:start}
-.rc{position:relative;width:44px;height:66px;border:1px solid #C9A04E;border-radius:6px;overflow:hidden;background:#0A1226;padding:0;color:#F4ECD8}
-.rc img.pt{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ro{position:absolute;left:0;right:0;top:242px;bottom:0;background:linear-gradient(180deg,rgba(12,22,46,.96),rgba(6,10,22,.97));box-shadow:inset 0 1px 0 #8A6420}
+.rs{position:absolute;left:8px;width:664px;top:2px;height:144px;overflow:hidden;touch-action:none;cursor:grab}
+.rs .in{position:absolute;left:0;top:0;height:144px;display:grid;grid-template-rows:72px 72px;grid-auto-flow:column;grid-auto-columns:44px;gap:0 6px;padding:0 2px;align-content:start}
+.rc{position:relative;width:40px;height:60px;justify-self:center;align-self:start;margin-top:2px;border:1px solid #C9A04E;border-radius:6px;background:#0A1226;padding:0;color:#F4ECD8}
+.rc img.pt{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:5px}
 .rc.on{border:2px solid #2FE39A;box-shadow:0 0 7px rgba(47,227,154,.8)}
 .rc .ck{position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#1DB377;display:none;align-items:center;justify-content:center}
 .rc.on .ck{display:flex}
 .rc .ck:after{content:"";width:5px;height:3px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
-.rc .lv{position:absolute;left:0;right:0;bottom:0;height:13px;display:flex;align-items:center;justify-content:center;font-size:var(--y-kucuk);font-weight:700;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,0))}
+.rc .lv{position:absolute;left:0;right:0;bottom:0;height:13px;border-radius:0 0 5px 5px;display:flex;align-items:center;justify-content:center;font-size:var(--y-kucuk);font-weight:700;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,0))}
 .rc .ci{position:absolute;left:1px;top:1px;width:14px;height:14px;object-fit:contain;filter:drop-shadow(0 1px 1px #000)}
-.kc{position:absolute;left:686px;width:144px;top:34px;text-align:center;font-size:var(--y-etiket);font-weight:700;color:#A9B4D0;line-height:15px}
+.kc{position:absolute;left:686px;width:144px;top:42px;text-align:center;font-size:var(--y-etiket);font-weight:700;color:#A9B4D0;line-height:15px}
 .kc b{display:block;font-size:var(--y-baslik);color:#F6D88E}
-.bas{position:absolute;left:686px;top:77px;width:144px;height:53px}
+.bas{position:absolute;left:686px;top:85px;width:144px;height:53px}
 .bas span{font-size:var(--y-baslik);font-weight:900;letter-spacing:.1em}
 .dlg.kad{width:330px;text-align:left;padding:14px 16px 16px}
 .opt{display:flex;flex-wrap:wrap;gap:8px}
@@ -103,11 +105,11 @@
 .serit{position:absolute;left:8px;right:8px;top:34px;height:19px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:rgba(6,10,22,.92);box-shadow:inset 0 0 0 1px #C9A04E;font-size:var(--y-kucuk);font-weight:700;color:#F4ECD8;white-space:nowrap;z-index:2}
 .serit b{color:#F6D88E}.serit i{width:1px;height:12px;background:rgba(201,160,78,.55)}
 .serit em{font-style:normal;padding:0 7px;border-radius:999px;line-height:15px;background:#14925F}.serit em.yok{background:#B5172E}
-.meydan .aura{top:56px}
-.meydan #rlOA,.meydan #rlOE{top:70px}.meydan #onA,.meydan #onE{top:87px}.meydan #rlAA,.meydan #rlAE{top:154px}.meydan #arkaA,.meydan #arkaE{top:166px}
-.meydan .row{height:62px}.meydan .sl{width:42px;height:62px}
-.meydan .guc{top:233px}.meydan .tool{height:44px}
-.meydan .tool[data-mo="dizilim"]{top:72px!important}.meydan .tool[data-mo="kadro"]{top:116px!important}.meydan .tool[data-mo="filtre"]{top:160px!important}.meydan .tool[data-mo="sirala"]{top:204px!important}
+.meydan .aura{top:55px}
+.meydan #rlOA,.meydan #rlOE{top:67px}.meydan #onA,.meydan #onE{top:79px}.meydan #rlAA,.meydan #rlAE{top:150px}.meydan #arkaA,.meydan #arkaE{top:162px}
+.meydan .row{height:57px}.meydan .sl{width:38px;height:57px}
+.meydan .guc{top:228px}.meydan .tool{height:44px}
+.meydan .tool i{width:26px;height:26px}.meydan .tool[data-mo="dizilim"]{top:71px!important}.meydan .tool[data-mo="kadro"]{top:112px!important}.meydan .tool[data-mo="filtre"]{top:153px!important}.meydan .tool[data-mo="sirala"]{top:194px!important}
 .meydan .yak{top:56px;width:88px;height:86px;left:378px}.meydan .bilgi{top:54px}
 .meydan .vs{top:172px}
 </style>
@@ -127,10 +129,10 @@
 
       <!-- Sol: kendi dizilimi (kartlar sürüklenerek yer değiştirir) -->
       <div class="aura" id="auraA"></div>
-      <button class="tool" data-mo="dizilim" style="top:54px" aria-label="Dizilim"><i><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="#FFE7A3"><circle cx="6.5" cy="5.5" r="2.4"/><circle cx="13.5" cy="5.5" r="2.4"/><circle cx="3.6" cy="14" r="2.4"/><circle cx="10" cy="14" r="2.4"/><circle cx="16.4" cy="14" r="2.4"/></svg></i><span>Dizilim <b id="tD">2-3</b></span></button>
-      <button class="tool" data-mo="kadro" style="top:102px" aria-label="Kayıtlı Kadro"><i><img src="../assets/ikon/Icon_G_KayitliKadro.png" alt=""></i><span>Kadrolar</span><em id="tK">0/3</em></button>
-      <button class="tool" data-mo="filtre" style="top:150px" aria-label="Filtre"><i><img src="../assets/ikon/Icon_G_Filtre.png" alt=""></i><span>Filtre</span></button>
-      <button class="tool" data-mo="sirala" style="top:198px" aria-label="Sırala"><i><img src="../assets/ikon/Icon_G_Sirala.png" alt=""></i><span>Sırala <b id="tS">Güç</b></span></button>
+      <button class="tool" data-mo="dizilim" style="top:51px" aria-label="Dizilim"><i><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="#FFE7A3"><circle cx="6.5" cy="5.5" r="2.4"/><circle cx="13.5" cy="5.5" r="2.4"/><circle cx="3.6" cy="14" r="2.4"/><circle cx="10" cy="14" r="2.4"/><circle cx="16.4" cy="14" r="2.4"/></svg></i><span>Dizilim <b id="tD">2-3</b></span></button>
+      <button class="tool" data-mo="kadro" style="top:95px" aria-label="Kayıtlı Kadro"><i><img src="../assets/ikon/Icon_G_KayitliKadro.png" alt=""></i><span>Kadrolar</span><em id="tK">0/3</em></button>
+      <button class="tool" data-mo="filtre" style="top:139px" aria-label="Filtre"><i><img src="../assets/ikon/Icon_G_Filtre.png" alt=""></i><span>Filtre</span></button>
+      <button class="tool" data-mo="sirala" style="top:183px" aria-label="Sırala"><i><img src="../assets/ikon/Icon_G_Sirala.png" alt=""></i><span>Sırala <b id="tS">Güç</b></span></button>
       <div class="rl" id="rlOA">ÖN HAT</div><div class="row" id="onA"></div>
       <div class="rl" id="rlAA">ARKA HAT</div><div class="row" id="arkaA"></div>
       <div class="guc" id="gucA">Kadro Gücü<b id="guc">0</b></div>
@@ -162,12 +164,13 @@
   </div>
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
-<script src="../assets/tuval/kabuk.js?v=70"></script>
-<script src="../assets/tuval/komutan-veri.js?v=70"></script>
-<script src="../assets/tuval/hikaye-veri.js"></script>
+<script src="../assets/tuval/kabuk.js?v=71"></script>
+<script src="../assets/tuval/komutan-veri.js?v=71"></script>
+<script src="../assets/tuval/hikaye-veri.js?v=71"></script>
+<script src="../assets/tuval/komutan-taban.js?v=71"></script>
 <script>
 (function () {
-  var C = [{"s": "KalkanNobetcisi", "n": "Kalkan Nöbetçisi", "c": "Piyade", "lv": 24, "p": 3834, "av": "../assets/tuval/img/527ca851546d14875f1ae7815002a20e.webp"}, {"s": "SunBin", "n": "Sun Bin", "c": "Okçu", "lv": 50, "p": 8869, "av": "../assets/tuval/img/2a8d463e69b8894c06468a8ef2ca63aa.webp"}, {"s": "Berlichingen", "n": "Berlichingen", "c": "Süvari", "lv": 28, "p": 4872, "av": "../assets/tuval/img/2efe02b209a6a7cb9d01093c8ed1fa2f.webp"}, {"s": "WilliamMarshal", "n": "William Marshal", "c": "Piyade", "lv": 33, "p": 6328, "av": "../assets/tuval/img/ded5b530362884d0547e616e8b9c20c2.webp"}, {"s": "MiyamotoMusashi", "n": "Musashi", "c": "Süvari", "lv": 46, "p": 7397, "av": "../assets/tuval/img/a1922b55460cb9291d3d5cf025971e31.webp"}, {"s": "Leonidas", "n": "Leonidas", "c": "Piyade", "lv": 55, "p": 16012, "av": "../assets/tuval/img/d10dbf40c0e53e2d1283ef630fdc8115.webp"}, {"s": "Surena", "n": "Surena", "c": "Okçu", "lv": 45, "p": 9325, "av": "../assets/tuval/img/d162887dd073aacb311b9c9bf587bd4d.webp"}, {"s": "BjornIronside", "n": "Björn Ironside", "c": "Süvari", "lv": 38, "p": 7713, "av": "../assets/tuval/img/b8eb5b278691fa23e94d0e6706e23199.webp"}, {"s": "JoanOfArc", "n": "Joan of Arc", "c": "Süvari", "lv": 42, "p": 7987, "av": "../assets/tuval/img/8cda246c356292a7bec1749df43d5c3c.webp"}, {"s": "Barbaros", "n": "Barbaros", "c": "Okçu", "lv": 40, "p": 7640, "av": "../assets/tuval/img/775b79858123b176fbdab7fe6130d81b.webp"}, {"s": "Augustus", "n": "Augustus", "c": "Piyade", "lv": 35, "p": 8554, "av": "../assets/tuval/img/bee0342b76d8015f42e2f1aa924086ce.webp"}, {"s": "CengizHan", "n": "Cengiz Han", "c": "Okçu", "lv": 60, "p": 21222, "av": "../assets/tuval/img/e8af4c9e4d55c9a6fa62510106cd0096.webp"}, {"s": "TarikBinZiyad", "n": "Tarık bin Ziyad", "c": "Süvari", "lv": 30, "p": 6864, "av": "../assets/tuval/img/807558f8fe4ce7327d606362bac98810.webp"}], E = [{"s": "Augustus", "n": "Augustus", "c": "Piyade", "lv": 35, "p": 8554, "av": "../assets/tuval/img/bee0342b76d8015f42e2f1aa924086ce.webp"}, {"s": "Sulla", "n": "Sulla", "c": "Piyade", "lv": 33, "p": 3716, "av": "../assets/tuval/img/76d9da9e689e63f42a6300a108448bb0.webp"}, {"s": "Aurelianus", "n": "Aurelianus", "c": "Süvari", "lv": 34, "p": 3496, "av": "../assets/tuval/img/7cb494c50d72cccf869b8ecc957a1645.webp"}, {"s": "MarcusAntonius", "n": "Marcus Antonius", "c": "Süvari", "lv": 31, "p": 2848, "av": "../assets/tuval/img/21be60c7e8782f9eb0820eb331f00282.webp"}, {"s": "Germanicus", "n": "Germanicus", "c": "Piyade", "lv": 32, "p": 2992, "av": "../assets/tuval/img/f577442bb1d91c318f2d1effdf8c93dd.webp"}];
+  var C = [{"s": "KalkanNobetcisi", "n": "Kalkan Nöbetçisi", "ad": "Kalkan Nöbetçisi", "kisaAd": "Kalkan", "c": "Piyade", "lv": 24, "p": 3834, "av": "../assets/tuval/img/527ca851546d14875f1ae7815002a20e.webp"}, {"s": "SunBin", "n": "Sun Bin", "ad": "Sun Bin", "kisaAd": "Sun", "c": "Okçu", "lv": 50, "p": 8869, "av": "../assets/tuval/img/2a8d463e69b8894c06468a8ef2ca63aa.webp"}, {"s": "Berlichingen", "n": "Berlichingen", "ad": "Berlichingen", "kisaAd": "Götz", "c": "Süvari", "lv": 28, "p": 4872, "av": "../assets/tuval/img/2efe02b209a6a7cb9d01093c8ed1fa2f.webp"}, {"s": "WilliamMarshal", "n": "William Marshal", "ad": "William Marshal", "kisaAd": "William", "c": "Piyade", "lv": 33, "p": 6328, "av": "../assets/tuval/img/ded5b530362884d0547e616e8b9c20c2.webp"}, {"s": "MiyamotoMusashi", "n": "Musashi", "ad": "Musashi", "kisaAd": "Musashi", "c": "Süvari", "lv": 46, "p": 7397, "av": "../assets/tuval/img/a1922b55460cb9291d3d5cf025971e31.webp"}, {"s": "Leonidas", "n": "Leonidas", "ad": "Leonidas", "kisaAd": "Leonidas", "c": "Piyade", "lv": 55, "p": 16012, "av": "../assets/tuval/img/d10dbf40c0e53e2d1283ef630fdc8115.webp"}, {"s": "Surena", "n": "Surena", "ad": "Surena", "kisaAd": "Surena", "c": "Okçu", "lv": 45, "p": 9325, "av": "../assets/tuval/img/d162887dd073aacb311b9c9bf587bd4d.webp"}, {"s": "BjornIronside", "n": "Björn Ironside", "ad": "Björn Ironside", "kisaAd": "Björn", "c": "Süvari", "lv": 38, "p": 7713, "av": "../assets/tuval/img/b8eb5b278691fa23e94d0e6706e23199.webp"}, {"s": "JoanOfArc", "n": "Joan of Arc", "ad": "Joan of Arc", "kisaAd": "Joan", "c": "Süvari", "lv": 42, "p": 7987, "av": "../assets/tuval/img/8cda246c356292a7bec1749df43d5c3c.webp"}, {"s": "Barbaros", "n": "Barbaros", "ad": "Barbaros", "kisaAd": "Barbaros", "c": "Okçu", "lv": 40, "p": 7640, "av": "../assets/tuval/img/775b79858123b176fbdab7fe6130d81b.webp"}, {"s": "Augustus", "n": "Augustus", "ad": "Augustus", "kisaAd": "Augustus", "c": "Piyade", "lv": 35, "p": 8554, "av": "../assets/tuval/img/bee0342b76d8015f42e2f1aa924086ce.webp"}, {"s": "CengizHan", "n": "Cengiz Han", "ad": "Cengiz Han", "kisaAd": "Cengiz", "c": "Okçu", "lv": 60, "p": 21222, "av": "../assets/tuval/img/e8af4c9e4d55c9a6fa62510106cd0096.webp"}, {"s": "TarikBinZiyad", "n": "Tarık bin Ziyad", "ad": "Tarık bin Ziyad", "kisaAd": "Tarık", "c": "Süvari", "lv": 30, "p": 6864, "av": "../assets/tuval/img/807558f8fe4ce7327d606362bac98810.webp"}], E = [{"s": "Augustus", "n": "Augustus", "ad": "Augustus", "kisaAd": "Augustus", "c": "Piyade", "lv": 35, "p": 8554, "av": "../assets/tuval/img/bee0342b76d8015f42e2f1aa924086ce.webp"}, {"s": "Sulla", "n": "Sulla", "ad": "Sulla", "kisaAd": "Sulla", "c": "Piyade", "lv": 33, "p": 3716, "av": "../assets/tuval/img/76d9da9e689e63f42a6300a108448bb0.webp"}, {"s": "Aurelianus", "n": "Aurelianus", "ad": "Aurelianus", "kisaAd": "Aurelianus", "c": "Süvari", "lv": 34, "p": 3496, "av": "../assets/tuval/img/7cb494c50d72cccf869b8ecc957a1645.webp"}, {"s": "MarcusAntonius", "n": "Marcus Antonius", "ad": "Marcus Antonius", "kisaAd": "Antonius", "c": "Süvari", "lv": 31, "p": 2848, "av": "../assets/tuval/img/21be60c7e8782f9eb0820eb331f00282.webp"}, {"s": "Germanicus", "n": "Germanicus", "ad": "Germanicus", "kisaAd": "Germanicus", "c": "Piyade", "lv": 32, "p": 2992, "av": "../assets/tuval/img/f577442bb1d91c318f2d1effdf8c93dd.webp"}];
   var BONUS = {"KalkanNobetcisi": null, "SunBin": "Çin", "Berlichingen": "Alman", "WilliamMarshal": "İngiliz", "MiyamotoMusashi": "Japon", "Leonidas": "Yunan", "Surena": "Pers", "BjornIronside": "Viking", "JoanOfArc": "Fransız", "Barbaros": "Türk", "Augustus": "Roma", "CengizHan": "Moğol", "TarikBinZiyad": "Arap"};   // komutan → medeniyet (Bronz medeniyetsiz)
   var byS = {}; C.forEach(function (c) { byS[c.s] = c; });
   function civOf(ad) { return WS_CIV.filter(function (v) { return v.n === ad; })[0]; }
@@ -182,15 +185,15 @@
   var MEYDAN = MOD === 'meydan', MK = Math.max(0, Math.min(4, +Q.get('kule') || 0));
   var MZ = ['Normal', 'Zorlu', 'Kadim'].indexOf(Q.get('zor')) >= 0 ? Q.get('zor') : 'Normal';
   var SAV = MOD === 'savunma';   // Arena savunma kadrosu düzenleme (İş 70)
-  if (SAV) {   // örnek veri: 70 komutanda ızgara kayması denenir; kopya aynı komutandır (g = grup), kadroya bir kez girer
+  if (SAV) {   // örnek liste: eldeki benzersiz komutanlar (13 + GDD taban değerli 48); her komutan, portre ve ad bir kez
     $('oyun').classList.add('sv');
-    for (var ki = C.length, n0 = ki; ki < 70; ki++) { var kb = C[ki % n0], kl = Math.max(5, kb.lv - 4 * Math.floor(ki / n0)), kc = { s: kb.s + '#' + ki, n: kb.n, c: kb.c, lv: kl, p: Math.round(kb.p * kl / kb.lv), av: kb.av, g: kb.s }; C.push(kc); byS[kc.s] = kc; BONUS[kc.s] = BONUS[kb.s]; }
+    Object.keys(WS_TABAN).forEach(function (sl) { if (byS[sl]) return; var k = WS_EK_KOMUTAN(sl); C.push(k); byS[sl] = k; BONUS[sl] = k.v; });
   }
   var YILDIZLI = MOD === 'hikaye';   // yıldız yalnız Hikâye sahnelerinde (GDD 12 Bölüm 4A)
   var BOLUM = WS_CIV[qb], FINAL = qs === 10, BOSS = false;
   var SEVIYE = 8 + qs * 4 + (qz === 'Zor' ? 10 : qz === 'Kahraman' ? 20 : 0);
   var HP = { 'İmparator': 244, 'Altın': 110, 'Gümüş': 93 };
-  function dusman(liste, taban) { return liste.map(function (m, i) { var lv = taban + (i === 0 ? 2 : 0); return { s: m.s, n: m.n, c: m.c, t: m.t, lv: lv, p: lv * (HP[m.t] || 93), av: m.av }; }); }
+  function dusman(liste, taban) { return liste.map(function (m, i) { var lv = taban + (i === 0 ? 2 : 0); return { s: m.s, n: m.n, kisaAd: m.kisaAd, c: m.c, t: m.t, lv: lv, p: lv * (HP[m.t] || 93), av: m.av }; }); }
   function bolumBasligi(ik, yazi) { $('auraE').innerHTML = '<img src="../assets/ikon/' + ik + '.png" alt="">' + yazi; }
   var E;
   if (SAV) {
@@ -199,7 +202,7 @@
     E = dusman(WS_CIV[1].t5, 36); $('ttl').textContent = 'Arena'; bolumBasligi('Icon_G_Civ_Roman', 'RAKİP KADRO');
   } else if (MOD === 'kule') {
     var kat = Math.max(1, +Q.get('kat') || 1); BOSS = kat % 10 === 0;
-    var KB = { 10: { s: 'KilicArslan', n: 'Kılıç Arslan', c: 'Süvari', t: 'Gümüş', av: '../assets/avatar/Gumus_KilicArslan.webp' }, 20: { s: 'AfsinBey', n: 'Afşin Bey', c: 'Süvari', t: 'Gümüş', av: '../assets/avatar/Gumus_AfsinBey.webp' }, 30: WS_CIV[0].t5[0] }[kat];
+    var KB = { 10: { s: 'KilicArslan', n: 'Kılıç Arslan', c: 'Süvari', t: 'Gümüş', kisaAd: 'Kılıç', av: '../assets/avatar/Gumus_KilicArslan.webp' }, 20: { s: 'AfsinBey', n: 'Afşin Bey', c: 'Süvari', t: 'Gümüş', kisaAd: 'Afşin', av: '../assets/avatar/Gumus_AfsinBey.webp' }, 30: WS_CIV[0].t5[0] }[kat];
     E = dusman(KB ? [KB].concat(WS_CIV[0].t5.filter(function (m) { return m.s !== KB.s; }).slice(0, 4)) : WS_CIV[0].t5, 10 + kat);
     $('ttl').textContent = 'Medeniyet Kulesi · ' + kat + '. Kat'; bolumBasligi('Icon_G_Civ_Turkish', BOSS ? 'KAT BOSS’U' : 'KAT RAKİBİ');
   } else {
@@ -237,10 +240,10 @@
   }
   if (MEYDAN) {
     var YUNAN = WS_CIV.filter(function (v) { return v.n === 'Yunan'; })[0].t5;
-    YUNAN.forEach(function (m) { var ek = { 'Epaminondas': [36, 6900], 'Miltiades': [34, 4100], 'Belisarius': [31, 3600] }[m.n]; if (ek) { var c = { s: m.s, n: m.n, c: m.c, lv: ek[0], p: ek[1], av: m.av }; C.push(c); byS[m.s] = c; BONUS[m.s] = 'Yunan'; } });
+    YUNAN.forEach(function (m) { var ek = { 'Epaminondas': [36, 6900], 'Miltiades': [34, 4100], 'Belisarius': [31, 3600] }[m.n]; if (ek) { var c = { s: m.s, n: m.n, kisaAd: m.kisaAd, c: m.c, lv: ek[0], p: ek[1], av: m.av }; C.push(c); byS[m.s] = c; BONUS[m.s] = 'Yunan'; } });
     sq = [['KalkanNobetcisi', 'WilliamMarshal', 'SunBin', 'MiyamotoMusashi', 'Berlichingen'], ['WilliamMarshal', 'KalkanNobetcisi', 'CengizHan', 'Surena', 'SunBin'], ['Epaminondas', 'Miltiades', 'CengizHan', 'Surena', 'SunBin'], ['Epaminondas', 'Miltiades', 'CengizHan', 'Surena', 'SunBin'], ['Epaminondas', 'Miltiades', 'Belisarius', 'Surena', 'CengizHan']][MK];
     E = dusman(YUNAN, 30 + MK * 3); BOSS = MK === 4;
-    if (BOSS) { var L = WS_KOMUTAN.filter(function (k) { return k.s === 'Leonidas'; })[0]; E = dusman([{ s: 'Leonidas', n: L.n, c: L.c, t: L.t, av: byS.Leonidas.av }].concat(YUNAN.filter(function (m) { return m.s !== 'Leonidas'; }).slice(0, 4)), 30 + MK * 3); }
+    if (BOSS) { var L = WS_KOMUTAN.filter(function (k) { return k.s === 'Leonidas'; })[0]; E = dusman([{ s: 'Leonidas', n: L.n, kisaAd: L.kisaAd, c: L.c, t: L.t, av: byS.Leonidas.av }].concat(YUNAN.filter(function (m) { return m.s !== 'Leonidas'; }).slice(0, 4)), 30 + MK * 3); }
     $('oyun').classList.add('meydan'); $('mo').insertAdjacentHTML('beforebegin', '<div class="serit" id="serit"></div>');
     $('ttl').textContent = 'Kule ' + ['I', 'II', 'III', 'IV', 'V'][MK] + ' · ' + MZ;
     bolumBasligi('Icon_G_Civ_Greek', BOSS ? 'MEYDAN OKUMA KOMUTANI' : 'RAKİP KADRO');
@@ -248,9 +251,10 @@
   if (!YILDIZLI) { $('yildiz').remove(); if (!MEYDAN) $('vs').classList.add('tek'); }
   $('rehber').hidden = !BOSS;
 
+  function kisa(c) { return c.kisaAd || c.n; }
   function slotHtml(c, i, enemy) {
     if (!c) return '<button class="sl dash" data-i="' + i + '" aria-label="Boş yuva"><span class="plus">+</span>' + (i === 0 ? '<span class="ldr cz">Başk.</span>' : '') + '</button>';
-    return '<button class="sl' + (enemy ? ' en' : '') + '" data-i="' + i + '" aria-label="' + c.n + '"><img class="pt" src="' + c.av + '" alt=""><img class="ci" src="../assets/ikon/' + CLS[c.c] + '.png" alt=""><div class="lv">Sv ' + c.lv + '</div>' + (i === 0 ? '<span class="ldr cz">Başk.</span>' : '') + '</button>';
+    return '<button class="sl' + (enemy ? ' en' : '') + '" data-i="' + i + '" aria-label="' + c.n + '"><img class="pt" src="' + c.av + '" alt=""><img class="ci" src="../assets/ikon/' + CLS[c.c] + '.png" alt=""><div class="lv">Sv ' + c.lv + '</div>' + (i === 0 ? '<span class="ldr cz">Başk.</span>' : '') + '<span class="kn">' + kisa(c) + '</span></button>';
   }
   function drawSquad() {
     var h1 = '', h2 = '', g = 0;
@@ -276,7 +280,7 @@
   function drawRoster() {
     tools();
     $('rin').innerHTML = list().map(function (c) {
-      return '<button class="rc' + (sq.indexOf(c.s) >= 0 ? ' on' : '') + '" data-s="' + c.s + '" aria-label="' + c.n + '"><img class="pt" src="' + c.av + '" alt=""><img class="ci" src="../assets/ikon/' + CLS[c.c] + '.png" alt=""><span class="ck"></span><div class="lv">Sv ' + c.lv + '</div></button>';
+      return '<button class="rc' + (sq.indexOf(c.s) >= 0 ? ' on' : '') + '" data-s="' + c.s + '" aria-label="' + c.n + '"><img class="pt" src="' + c.av + '" alt=""><img class="ci" src="../assets/ikon/' + CLS[c.c] + '.png" alt=""><span class="ck"></span><div class="lv">Sv ' + c.lv + '</div><span class="kn">' + kisa(c) + '</span></button>';
     }).join('');
     rs.scrollLeft = Math.min(rs.scrollLeft, Math.max(0, rs.scrollWidth - rs.clientWidth));
   }
@@ -288,7 +292,7 @@
   rs.addEventListener('wheel', function (e) { rs.scrollLeft += e.deltaY; });
   $('rin').addEventListener('click', function (e) {
     if (moved) return; var b = e.target.closest('.rc'); if (!b) return; var s = b.getAttribute('data-s'), i = sq.indexOf(s);
-    if (i >= 0) sq[i] = null; else { var gi = byS[s].g || s; if (sq.some(function (x) { return x && (byS[x].g || x) === gi; })) { toast('Bu komutan zaten kadroda'); return; } var f = sq.indexOf(null); if (f < 0) { toast('Kadro dolu: önce bir komutanı çıkar'); return; } sq[f] = s; }
+    if (i >= 0) sq[i] = null; else { var f = sq.indexOf(null); if (f < 0) { toast('Kadro dolu: önce bir komutanı çıkar'); return; } sq[f] = s; }
     drawSquad(); drawRoster();
   });
 
@@ -358,9 +362,9 @@
   });
   $('moX').addEventListener('click', function () { $('mo').classList.remove('a'); });
   $('mo').addEventListener('click', function (e) { if (e.target === $('mo')) $('mo').classList.remove('a'); });
-  $('basla').addEventListener('click', function () { if (SAV) { if (sq.filter(Boolean).length < 5) { toast('Savunma kadrosu 5 komutanla kurulur'); return; } try { localStorage.setItem('wsSavunma', JSON.stringify({ sq: sq.slice(), on: ON })); } catch (x) {} location.href = '../arena/?v=70&sekme=savunma&kayit=1'; return; } if (!sq.filter(Boolean).length) { toast('Kadroya en az bir komutan koy'); return; } if (MEYDAN && !sartTamam()) { toast('Kadro şartı: ' + SART[MK][0]); return; } location.href = '../savas-hud/'; });
-  $('kapat').addEventListener('click', function () { location.href = MEYDAN ? '../meydan-okuma/?v=64' : SAV ? '../arena/?v=70&sekme=savunma' : MOD === 'arena' ? '../arena/?v=70' : MOD === 'kule' ? '../medeniyet-kulesi/?v=64' : '../ana-ekran/?v=64'; });
-  $('oyun').addEventListener('click', function (e) { if (SAV && e.target.classList.contains('bg')) location.href = '../arena/?v=70&sekme=savunma'; });   // panelin dışına dokunmak kaydetmeden kapatır
+  $('basla').addEventListener('click', function () { if (SAV) { if (sq.filter(Boolean).length < 5) { toast('Savunma kadrosu 5 komutanla kurulur'); return; } try { localStorage.setItem('wsSavunma', JSON.stringify({ sq: sq.slice(), on: ON })); } catch (x) {} location.href = '../arena/?v=71&sekme=savunma&kayit=1'; return; } if (!sq.filter(Boolean).length) { toast('Kadroya en az bir komutan koy'); return; } if (MEYDAN && !sartTamam()) { toast('Kadro şartı: ' + SART[MK][0]); return; } location.href = '../savas-hud/'; });
+  $('kapat').addEventListener('click', function () { location.href = MEYDAN ? '../meydan-okuma/?v=64' : SAV ? '../arena/?v=71&sekme=savunma' : MOD === 'arena' ? '../arena/?v=71' : MOD === 'kule' ? '../medeniyet-kulesi/?v=64' : '../ana-ekran/?v=64'; });
+  $('oyun').addEventListener('click', function (e) { if (SAV && e.target.classList.contains('bg')) location.href = '../arena/?v=71&sekme=savunma'; });   // panelin dışına dokunmak kaydetmeden kapatır
   drawSquad(); drawEnemy(); drawRoster();
 })();
 </script>
