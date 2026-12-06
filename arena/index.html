@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Arena</title>
-<link rel="stylesheet" href="../assets/tuval/yazi.css?v=67">
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=69">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -118,10 +118,12 @@
   </div>
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
-<script src="../assets/tuval/kabuk.js?v=64"></script>
+<script src="../assets/tuval/kabuk.js?v=69"></script>
 <script src="../assets/tuval/ornek-veri.js?v=65"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
+<script src="../assets/tuval/odul.js"></script>
+<script src="../assets/tuval/secim.js?v=69"></script>
 <script>
 (function () {
   var $ = WS.$;
@@ -141,6 +143,18 @@
     ['Temur', 'Yüzbaşı I', 'Güçlü', '#FF9AA5', '66.100', ['CengizHan', 'Augustus', 'JoanOfArc', 'Surena', 'MiyamotoMusashi']]
   ];
   var SAVUNMA = ['Leonidas', 'Augustus', 'CengizHan', 'Surena', 'SunBin'];
+  /* Savunma kadrosu: profildeki ortak seçim penceresi (secim.js). Örnek veri 60 komutana çıkarılır (kaydırma testi); kopyalar aynı komutandır (grup), iki kez seçilemez. */
+  var KS = (function () {
+    var t = WS_KOMUTAN.slice(), l = [];
+    for (var i = 0; i < 60; i++) { var c = t[i % t.length]; l.push({ id: i < t.length ? c.s : c.s + '#' + i, c: c }); }
+    return l;
+  })();
+  function guc(c) { return Math.round(c.hp / 10 + c.atk * 4 + c.df * 4) * (1 + c.F * 0.05) | 0; }
+  function savunmaSec() {
+    WS.secim({ baslik: 'Savunma kadrosu', tur: 'kart', filtre: true, etiket0: 'Başkomutan', zorunlu: true, secili: SAVUNMA.slice(),
+      ogeler: KS.map(function (k) { return { id: k.id, ad: k.c.n, grup: k.c.s, sinif: k.c.c, guc: guc(k.c), html: WS.kart(k.c).replace('<button ', '<span ').replace('</button>', '</span>') }; }),
+      tamam: function (s) { SAVUNMA = s.map(function (id) { return id.split('#')[0]; }); WS.toast('Savunma kadrosu kaydedildi'); ciz(); } });
+  }
   var kayit = 'savunma', ic = $('ic');
   function ray() {
     $('ray').innerHTML = [['savas', 'Savaş'], ['kayit', 'Savaş Kaydı'], ['savunma', 'Savunma'], ['ligler', 'Ligler'], ['siralama', 'Sıralama']].map(function (a) { return '<button class="btn ' + (a[0] === sekme ? 'b-gold' : 'b-ghost') + '" data-s="' + a[0] + '"><span>' + a[1] + '</span>' + (a[0] === 'savas' && savas < 5 ? '<i class="knokta nok"></i>' : '') + '</button>'; }).join('') + '<div class="sz">Günlük görev ' + savas + ' / 5<br>Sezon sonu<b>' + kalan() + '</b></div>';
@@ -186,8 +200,7 @@
     else if (b.dataset.u) { uz = +b.dataset.u; zincirCiz(); }
     else if (b.dataset.savas || b.id === 'zbas') { if (savas < 5) savas++; try { localStorage.setItem('wsArenaSavas', String(savas)); } catch (x) {} location.href = '../kadro-hazirlik/?v=64&mod=arena'; }
     else if (b.id === 'yenile') { RAKIP.push(RAKIP.shift()); ciz(); WS.toast('Rakip listesi yenilendi'); }
-    else if (b.id === 'duzenle') WS.pencere('Savunma kadrosu', '<div class="sir" style="flex-wrap:wrap;gap:6px">' + WS_KOMUTAN.map(function (c) { return WS.kart(c, { sec: SAVUNMA.indexOf(c.s) >= 0, stil: 'width:44px;height:66px' }); }).join('') + '</div><button class="btn b-gold ana" id="kaydet">Kaydet</button>');
-    else if (b.id === 'kaydet') { WS.kapa(); WS.toast('Savunma kadrosu kaydedildi'); }
+    else if (b.id === 'duzenle') savunmaSec();
     else if (b.id === 'odul') { git('sira', 'ligler'); }
     else if (b.id === 'sehir') location.href = '../ana-ekran/?v=64';
   });

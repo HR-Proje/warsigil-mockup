@@ -8,7 +8,7 @@
     'button.ws-x::after{transform:rotate(-45deg)}';
   document.head.appendChild(st);
   /* Mod haritasından gelindiyse oraya, değilse ana ekrana dönülür. */
-  window.wsDon = function () { return /\/mod-haritasi\//.test(document.referrer) ? '../mod-haritasi/' : '../ana-ekran/?v=64'; };
+  window.wsDon = function () { return /\/mod-haritasi\//.test(document.referrer) ? '../mod-haritasi/' : '../ana-ekran/?v=69'; };
 })();
 
 /* Genel ölçü (İş 63): düğme ve öğeler Raid referans oranlarına çekildi. Yalnız bu bölüm değişir.
@@ -57,6 +57,26 @@
       if (!en) return;
       var ana = !e.matches('.tab,.sek,.hap') && e.offsetHeight >= 44 ? 'a' : 'd';
       l.forEach(function (x, i) { if (boy[i] === en) x.setAttribute('data-wsy', ana); });
+    });
+    /* Düğme yazısı sığdırma (İş 69): ortak boy düğmeye sığmıyorsa yazı ortak ölçekte bir alt basamağa (13/12/11) iner;
+       11 px'te de sığmıyorsa window.WS_SIGMAYAN listesine girer (metin sayfada kısaltılır). */
+    [].forEach.call(document.querySelectorAll('[data-wsy]'), function (x) {
+      var b = x.closest(DUGME); if (!b || !b.offsetWidth) return;
+      var anahtar = x.textContent + '|' + b.offsetWidth + '|' + b.offsetHeight + '|' + x.getAttribute('data-wsy');
+      if (x.__sig === anahtar) return;
+      var adim = x.getAttribute('data-wsy') === 'a' ? [null, '13', '12', '11'] : [null, '12', '11'], ok = false;
+      x.removeAttribute('data-wsf');
+      for (var i = 0; i < adim.length && !ok; i++) {
+        if (adim[i]) x.setAttribute('data-wsf', adim[i]);
+        var br = b.getBoundingClientRect(), k = br.width / b.offsetWidth, ws = x.style.getPropertyValue('white-space'), wp = x.style.getPropertyPriority('white-space');
+        x.style.setProperty('white-space', 'nowrap', 'important');
+        var r = document.createRange(); r.selectNodeContents(x); var rr = r.getBoundingClientRect();
+        x.style.removeProperty('white-space'); if (ws) x.style.setProperty('white-space', ws, wp);
+        ok = rr.width <= br.width - 8 * k + 0.5 && rr.height <= br.height;
+      }
+      x.__sig = anahtar;
+      window.WS_SIGMAYAN = (window.WS_SIGMAYAN || []).filter(function (e) { return e !== x; });
+      if (!ok) window.WS_SIGMAYAN.push(x);
     });
     OLCEKLI.forEach(function (o) {
       [].forEach.call(document.querySelectorAll(o[0]), function (e) {

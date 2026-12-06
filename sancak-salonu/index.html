@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Sancak Salonu</title>
-<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=69">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -34,7 +34,11 @@
 .bs img{width:42px;height:42px;object-fit:contain}
 .bs b{display:block;font-size:var(--y-govde)}
 .bon{display:flex;justify-content:space-between;height:20px;align-items:center;font-size:var(--y-etiket);font-weight:700;color:#C9D1E6}
-.bon b{color:#43DDA0}
+.bon b{color:#43DDA0;white-space:nowrap}
+.bon b em{font-style:normal;color:#F6D88E}
+.bon span{padding-right:6px}
+.cr{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:rgba(201,160,78,.18);box-shadow:inset 0 0 0 1px rgba(201,160,78,.5);color:#F6D88E;font-size:var(--y-kucuk);font-weight:700;line-height:15px;vertical-align:1px}
+.cr.az{background:rgba(67,221,160,.16);box-shadow:inset 0 0 0 1px rgba(67,221,160,.55);color:#43DDA0}
 .tb{display:grid;grid-template-columns:40px 1fr 60px;grid-auto-rows:16.5px;font-size:var(--y-kucuk);font-weight:600;text-align:center;margin-top:4px;color:#A9B4D0}
 .tb .h{color:#F6D88E;font-weight:800;border-bottom:1px solid #6B4E1C}
 .tb .t{color:#43DDA0}.tb .n{background:rgba(226,176,74,.25);color:#F4ECD8}
@@ -52,7 +56,7 @@
 <section class="pn pnl2" style="left:8px;width:520px"><h3 class="cz">Medeniyet Kartları<span class="soluk">12 medeniyet · F0–F10</span></h3><div class="iz" id="iz"></div></section>
 <section class="pn pnl2" style="left:536px;right:8px" id="sag"></section>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
-<script src="../assets/tuval/kabuk.js?v=64"></script>
+<script src="../assets/tuval/kabuk.js?v=69"></script>
 <script src="../assets/tuval/ornek-veri.js?v=65"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script>
@@ -62,10 +66,17 @@ $('kapat').addEventListener('click', function () { location.href = wsDon(); });
 var C = [['Türk', 'Turkish'], ['Roma', 'Roman'], ['Yunan', 'Greek'], ['Pers', 'Persian'], ['Çin', 'Chinese'], ['Moğol', 'Mongol'], ['Arap', 'Arab'], ['Alman', 'German'], ['Viking', 'Viking'], ['Fransız', 'French'], ['İngiliz', 'English'], ['Japon', 'Japanese']];
 var B = [20000, 40000, 60000, 100000, 140000, 180000, 240000, 300000, 400000, 520000], F = [3, 1, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0], sec = 0, altin = 4950000;
 function carpan(i) { return '×' + (1 + i * 0.05).toFixed(2).replace('.', ','); }
+/* Başkomutan bonusları: GDD 05, her medeniyetin bölümü (F0 değeri); kart her seviyede F0'ı %5 büyütür (F10'da ×1,50). */
+var BON = [[['Atlı Sızma Hasarı', 10], ['Rage Birikimi', 10]], [['Ön hat DEF', 12], ['Taunt süresi', 20]], [['Kalkan Duvarı etkisi', 15], ['Takım DEF', 8]], [['Okçu hasarı', 10], ['Kritik Şansı', 8]], [['AoE yetenek hasarı', 10], ['Takım Max HP', 8]], [['Süvari hareket/varış hızı', 15], ['Kritik Şansı', 10]], [['Tüm birimler ATK', 8], ['Rage Birikimi', 5]], [['Piyade ATK', 10], ['Alan Kontrolü (yavaşlatma) etkisi', 15]], [['Süvari Kritik Hasarı', 15], ['Rage Birikimi', 8]], [['Süvari Sersemletme Süresi', 20], ['Tüm birimler ATK', 6]], [['Okçu hasarı', 12], ['Zırh Kırma etkisi', 10]], [['Kritik Suikast Hasarı', 15], ['Tüm birimler Kritik Şansı', 6]]];
+function yuzde(v) { return '+%' + (Math.round(v * 100) / 100).toString().replace('.', ','); }
+function bonSatiri(ad, f0, lv) {
+  var simdi = yuzde(f0 * (1 + lv * 0.05)), sonra = lv < 10 ? ' → ' + yuzde(f0 * (1 + (lv + 1) * 0.05)) : '';
+  return '<div class="bon"><span>' + ad + '</span><b>' + simdi + '<em>' + sonra + '</em></b></div>';
+}
 function ciz() {
   var c = C[sec], lv = F[sec];
   $('iz').innerHTML = C.map(function (x, i) { return '<button class="btn' + (i === sec ? ' s' : '') + '" data-i="' + i + '"><small>F' + F[i] + '/10</small><img src="' + I + 'Icon_G_Civ_' + x[1] + '.png" alt="">' + x[0] + '</button>'; }).join('');
-  $('sag').innerHTML = '<div class="bs"><img src="' + I + 'Icon_G_Civ_' + c[1] + '.png" alt=""><div><b>' + c[0] + '</b><span class="soluk">F' + lv + ' · ' + carpan(lv) + '</span></div></div>' + (sec === 0 ? [['Atlı Sızma Hasarı', '+%10'], ['Öfke Birikimi', '+%10']] : [['Başkomutan bonusu 1', carpan(lv)], ['Başkomutan bonusu 2', carpan(lv)]]).map(function (x) { return '<div class="bon"><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') + '<div class="tb"><div class="h">Sv.</div><div class="h">Bedel · Altın</div><div class="h">Çarpan</div>' + B.map(function (v, i) { var k = i < lv ? 't' : i === lv ? 'n' : ''; return '<div class="' + k + '">' + (i + 1) + '</div><div class="' + k + '">' + WS.grp(v) + '</div><div class="' + k + '">' + carpan(i + 1) + '</div>'; }).join('') + '</div><button class="btn yk ' + (lv < 10 ? 'b-gold' : 'b-off') + '" id="yk">' + (lv < 10 ? 'Yükselt · ' + WS.grp(B[lv]) + ' Altın' : 'En yüksek seviye') + '</button>';
+  $('sag').innerHTML = '<div class="bs"><img src="' + I + 'Icon_G_Civ_' + c[1] + '.png" alt=""><div><b>' + c[0] + '</b><span class="soluk">F' + lv + '</span><span class="cr">Çarpan ' + carpan(lv) + '</span>' + (lv >= 10 ? '<span class="cr az">Azami seviye</span>' : '') + '</div></div>' + BON[sec].map(function (x) { return bonSatiri(x[0], x[1], lv); }).join('') + '<div class="tb"><div class="h">Sv.</div><div class="h">Bedel · Altın</div><div class="h">Çarpan</div>' + B.map(function (v, i) { var k = i < lv ? 't' : i === lv ? 'n' : ''; return '<div class="' + k + '">' + (i + 1) + '</div><div class="' + k + '">' + WS.grp(v) + '</div><div class="' + k + '">' + carpan(i + 1) + '</div>'; }).join('') + '</div><button class="btn yk ' + (lv < 10 ? 'b-gold' : 'b-off') + '" id="yk">' + (lv < 10 ? 'Yükselt · ' + WS.grp(B[lv]) + ' Altın' : 'En yüksek seviye') + '</button>';
 }
 oyun.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;

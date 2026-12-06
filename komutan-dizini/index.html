@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Medeniyetler</title>
-<link rel="stylesheet" href="../assets/tuval/yazi.css?v=64">
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=69">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -45,7 +45,7 @@
 .kd .sn{font-size:var(--y-kucuk);font-weight:700;color:#F6D88E;line-height:13px}
 .kd .ka{font-size:var(--y-etiket);font-weight:700;line-height:1.15}
 .kd.yok i{filter:grayscale(.85) brightness(.55)}
-.kd i .eksik,.kb1 i .eksik{position:absolute;inset:0;border:0;font-style:normal;font-size:var(--y-kucuk)}
+.kd i .eksik{position:absolute;inset:0;border:0;font-style:normal;font-size:var(--y-kucuk)}
 .kb1 i{position:relative}
 .kd.yok .sn,.kd.yok .ka{opacity:.6}
 .oz{display:inline-block;padding:0 6px;border-radius:999px;box-shadow:inset 0 0 0 1px #E2B04A;background:rgba(6,10,22,.8);color:#F6D88E;font-size:var(--y-kucuk);font-weight:700;line-height:16px;white-space:nowrap}
@@ -93,18 +93,6 @@
 .iz{align-self:stretch}
 .iz div{display:flex;justify-content:space-between;height:22px;line-height:22px;font-size:var(--y-govde);font-weight:600;color:#C9D1E6;border-bottom:1px solid rgba(201,160,78,.16)}
 .iz b{color:#F4ECD8;font-weight:700}
-/* 4 · komutan bilgisi (nereden alınır) */
-.kb1{display:flex;gap:12px;align-items:center;justify-content:center;text-align:left;margin:0 -18px 12px;padding:8px 18px;background:rgba(104,34,52,.42)}
-.kb1 i{width:48px;height:72px;flex:none;border:1.5px solid;border-radius:6px;overflow:hidden;background:#0A1226}
-.kb1 i img{width:100%;height:100%;display:block}
-.kb1 div{font-size:var(--y-govde);font-weight:600;line-height:1.35;color:#C9D1E6}
-.kb1 b{display:block;font-size:var(--y-alt);color:#F4ECD8}
-.ky{display:flex;justify-content:center;gap:12px}
-.kk2{width:170px;display:flex;flex-direction:column;align-items:center;border:1px solid #C9A04E;border-radius:10px;background:rgba(8,18,36,.9);overflow:hidden}
-.kk2 h4{align-self:stretch;margin:0;height:28px;line-height:28px;font-size:var(--y-govde);background:rgba(104,34,52,.65);color:#F4ECD8}
-.kk2 img{width:76px;height:76px;object-fit:contain;margin:8px 0 2px}
-.kk2 small{height:30px;display:flex;align-items:center;justify-content:center;padding:0 6px;font-size:var(--y-kucuk);font-weight:600;line-height:1.2;color:#A9B4D0}
-.kk2 a{align-self:stretch;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border-top:1px solid #C9A04E;background:linear-gradient(180deg,#2A3B68,#141D36);color:#F4ECD8;font-size:var(--y-alt);font-weight:800;text-decoration:none}
 .flt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
 .kbt{height:32px;min-width:80px;padding:0 14px;font-size:var(--y-etiket);font-weight:800}
 .bos{padding-top:40px;text-align:center;font-size:var(--y-govde);font-weight:600;color:#A9B4D0}
@@ -118,9 +106,10 @@
 <div id="pn"></div>
 <button class="ws-x" id="kapat" aria-label="Kapat"></button>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
-<script src="../assets/tuval/kabuk.js?v=64"></script>
+<script src="../assets/tuval/kabuk.js?v=69"></script>
 <script src="../assets/tuval/ornek-veri.js?v=65"></script>
 <script src="../assets/tuval/yardimci.js"></script>
+<script src="../assets/tuval/nereden.js?v=69"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
 <script src="../assets/tuval/model3d.js?v=64"></script>
 <script src="../assets/tuval/hikaye-veri.js"></script>
@@ -168,8 +157,7 @@ function kaynaklar(x) {
   return [cagri('Gümüş Paket', 'paket_GumusPaket')];
 }
 function nereden(x) {
-  WS.pencere('Komutan Bilgisi', '<div class="kb1"><i style="border-color:' + WS.TIER[x.t] + '">' + (x.av ? '<img src="' + x.av + '" alt="">' : eksik('avatar')) + '</i><div><b>' + x.n + '</b>' + x.c + ' · <span style="color:' + WS.TIER[x.t] + '">' + x.t + '</span><br>Bu komutan şuralardan elde edilebilir:</div></div><div class="ky">' +
-    kaynaklar(x).map(function (k) { return '<div class="kk2"><h4>' + k[0] + '</h4><img src="' + k[1] + '" alt=""><small>' + k[2] + '</small><a href="' + k[3] + '">Git <span>›</span></a></div>'; }).join('') + '</div>', 440);
+  WS_NEREDEN.ac($('oyun'), { renk: WS.TIER[x.t], avatar: x.av ? '<img src="' + x.av + '" alt="">' : eksik('avatar'), ad: x.n, alt: x.c + ' · <span style="color:' + WS.TIER[x.t] + '">' + x.t + '</span>', kaynaklar: kaynaklar(x) });
 }
 function ciz() {
   var h, l = liste(civ);

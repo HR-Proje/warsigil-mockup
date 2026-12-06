@@ -16,6 +16,10 @@
 /* Düğme yazısı: aynı türdeki bütün düğmelerde aynı boy. Ana satırı kabuk.js işaretler (data-wsy). */
 [data-wsy="d"]{font-size:var(--y-dugme)!important}
 [data-wsy="a"]{font-size:var(--y-dugme-ana)!important}
+/* Sığdırma (İş 69): yazı düğmeye sığmıyorsa bir alt ortak basamağa iner (kabuk.js data-wsf işaretler). */
+[data-wsy][data-wsf="13"]{font-size:var(--y-govde)!important}
+[data-wsy][data-wsf="12"]{font-size:var(--y-etiket)!important}
+[data-wsy][data-wsf="11"]{font-size:var(--y-kucuk)!important}
 /* boyu yazılmamış metin tarayıcının 16 px varsayılanına düşmez */
 body{font-size:var(--y-govde)}
 /* Ortak kırmızı bildirim noktası (İş 67): ölçü, konum ve kenar buradan; sayfa yalnız gereken --n-* değişkenini verir.

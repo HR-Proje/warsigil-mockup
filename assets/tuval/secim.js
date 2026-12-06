@@ -2,7 +2,9 @@
    Üstte seçili yuvalar (sabit sıra), altta kendi içinde dikey kayan ızgara; pencere sabit kalır.
    yardimci.js ve odul.js'ten sonra yüklenir.
    WS.secim({ baslik, tur: 'kart'|'rozet', ogeler: [{id, ad, html, kilit, bilgi}], secili: [id|null, …yuva sayısı kadar], tamam: fn(secili),
-     isteğe bağlı: bak (yalnız görüntüle), dugme, etiket, durum: fn(secili), zorunlu (boş yuvayla onaylanmaz) }) */
+     isteğe bağlı: bak (yalnız görüntüle), dugme, etiket, durum: fn(secili), zorunlu (boş yuvayla onaylanmaz),
+     filtre: true (Filtre = sınıf döngüsü, Güce göre sırala; öğede sinif ve guc), etiket0: 'Başkomutan' (ilk yuvanın etiketi),
+     öğede grup: aynı gruptan iki öğe birlikte seçilemez (aynı komutan) }) */
 (function () {
   var st = document.createElement('style');
   st.textContent = [
@@ -18,6 +20,13 @@
     '.sy img.rzi{width:54px;height:54px}',
     '.ss{position:absolute;left:14px;right:14px;top:130px;height:16px;display:flex;justify-content:space-between;font-size:var(--y-etiket);font-weight:700;color:#A9B4D0;border-bottom:1px solid rgba(201,160,78,.35);padding-bottom:18px}',
     '.sp.rozet .ss{top:112px}',
+    '.sy button .sl0{position:absolute;left:-6px;right:-6px;bottom:2px;height:14px;line-height:14px;font:700 var(--y-kucuk)/14px "Barlow Semi Condensed",sans-serif;font-style:normal;color:#F6D88E;background:rgba(6,10,22,.82);text-align:center;pointer-events:none}',
+    '.sp.fl .ss{top:128px;height:24px;align-items:center;padding-bottom:0}',
+    '.sp.fl .sk2{top:158px;height:178px}',
+    '.sp.fl .sc{top:162px;height:170px}',
+    '.sfg{display:flex;gap:8px}',
+    '.sp.fl .sn{display:none}',
+    '.sp .sfb{height:22px;min-width:92px;padding:0 10px;font-size:var(--y-etiket);font-weight:800;white-space:nowrap}',
     '.sk2{position:absolute;left:12px;right:16px;top:152px;height:184px}',
     '.sp.rozet .sk2{top:134px;height:202px}',
     '.sg{display:grid;grid-template-columns:repeat(10,52px);justify-content:center;gap:9px 8px;padding:4px 0 8px}',
@@ -44,8 +53,8 @@
     var sec = o.secili.slice(), n = sec.length, harita = {};
     o.ogeler.forEach(function (x) { harita[x.id] = x; });
     var el = document.createElement('div');
-    el.className = 'sp ' + o.tur;
-    el.innerHTML = '<section class="op" role="dialog" aria-label="' + o.baslik + '"><div class="ob"><h2 class="cz">' + o.baslik + '</h2></div><button class="ws-x" data-kapa="1" aria-label="Kapat"></button><div class="sy"></div><div class="ss"><span></span><span>' + (o.etiket || o.ogeler.length + (o.tur === 'rozet' ? ' rozet' : ' komutan')) + '</span></div><div class="sk2" id="sck"><div class="sg">' +
+    el.className = 'sp ' + o.tur + (o.filtre ? ' fl' : '');
+    el.innerHTML = '<section class="op" role="dialog" aria-label="' + o.baslik + '"><div class="ob"><h2 class="cz">' + o.baslik + '</h2></div><button class="ws-x" data-kapa="1" aria-label="Kapat"></button><div class="sy"></div><div class="ss"><span></span>' + (o.filtre ? '<div class="sfg"><button class="btn b-ghost sfb" data-filtre="1">Filtre: Tümü</button><button class="btn b-ghost sfb" data-sirala="1">Güce göre ↓</button></div>' : '') + '<span class="sn">' + (o.etiket || o.ogeler.length + (o.tur === 'rozet' ? ' rozet' : ' komutan')) + '</span></div><div class="sk2" id="sck"><div class="sg">' +
       o.ogeler.map(function (x) { return '<button class="og' + (x.kilit ? ' k" data-kilit="1' : '') + '" data-og="' + x.id + '" aria-label="' + x.ad + '">' + x.html + '</button>'; }).join('') +
       '</div></div><div class="sc"><u></u></div><button class="btn ' + (o.bak ? 'b-off' : 'b-gold') + ' ona" data-tamam="1">' + (o.dugme || 'Onayla') + '</button></section>';
     document.getElementById('oyun').appendChild(el);
@@ -58,10 +67,21 @@
     }
     ['scroll', 'pointermove', 'wheel'].forEach(function (a) { kay.addEventListener(a, function () { ODUL.balonSil(); requestAnimationFrame(cubukYer); }); });
     function ciz() {
-      el.querySelector('.sy').innerHTML = sec.map(function (id, i) { return '<button class="' + (id === null ? '' : 'dolu') + '" data-yuva="' + i + '" aria-label="Yuva ' + (i + 1) + '">' + (id === null ? i + 1 : harita[id].html) + '</button>'; }).join('');
+      el.querySelector('.sy').innerHTML = sec.map(function (id, i) { return '<button class="' + (id === null ? '' : 'dolu') + '" data-yuva="' + i + '" aria-label="Yuva ' + (i + 1) + '">' + (id === null ? i + 1 : harita[id].html) + (i === 0 && o.etiket0 ? '<em class="sl0">' + o.etiket0 + '</em>' : '') + '</button>'; }).join('');
       el.querySelector('.ss span').textContent = o.durum ? o.durum(sec) : 'Seçili: ' + sec.filter(function (i) { return i !== null; }).length + ' / ' + n;
       [].forEach.call(el.querySelectorAll('.og'), function (b) { b.classList.toggle('s', sec.map(String).indexOf(b.dataset.og) > -1); });
     }
+    var SINIFLAR = ['Tümü', 'Piyade', 'Okçu', 'Süvari'], sf = 0, sirali = false;
+    function listele() {
+      var kap = el.querySelector('.sg'), l = [].slice.call(kap.children), g = 0;
+      l.sort(function (a, b) { var x = harita[a.dataset.og], y = harita[b.dataset.og]; return sirali ? (y.guc - x.guc) || (x.sira - y.sira) : x.sira - y.sira; });
+      l.forEach(function (b) { var x = harita[b.dataset.og], ok = sf === 0 || x.sinif === SINIFLAR[sf]; b.style.display = ok ? '' : 'none'; if (ok) g++; kap.appendChild(b); });
+      el.querySelector('.ss .sn').textContent = o.etiket || (o.tur === 'rozet' ? g + ' rozet' : g + ' komutan');
+      el.querySelector('[data-filtre]').textContent = 'Filtre: ' + SINIFLAR[sf];
+      el.querySelector('[data-sirala]').textContent = sirali ? 'Güce göre ↓' : 'Güce göre sırala';
+      kay.scrollTop = 0; cubukYer();
+    }
+    o.ogeler.forEach(function (x, i) { x.sira = i; });
     function uyar(m) {
       var t = el.querySelector('.toast2'); if (t) t.remove();
       t = document.createElement('div'); t.className = 'toast2'; t.textContent = m; pen.appendChild(t);
@@ -74,6 +94,8 @@
       var b = e.target.closest('button'); if (!b) return ODUL.balonSil();
       var d = b.dataset;
       if (d.kapa) return kapa();
+      if (d.filtre) { sf = (sf + 1) % SINIFLAR.length; return listele(); }
+      if (d.sirala) { sirali = !sirali; return listele(); }
       if (d.tamam) { if (o.bak) return kapa(); if (o.zorunlu && sec.indexOf(null) > -1) return uyar('Önce bir komutan seç'); kapa(); return o.tamam(sec); }
       if (d.yuva) { if (n > 1) { sec[+d.yuva] = null; ciz(); } return; }
       if (sur.moved) return;
@@ -81,12 +103,13 @@
       if (o.bak) return ODUL.balon(pen, b, x.bilgi || x.ad);
       if (x.kilit) return ODUL.balon(pen, b, '<b>' + x.ad + '</b><br>' + x.kilit);
       var i = sec.map(String).indexOf(d.og);
+      if (i === -1 && x.grup !== undefined && sec.some(function (id) { return id !== null && harita[id].grup === x.grup; })) return uyar('Bu komutan zaten seçili');
       if (n === 1) sec[0] = x.id;
       else if (i > -1) sec[i] = null;
       else if (sec.indexOf(null) > -1) sec[sec.indexOf(null)] = x.id;
       else return uyar('Yuvalar dolu: önce birini kaldır');
       ciz();
     });
-    ciz(); cubukYer();
+    ciz(); cubukYer(); if (o.filtre) listele();
   };
 })();
