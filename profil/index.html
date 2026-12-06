@@ -54,9 +54,12 @@
 <script src="../assets/tuval/komutan-veri.js"></script>
 <script src="../assets/tuval/odul.js"></script>
 <script src="../assets/tuval/secim.js?v=69"></script>
+<script src="../assets/tuval/model3d.js?v=75"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="../assets/tuval/komutan3d.js?v=75"></script>
 <script>
 (function () {
-var $ = WS.$, O = '../assets/oyun/', oyun = $('oyun');
+var p3h = null, $ = WS.$, O = '../assets/oyun/', oyun = $('oyun');
 $('kapat').addEventListener('click', function () { location.href = wsDon(); });
 var K = [{ s: 'Fatih', n: 'Fatih Sultan Mehmet', t: 'İmparator', c: 'Okçu', v: 'Türk', av: '../assets/avatar/Imp_Fatih.webp', lv: 60, F: 10, skn: 'Yetenek', skd: 'Ayrıntı komutan detayında.' }].concat(window.WS_KOMUTAN);
 /* örnek veri 60 komutana çıkarılır (kaydırma testi): eldeki komutanlar farklı seviyeyle tekrarlanır */
@@ -74,7 +77,9 @@ secRozet = [0, 1, 2, 3, 4, 5].map(function (i) { var r = rozet(secRozet[i]); ret
 function eksik(a) { return '<span class="eksik"><b>Görsel gerekli</b>' + a + '</span>'; }
 function ciz() {
   var k = K[komutan];
-  $('sol').innerHTML = '<h3 class="cz">Kart Komutanı<button class="btn b-ghost" data-ac="kom">Düzenle</button></h3><div class="tb">' + (k.s === 'Fatih' || k.fb ? '<img src="' + (k.fb || O + 'tamboy_fatih.webp') + '" alt="">' : eksik('tam boy 164×222').replace('class="eksik"', 'class="eksik" style="height:100%"')) + '</div><div class="hb"><b>' + k.n + '</b><span class="soluk" style="color:' + WS.TIER[k.t] + '">' + k.t + ' · ' + k.c + '</span></div><div class="alt"><button class="btn av" data-ac="av" aria-label="Avatarı düzenle"><img src="' + k.av + '" alt=""></button><div style="flex:1;line-height:1.5">' + ad + '<br><span class="soluk">Komutan Seviyesi ' + WS.sv + ' · Güç 48.200</span></div><button class="btn b-ghost kb" data-ac="ad">Düzenle</button></div>';
+  if (p3h) { p3h.kapat(); p3h = null; }
+  $('sol').innerHTML = '<h3 class="cz">Kart Komutanı<button class="btn b-ghost" data-ac="kom">Düzenle</button></h3><div class="tb">' + (WS3D.var(k.s) ? '<div class="k3" style="width:100%;height:100%"></div>' : k.s === 'Fatih' || k.fb ? '<img src="' + (k.fb || O + 'tamboy_fatih.webp') + '" alt="">' : eksik('tam boy 164×222').replace('class="eksik"', 'class="eksik" style="height:100%"')) + '</div><div class="hb"><b>' + k.n + '</b><span class="soluk" style="color:' + WS.TIER[k.t] + '">' + k.t + ' · ' + k.c + '</span></div><div class="alt"><button class="btn av" data-ac="av" aria-label="Avatarı düzenle"><img src="' + k.av + '" alt=""></button><div style="flex:1;line-height:1.5">' + ad + '<br><span class="soluk">Komutan Seviyesi ' + WS.sv + ' · Güç 48.200</span></div><button class="btn b-ghost kb" data-ac="ad">Düzenle</button></div>';
+  var q3 = $('sol').querySelector('.k3'); if (q3) p3h = WS3D.ac(q3, k.s, { mod: 'sabit', bak: false });
   $('sag').innerHTML = '<h3 class="cz">Favori Rozetler<button class="btn b-ghost" data-ac="rozet">Düzenle</button></h3><div class="rz">' + secRozet.map(function (id) { return id ? '<button data-ac="rozet" aria-label="' + rozet(id)[1] + '">' + rozetImg(rozet(id)) + '</button>' : '<button class="bos" data-ac="rozet" aria-label="Boş rozet yuvası">+</button>'; }).join('') + '</div><h3 class="cz">Nişanlar</h3><div class="ni">' + [['Arena', 'Gümüş III'], ['Kule', 'Kat 42'], ['Kuşatma', 'Sv 6'], ['Hikâye', 'Bölüm 4']].map(function (x) { return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('') + '</div><h3 class="cz">Favori Komutanlar<button class="btn b-ghost" data-ac="fav">Düzenle</button></h3><div class="fv">' + favori.map(function (i) { return i === null ? '<button class="bos" data-ac="fav" aria-label="Boş favori yuvası">+</button>' : WS.kart(K[i]).replace('<button ', '<button data-ac="fav" '); }).join('') + '</div>';
 }
 function komutanSec(baslik, secili, tamam) {

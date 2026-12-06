@@ -9,7 +9,7 @@
   var P = window.preact;
   var h = P.h, Fragment = P.Fragment;
   var SRC = (document.currentScript && document.currentScript.src) || '';
-  var TEMPLATE_URL = new URL('Main.dc.html?v=73', SRC || location.href).href;
+  var TEMPLATE_URL = new URL('Main.dc.html?v=75', SRC || location.href).href;
 
   /* Ortak Tarihçe bileşeni (<ws-tarihce>) */
   var ts = document.createElement('script');

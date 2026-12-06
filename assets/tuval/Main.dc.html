@@ -253,7 +253,7 @@ body{margin:0;background:#060A16}
 .kdfig{position:absolute;left:306px;top:24px;width:240px;height:360px;background-position:center bottom;background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,150,60,.22))}
 .kdfg{position:absolute;left:306px;top:24px;width:240px;height:360px;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;mix-blend-mode:multiply;opacity:.7;background:linear-gradient(180deg,#FFE2C2 0,#F2C9A4 45%,#B88E78 78%,#6E5A58 100%)}
 .kdref{position:absolute;left:306px;top:342px;width:240px;height:360px;background-size:100% 100%;background-repeat:no-repeat;transform:scaleY(-1);opacity:.45;filter:blur(1px) brightness(.7);pointer-events:none}
-.kd3d{position:absolute;left:296px;top:34px;width:260px;height:350px}
+.kd3d{position:absolute;left:296px;top:32px;width:260px;height:322px;touch-action:none}
 .kdsh{position:absolute;left:316px;top:350px;width:220px;height:30px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.75),rgba(0,0,0,.4) 50%,rgba(0,0,0,0));pointer-events:none}
 .kdtb{position:absolute;left:0;right:0;top:0;height:27px;background:linear-gradient(180deg,rgba(6,10,22,.94),rgba(10,16,34,.86));box-shadow:inset 0 -1px 0 #8A6420,0 1px 0 rgba(0,0,0,.5);pointer-events:none}
 .kdtbs{position:absolute;top:4px;width:1px;height:19px;background:linear-gradient(180deg,transparent,rgba(201,160,78,.7),transparent)}
@@ -757,7 +757,7 @@ class Component extends DCLogic {
       kdFup:function(){ self.setState({kdPop:null}); self.mini('F Yükselt Kışla\'da yapılır'); self.openPh('kisla'); },
       kdMk:function(){ var c=self.eqCur(); if(!c.v){ self.mini('Bu komutanın medeniyeti yok'); return; } self.openPh('sancak'); },
       kdList:function(){ self.setState({kdGrid:false}); }, kdGridT:function(){ self.setState({kdGrid:!self.state.kdGrid, kdSortOpen:false, kdFOpen:false, eqOpen:false, eqPick:null, eqErit:false, kdPop:null}); },
-      setKd3d:function(el){ if(el && !el.firstChild) el.innerHTML=window.WS3D.html('Fatih','Fatih Sultan Mehmet'); }, setKdG:function(el){ self.kdGEl=el; }, kgd:function(e){ self.kgDown(e); }, kgm:function(e){ self.kgMove(e); }, kgu:function(e){ self.kgUp(e); }, kgw:function(e){ self.kgWheel(e); },
+      setKd3d:function(el){ if(el && !el._k3d) el._k3d=window.WS3D.ac(el,'Fatih',{mod:'orbit'}); }, setKdG:function(el){ self.kdGEl=el; }, kgd:function(e){ self.kgDown(e); }, kgm:function(e){ self.kgMove(e); }, kgu:function(e){ self.kgUp(e); }, kgw:function(e){ self.kgWheel(e); },
       eqClose:function(){ self.setState({eqOpen:false, eqPick:null, eqErit:false, eqSel:{}, eqFOpen:false, eqConf:null}); },
       eqShop:function(){ self.setState({screen:'pazar', tab:'cephanelik', prev:'kd'}); },
       eqFilt:function(){ self.setState({eqFOpen:!self.state.eqFOpen, eqErit:false, eqSel:{}}); },

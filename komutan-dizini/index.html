@@ -58,7 +58,7 @@
 .med{position:absolute;left:14px;top:54px;width:104px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font-size:var(--y-govde);font-weight:800;z-index:2}
 .med img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}
 .fig{position:absolute;left:128px;top:46px;width:330px;height:344px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
-.fig model-viewer.ws3d{width:240px;height:300px;margin-bottom:24px}
+.fig .k3d{width:240px;height:300px;margin-bottom:24px;pointer-events:auto;touch-action:none}
 .fig img{max-width:100%;height:100%;object-fit:contain;object-position:bottom}
 .fig .eksik{width:196px;height:268px;margin-bottom:60px}
 .fig.yok img{filter:grayscale(.85) brightness(.6)}
@@ -113,12 +113,14 @@
 <script src="../assets/tuval/nereden.js?v=69"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
 <script src="../assets/tuval/beceri-veri.js?v=73"></script>
-<script src="../assets/tuval/model3d.js?v=64"></script>
+<script src="../assets/tuval/model3d.js?v=75"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="../assets/tuval/komutan3d.js?v=75"></script>
 <script src="../assets/tuval/hikaye-veri.js"></script>
 <script src="../assets/tuval/tarihce.js?v=64"></script>
 <script>
 (function () {
-var $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
+var k3h = null, $ = WS.$, I = '../assets/ikon/', O = '../assets/oyun/', oyun = $('oyun');
 var CIV = [['Türk', 'Turkish'], ['Roma', 'Roman'], ['Yunan', 'Greek'], ['Pers', 'Persian'], ['Çin', 'Chinese'], ['Moğol', 'Mongol'], ['Arap', 'Arab'], ['Alman', 'German'], ['Viking', 'Viking'], ['Fransız', 'French'], ['İngiliz', 'English'], ['Japon', 'Japanese']];
 var K = window.WS_KOMUTAN.concat([{ s: 'Fatih', n: 'Fatih Sultan Mehmet', t: 'İmparator', c: 'Okçu', v: 'Türk', av: '../assets/avatar/Imp_Fatih.webp', lv: 60, F: 10, hp: 1320, atk: 250, df: 108, skn: 'Şahi Topu', skd: 'Rakip kadronun tamamına alan hasarı verir ve savunmasını düşürür.' }]);
 /* Örnek kostüm verisi: herkeste Klasik; bu sezon komutanlarında bir de kilitli Sezon Kostümü (Bekleyen_Sistemler 6) */
@@ -168,14 +170,14 @@ function ciz() {
   if (ekran === 'ana') h = '<div class="cz bas1">Medeniyetler</div>' + PARA + FILTRE + '<button class="btn b-ghost mdz" data-civ="Medeniyetsiz" aria-label="Medeniyetsiz Bronz komutanlar">Bronz</button>' +
     '<div class="kay" id="tl"><div class="civ">' + CIV.map(function (c) { var a = liste(c[0]); return '<button class="cv" data-civ="' + c[0] + '"><span class="hale"></span><img src="' + amblem(c[0]) + '" alt=""><span class="say">' + a.filter(function (x) { return x.k; }).length + '/' + a.length + '</span><span class="ad">' + c[0] + '</span></button>'; }).join('') + '</div></div>';
   else if (ekran === 'civ') h = '<div class="cz bas1" id="cb">' + civ + '</div><button class="bi" id="cbi" data-bilgi="1" aria-label="Medeniyet bilgisi" style="position:absolute;top:9px;z-index:3">i</button>' + PARA + FILTRE +
-    '<div class="kay" id="tl"><div style="padding-top:6px">' + (TIER.map(function (t) { var g = l.filter(function (x) { return x.t === t; }); return g.length ? '<div class="th" style="color:' + WS.TIER[t] + '">' + t + '</div><div class="dz">' + g.map(function (x) { return '<button class="kd' + (x.k ? '' : ' yok') + '" data-k="' + l.indexOf(x) + '" data-ad="' + x.n + '"><i style="border-color:' + WS.TIER[t] + '">' + (x.av ? '<img class="pt" src="' + x.av + '" alt="">' : eksik('avatar')) + sinifIk(x.c) + '</i><span class="sn">' + x.c + '</span><span class="ka">' + x.n + '</span>' + (x.n === S.n ? '<span class="oz">Günlük Giriş’e özel</span>' : '') + '</button>'; }).join('') + '</div>' : ''; }).join('') || '<div class="bos">Bu filtrede komutan yok.</div>') + '</div></div>';
+    '<div class="kay" id="tl"><div style="padding-top:6px">' + (TIER.map(function (t) { var g = l.filter(function (x) { return x.t === t; }); return g.length ? '<div class="th" style="color:' + WS.TIER[t] + '">' + t + '</div><div class="dz">' + g.map(function (x) { return '<button class="kd' + (x.k ? '' : ' yok') + '" data-k="' + l.indexOf(x) + '" data-ad="' + x.n + '"><i style="border-color:' + WS.TIER[t] + '">' + (WS3D.afis(x.s) || x.av ? '<img class="pt" src="' + (WS3D.afis(x.s) || x.av) + '" alt="">' : eksik('avatar')) + sinifIk(x.c) + '</i><span class="sn">' + x.c + '</span><span class="ka">' + x.n + '</span>' + (x.n === S.n ? '<span class="oz">Günlük Giriş’e özel</span>' : '') + '</button>'; }).join('') + '</div>' : ''; }).join('') || '<div class="bos">Bu filtrede komutan yok.</div>') + '</div></div>';
   else {
     var x = l[sec], k = x.k, oz = x.n === S.n, st = k || (oz ? S : {});
     var gorsel = k && k.s === 'Fatih' ? O + 'tamboy_fatih.webp' : k && k.fb ? k.fb : TB[x.n] ? O + 'tamboy_' + TB[x.n] + '.webp' : '';
     var stat = [['Can', st.hp], ['Saldırı', st.atk], ['Savunma', st.df], ['Kritik Şans'], ['Kritik Hasar'], ['Öfke Kazanımı'], ['Hasar Azaltma'], ['Zırh Kırma']];
     var kl = kostumler(x.n), ko = kl[kos] || kl[0], kt = sekme === 'Kostümler';
     var uc = !(kt && kos) && WS3D.var(x.s);
-    var resim = uc ? WS3D.html(x.s, x.n) : kt && kos ? (KTB[x.n] ? '<img src="' + KTB[x.n] + '" alt="' + x.n + ' Sezon Kostümü">' : eksik('kostüm tam boy', '196×294')) : gorsel ? '<img src="' + gorsel + '" alt="' + x.n + '">' : eksik('tam boy', '196×294');
+    var resim = uc ? '<div class="k3d"></div>' : kt && kos ? (KTB[x.n] ? '<img src="' + KTB[x.n] + '" alt="' + x.n + ' Sezon Kostümü">' : eksik('kostüm tam boy', '196×294')) : gorsel ? '<img src="' + gorsel + '" alt="' + x.n + '">' : eksik('tam boy', '196×294');
     var sag = kt
       ? '<div class="pnl2 ksl">' + kl.map(function (c, i) { return '<button class="ksk' + (i === kos ? ' sec' : '') + (c.sahip ? '' : ' kil') + '" data-kos="' + i + '">' + eksik('kostüm kartı', '258×88') + (c.sahip ? '' : '<img class="kl" src="' + I + 'Icon_G_Kilit.png" alt="Kilitli">') + '<b>' + c.ad + '</b></button>'; }).join('') + '</div><div class="ksad cz">' + ko.ad + '</div>'
       : '<div class="sag pnl2"><button class="ytk" data-yetenek="1" aria-label="Yetenek">' + becImg(x.s, k && k.F >= 10) + '</button>' +
@@ -193,7 +195,9 @@ function ciz() {
       (kt && !ko.sahip ? '<a class="btn b-gold nrd" href="../kostum/">Kostüm ekranına git</a>' : k ? '' : '<button class="btn b-gold nrd" data-nerede="1">Nereden Alınır</button>') +
       sag;
   }
+  if (k3h) { k3h.kapat(); k3h = null; }
   $('pn').innerHTML = h;
+  var kk = $('pn').querySelector('.k3d'); if (kk) k3h = WS3D.ac(kk, x.s, { mod: 'orbit' });
   var cb = $('cb'); if (cb) $('cbi').style.left = (cb.offsetLeft + cb.offsetWidth + 10) + 'px';
   $('liste').style.left = ekran === 'profil' ? '16px' : '455px';
   var t = $('tl'); sr = t ? WS.surukle(t, 'y') : null;
