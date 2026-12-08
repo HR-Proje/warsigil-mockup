@@ -78,8 +78,8 @@
 <nav class="ray" id="ray"></nav>
 <section class="ic" id="ic"><div id="ust"></div><div class="lst" id="lst"></div><div class="alt"><button class="btn b-emer" id="hepsi">Hepsini Al</button></div></section>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
-<script src="../assets/tuval/kabuk.js?v=74"></script>
-<script src="../assets/tuval/ornek-veri.js?v=65"></script>
+<script src="../assets/tuval/kabuk.js?v=74b"></script>
+<script src="../assets/tuval/ornek-veri.js?v=74b"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script>
 (function () {
@@ -92,7 +92,7 @@ var S = [['gunluk', 'Günlük', 'Icon_Gorev_Sekme_Gunluk'], ['haftalik', 'Haftal
 var OD = {
   A: ['Altın', I + 'Cur_Altin.png'], Z: ['Zümrüt', I + 'Cur_Zumrut.png'], M: ['Madalya', I + 'Cur_Madalya_Kucuk.png'], AJ: ['Arena Jetonu', I + 'Cur_ArenaJetonu.png'],
   OK: ['Orta Tecrübe Kitabı', I + 'Item_OrtaKitap.png'], AF: ['Altın Tier F-Materyali', I + 'Item_FMateryal_Altin.png'], GP: ['Gümüş Paket', O + 'paket_GumusPaket.webp'],
-  XP: ['Hesap XP', null, '<small class="xp">XP</small>', 'Icon_HesapXP'], SP: ['Sezon Puanı', null, '<small>Sezon P.</small>', 'Icon_SezonPuani'], U: ['Destekçi unvanı', null, '<small>Unvan</small>', 'Icon_Unvan']
+  XP: ['Hesap XP', null, '<small class="xp">XP</small>', 'Icon_HesapXP'], SP: ['Sezon Puanı', '../assets/oyun/Icon_SezonPuani.webp', '<small>Sezon P.</small>', 'Icon_SezonPuani'], U: ['Destekçi unvanı', null, '<small>Unvan</small>', 'Icon_Unvan']
 };
 var KULE = '../medeniyet-kulesi/', ARENA = '../arena/', HIK = '../hikaye/', GM = '../gorev-modu/', KISLA = '../kisla/';
 /* görev: [ad, yapılan, hedef, ödüller, Git adresi, gereken Komutan Seviyesi, kilitliyse yerine gelen [ad, hedef, adres]] */
@@ -211,7 +211,7 @@ function kmSatir() {
   return '<article class="km pnl2"><div class="ad">Sezon Komutanı Kilometre Taşı · Sezon Komutan Paketi aç' + cubuk(n, e) + '</div><span class="yv" title="Kanuni Sultan Süleyman · 1 kopya"><img src="../assets/avatar/Imp_KanuniSultanSuleyman.webp" alt="Kanuni Sultan Süleyman">x1</span><button class="btn kb b-gold" id="kmGit">Git</button></article>';
 }
 function ciz() {
-  $('ray').innerHTML = S.map(function (x, i) { var k = kilitli(x[0]); return '<button class="btn sek' + (sec === x[0] ? ' sec' : '') + (k ? ' klt' : '') + '" data-s="' + x[0] + '" style="top:' + (6 + i * 67) + 'px"><span class="eksik" title="Görsel gerekli: ' + x[2] + '.png">Görsel<br>gerekli</span><span>' + x[1] + (k ? '<small>Sv ' + SEZON_SV + '</small>' : '') + '</span>' + (!k && nokta(x[0]) ? '<i class="knokta nokta"></i>' : '') + '</button>'; }).join('');
+  $('ray').innerHTML = S.map(function (x, i) { var k = kilitli(x[0]); return '<button class="btn sek' + (sec === x[0] ? ' sec' : '') + (k ? ' klt' : '') + '" data-s="' + x[0] + '" style="top:' + (6 + i * 67) + 'px">' + (x[0] === 'sezon' ? '<img src="../assets/ikon/' + x[2] + '.png" alt="" style="width:44px;height:44px;flex:none">' : '<span class="eksik" title="Görsel gerekli: ' + x[2] + '.png">Görsel<br>gerekli</span>') + '<span>' + x[1] + (k ? '<small>Sv ' + SEZON_SV + '</small>' : '') + '</span>' + (!k && nokta(x[0]) ? '<i class="knokta nokta"></i>' : '') + '</button>'; }).join('');
   var b = sec === 'basarimlar';
   $('ust').innerHTML = b ? '<div class="kat">' + Object.keys(B).map(function (k) { return '<button class="btn ' + (k === kat ? 'b-emer' : 'b-ghost') + '" data-kat="' + k + '">' + k + (B[k].some(hazir) ? '<i class="knokta"></i>' : '') + '</button>'; }).join('') + '</div>' : ozet() + (sec === 'sezon' ? kmSatir() : '');
   /* yalnız bir sonraki seviye: bakiye.SP seviye içi puandan başlar, her 100'de seviye atlar */

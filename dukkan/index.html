@@ -33,7 +33,7 @@
 .yat{height:294px;cursor:grab}
 .yat>div{display:flex;gap:6px;width:max-content;height:100%}
 .uk{width:188px;height:294px}
-.uk .eksik.bg1{width:170px;height:170px}
+.kt .gv img.bg1{width:170px;height:170px}.gk .gv img{width:112px;height:112px}
 .gk{width:220px}
 .kt .gv{position:relative}
 .otn{position:absolute;right:6px;top:6px;padding:2px 8px;border-radius:999px;background:rgba(6,10,22,.9);box-shadow:inset 0 0 0 1px #C9A04E;font-size:var(--y-kucuk);font-weight:800;color:#F6D88E;white-space:nowrap}
@@ -48,7 +48,7 @@
 .gp .gv img{width:74px;height:74px}
 .gp .gv b{font-size:var(--y-govde);color:#F4ECD8}
 .gp .gv small{font-size:var(--y-kucuk);color:#FFB547}
-.gp .eksik.bg2{width:110px;height:110px;font-size:var(--y-kucuk)}
+.gp .gv img.bg2{width:110px;height:110px}
 .gp.kl{filter:grayscale(.85) brightness(.75)}
 .ps{display:flex;gap:6px;height:94px;margin-bottom:6px}
 .ps>b{flex:none;width:58px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--y-etiket);color:#F6D88E;line-height:1.2}
@@ -59,7 +59,7 @@
 .pk h4{margin:0;height:17px;display:flex;align-items:center;gap:3px;font-size:var(--y-govde);font-weight:800}
 .pk h4 img{width:15px;height:15px;object-fit:contain}
 .pg{position:relative;height:42px;width:96px;display:flex;align-items:center;justify-content:center}
-.pg>img{width:42px;height:42px;object-fit:contain}
+.pg>img{width:96px;height:42px;object-fit:contain}
 .pg .eksik{width:96px;height:42px;gap:0;font-size:var(--y-kucuk);line-height:1.2}.pg .eksik b{font-size:var(--y-kucuk)}
 .pg em{position:absolute;right:-8px;top:-4px;padding:1px 5px;border-radius:999px;background:linear-gradient(180deg,#EE5263,#6A0E1B);box-shadow:inset 0 0 0 1px #EAD29A;font-style:normal;font-size:var(--y-kucuk);font-weight:800;white-space:nowrap}
 .pk>.btn{height:24px;width:100px;font-size:var(--y-etiket);font-weight:800;flex:none}
@@ -93,8 +93,8 @@
   <nav class="ray pnl2" id="ray" aria-label="Dükkân bölümleri"></nav>
   <section class="ic"><div class="sk" id="sk"></div><div id="ic"></div></section>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
-<script src="../assets/tuval/ornek-veri.js?v=65"></script>
-<script src="../assets/tuval/kabuk.js?v=74"></script>
+<script src="../assets/tuval/ornek-veri.js?v=74b"></script>
+<script src="../assets/tuval/kabuk.js?v=74b"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script>
 (function () {
@@ -121,14 +121,14 @@
     elite: { ad: 'Elite İmparator Paketi', g: P.imp, alt: 'Komutan', satir: [['Gümüş', '%52'], ['Altın', '%38'], ['İmparator', '%10']], not: '10’lu açmada en az 1 Altın veya üstü. Art arda 50 çekilişte İmparator garanti.', dugme: [['z', '300'], ['z', '2.700', '10’lu']], paket: 1 },
     sezon: { ad: 'Sezon Komutan Paketi', g: P.sez, alt: 'Sezon', satir: [['Gümüş', '%45'], ['Altın', '%35'], ['İmparator (genel havuz)', '%13'], ['Sezonun komutanı', '%7']], not: 'Kilometre taşı: açılan 5., 15., 25. … pakette sezon komutanının 1 kopyası. 10’lu indirimsizdir. Açılmayan paket sezon sonunda 15 Sezon Jetonu olarak iade edilir.', dugme: [['j', '15'], ['j', '150', '10’lu']], paket: 1 },
     baslangic: { ad: 'Başlangıç Paketi', g: P.gel, alt: 'Tek seferlik', satir: [['Zümrüt', '600'], ['Altın Komutan Paketi', '1'], ['Altın', '100.000']], not: 'Hesap başına bir kez, ilk 14 gün içinde.', dugme: [['g', '$2,99']], verir: 'altinp' },
-    aylik: { ad: 'Aylık Kart', g: P.ay, alt: '30 gün', satir: [['Satın alınca anında', '300 Zümrüt'], ['Kart süresince her gün', '50 Zümrüt · 25.000 Altın'], ['30 günün toplamı', '1.800 Zümrüt · 750.000 Altın'], ['Süre', '30 gün · en çok 90 gün birikir']], not: 'Toplanmayan günlük ödül yanar. Otomatik yenilenmez.', dugme: [['g', '$4,99']] },
-    kule50: { ad: 'Kule Kat 50 Paketi', g: P.ozel, alt: '24 saat', satir: [['Zümrüt', '1.000'], ['Altın Komutan Paketi', '1'], ['Büyük Tecrübe Kitabı', '2'], ['Altın', '150.000']], not: 'Kule’de 50. kata ilk ulaşımda 24 saat açılır; bir kez alınır.', dugme: [['g', '$4,99']], verir: 'altinp' },
-    gunteklif: { ad: 'Günlük Teklifler', g: P.gun, alt: 'Günlük 3 teklif', satir: [['Günlük Hediye (ücretsiz)', '10.000 Altın ya da 5 Zümrüt'], ['Altın Kesesi · 50 Zümrüt', '60.000 Altın'], ['Günün Teklifi (' + GUNAD[BUGUN] + ')', TEKLIF[BUGUN].tam || TEKLIF[BUGUN].ad]], not: 'Her gün gece yarısı UTC’de yenilenir; her biri günde bir kez.', dugme: [['x', 'İncele']], git: 'Günlük' },
-    hediye: { ad: 'Günlük Hediye', g: P.gun, alt: 'Günde 1 · gün aşırı dönüşümlü', yazi: HEDIYE[0], satir: [['Bugün', HEDIYE[0]], ['Yarın', HEDIYE[1]]], not: 'Günde bir kez alınır.', dugme: [['f', 'Ücretsiz Al']], gunluk: 1 },
-    kese: { ad: 'Altın Kesesi', g: P.a, alt: '60.000 Altın', yazi: '60.000 Altın', satir: [['Altın', '60.000']], not: 'Günlük teklif: günde bir kez.', dugme: [['z', '50']], gunluk: 1 },
+    aylik: { ad: 'Aylık Kart', g: O + 'Shop_AylikKart.webp', alt: '30 gün', satir: [['Satın alınca anında', '300 Zümrüt'], ['Kart süresince her gün', '50 Zümrüt · 25.000 Altın'], ['30 günün toplamı', '1.800 Zümrüt · 750.000 Altın'], ['Süre', '30 gün · en çok 90 gün birikir']], not: 'Toplanmayan günlük ödül yanar. Otomatik yenilenmez.', dugme: [['g', '$4,99']] },
+    kule50: { ad: 'Kule Kat 50 Paketi', g: O + 'Shop_KuleKat50.webp', alt: '24 saat', satir: [['Zümrüt', '1.000'], ['Altın Komutan Paketi', '1'], ['Büyük Tecrübe Kitabı', '2'], ['Altın', '150.000']], not: 'Kule’de 50. kata ilk ulaşımda 24 saat açılır; bir kez alınır.', dugme: [['g', '$4,99']], verir: 'altinp' },
+    gunteklif: { ad: 'Günlük Teklifler', g: O + 'Shop_GunlukTeklif.webp', alt: 'Günlük 3 teklif', satir: [['Günlük Hediye (ücretsiz)', '10.000 Altın ya da 5 Zümrüt'], ['Altın Kesesi · 50 Zümrüt', '60.000 Altın'], ['Günün Teklifi (' + GUNAD[BUGUN] + ')', TEKLIF[BUGUN].tam || TEKLIF[BUGUN].ad]], not: 'Her gün gece yarısı UTC’de yenilenir; her biri günde bir kez.', dugme: [['x', 'İncele']], git: 'Günlük' },
+    hediye: { ad: 'Günlük Hediye', g: O + 'Shop_GunlukHediye.webp', alt: 'Günde 1 · gün aşırı dönüşümlü', yazi: HEDIYE[0], satir: [['Bugün', HEDIYE[0]], ['Yarın', HEDIYE[1]]], not: 'Günde bir kez alınır.', dugme: [['f', 'Ücretsiz Al']], gunluk: 1 },
+    kese: { ad: 'Altın Kesesi', g: O + 'Shop_GunlukAltinKesesi.webp', alt: '60.000 Altın', yazi: '60.000 Altın', satir: [['Altın', '60.000']], not: 'Günlük teklif: günde bir kez.', dugme: [['z', '50']], gunluk: 1 },
     teklif: TEKLIF[BUGUN],
-    komutanh: { ad: 'Günlük Komutan Hediyesi', g: P.hed, alt: 'Günde 1 · gece yarısı UTC', satir: [['Bronz', '%75'], ['Gümüş', '%25']], not: '1 rastgele komutan; sahip olunan komutan kopya olarak işlenir.', dugme: [['f', 'Ücretsiz Al']], paket: 1, ucretsiz: 1 },
-    haftalik: { ad: 'Haftalık Ücretsiz Paket', g: P.nor, alt: 'Haftada 1 · Pazartesi 00:00 UTC', satir: [['Gümüş', '%80'], ['Altın', '%20']], not: '1 rastgele komutan; sahip olunan komutan kopya olarak işlenir.', dugme: [['f', 'Ücretsiz Al']], paket: 1, ucretsiz: 1 },
+    komutanh: { ad: 'Günlük Komutan Hediyesi', g: O + 'Paket_GunlukKomutanHediyesi.webp', alt: 'Günde 1 · gece yarısı UTC', satir: [['Bronz', '%75'], ['Gümüş', '%25']], not: '1 rastgele komutan; sahip olunan komutan kopya olarak işlenir.', dugme: [['f', 'Ücretsiz Al']], paket: 1, ucretsiz: 1 },
+    haftalik: { ad: 'Haftalık Ücretsiz Paket', g: O + 'Paket_HaftalikUcretsiz.webp', alt: 'Haftada 1 · Pazartesi 00:00 UTC', satir: [['Gümüş', '%80'], ['Altın', '%20']], not: '1 rastgele komutan; sahip olunan komutan kopya olarak işlenir.', dugme: [['f', 'Ücretsiz Al']], paket: 1, ucretsiz: 1 },
     gizemli: { ad: 'Gizemli Paket', g: O + 'icon_gizemlipaket.webp', alt: '10. basamak', satir: [['Gümüş', '%80'], ['Altın', '%18'], ['İmparator', '%2']], not: '1 Normal Paket çekilişi. Merdiven gece yarısı UTC’de sıfırlanır.', dugme: [['x', 'Kapat']] }
   };
   var KART = {
@@ -158,7 +158,7 @@
   }
   function toplam(t, i) { return WS.grp(GEL[t].sb[i] * (ARALIK[i][1] - ARALIK[i][0] + 1)); }
   function kart(k) {
-    if (k === 'gelisim') return '<article class="kt pnl2 uk" data-gel="z0"><h3>Gelişim Paketi</h3><div class="gv">' + eksik('Shop_Gelisim_Zumrut', '170×170', 'bg1') + '</div><div class="al"><span>Seviyeyle ' + toplam('z', 0) + ' Zümrüt</span>' + fiyat(['g', GEL.z.usd[0]]) + '</div></article>';
+    if (k === 'gelisim') return '<article class="kt pnl2 uk" data-gel="z0"><h3>Gelişim Paketi</h3><div class="gv">' + '<img class="bg1" src="' + O + 'Shop_Gelisim_Zumrut.webp" alt="">' + '</div><div class="al"><span>Seviyeyle ' + toplam('z', 0) + ' Zümrüt</span>' + fiyat(['g', GEL.z.usd[0]]) + '</div></article>';
     var u = U[k];
     if (u.gunluk) {
       var ust = k === 'teklif' ? '<span class="yarin">Yarın: ' + (TEKLIF[(BUGUN + 1) % 7].tam || TEKLIF[(BUGUN + 1) % 7].ad) + '</span>' : '';
@@ -170,13 +170,13 @@
   function otn(k) { var n = k ? WS_OTAG.stok(k) : 0; return n ? '<span class="otn">Otağ’da: ' + n + '</span>' : ''; }
   function paraSira(s, n) {
     return '<div class="ps"><b>' + s[0] + '</b><div class="yat2" data-y><div>' + s[3].map(function (x, i) {
-      var ad = x[3] || s[0], gorsel = x[4] ? '<img src="' + x[4] + '" alt="">' : eksik('Shop_' + (s[1] === 'z' ? 'Zumrut_' : 'Jeton_') + (i + 1), '96×42');
+      var ad = x[3] || s[0], gorsel = '<img src="' + O + 'Shop_' + { z: 'Zumrut_', j: 'Jeton_', a: 'Altin_' }[s[1]] + (i + 1) + '.webp" alt="">';
       return '<article class="pk pnl2" data-pa="' + n + '_' + i + '"><h4><img src="' + SIM[s[1]][0] + '" alt="' + s[0] + '">' + x[0] + '</h4><div class="pg">' + gorsel + (x[2] ? '<em>+' + x[2] + ' Bonus</em>' : '') + '</div>' + fiyat([s[2], x[1]]) + '</article>';
     }).join('') + '</div></div></div>';
   }
   function gelKart(t, i) {
     var g = GEL[t], r = ARALIK[i], kilit = i > 0;
-    return '<article class="kt pnl2 gp' + (kilit ? ' kl' : '') + '" data-gel="' + t + i + '"><h3>' + toplam(t, i) + ' ' + g.ad + '</h3><div class="gv">' + eksik('Shop_Gelisim_' + (t === 'z' ? 'Zumrut' : 'Jeton'), '110×110', 'bg2') + '<b>Paket ' + (i + 1) + ' · Sv ' + r[0] + '–' + r[1] + '</b><span>Seviye başına ' + WS.grp(g.sb[i]) + '</span>' + (kilit ? '<small>Önce Paket ' + i + ' alınmalı</small>' : '') + '</div><div class="al">' + fiyat(['g', g.usd[i]]) + (g.zf ? fiyat(['z', g.zf[i]]) : '') + '</div></article>';
+    return '<article class="kt pnl2 gp' + (kilit ? ' kl' : '') + '" data-gel="' + t + i + '"><h3>' + toplam(t, i) + ' ' + g.ad + '</h3><div class="gv">' + '<img class="bg2" src="' + O + 'Shop_Gelisim_' + (t === 'z' ? 'Zumrut' : 'Jeton') + '.webp" alt="">' + '<b>Paket ' + (i + 1) + ' · Sv ' + r[0] + '–' + r[1] + '</b><span>Seviye başına ' + WS.grp(g.sb[i]) + '</span>' + (kilit ? '<small>Önce Paket ' + i + ' alınmalı</small>' : '') + '</div><div class="al">' + fiyat(['g', g.usd[i]]) + (g.zf ? fiyat(['z', g.zf[i]]) : '') + '</div></article>';
   }
   function ciz() {
     $('ray').innerHTML = BOLUM.map(function (b) { return '<button class="btn ' + (bolum === b[0] ? 'b-gold' : 'b-ghost') + '" data-b="' + b[0] + '">' + b[1] + (b[0] === 'ucretsiz' ? '<i class="knokta"></i>' : '') + '</button>'; }).join('');
@@ -211,7 +211,7 @@
     var g = GEL[t], r = ARALIK[i], l = [];
     for (var s = r[0]; s <= r[1]; s++) l.push(['Seviye ' + s + (s <= WS.sv ? ' · geçildi' : ''), WS.grp(g.sb[i]) + ' ' + g.ad]);
     var dg = i > 0 ? '<button class="btn b-off">Önce Paket ' + i + ' alınmalı</button>' : fiyat(['g', g.usd[i]], ' data-satin="g"') + (g.zf ? fiyat(['z', g.zf[i]], ' data-satin="z"') : '');
-    detay(g.ad + ' Gelişim Paketi ' + (i + 1), eksik('Shop_Gelisim_' + (t === 'z' ? 'Zumrut' : 'Jeton'), '120×120', 'bg3'), '<div class="bsk">Toplam ' + toplam(t, i) + ' ' + g.ad + ' · geçilen seviyeler hemen toplanır</div><div class="sd" id="sd">' + liste(l) + '</div>', '', dg);
+    detay(g.ad + ' Gelişim Paketi ' + (i + 1), '<img class="bg3" src="' + O + 'Shop_Gelisim_' + (t === 'z' ? 'Zumrut' : 'Jeton') + '.webp" alt="" style="width:120px;height:120px">', '<div class="bsk">Toplam ' + toplam(t, i) + ' ' + g.ad + ' · geçilen seviyeler hemen toplanır</div><div class="sd" id="sd">' + liste(l) + '</div>', '', dg);
     WS.surukle($('sd'), 'y');
   }
   document.getElementById('oyun').addEventListener('click', function (e) {

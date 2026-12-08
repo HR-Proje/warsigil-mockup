@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
 /* merkez: takip kartları (en fazla 3) */
-.pen{width:700px;height:368px;background:radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
+.pen{width:700px;height:368px;background:url("../assets/oyun/bg_takipmerkezi.webp") center/700px 368px no-repeat,#0B1224}
+.zm{position:absolute;left:0;object-fit:cover;pointer-events:none}
 .iki{display:flex;gap:16px;justify-content:center;padding-top:52px}
 .tk{position:relative;width:280px;height:292px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:1px solid #C9A04E;border-radius:10px;background:linear-gradient(180deg,rgba(24,36,66,.94),rgba(10,16,32,.94))}
 .tk img.kr{display:block;width:240px;height:142px;object-fit:cover;border-radius:8px;flex:none}
@@ -80,8 +81,8 @@
 <a id="liste" href="../">← Liste</a>
 <div id="kok"></div>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
-<script src="../assets/tuval/kabuk.js?v=74"></script>
-<script src="../assets/tuval/ornek-veri.js?v=65"></script>
+<script src="../assets/tuval/kabuk.js?v=74b"></script>
+<script src="../assets/tuval/ornek-veri.js?v=74b"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
 <script src="../assets/tuval/popup.js?v=69"></script>
@@ -106,7 +107,7 @@ var BIR = [od(ALT, '30K', '30.000 Altın'), od(KK, 'x3', '3 Küçük Tecrübe Ki
 var G = [['Oyuna giriş yap', 1, 15, ''], ['Arena’da 5 savaş', 5, 20, '../arena/'], ['1 sefer topla', 1, 20, '../gorev-modu/'], ['Kule’de 3 kat ya da Kuşatma’da 3 hak', 3, 20, '../medeniyet-kulesi/']];
 var YET = {
   y: [['Icon_W_Etki_UzerineCekme', 'Düşmanları <b>uzun süre üzerine çeker</b>.'], ['Icon_W_Etki_HasarAzaltma', 'Takımını güçlü bir <b>hasar azaltmayla</b> korur.'], ['Icon_W_Etki_SavunmaArtisi', 'F10: Düştüğünde takımına tek seferlik<br><b>savunma bonusu</b> bırakır.']],
-  b: [['Icon_Kusatma', '<b>Preveze Baskını:</b> düşman ön hattına<br>bir top yaylımı indirir.'], ['Icon_W_Etki_Kritik', 'Ön hattaki <b>tüm düşmanlara alan hasarı</b><br>verir.'], ['', 'Vurduğu düşmanların <b>saldırı hızını</b><br>kısa süreliğine düşürür.'], ['Icon_W_Etki_Ofke', 'F10: Yaylım, <b>yarı gücünde ikinci kez</b><br>ateşlenir.']]
+  b: [['Icon_Kusatma', '<b>Preveze Baskını:</b> düşman ön hattına<br>bir top yaylımı indirir.'], ['Icon_W_Etki_Kritik', 'Ön hattaki <b>tüm düşmanlara alan hasarı</b><br>verir.'], ['Icon_W_Etki_SaldiriHizi', 'Vurduğu düşmanların <b>saldırı hızını</b><br>kısa süreliğine düşürür.'], ['Icon_W_Etki_Ofke', 'F10: Yaylım, <b>yarı gücünde ikinci kez</b><br>ateşlenir.']]
 };
 var X = '<button class="ws-x" data-kapa="1" aria-label="Kapat"></button>';
 function bas(t) { return '<div class="ob"><h2 class="cz">' + t + '</h2></div>' + X; }
@@ -116,12 +117,12 @@ function kutu(k, list, i, x, y, g, yk, tpl) {
   return H({ x: x, y: y, g: g, yk: yk, gun: 'Gün ' + d, img: o.img, mk: o.mk, portre: o.portre, f: o.f, al: al, bu: bu, tpl: tpl, gor: d === 7 || (d === 14 && k === 'b'), renk: o.portre ? '#E2B04A' : '', veri: 'data-gun="' + i + '"' });
 }
 function merkez() {
-  return '<section class="pen" aria-label="Takip Merkezi">' + X + '<div class="ob"><h2 class="cz">Takip Merkezi</h2></div><div class="iki">' + ['b', 'y'].map(function (k) { return '<button class="btn tk" data-iz="' + k + '"><img class="kr" src="' + O + T[k][2] + '.webp" alt=""><h3 class="cz">' + T[k][0] + '</h3><span class="soluk">' + T[k][1] + ' günlük giriş ödülü' + (k === 'b' ? ' · iki aşama' : '') + '</span><span class="cb"><u style="width:' + gun[k] / T[k][1] * 100 + '%"></u><b>' + gun[k] + ' / ' + T[k][1] + '</b></span></button>'; }).join('') + '</div><span class="gy" style="left:10px;bottom:4px">Görsel gerekli · Bg_TakipMerkezi · 700×368</span></section>';
+  return '<section class="pen" aria-label="Takip Merkezi">' + X + '<div class="ob"><h2 class="cz">Takip Merkezi</h2></div><div class="iki">' + ['b', 'y'].map(function (k) { return '<button class="btn tk" data-iz="' + k + '"><img class="kr" src="' + O + T[k][2] + '.webp" alt=""><h3 class="cz">' + T[k][0] + '</h3><span class="soluk">' + T[k][1] + ' günlük giriş ödülü' + (k === 'b' ? ' · iki aşama' : '') + '</span><span class="cb"><u style="width:' + gun[k] / T[k][1] * 100 + '%"></u><b>' + gun[k] + ' / ' + T[k][1] + '</b></span></button>'; }).join('') + '</div></section>';
 }
 function yeni() {
   var h = '<section class="op" id="pen" style="left:166px;top:3px;width:513px;height:384px" aria-label="Yeni Oyuncu Takibi">';
+  h += '<img class="zm" src="' + O + 'bg_takip_yenioyuncu.webp" alt="" style="top:40px;width:513px;height:204px">';
   h += '<img class="fig" src="' + LEO.fb + '" alt="Leonidas" style="left:318px;top:40px;width:184px;height:201px">';
-  h += '<span class="gy" style="left:318px;top:228px">Görsel gerekli · Bg_Takip_YeniOyuncu · 513×204</span>';
   h += bas('Yeni Oyuncu Takibi');
   h += '<div class="slg"><span style="color:#E2B04A">Altın</span> Komutan edinmek için 7 gün oyna!</div>';
   h += yet('y', [105, 148, 191], 38, 40, 16, 318);
@@ -132,8 +133,8 @@ function yeni() {
 function sezon() {
   var acik = gun.b >= 14;
   var h = '<section class="op" id="pen" style="left:79px;top:3px;width:685px;height:384px" aria-label="Barbaros Takibi">';
+  h += '<img class="zm" src="' + O + 'bg_takip_barbaros.webp" alt="" style="top:0;width:685px;height:384px">';
   h += '<img class="fig" src="' + BAR.fb + '" alt="Barbaros" style="left:420px;top:8px;width:250px;height:375px">';
-  h += '<span class="gy" style="right:8px;bottom:3px">Görsel gerekli · Bg_Takip_Barbaros · 685×384</span>';
   h += bas('Barbaros Takibi');
   h += '<button class="tab2' + (asama === 1 ? ' s' : '') + '" data-as="1" style="left:16px;width:183px">1. Aşama</button><button class="tab2' + (asama === 2 ? ' s' : '') + '" data-as="2" style="left:205px;width:183px">2. Aşama</button><button class="ib2" data-bilgi="1" aria-label="Takip bilgisi">i</button>';
   if (asama === 1) {

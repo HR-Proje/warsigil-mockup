@@ -13,8 +13,7 @@
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
 <style>
 /* tek varsayılan arka plan (görseli gelene kadar boyama) */
-.bg{position:absolute;inset:0;background:radial-gradient(45% 60% at 22% 38%,rgba(226,176,74,.22),rgba(226,176,74,0) 70%),radial-gradient(90% 100% at 62% 20%,#2B3F6E 0%,#16213F 48%,#080D1B 100%)}
-.bgyok{position:absolute;left:12px;bottom:0;font-size:var(--y-kucuk);line-height:10px;font-weight:700;color:#F6D88E;opacity:.85}
+.bg{position:absolute;inset:0;background:url("../assets/oyun/bg_profil_varsayilan.webp") center/844px 390px no-repeat,#0B1224}
 .soluk{color:#A9B4D0;font-size:var(--y-etiket);font-weight:600}
 .pn{position:absolute;top:52px;height:328px;padding:8px 10px}
 .pn.pnl2{position:absolute}
@@ -40,7 +39,7 @@
 </head>
 <body>
 <div id="alan"><div id="sahne"><div id="oyun" class="ws">
-<div class="bg"></div><span class="bgyok">Görsel gerekli · Bg_Profil_Varsayilan · 844×390</span><div class="ust"></div>
+<div class="bg"></div><div class="ust"></div>
 <div class="cz bas1">Profil</div>
 <a id="liste" href="../">← Liste</a>
 
@@ -48,8 +47,8 @@
 <section class="pn pnl2" style="left:8px;width:340px" id="sol"></section>
 <section class="pn pnl2" style="left:356px;right:8px" id="sag"></section>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
-<script src="../assets/tuval/kabuk.js?v=74"></script>
-<script src="../assets/tuval/ornek-veri.js?v=65"></script>
+<script src="../assets/tuval/kabuk.js?v=74b"></script>
+<script src="../assets/tuval/ornek-veri.js?v=74b"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
 <script src="../assets/tuval/odul.js"></script>
@@ -68,7 +67,7 @@ while (K.length < 60) { var i0 = K.length, c0 = {}, kaynak = K[i0 % TEMEL]; for 
 var komutan = 0, favori = [0, 1, 2, 3], ad = 'Oyuncu';
 /* Rozetler: adlar ve açılış koşulları örnek veridir (GDD'de rozet listesi yok) */
 var ROZET = [['kule', 'Kule', 1], ['arena', 'Arena', 1], ['kusatma', 'Kuşatma', 1], ['hikaye', 'Hikâye', 1], ['fetihyarisi', 'Fetih Yarışı', 1], ['meydan', 'Meydan', 1, 'Meydan Okuma’da bir zorluğu bitir.']].concat(
-  [['kat100', 'Kat 100', 'Medeniyet Kulesi’nde 100. kata çık.'], ['altinlig', 'Altın Lig', 'Arena’da Altın lige yüksel.'], ['fetih12', '12 Bölüm', 'Hikâye’nin 12 bölümünü bitir.'], ['koleksiyon', 'Koleksiyon', '30 farklı komutan topla.'], ['f10', 'Usta', 'Bir komutanı F10 yap.'], ['sefer', 'Sefer', '100 sefer topla.'], ['davet', 'Davet', 'Davet Programı’nda bir grubu tamamla.'], ['sezon', 'Sezon', 'Sezon Bileti’ni tamamla.'], ['formasyon', 'Formasyon', 'Üç formasyonla da savaş kazan.'], ['kusatma10', 'Burç', 'Kuşatma’da Sv 10’a ulaş.'], ['gunluk', 'Sadakat', '90 gün oyuna gir.'], ['paket', 'Çağrı', '100 paket aç.']].map(function (r) { return [r[0], r[1], r[0] === 'kat100' ? 1 : 0, r[2]]; }));
+  [['kat100', 'Kat 100', 'Medeniyet Kulesi’nde 100. kata çık.'], ['altinlig', 'Altın Lig', 'Arena’da Altın lige yüksel.'], ['fetih12', '12 Bölüm', 'Hikâye’nin 12 bölümünü bitir.'], ['koleksiyon', 'Koleksiyon', '30 farklı komutan topla.'], ['f10', 'Usta', 'Bir komutanı F10 yap.'], ['sefer', 'Sefer', '100 sefer topla.'], ['davet', 'Davet', 'Davet Programı’nda bir grubu tamamla.'], ['sezon', 'Sezon', 'Sezon Bileti’ni tamamla.'], ['formasyon', 'Formasyon', 'Üç formasyonla da savaş kazan.'], ['kusatma10', 'Burç', 'Kuşatma’da Sv 10’a ulaş.'], ['gunluk', 'Sadakat', '90 gün oyuna gir.'], ['paket', 'Çağrı', '100 paket aç.']].map(function (r) { return [r[0], r[1], 1, r[2]]; }));
 function rozet(id) { return ROZET.filter(function (r) { return r[0] === id; })[0]; }
 function rozetImg(r) { return r[2] ? '<img class="rzi" src="' + O + 'rozet_' + r[0] + '.webp" alt="' + r[1] + '">' : '<span class="rzy">Görsel<br>gerekli</span>'; }
 var secRozet = null; try { secRozet = JSON.parse(localStorage.getItem('ws_rozet')); } catch (e) {}

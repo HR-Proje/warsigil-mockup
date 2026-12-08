@@ -26,8 +26,8 @@
     '[data-wsok]{display:inline-flex!important;align-items:center;justify-content:center;font-size:0!important;line-height:0!important;padding:0!important;text-indent:0!important}' +
     '[data-wsok]::before{content:"";flex:none;width:16px;height:16px;background:#F4ECD8;-webkit-mask:var(--ok) center/contain no-repeat;mask:var(--ok) center/contain no-repeat;--ok:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\'%3E%3Cpath d=\'M15.5 4L8.5 12L15.5 20\' fill=\'none\' stroke=\'black\' stroke-width=\'3.4\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/%3E%3C/svg%3E")}' +
     '[data-wsok="sag"]::before{transform:scaleX(-1)}' +
-    /* Medeniyet amblemleri sabit tuvalde ortalıdır (İş 74b); yalnız eski Japon amblemi yenisi gelene kadar kaydırılır. */
-    'img[src*="Icon_G_Civ_Japanese"]{translate:0 4.7%}';
+    /* Medeniyet amblemleri sabit 512×512 tuvalde ortalıdır (İş 74b); kaydırma kuralı yazılmaz. */
+    '';
   document.head.appendChild(st);
   var DUGME = '.btn.b-gold,.btn.b-emer,.btn.b-crim,.btn.b-ghost,.btn.b-navy,.btn.b-off,.tab,button.sek,.eqbb,.hap';
   var OLCEKLI = [['.med', .86], ['.side', .88], ['.kk', .9], ['.statue-pick', .9], ['button.cv', .93], ['button.kl', .95], ['button.kt', .95]];

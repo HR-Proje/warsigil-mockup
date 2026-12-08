@@ -63,8 +63,8 @@
   </div>
   <div id="dondur">Telefonu yatay çevir</div>
 </div>
-<script src="../assets/tuval/kabuk.js?v=74"></script>
-<script src="../assets/tuval/ornek-veri.js?v=65"></script>
+<script src="../assets/tuval/kabuk.js?v=74b"></script>
+<script src="../assets/tuval/ornek-veri.js?v=74b"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script src="../assets/tuval/paket-ac.js?v=55"></script>
@@ -81,8 +81,8 @@
     { k: 'sezon', g: 'paket_SezonKarakterPaketi', f: 15, f10: 150, p: 'j', t: UST, r: { 'Sezon': 7, 'Gümüş': 45, 'Altın': 35, 'İmparator': 13 }, o: 'Sezonun komutanı %7 · Gümüş %45 · Altın %35 · İmparator %13' },
     { k: 'medeniyet', g: null, dosya: 'Icon_MedeniyetElitePaketi', f: null, p: 'z', t: UST, r: NOR, o: 'Dönemlik paket; seçili medeniyetin komutanları.', yer: 'Dükkân' },
     { k: 'sinif', g: null, dosya: 'Icon_SinifElitePaketi', f: null, p: 'z', t: UST, r: NOR, o: 'Dönemlik paket; seçili sınıfın komutanları.', yer: 'Dükkân' },
-    { k: 'komutanh', g: null, dosya: 'Paket_GunlukKomutanHediyesi', f: null, t: KOM, r: { 'Bronz': 75, 'Gümüş': 25 }, o: 'Bronz %75 · Gümüş %25', yer: 'Ücretsiz Ödüller' },
-    { k: 'haftalik', g: null, dosya: 'Paket_HaftalikUcretsiz', f: null, t: ['Gümüş', 'Altın'], r: { 'Gümüş': 80, 'Altın': 20 }, o: 'Gümüş %80 · Altın %20', yer: 'Ücretsiz Ödüller' },
+    { k: 'komutanh', g: 'Paket_GunlukKomutanHediyesi', dosya: 'Paket_GunlukKomutanHediyesi', f: null, t: KOM, r: { 'Bronz': 75, 'Gümüş': 25 }, o: 'Bronz %75 · Gümüş %25', yer: 'Ücretsiz Ödüller' },
+    { k: 'haftalik', g: 'Paket_HaftalikUcretsiz', dosya: 'Paket_HaftalikUcretsiz', f: null, t: ['Gümüş', 'Altın'], r: { 'Gümüş': 80, 'Altın': 20 }, o: 'Gümüş %80 · Altın %20', yer: 'Ücretsiz Ödüller' },
     { k: 'gizemli', g: 'icon_gizemlipaket', f: null, t: UST, r: NOR, o: '1 Normal Paket çekilişi: Gümüş %80 · Altın %18 · İmparator %2', yer: 'Ücretsiz Ödüller' }
   ];
   P.forEach(function (x) { x.ad = WS_OTAG.AD[x.k]; });

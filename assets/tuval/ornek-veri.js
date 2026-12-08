@@ -90,7 +90,7 @@ window.WS_ORNEK = {
     { c: 'para', n: 'Sezon Jetonu', img: I + 'Cur_SezonJetonu.png', adet: sayi(W.sezon), ac: 'Sezon Dükkânı’nda harcanan, sezonlar arası biriken jeton.',
       nc: [['Sezon Bileti seviyeleri', BILET], ['Meydan Okuma · Kule 5 ilk tamamlama', MEYDAN], ['Medeniyet Kulesi boss katları', KULE], ['Davet Programı', DAVET], ['Jeton paketi (gerçek para)', DUKKAN]],
       nk: [['Sezon Komutan Paketi', SEZOND], ['Geliştirme Rafı', SEZOND], ['Sefer Sandığı ve Sezon Hazinesi', SEZOND]] },
-    { c: 'materyal', n: 'Sefer Mühürü', img: null, dosya: 'Icon_SeferMuhuru', adet: '3 mühür · Sv 1', ac: 'Görev Modu’nun üç koleksiyon kartı; bütün seferlere etki eder.',
+    { c: 'materyal', n: 'Sefer Mühürü', img: I + 'Icon_SeferMuhuru.png', dosya: 'Icon_SeferMuhuru', adet: '3 mühür · Sv 1', ac: 'Görev Modu’nun üç koleksiyon kartı; bütün seferlere etki eder.',
       nc: [['Görev Modu ganimeti', GOREV, 1]],
       nk: [['Görev Modu: süre, ganimet şansı, sabit ödül', GOREV]] },
     { c: 'materyal', n: 'Altın Tier F-Materyali', img: I + 'Item_FMateryal_Altin.png', adet: sayi(W.fmat.altin), ac: 'Altın komutanların F seviyesini ilerletir.',
@@ -108,7 +108,7 @@ window.WS_ORNEK = {
     { c: 'kitap', n: 'Büyük Tecrübe Kitabı', img: I + 'Item_BuyukKitap.png', adet: sayi(W.kitap.buyuk), ac: 'Bir komutana 8.000 tecrübe verir.',
       nc: [['Görev Modu (24 saat)', GOREV], ['Pazar rafı', PAZAR, 1], ['Geliştirme Rafı', SEZOND], ['Sınırlı Teklifler', TEKLIF], ['Davet Programı', DAVET]],
       nk: [['Kışla: komutan seviyesi atlatma', KISLA]] },
-    { c: 'kitap', n: 'Tecrübe Desteği', img: null, dosya: 'Icon_TecrubeDestegi', adet: sayi(W.destek), ac: 'Süresi boyunca savaştan gelen komutan tecrübesini ikiye katlar.',
+    { c: 'kitap', n: 'Tecrübe Desteği', img: I + 'Icon_TecrubeDestegi.png', dosya: 'Icon_TecrubeDestegi', adet: sayi(W.destek), ac: 'Süresi boyunca savaştan gelen komutan tecrübesini ikiye katlar.',
       nc: [['Dükkân · Özel Teklifler', DUKKAN], ['Komutan Seviyesi 3, 6 ve 9', SVODUL], ['Sezon Bileti 8. seviye', BILET], ['İlerleme Vazifeleri', ILERLEME]],
       nk: [['Ana ekran rozetinden kullanılır', ROZET]] },
     { c: 'paket', n: 'Normal Paket', img: O + 'paket_NormalPaket.webp', otag: 'normal', ac: 'Gümüş, Altın ya da İmparator komutan veren Zümrüt paketi.',
@@ -123,9 +123,9 @@ window.WS_ORNEK = {
       nc: [['Sezon Dükkânı · 15 Sezon Jetonu', SEZOND]], nk: [['Açılış sayacı sezon komutanının kopyasını getirir', OTAG]] },
     { c: 'paket', n: 'Mühürlü Komutan', img: I + 'Item_MuhurluKomutan.png', adet: '0', ac: 'Satın alınınca açılır; Gümüş (%85) ya da Altın (%15) komutan çıkar.',
       nc: [['Pazar rafı · 90.000 Altın', PAZAR, 1]], nk: [['Alındığı anda Pazar’da açılır', PAZAR]] },
-    { c: 'paket', n: 'Haftalık Sefer Sandığı', img: null, dosya: 'Icon_SeferSandigi', adet: '0', ac: '1 Altın komutan, 1 Altın Tier F-Materyali, 10 Küçük Kitap ve 100.000 Altın verir.',
+    { c: 'paket', n: 'Haftalık Sefer Sandığı', img: I + 'Icon_SeferSandigi.png', dosya: 'Icon_SeferSandigi', adet: '0', ac: '1 Altın komutan, 1 Altın Tier F-Materyali, 10 Küçük Kitap ve 100.000 Altın verir.',
       nc: [['Sezon Dükkânı · 60 Sezon Jetonu, haftada 1', SEZOND]], nk: [['Satın alınınca açılır', SEZOND]] },
-    { c: 'paket', n: 'Sezon Hazinesi', img: null, dosya: 'Icon_SezonHazinesi', adet: '0', ac: 'İmparator ve Altın komutanlar, F-Materyali, kitap ve 500.000 Altın verir.',
+    { c: 'paket', n: 'Sezon Hazinesi', img: I + 'Icon_SezonHazinesi.png', dosya: 'Icon_SezonHazinesi', adet: '0', ac: 'İmparator ve Altın komutanlar, F-Materyali, kitap ve 500.000 Altın verir.',
       nc: [['Sezon Dükkânı · 250 Sezon Jetonu, sezonda 1', SEZOND]], nk: [['Satın alınınca açılır', SEZOND]] }
   ];
 })();
