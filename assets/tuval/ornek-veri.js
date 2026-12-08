@@ -29,7 +29,17 @@ window.WS_ORNEK = {
   otag: { normal: 3, altinp: 1, gumus: 12 },
   kilometre: 7,
   /* Sezon Bileti (örnek) */
-  bilet: { sv: 42, puan: 37, gun: 12 }
+  bilet: { sv: 42, puan: 37, gun: 12 },
+  /* Medeniyetler detayı (İş 75b): komutan-taban.js'te olmayan taban değerleri [Can, Saldırı, Savunma], F0 · Sv 1 (GDD 06, 07).
+     Kanuni Sultan Süleyman ve Themistokles'in GDD'de stat değeri yok: "—" kalır. */
+  tabanEk: {
+    'Kılıç Arslan': [1000, 144, 80], 'Demir Duvar': [1250, 78, 125], 'Siper Muhafızı': [1150, 82, 115], 'Azimli Er': [1400, 70, 135],
+    'Keskin Nişancı': [700, 140, 55], 'Alev Okçusu': [720, 128, 58], 'Zırh Delen': [730, 132, 60], 'Hızlı Kılıç': [820, 118, 65],
+    'Gölge Süvari': [800, 122, 62], 'Kasırga Atlısı': [850, 116, 68]
+  },
+  /* Ekipmansız ikincil statlar: Kritik Hasar tabanı ×1,5 (GDD 02 Savaş Motoru); diğer üçü yalnız ekipman/yetenekten gelir (GDD 02).
+     Kritik Şans için GDD'de taban değer yok. */
+  ikincil: { kritikHasar: '×1,5', ofke: '%0', azaltma: '%0', zirhKirma: '%0' }
 };
 
 /* Çağrı Otağı stoğu (Bekleyen_Sistemler Bölüm 2): alınan paket açılmaz, stoğa girer; kısa bildirim + "Otağa Git". Yalnız bu tarayıcıda saklanır. */

@@ -110,10 +110,11 @@
 <button class="ws-x" id="kapat" aria-label="Kapat"></button>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
 <script src="../assets/tuval/kabuk.js?v=74b"></script>
-<script src="../assets/tuval/ornek-veri.js?v=74b"></script>
+<script src="../assets/tuval/ornek-veri.js?v=75"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script src="../assets/tuval/nereden.js?v=69"></script>
 <script src="../assets/tuval/komutan-veri.js"></script>
+<script src="../assets/tuval/komutan-taban.js"></script>
 <script src="../assets/tuval/beceri-veri.js?v=73"></script>
 <script src="../assets/tuval/model3d.js?v=75"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -131,7 +132,7 @@ var KTB = { 'Zhuge Liang': O + 'Kostum_ZhugeLiang_Sezon_TamBoy.webp', 'Kanuni Su
 /* Kostüm kartı görseli olanlar (İş 74b): [Klasik, Sezon] dosya adı */
 var KKART = { 'Zhuge Liang': [0, 'ZhugeLiang'], 'Barbaros': [0, 'Barbaros'], 'Kanuni Sultan Süleyman': ['KanuniSultanSuleyman', 'KanuniSultanSuleyman'] };
 ['Fatih Sultan Mehmet:Fatih', 'Bilge Kağan:BilgeKagan', 'Gazneli Mahmud:GazneliMahmud', 'Afşin Bey:AfsinBey', 'Kılıç Arslan:KilicArslan', 'Demir Duvar:DemirDuvar', 'Siper Muhafızı:SiperMuhafizi', 'Azimli Er:AzimliEr', 'Keskin Nişancı:KeskinNisanci', 'Hızlı Kılıç:HizliKilic', 'Gölge Süvari:GolgeSuvari', 'Kasırga Atlısı:KasirgaAtlisi'].forEach(function (a) { var p = a.split(':'); KKART[p[0]] = [p[1]]; });
-function kkart(n, i) { var k = (KKART[n] || [])[i]; return k ? '<img class="kg" src="' + O + 'Kostum_' + k + (i ? '_Sezon' : '_Klasik') + '_Kart.webp" alt="">' : eksik('kostüm kartı', '258×88'); }
+function kkart(n, i) { var k = (KKART[n] || [])[i]; return k ? '<img class="kg" src="' + O + 'Kostum_' + k + (i ? '_Sezon' : '_Klasik') + '_Kart.webp?v=75" alt="">' : eksik('kostüm kartı', '258×88'); }
 function kostumler(n) { var l = [{ ad: 'Klasik Kostüm', sahip: true }]; if (SEZONLUK.indexOf(n) > -1) l.push({ ad: 'Sezon Kostümü', sahip: false }); return l; }
 var TIER = ['İmparator', 'Altın', 'Gümüş', 'Bronz'];
 function becImg(s, f10) { var u = window.wsBeceri(s, f10) || window.wsBeceri(s, false); return u ? '<img class="bi2" src="' + u + '" alt="">' : '<img src="' + I + 'Icon_G_Beceri.png" alt="">'; }
@@ -178,9 +179,10 @@ function ciz() {
   else if (ekran === 'civ') h = '<div class="cz bas1" id="cb">' + civ + '</div><button class="bi" id="cbi" data-bilgi="1" aria-label="Medeniyet bilgisi" style="position:absolute;top:9px;z-index:3">i</button>' + PARA + FILTRE +
     '<div class="kay" id="tl"><div style="padding-top:6px">' + (TIER.map(function (t) { var g = l.filter(function (x) { return x.t === t; }); return g.length ? '<div class="th" style="color:' + WS.TIER[t] + '">' + t + '</div><div class="dz">' + g.map(function (x) { return '<button class="kd' + (x.k ? '' : ' yok') + '" data-k="' + l.indexOf(x) + '" data-ad="' + x.n + '"><i style="border-color:' + WS.TIER[t] + '">' + (WS3D.afis(x.s) || x.av ? '<img class="pt" src="' + (WS3D.afis(x.s) || x.av) + '" alt="">' : eksik('avatar')) + sinifIk(x.c) + '</i><span class="sn">' + x.c + '</span><span class="ka">' + x.n + '</span>' + (x.n === S.n ? '<span class="oz">Günlük Giriş’e özel</span>' : '') + '</button>'; }).join('') + '</div>' : ''; }).join('') || '<div class="bos">Bu filtrede komutan yok.</div>') + '</div></div>';
   else {
-    var x = l[sec], k = x.k, oz = x.n === S.n, st = k || (oz ? S : {});
+    var x = l[sec], k = x.k, oz = x.n === S.n, te = WS_ORNEK.tabanEk[x.n], ik = WS_ORNEK.ikincil;
+    var st = k || (oz ? S : window.WS_TABAN[x.s] || (te ? { hp: te[0], atk: te[1], df: te[2] } : {}));
     var gorsel = k && k.s === 'Fatih' ? O + 'tamboy_fatih.webp' : k && k.fb ? k.fb : TB[x.n] ? O + 'tamboy_' + TB[x.n] + '.webp' : '';
-    var stat = [['Can', st.hp], ['Saldırı', st.atk], ['Savunma', st.df], ['Kritik Şans'], ['Kritik Hasar'], ['Öfke Kazanımı'], ['Hasar Azaltma'], ['Zırh Kırma']];
+    var stat = [['Can', st.hp], ['Saldırı', st.atk], ['Savunma', st.df], ['Kritik Şans'], ['Kritik Hasar', ik.kritikHasar], ['Öfke Kazanımı', ik.ofke], ['Hasar Azaltma', ik.azaltma], ['Zırh Kırma', ik.zirhKirma]];
     var kl = kostumler(x.n), ko = kl[kos] || kl[0], kt = sekme === 'Kostümler';
     var uc = !(kt && kos) && WS3D.var(x.s);
     var resim = uc ? '<div class="k3d"></div>' : kt && kos ? (KTB[x.n] ? '<img src="' + KTB[x.n] + '" alt="' + x.n + ' Sezon Kostümü">' : eksik('kostüm tam boy', '196×294')) : gorsel ? '<img src="' + gorsel + '" alt="' + x.n + '">' : eksik('tam boy', '196×294');
@@ -188,7 +190,7 @@ function ciz() {
       ? '<div class="pnl2 ksl">' + kl.map(function (c, i) { return '<button class="ksk' + (i === kos ? ' sec' : '') + (c.sahip ? '' : ' kil') + '" data-kos="' + i + '">' + kkart(x.n, i) + (c.sahip ? '' : '<img class="kl" src="' + I + 'Icon_G_Kilit.png" alt="Kilitli">') + '<b>' + c.ad + '</b></button>'; }).join('') + '</div><div class="ksad cz">' + ko.ad + '</div>'
       : '<div class="sag pnl2"><button class="ytk" data-yetenek="1" aria-label="Yetenek">' + becImg(x.s, k && k.F >= 10) + '</button>' +
         '<div class="ib2">Toplam İstatistikler<button class="bi" data-stat="1" aria-label="İstatistik bilgisi">i</button></div>' +
-        '<div class="iz">' + stat.map(function (s) { return '<div><span>' + s[0] + '</span><b>' + (s[1] ? WS.grp(s[1]) : '—') + '</b></div>'; }).join('') + '</div></div>';
+        '<div class="iz">' + stat.map(function (s) { return '<div><span>' + s[0] + '</span><b>' + (typeof s[1] === 'number' ? WS.grp(s[1]) : s[1] || '—') + '</b></div>'; }).join('') + '</div></div>';
     h = '<div class="ubas">' + sinifIk(x.c).replace(' class="ci"', '') + '<h3 class="cz">Sv ' + (k ? k.lv : 1) + '&nbsp; ' + x.n + '</h3><span class="fr">F' + (k ? k.F : 0) + '</span></div>' +
       '<div class="med"><span class="hl"><img src="' + amblem(civ) + '" alt=""></span>' + civ + (oz ? '<span class="oz">Günlük Giriş’e özel</span>' : '') + '</div>' +
       '<div class="fig' + (k ? '' : ' yok') + '">' + resim + '</div>' +
