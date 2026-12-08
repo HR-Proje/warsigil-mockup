@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#060A16">
 <link rel="icon" href="data:,">
 <title>Warsigil · Medeniyetler</title>
-<link rel="stylesheet" href="../assets/tuval/yazi.css?v=69">
+<link rel="stylesheet" href="../assets/tuval/yazi.css?v=74">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/tuval/eski-stil.css">
@@ -21,17 +21,17 @@
 .bi{position:relative;width:26px;height:26px;border-radius:50%;border:1px solid #C9A04E;background:#121B33;color:#F6D88E;font:italic 700 var(--y-alt)/22px Georgia,serif;padding:0;cursor:pointer}
 .bi::after{content:"";position:absolute;left:-10px;right:-10px;top:-10px;bottom:-10px}
 .ust .bi{position:absolute;top:9px}
-.kay{position:absolute;left:0;right:0;top:44px;bottom:0}
+.kay{position:absolute;left:0;right:0;top:32px;bottom:0}
 .flb{position:absolute;left:10px;top:52px;width:44px;height:32px;z-index:4}
 .flb img{width:20px;height:20px}
 .mdz{position:absolute;left:6px;top:92px;width:52px;height:28px;z-index:4;font-size:var(--y-etiket);font-weight:800}
-/* 1 · medeniyetler: satırda 4, ortalı */
-.civ{display:grid;grid-template-columns:repeat(4,160px);justify-content:center;gap:14px 22px;padding:10px 0 14px}
-.cv{position:relative;width:160px;height:150px;padding:0;border:0;background:none;color:#F4ECD8;cursor:pointer}
-.cv .hale{position:absolute;left:30px;top:16px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(246,216,142,.2),rgba(6,10,22,.35) 62%,rgba(6,10,22,0) 72%);box-shadow:inset 0 0 0 1px rgba(201,160,78,.3)}
-.cv img{position:absolute;left:34px;top:20px;width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
-.cv .say{position:absolute;left:6px;top:4px;min-width:42px;height:18px;padding:0 7px;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#D9A944);color:#2A1D06;font-size:var(--y-etiket);font-weight:800;line-height:18px;z-index:1}
-.cv .ad{position:absolute;left:4px;right:4px;bottom:4px;height:28px;border-radius:999px;border:1px solid #C9A04E;background:linear-gradient(180deg,rgba(84,32,48,.96),rgba(30,12,26,.96));font-size:var(--y-govde);font-weight:800;line-height:26px}
+/* 1 · medeniyetler: satırda 4, ortalı; 12 medeniyet kaydırmadan sığar (İş 74b) */
+.civ{display:grid;grid-template-columns:repeat(4,160px);justify-content:center;gap:2px 22px;padding:4px 0 2px}
+.cv{position:relative;width:160px;height:116px;padding:0;border:0;background:none;color:#F4ECD8;cursor:pointer}
+.cv .hale{position:absolute;left:39px;top:2px;width:82px;height:82px;border-radius:50%;background:radial-gradient(circle,rgba(246,216,142,.2),rgba(6,10,22,.35) 62%,rgba(6,10,22,0) 72%);box-shadow:inset 0 0 0 1px rgba(201,160,78,.3)}
+.cv img{position:absolute;left:45px;top:8px;width:70px;height:70px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.cv .say{position:absolute;left:10px;top:4px;min-width:42px;height:18px;padding:0 7px;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#D9A944);color:#2A1D06;font-size:var(--y-etiket);font-weight:800;line-height:18px;z-index:1}
+.cv .ad{position:absolute;left:4px;right:4px;bottom:2px;height:28px;border-radius:999px;border:1px solid #C9A04E;background:linear-gradient(180deg,rgba(84,32,48,.96),rgba(30,12,26,.96));font-size:var(--y-govde);font-weight:800;line-height:26px}
 .cv:active{transform:scale(.96)}
 /* 2 · komutan listesi: tier başlığı ortada, satırlar ortalı */
 .th{position:relative;height:30px;margin:0 20px;text-align:center;font-size:var(--y-govde);font-weight:800;line-height:24px}
@@ -56,6 +56,7 @@
 .ubas h3{margin:0;font-size:var(--y-alt);font-weight:900;color:#F4ECD8;letter-spacing:.05em}
 .ubas .fr{height:20px;min-width:32px;padding:0 8px;border-radius:999px;background:linear-gradient(180deg,#FFE9AE,#F0C25A 60%,#C9902C);color:#2A1D06;font-size:var(--y-govde);font-weight:800;line-height:20px;text-align:center}
 .med{position:absolute;left:14px;top:54px;width:104px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font-size:var(--y-govde);font-weight:800;z-index:2}
+.med .hl{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(246,216,142,.2),rgba(6,10,22,.35) 62%,rgba(6,10,22,0) 72%);box-shadow:inset 0 0 0 1px rgba(201,160,78,.55)}
 .med img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}
 .fig{position:absolute;left:128px;top:46px;width:330px;height:344px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
 .fig .k3d{width:240px;height:300px;margin-bottom:24px;pointer-events:auto;touch-action:none}
@@ -107,7 +108,7 @@
 <div id="pn"></div>
 <button class="ws-x" id="kapat" aria-label="Kapat"></button>
 </div></div><div id="dondur">Telefonu yatay çevir</div></div>
-<script src="../assets/tuval/kabuk.js?v=69"></script>
+<script src="../assets/tuval/kabuk.js?v=74"></script>
 <script src="../assets/tuval/ornek-veri.js?v=65"></script>
 <script src="../assets/tuval/yardimci.js"></script>
 <script src="../assets/tuval/nereden.js?v=69"></script>
@@ -184,7 +185,7 @@ function ciz() {
         '<div class="ib2">Toplam İstatistikler<button class="bi" data-stat="1" aria-label="İstatistik bilgisi">i</button></div>' +
         '<div class="iz">' + stat.map(function (s) { return '<div><span>' + s[0] + '</span><b>' + (s[1] ? WS.grp(s[1]) : '—') + '</b></div>'; }).join('') + '</div></div>';
     h = '<div class="ubas">' + sinifIk(x.c).replace(' class="ci"', '') + '<h3 class="cz">Sv ' + (k ? k.lv : 1) + '&nbsp; ' + x.n + '</h3><span class="fr">F' + (k ? k.F : 0) + '</span></div>' +
-      '<div class="med"><img src="' + amblem(civ) + '" alt="">' + civ + (oz ? '<span class="oz">Günlük Giriş’e özel</span>' : '') + '</div>' +
+      '<div class="med"><span class="hl"><img src="' + amblem(civ) + '" alt=""></span>' + civ + (oz ? '<span class="oz">Günlük Giriş’e özel</span>' : '') + '</div>' +
       '<div class="fig' + (k ? '' : ' yok') + '">' + resim + '</div>' +
       '<div class="skm">' + ['Beceriler', 'Kostümler'].map(function (s) { return '<button class="btn ' + (sekme === s ? 'b-gold' : 'b-ghost') + '" data-sekme="' + s + '">' + s + '</button>'; }).join('') + '</div>' +
       '<ws-tarihce data-s="' + (x.s || '') + '" data-t="' + x.t + '" data-av="' + x.av + '" data-civ="' + civ + '" style="left:48px;top:252px"></ws-tarihce>' +
