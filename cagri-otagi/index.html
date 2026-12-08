@@ -102,7 +102,7 @@
     a.className = 'btn ac ' + (sahip ? 'b-gold' : p.f == null ? 'b-ghost' : p.p === 'z' || p.p === 'j' ? 'b-emer' : 'b-gold'); a.innerHTML = '<span>' + yazi + '</span>';
   }
   var BRONZ = [['Gölge Süvari', 'Süvari', 'GolgeSuvari'], ['Siper Muhafızı', 'Piyade', 'SiperMuhafizi'], ['Keskin Nişancı', 'Okçu', 'KeskinNisanci'], ['Alev Okçusu', 'Okçu', 'AlevOkcusu'], ['Hızlı Kılıç', 'Süvari', 'HizliKilic'], ['Kasırga Atlısı', 'Süvari', 'KasirgaAtlisi'], ['Zırh Delen', 'Piyade', 'ZirhDelen']].map(function (a) { return { n: a[0], c: a[1], t: 'Bronz', av: '../assets/avatar/Bronz_' + a[2] + '.webp' }; });
-  var SEZON = { n: 'Kanuni Sultan Süleyman', c: 'Süvari', t: 'İmparator', s: 'KanuniSultanSuleyman', av: '../assets/avatar/Imp_KanuniSultanSuleyman.webp' };
+  var SEZON = { n: 'Kanuni Sultan Süleyman', c: 'Piyade', t: 'İmparator', s: 'KanuniSultanSuleyman', av: '../assets/avatar/Imp_KanuniSultanSuleyman.webp' };
   function cek(p) {
     var r = Math.random() * 100, t = null; Object.keys(p.r).some(function (k) { r -= p.r[k]; if (r < 0) { t = k; return true; } return false; });
     if (t === 'Sezon') return SEZON;

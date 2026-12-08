@@ -138,7 +138,7 @@ var TIER = ['İmparator', 'Altın', 'Gümüş', 'Bronz'];
 function becImg(s, f10) { var u = window.wsBeceri(s, f10) || window.wsBeceri(s, false); return u ? '<img class="bi2" src="' + u + '" alt="">' : '<img src="' + I + 'Icon_G_Beceri.png" alt="">'; }
 function av(n) { return '../assets/avatar/' + n + '.webp'; }
 var BRONZ = [['Kalkan Nöbetçisi', 'KalkanNobetcisi', 'Piyade'], ['Demir Duvar', 'DemirDuvar', 'Piyade'], ['Siper Muhafızı', 'SiperMuhafizi', 'Piyade'], ['Azimli Er', 'AzimliEr', 'Piyade'], ['Keskin Nişancı', 'KeskinNisanci', 'Okçu'], ['Alev Okçusu', 'AlevOkcusu', 'Okçu'], ['Zırh Delen', 'ZirhDelen', 'Okçu'], ['Hızlı Kılıç', 'HizliKilic', 'Süvari'], ['Gölge Süvari', 'GolgeSuvari', 'Süvari'], ['Kasırga Atlısı', 'KasirgaAtlisi', 'Süvari']];
-var EK = { 'Yunan': [['Themistokles', 'Altın', '', 'Piyade']], 'Türk': [['Kanuni Sultan Süleyman', 'İmparator', av('Imp_KanuniSultanSuleyman'), 'Süvari'], ['Kılıç Arslan', 'Gümüş', av('Gumus_KilicArslan'), 'Süvari']], 'Medeniyetsiz': BRONZ.map(function (b) { return [b[0], 'Bronz', av('Bronz_' + b[1]), b[2]]; }) };
+var EK = { 'Yunan': [['Themistokles', 'Altın', '', 'Piyade']], 'Türk': [['Kanuni Sultan Süleyman', 'İmparator', av('Imp_KanuniSultanSuleyman'), 'Piyade'], ['Kılıç Arslan', 'Gümüş', av('Gumus_KilicArslan'), 'Süvari']], 'Medeniyetsiz': BRONZ.map(function (b) { return [b[0], 'Bronz', av('Bronz_' + b[1]), b[2]]; }) };
 /* Sadakat Komutanı: yalnız Günlük Giriş (İş 59). ?gg=N ile gelinmişse N. kademenin 30. gününde ulaşılacak F gösterilir. */
 var S = window.WS_SADAKAT, GG = +new URLSearchParams(location.search).get('gg') || 0;
 function ggF() { return 'Kademe ' + (GG < 10 ? GG : '271+') + ' · Gün ' + GG * 30 + ': ' + (GG === 1 ? 'komutan F0' : GG <= 11 ? 'F' + (GG - 1) : 'F10 · kopya 1 Altın Tier F-Materyali'); }
@@ -180,7 +180,7 @@ function ciz() {
     '<div class="kay" id="tl"><div style="padding-top:6px">' + (TIER.map(function (t) { var g = l.filter(function (x) { return x.t === t; }); return g.length ? '<div class="th" style="color:' + WS.TIER[t] + '">' + t + '</div><div class="dz">' + g.map(function (x) { return '<button class="kd' + (x.k ? '' : ' yok') + '" data-k="' + l.indexOf(x) + '" data-ad="' + x.n + '"><i style="border-color:' + WS.TIER[t] + '">' + (WS3D.afis(x.s) || x.av ? '<img class="pt" src="' + (WS3D.afis(x.s) || x.av) + '" alt="">' : eksik('avatar')) + sinifIk(x.c) + '</i><span class="sn">' + x.c + '</span><span class="ka">' + x.n + '</span>' + (x.n === S.n ? '<span class="oz">Günlük Giriş’e özel</span>' : '') + '</button>'; }).join('') + '</div>' : ''; }).join('') || '<div class="bos">Bu filtrede komutan yok.</div>') + '</div></div>';
   else {
     var x = l[sec], k = x.k, oz = x.n === S.n, te = WS_ORNEK.tabanEk[x.n], ik = WS_ORNEK.ikincil;
-    var st = k || (oz ? S : window.WS_TABAN[x.s] || (te ? { hp: te[0], atk: te[1], df: te[2] } : {}));
+    var st = k ? WS_STAT(k) : (oz ? S : window.WS_TABAN[x.s] || (te ? { hp: te[0], atk: te[1], df: te[2] } : {}));
     var gorsel = k && k.s === 'Fatih' ? O + 'tamboy_fatih.webp' : k && k.fb ? k.fb : TB[x.n] ? O + 'tamboy_' + TB[x.n] + '.webp' : '';
     var stat = [['Can', st.hp], ['Saldırı', st.atk], ['Savunma', st.df], ['Kritik Şans'], ['Kritik Hasar', ik.kritikHasar], ['Öfke Kazanımı', ik.ofke], ['Hasar Azaltma', ik.azaltma], ['Zırh Kırma', ik.zirhKirma]];
     var kl = kostumler(x.n), ko = kl[kos] || kl[0], kt = sekme === 'Kostümler';
