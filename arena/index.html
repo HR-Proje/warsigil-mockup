@@ -46,7 +46,7 @@
 /* Kısa ad (İş 71): kartın altında, kart genişliğinde; sığmazsa ortak 11 px'te üç nokta */
 .kn{position:absolute;left:-4px;right:-4px;top:calc(100% + 1px);height:12px;line-height:12px;text-align:center;font-size:var(--y-kucuk);font-weight:600;letter-spacing:-.01em;color:#E8E0CC;text-shadow:0 1px 1px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .fg .kn{position:static;display:block;margin-top:2px}
-.fg .gor{display:flex;align-items:center;justify-content:center;width:100px;height:150px;margin-top:20px;border:1px dashed rgba(201,160,78,.7);border-radius:8px;background:rgba(6,10,22,.45);font-size:var(--y-kucuk);font-weight:700;color:#A9B4D0}
+.fg .gor{display:flex;align-items:center;justify-content:center;width:100px;height:150px;margin-top:20px;border:1px solid #8F7847;border-radius:18px;background:rgba(18,27,51,.82);text-align:center;font-size:var(--y-kucuk);font-weight:600;color:#A9B4D0}
 .mini .kk .f{display:none}
 .mini .kk .ci{width:13px;height:13px}
 .mini .kk .lv{font-size:var(--y-kucuk)}
@@ -165,7 +165,7 @@
     $('ray').innerHTML = [['savas', 'Savaş'], ['kayit', 'Savaş Kaydı'], ['savunma', 'Savunma'], ['ligler', 'Ligler'], ['siralama', 'Sıralama']].map(function (a) { return '<button class="btn ' + (a[0] === sekme ? 'b-gold' : 'b-ghost') + '" data-s="' + a[0] + '"><span>' + a[1] + '</span>' + (a[0] === 'savas' && savas < 5 ? '<i class="knokta nok"></i>' : '') + '</button>'; }).join('') + '<div class="sz">Günlük görev ' + savas + ' / 5<br>Sezon sonu<b>' + kalan() + '</b></div>';
   }
   function hat(a, b, ad) {
-    return '<div class="hg"><span class="hh">' + ad + '</span><div class="hr">' + SAVUNMA.slice(a, b).map(function (s, i) { var c = K(s); return '<div class="fg">' + (a + i === 0 ? '<span class="ld cz">Başkomutan</span>' : '') + (c.fb ? '<img src="' + c.fb + '" alt="' + c.n + '">' : '<div class="gor">Görsel gerekli</div>') + WS.kart(c) + '<span class="kn">' + c.kisaAd + '</span></div>'; }).join('') + '</div></div>';
+    return '<div class="hg"><span class="hh">' + ad + '</span><div class="hr">' + SAVUNMA.slice(a, b).map(function (s, i) { var c = K(s); return '<div class="fg">' + (a + i === 0 ? '<span class="ld cz">Başkomutan</span>' : '') + (c.fb ? '<img src="' + c.fb + '" alt="' + c.n + '">' : '<div class="gor">Model hazırlanıyor</div>') + WS.kart(c) + '<span class="kn">' + c.kisaAd + '</span></div>'; }).join('') + '</div></div>';
   }
   function ciz() {
     ray(); var h = '';

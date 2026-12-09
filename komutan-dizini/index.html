@@ -61,7 +61,7 @@
 .fig{position:absolute;left:128px;top:46px;width:330px;height:344px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
 .fig .k3d{width:240px;height:300px;margin-bottom:24px;pointer-events:auto;touch-action:none}
 .fig img{max-width:100%;height:100%;object-fit:contain;object-position:bottom}
-.fig .eksik{width:196px;height:268px;margin-bottom:60px}
+.fig .eksik,.fig .mhz{width:196px;height:268px;margin-bottom:60px}
 .fig.yok img{filter:grayscale(.85) brightness(.6)}
 .ok{position:absolute;top:173px;width:44px;height:44px;font-size:var(--y-afis);z-index:2}
 .btn.ok{border-radius:50%}
@@ -151,6 +151,7 @@ function liste(c) {
   return l.filter(function (v) { return sinif === 'Tümü' || v.c === sinif; }).sort(function (a, b) { return TIER.indexOf(a.t) - TIER.indexOf(b.t); });
 }
 var TB = { 'Fatih Sultan Mehmet': 'fatih', 'Kanuni Sultan Süleyman': 'kanunisultansuleyman', 'Bilge Kağan': 'bilgekagan', 'Gazneli Mahmud': 'gaznelimahmud', 'Afşin Bey': 'afsinbey', 'Kılıç Arslan': 'kilicarslan', 'Demir Duvar': 'demirduvar', 'Siper Muhafızı': 'sipermuhafizi', 'Azimli Er': 'azimlier', 'Keskin Nişancı': 'keskinnisanci', 'Hızlı Kılıç': 'hizlikilic', 'Gölge Süvari': 'golgesuvari', 'Kasırga Atlısı': 'kasirgaatlisi', 'Zhuge Liang': 'zhugeliang' };
+function mhz() { return '<span class="mhz">Model hazırlanıyor</span>'; }
 function eksik(a, b) { return '<span class="eksik"><b>Görsel gerekli</b>' + a + (b ? '<br>' + b : '') + '</span>'; }
 function amblem(c) { var x = CIV.filter(function (v) { return v[0] === c; })[0]; return x ? I + 'Icon_G_Civ_' + x[1] + '.png' : O + 'icon_g_civ_none.webp'; }
 function sinifIk(c) { return c ? '<img class="ci" src="' + I + WS.SINIF[c] + '.png" alt="">' : ''; }
@@ -185,7 +186,7 @@ function ciz() {
     var stat = [['Can', st.hp], ['Saldırı', st.atk], ['Savunma', st.df], ['Kritik Şans'], ['Kritik Hasar', ik.kritikHasar], ['Öfke Kazanımı', ik.ofke], ['Hasar Azaltma', ik.azaltma], ['Zırh Kırma', ik.zirhKirma]];
     var kl = kostumler(x.n), ko = kl[kos] || kl[0], kt = sekme === 'Kostümler';
     var uc = !(kt && kos) && WS3D.var(x.s);
-    var resim = uc ? '<div class="k3d"></div>' : kt && kos ? (KTB[x.n] ? '<img src="' + KTB[x.n] + '" alt="' + x.n + ' Sezon Kostümü">' : eksik('kostüm tam boy', '196×294')) : gorsel ? '<img src="' + gorsel + '" alt="' + x.n + '">' : eksik('tam boy', '196×294');
+    var resim = uc ? '<div class="k3d"></div>' : kt && kos ? (KTB[x.n] ? '<img src="' + KTB[x.n] + '" alt="' + x.n + ' Sezon Kostümü">' : eksik('kostüm tam boy', '196×294')) : gorsel ? '<img src="' + gorsel + '" alt="' + x.n + '">' : mhz();
     var sag = kt
       ? '<div class="pnl2 ksl">' + kl.map(function (c, i) { return '<button class="ksk' + (i === kos ? ' sec' : '') + (c.sahip ? '' : ' kil') + '" data-kos="' + i + '">' + kkart(x.n, i) + (c.sahip ? '' : '<img class="kl" src="' + I + 'Icon_G_Kilit.png" alt="Kilitli">') + '<b>' + c.ad + '</b></button>'; }).join('') + '</div><div class="ksad cz">' + ko.ad + '</div>'
       : '<div class="sag pnl2"><button class="ytk" data-yetenek="1" aria-label="Yetenek">' + becImg(x.s, k && k.F >= 10) + '</button>' +
